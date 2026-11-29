@@ -27,6 +27,9 @@ jobs:
           - { id: cobro, nombre: ChpCobro, manifiesto: app/variantes/cobro/AndroidManifest.xml }
           - { id: notas, nombre: ChpNotas, manifiesto: app/variantes/notas/AndroidManifest.xml }
           - { id: medir, nombre: ChpMedir, manifiesto: app/variantes/medir/AndroidManifest.xml }
+          - { id: camara, nombre: ChpCamara, manifiesto: app/variantes/camara/AndroidManifest.xml }
+          - { id: red, nombre: ChpRed, manifiesto: app/variantes/red/AndroidManifest.xml }
+          - { id: enciclo, nombre: ChpEnciclo, manifiesto: app/variantes/enciclo/AndroidManifest.xml }
     steps:
       - uses: actions/checkout@v4
       - name: Escoger el zip de ChpBar con el número más alto
