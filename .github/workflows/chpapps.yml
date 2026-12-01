@@ -1,0 +1,42 @@
+name: Apps Chp (ChpTexto, ChpPdf, ChpDraw, ChpShow, ChpProyecto)
+on:
+  push:
+    paths: ['chp*.zip', '!chphoja.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+      - name: Compilar las apps que cambiaron
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CAMBIOS=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -E '^chp[a-z]+\.zip$' | grep -v '^chphoja\.zip$' || true)
+          if [ -z "$CAMBIOS" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then CAMBIOS=$(ls chp*.zip | grep -v '^chphoja\.zip$' || true); fi
+          echo "Apps: $CAMBIOS"
+          for Z in $CAMBIOS; do
+            APP=${Z%.zip}
+            rm -rf build_$APP && unzip -q -o $Z -d build_$APP
+            NOMBRE=$(grep rootProject.name build_$APP/$APP/settings.gradle | sed -E 's/.*"(.*)".*/\1/')
+            VER=$(grep versionName build_$APP/$APP/app/build.gradle | sed -E 's/.*"(.*)".*/\1/')
+            (cd build_$APP/$APP && gradle assembleRelease --no-daemon -q)
+            cp build_$APP/$APP/app/build/outputs/apk/release/app-release.apk $NOMBRE-v$VER.apk
+            TAG=$APP-v$VER
+            if gh release view $TAG >/dev/null 2>&1; then
+              gh release upload $TAG $NOMBRE-v$VER.apk --clobber
+            else
+              gh release create $TAG $NOMBRE-v$VER.apk --title "$NOMBRE v$VER" --notes "$NOMBRE versión $VER"
+            fi
+          done
