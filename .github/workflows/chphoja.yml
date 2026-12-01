@@ -1,0 +1,34 @@
+name: ChpHoja APK
+on:
+  push:
+    paths: ['chphoja.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir
+        run: unzip -o chphoja.zip -d build_chphoja
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+      - name: Compilar ChpHoja
+        working-directory: build_chphoja/chphoja
+        run: gradle assembleRelease --no-daemon
+      - name: Version
+        id: v
+        run: echo "ver=$(grep versionName build_chphoja/chphoja/app/build.gradle | sed -E 's/.*"(.*)".*/\1/')" >> $GITHUB_OUTPUT
+      - name: Nombrar APK
+        run: cp build_chphoja/chphoja/app/build/outputs/apk/release/app-release.apk ChpHoja-v${{ steps.v.outputs.ver }}.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chphoja-v${{ steps.v.outputs.ver }}
+          name: ChpHoja v${{ steps.v.outputs.ver }}
+          files: ChpHoja-v${{ steps.v.outputs.ver }}.apk
