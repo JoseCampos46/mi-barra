@@ -1,4 +1,4 @@
-name: Construir Chepe Estudio
+name: Construir ChpEstudio
 on:
   push:
     paths:
@@ -41,6 +41,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: chepeestudio-v${{ env.N }}
-          name: Chepe Estudio ${{ env.N }}
+          name: ChpEstudio ${{ env.N }}
           files: ChepeEstudio_v${{ env.N }}.apk
           make_latest: false
