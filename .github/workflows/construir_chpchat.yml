@@ -15,7 +15,7 @@ jobs:
       - name: Escoger el zip con el número más alto
         run: |
           Z=$(ls ChpChat_v*.zip | sort -V | tail -1)
-          N=$(echo "$Z" | sed 's/[^0-9]//g')
+          N=$(echo "$Z" | sed -E 's/^ChpChat_v([0-9._]+)\.zip$/\1/' | tr '_' '.')
           echo "Usando $Z (versión $N)"
           echo "N=$N" >> $GITHUB_ENV
           unzip -o "$Z" -d proyecto
