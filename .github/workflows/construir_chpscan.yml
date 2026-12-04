@@ -1,0 +1,53 @@
+name: Construir ChpScan
+on:
+  push:
+    paths:
+      - 'ChpScan_v*.zip'
+      - '.github/workflows/construir_chpscan.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpScan_v*.zip | sort -V | tail -1)
+          V=$(echo "$Z" | sed -E 's/^ChpScan_v([0-9.]+)\.zip$/\1/')
+          echo "Usando $Z (versión $V)"
+          echo "V=$V" >> $GITHUB_ENV
+          echo "VERSION_TXT=$V" >> $GITHUB_ENV
+          unzip -o "$Z" -d proyecto
+      - name: Meter el detector de caras (MediaPipe, funciona sin internet)
+        run: |
+          M=proyecto/app/src/main/assets/mp
+          mkdir -p $M/wasm
+          npm pack @mediapipe/tasks-vision@0.10.14 || npm pack @mediapipe/tasks-vision
+          tar xzf mediapipe-tasks-vision-*.tgz
+          ls package package/wasm
+          if [ -f package/vision_bundle.mjs ]; then cp package/vision_bundle.mjs $M/; else cp package/vision_bundle.js $M/vision_bundle.mjs; fi
+          cp package/wasm/* $M/wasm/
+          cp package/LICENSE $M/ 2>/dev/null || true
+          curl -fL --retry 4 -o $M/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+          ls -la $M $M/wasm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Armar la app
+        working-directory: proyecto
+        run: gradle assembleRelease --no-daemon
+      - name: Copiar el instalador con su número
+        run: cp proyecto/app/build/outputs/apk/release/app-release.apk ChpScan_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpscan-v${{ env.V }}
+          name: ChpScan ${{ env.V }}
+          files: ChpScan_v${{ env.V }}.apk
+          make_latest: false
