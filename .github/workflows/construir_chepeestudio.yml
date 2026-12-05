@@ -15,7 +15,7 @@ jobs:
       - name: Escoger el zip con el número más alto
         run: |
           Z=$(ls ChepeEstudio_v*.zip | sort -V | tail -1)
-          N=$(echo "$Z" | sed 's/[^0-9]//g')
+          N=$(echo "$Z" | sed 's/.*_v//; s/\.zip$//')
           echo "Usando $Z (versión $N)"
           echo "N=$N" >> $GITHUB_ENV
           unzip -o "$Z" -d proyecto
