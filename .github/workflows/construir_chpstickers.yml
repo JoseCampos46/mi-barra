@@ -1,0 +1,53 @@
+name: ChpStickers - armar APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ChpStickers/**'
+      - 'ChpStickers_v*.zip'
+      - '.github/workflows/construir_chpstickers.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Abrir el zip si viene comprimido
+        run: |
+          Z=$(ls -1 ChpStickers_v*.zip 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$Z" ]; then unzip -o "$Z" -d . ; fi
+          ls ChpStickers
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Armar
+        working-directory: ChpStickers
+        run: gradle --no-daemon assembleRelease
+
+      - name: Leer versión
+        id: ver
+        run: echo "v=$(grep versionName ChpStickers/app/build.gradle | grep -o '[0-9.]\+')" >> $GITHUB_OUTPUT
+
+      - name: Renombrar APK
+        run: cp ChpStickers/app/build/outputs/apk/release/app-release.apk ChpStickers_v${{ steps.ver.outputs.v }}.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpstickers-v${{ steps.ver.outputs.v }}
+          name: ChpStickers v${{ steps.ver.outputs.v }}
+          files: ChpStickers_v${{ steps.ver.outputs.v }}.apk
+          make_latest: false
