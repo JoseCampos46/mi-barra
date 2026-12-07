@@ -1,4 +1,4 @@
-name: Construir DJ Chepe Gallego
+name: Construir ChpDj
 on:
   push:
     paths:
@@ -35,6 +35,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: djchepe-v${{ env.N }}
-          name: DJ Chepe Gallego ${{ env.N }}
+          name: ChpDj ${{ env.N }}
           files: DJChepe_v${{ env.N }}.apk
           make_latest: false
