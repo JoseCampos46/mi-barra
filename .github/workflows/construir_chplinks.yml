@@ -1,0 +1,40 @@
+name: Construir ChpLinks
+on:
+  push:
+    paths:
+      - 'ChpLinks_v*.zip'
+      - '.github/workflows/construir_chplinks.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpLinks_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -o "$Z" -d .
+          V=$(grep versionName ChpLinks/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpLinks
+        run: gradle assembleRelease --no-daemon
+      - name: Copiar el instalador con su número
+        run: cp ChpLinks/app/build/outputs/apk/release/app-release.apk ChpLinks_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chplinks-v${{ env.V }}
+          name: ChpLinks v${{ env.V }}
+          files: ChpLinks_v${{ env.V }}.apk
+          make_latest: false
