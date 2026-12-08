@@ -1,0 +1,78 @@
+name: Construir ChpChange
+on:
+  push:
+    paths:
+      - 'ChpChange_v*.zip'
+      - '.github/workflows/construir_chpchange.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpChange_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -o "$Z" -d .
+          V=$(grep versionName ChpChange/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpChange
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee ../registro_chpchange.txt
+      - name: Si falla, dejar el registro para Claude
+        if: failure()
+        run: |
+          git config user.name "ChpChange"
+          git config user.email "chpchange@users.noreply.github.com"
+          git checkout -B registros-chpchange
+          tail -400 registro_chpchange.txt > registro.txt || echo "sin registro" > registro.txt
+          git add -f registro.txt
+          git commit -m "Registro de la falla de ChpChange v${{ env.V }}"
+          git push -f origin registros-chpchange
+      - name: Copiar el instalador con su número
+        run: cp ChpChange/app/build/outputs/apk/release/app-release.apk ChpChange_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpchange-v${{ env.V }}
+          name: ChpChange v${{ env.V }}
+          files: ChpChange_v${{ env.V }}.apk
+          make_latest: false
+
+  cerebro:
+    # Copia del cerebro de la IA (GFPGAN 1.4) en las descargas de sus apps, una sola vez
+    runs-on: ubuntu-latest
+    steps:
+      - name: Revisar si ya está la copia
+        id: hay
+        run: |
+          C=$(curl -s -o /dev/null -w "%{http_code}" -L -I https://github.com/JoseCampos46/mi-barra/releases/download/chpchange-modelo/gfpgan_1.4.onnx)
+          echo "codigo=$C"
+          echo "codigo=$C" >> $GITHUB_OUTPUT
+      - name: Bajar el cerebro
+        if: steps.hay.outputs.codigo != '200'
+        run: |
+          curl -L --fail -o gfpgan_1.4.onnx https://huggingface.co/facefusion/models-3.0.0/resolve/main/gfpgan_1.4.onnx \
+          || curl -L --fail -o gfpgan_1.4.onnx https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/gfpgan_1.4.onnx
+          ls -la gfpgan_1.4.onnx
+      - name: Publicar la copia
+        if: steps.hay.outputs.codigo != '200'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpchange-modelo
+          name: ChpChange - cerebro de la IA (GFPGAN 1.4)
+          body: "Copia del cerebro GFPGAN 1.4 que ChpChange baja una sola vez para la Cara IA."
+          files: gfpgan_1.4.onnx
+          make_latest: false
