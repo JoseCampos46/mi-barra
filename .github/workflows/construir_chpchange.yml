@@ -52,27 +52,61 @@ jobs:
           make_latest: false
 
   cerebro:
-    # Copia del cerebro de la IA (GFPGAN 1.4) en las descargas de sus apps, una sola vez
+    # Copias de los cerebros de la IA en las descargas de sus apps (cada uno una sola vez)
     runs-on: ubuntu-latest
     steps:
-      - name: Revisar si ya está la copia
+      - name: Revisar qué copias faltan
         id: hay
         run: |
-          C=$(curl -s -o /dev/null -w "%{http_code}" -L -I https://github.com/JoseCampos46/mi-barra/releases/download/chpchange-modelo/gfpgan_1.4.onnx)
-          echo "codigo=$C"
-          echo "codigo=$C" >> $GITHUB_OUTPUT
-      - name: Bajar el cerebro
-        if: steps.hay.outputs.codigo != '200'
+          B=https://github.com/JoseCampos46/mi-barra/releases/download/chpchange-modelo
+          for f in gfpgan_1.4.onnx inswapper_128.onnx arcface_w600k_r50.onnx inswapper_emap.bin; do
+            C=$(curl -s -o /dev/null -w "%{http_code}" -L -I "$B/$f")
+            echo "$f -> $C"
+            k=$(echo "$f" | tr '.' '_')
+            if [ "$C" = "200" ]; then echo "$k=si" >> $GITHUB_OUTPUT; else echo "$k=no" >> $GITHUB_OUTPUT; fi
+          done
+      - name: Bajar GFPGAN
+        if: steps.hay.outputs.gfpgan_1_4_onnx != 'si'
         run: |
           curl -L --fail -o gfpgan_1.4.onnx https://huggingface.co/facefusion/models-3.0.0/resolve/main/gfpgan_1.4.onnx \
           || curl -L --fail -o gfpgan_1.4.onnx https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/gfpgan_1.4.onnx
-          ls -la gfpgan_1.4.onnx
-      - name: Publicar la copia
-        if: steps.hay.outputs.codigo != '200'
+      - name: Bajar el cerebro de cambio de cara
+        if: steps.hay.outputs.inswapper_128_onnx != 'si' || steps.hay.outputs.inswapper_emap_bin != 'si'
+        run: |
+          curl -L --fail -o inswapper_128.onnx https://huggingface.co/facefusion/models-3.0.0/resolve/main/inswapper_128.onnx \
+          || curl -L --fail -o inswapper_128.onnx https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/inswapper_128.onnx \
+          || curl -L --fail -o inswapper_128.onnx https://huggingface.co/netrunner-exe/Insight-Swap-models-onnx/resolve/main/inswapper_128.onnx
+          ls -la inswapper_128.onnx
+      - name: Sacar el mapa de rasgos
+        if: steps.hay.outputs.inswapper_emap_bin != 'si'
+        run: |
+          pip install onnx numpy
+          python3 -c "
+          import onnx, numpy as np
+          from onnx import numpy_helper
+          m = onnx.load('inswapper_128.onnx')
+          e = numpy_helper.to_array(m.graph.initializer[-1])
+          print('mapa', e.shape, e.dtype)
+          assert e.shape == (512, 512)
+          e.astype('<f4').tofile('inswapper_emap.bin')
+          for i in m.graph.input: print('entrada', i.name)
+          "
+          ls -la inswapper_emap.bin
+      - name: Bajar el cerebro de rasgos
+        if: steps.hay.outputs.arcface_w600k_r50_onnx != 'si'
+        run: |
+          curl -L --fail -o arcface_w600k_r50.onnx https://huggingface.co/facefusion/models-3.0.0/resolve/main/arcface_w600k_r50.onnx \
+          || curl -L --fail -o arcface_w600k_r50.onnx https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/arcface_w600k_r50.onnx
+      - name: Publicar las copias
         uses: softprops/action-gh-release@v2
         with:
           tag_name: chpchange-modelo
-          name: ChpChange - cerebro de la IA (GFPGAN 1.4)
-          body: "Copia del cerebro GFPGAN 1.4 que ChpChange baja una sola vez para la Cara IA."
-          files: gfpgan_1.4.onnx
+          name: ChpChange - cerebros de la IA
+          body: "Copias de los cerebros (GFPGAN 1.4, inswapper 128, arcface w600k r50 y su mapa) que ChpChange baja una sola vez. Uso personal, no comercial."
+          files: |
+            gfpgan_1.4.onnx
+            inswapper_128.onnx
+            arcface_w600k_r50.onnx
+            inswapper_emap.bin
+          fail_on_unmatched_files: false
           make_latest: false
