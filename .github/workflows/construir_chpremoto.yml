@@ -1,0 +1,55 @@
+name: Construir ChpRemoto
+on:
+  push:
+    paths:
+      - 'ChpRemoto_v*.zip'
+      - '.github/workflows/construir_chpremoto.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpRemoto_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -o "$Z" -d .
+          V=$(grep versionName ChpRemoto/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - name: Traer PeerJS (la conexión directa entre aparatos, gratis)
+        run: |
+          curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o ChpRemoto/app/src/main/assets/peerjs.min.js
+          ls -l ChpRemoto/app/src/main/assets
+      - name: Página para el portátil (un solo archivo)
+        run: |
+          python3 - <<'PY'
+          a = "ChpRemoto/app/src/main/assets/"
+          h = open(a + "remoto.html", encoding="utf-8").read()
+          j = open(a + "peerjs.min.js", encoding="utf-8").read()
+          h = h.replace('<script src="peerjs.min.js"></script>', "<script>" + j.replace("</script", "<\\/script") + "</script>")
+          open("ChpRemoto_Portatil.html", "w", encoding="utf-8").write(h)
+          PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpRemoto
+        run: gradle assembleRelease --no-daemon
+      - name: Copiar el instalador con su número
+        run: cp ChpRemoto/app/build/outputs/apk/release/app-release.apk ChpRemoto_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpremoto-v${{ env.V }}
+          name: ChpRemoto v${{ env.V }}
+          files: |
+            ChpRemoto_v${{ env.V }}.apk
+            ChpRemoto_Portatil.html
+          make_latest: false
