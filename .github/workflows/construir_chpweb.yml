@@ -1,0 +1,55 @@
+name: Construir ChpWeb
+on:
+  push:
+    paths:
+      - 'ChpWeb_v*.zip'
+      - '.github/workflows/construir_chpweb.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpWeb_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -o "$Z" -d .
+          V=$(grep versionName ChpWeb/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpWeb
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee ../registro_chpweb.txt
+      - name: Si falla, dejar el registro para Claude
+        if: failure()
+        run: |
+          git config user.name "ChpWeb registro"
+          git config user.email "registro@chpweb"
+          git fetch origin registros || true
+          git checkout -B registros
+          mkdir -p registros
+          grep -n -E "error:|FAILURE|What went wrong|e: |\.java:[0-9]+" registro_chpweb.txt | head -150 > registros/chpweb.txt || true
+          tail -80 registro_chpweb.txt >> registros/chpweb.txt
+          git add -f registros/chpweb.txt
+          git commit -m "Registro de ChpWeb v${{ env.V }}" || true
+          git push -f origin registros
+      - name: Copiar el instalador con su número
+        run: cp ChpWeb/app/build/outputs/apk/release/app-release.apk ChpWeb_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpweb-v${{ env.V }}
+          name: ChpWeb v${{ env.V }}
+          files: ChpWeb_v${{ env.V }}.apk
+          make_latest: false
