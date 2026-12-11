@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix:
         include:
           - { id: recordatorios, nombre: ChpRecordatorios, manifiesto: app/chprecordatorios/AndroidManifest.xml }
@@ -30,6 +30,9 @@ jobs:
           - { id: camara, nombre: ChpCamara, manifiesto: app/variantes/camara/AndroidManifest.xml }
           - { id: red, nombre: ChpRed, manifiesto: app/variantes/red/AndroidManifest.xml }
           - { id: enciclo, nombre: ChpEnciclo, manifiesto: app/variantes/enciclo/AndroidManifest.xml }
+          # Versión 67: ChpBar se repartió; lo último que tenía sale en estas dos
+          - { id: boton, nombre: ChpBoton, manifiesto: app/variantes/boton/AndroidManifest.xml }
+          - { id: teclado, nombre: ChpTeclado, manifiesto: app/variantes/teclado/AndroidManifest.xml }
     steps:
       - uses: actions/checkout@v4
       - name: Escoger el zip de ChpBar con el número más alto
@@ -46,7 +49,7 @@ jobs:
           cp ${{ matrix.manifiesto }} app/src/main/AndroidManifest.xml
           sed -i "s/applicationId 'co.jose.mibarra'/applicationId 'co.jose.chp${{ matrix.id }}'/" app/build.gradle
           # el dictado sin internet (Vosk) solo lo necesita ChpMedir; a las demás se les quita para que pesen poco
-          if [ "${{ matrix.id }}" != "medir" ]; then printf "\nandroid { packaging { jniLibs { excludes += ['**/libvosk.so', '**/libjnidispatch.so'] } } }\n" >> app/build.gradle; fi
+          if [ "${{ matrix.id }}" != "medir" ] && [ "${{ matrix.id }}" != "teclado" ]; then printf "\nandroid { packaging { jniLibs { excludes += ['**/libvosk.so', '**/libjnidispatch.so'] } } }\n" >> app/build.gradle; fi
           grep -n applicationId app/build.gradle
       - uses: actions/setup-java@v4
         with:
