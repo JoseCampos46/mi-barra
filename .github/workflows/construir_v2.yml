@@ -16,19 +16,26 @@ jobs:
           echo "Usando $Z (versión $N)"
           echo "N=$N" >> $GITHUB_ENV
           unzip -o "$Z" -d proyecto
+          # v68: solo se arma si esta app cambió (lista en cambios.txt dentro del zip); si no hay lista, se arman todas
+          if [ -f proyecto/cambios.txt ] && ! grep -qw "bar" proyecto/cambios.txt; then echo "SALTAR=1" >> $GITHUB_ENV; echo "Sin cambios: no se arma"; fi
       - uses: actions/setup-java@v4
+        if: env.SALTAR != '1'
         with:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+        if: env.SALTAR != '1'
         with:
           gradle-version: 8.11.1
       - name: Armar la app
+        if: env.SALTAR != '1'
         working-directory: proyecto
         run: gradle assembleRelease --no-daemon
       - name: Copiar el instalador con su número
+        if: env.SALTAR != '1'
         run: cp proyecto/app/build/outputs/apk/release/app-release.apk MiBarra_v${{ env.N }}.apk
       - name: Publicar para descargar
+        if: env.SALTAR != '1'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.N }}
