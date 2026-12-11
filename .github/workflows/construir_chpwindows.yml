@@ -1,0 +1,69 @@
+name: Construir ChpWindows
+on:
+  push:
+    paths:
+      - 'ChpWindows_v*.zip'
+      - '.github/workflows/construir_chpwindows.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpWindows_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -o "$Z" -d .
+          V=$(grep versionName ChpWindows/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - name: Meter las herramientas que se abren en ventanas (lo último de cada una)
+        run: |
+          for a in chphoja chptexto chppdf chpdraw chpshow chpproyecto chpobra; do
+            if [ -f "$a.zip" ]; then
+              rm -rf "tmp_$a"; unzip -oq "$a.zip" -d "tmp_$a"
+              F=$(find "tmp_$a" -path "*app/src/main/assets/index.html" | head -1)
+              if [ -n "$F" ]; then
+                mkdir -p "ChpWindows/app/src/main/assets/apps/$a"
+                cp "$F" "ChpWindows/app/src/main/assets/apps/$a/index.html"
+                echo "OK $a"
+              fi
+            fi
+          done
+          ls -R ChpWindows/app/src/main/assets | head -40
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpWindows
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee ../armado.log
+      - name: Si falla, dejar el informe para Claude
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpwindows-informe
+          name: ChpWindows informe de armado
+          files: armado.log
+          make_latest: false
+          prerelease: true
+      - name: Copiar el instalador con su número
+        run: |
+          cp ChpWindows/app/build/outputs/apk/release/app-release.apk ChpWindows_v${{ env.V }}.apk
+          cp ChpWindows/portatil/ChpWindows_Portatil.bat ChpWindows_Portatil.bat
+      - name: Publicar para descargar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpwindows-v${{ env.V }}
+          name: ChpWindows v${{ env.V }}
+          files: |
+            ChpWindows_v${{ env.V }}.apk
+            ChpWindows_Portatil.bat
+          make_latest: false
