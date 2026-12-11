@@ -25,6 +25,8 @@ jobs:
           test -f app/chpinicio/AndroidManifest.xml
           cp app/chpinicio/AndroidManifest.xml app/src/main/AndroidManifest.xml
           sed -i "s/applicationId 'co.jose.mibarra'/applicationId 'co.jose.chpinicio'/" app/build.gradle
+          # v18 del instalador: ChpInicio no usa el dictado sin internet (Vosk); sin él pesa ~1 MB en vez de 17
+          printf "\nandroid { packaging { jniLibs { excludes += ['**/libvosk.so', '**/libjnidispatch.so'] } } }\n" >> app/build.gradle
           grep -n applicationId app/build.gradle
       - uses: actions/setup-java@v4
         with:
