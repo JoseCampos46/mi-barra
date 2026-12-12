@@ -1,0 +1,53 @@
+name: Construir ChpSplit
+on:
+  push:
+    paths:
+      - 'ChpSplit_v*.zip'
+      - '.github/workflows/construir_chpsplit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpSplit_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -o "$Z" -d .
+          V=$(grep versionName ChpSplit/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpSplit
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee ../armado.log
+      - name: Si falla, dejar el informe para Claude
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpsplit-informe
+          name: ChpSplit informe de armado
+          files: armado.log
+          make_latest: false
+          prerelease: true
+      - name: Copiar el instalador con su número
+        run: |
+          cp ChpSplit/app/build/outputs/apk/release/app-release.apk ChpSplit_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpsplit-v${{ env.V }}
+          name: ChpSplit v${{ env.V }}
+          files: |
+            ChpSplit_v${{ env.V }}.apk
+          make_latest: false
