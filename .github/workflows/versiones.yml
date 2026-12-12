@@ -1,0 +1,112 @@
+name: Lista de versiones
+# Arma versiones.json: la lista única que lee Chepe Instalador (sin tope de consultas).
+on:
+  workflow_run:
+    workflows:
+      - "Apps Chp (ChpTexto, ChpPdf, ChpDraw, ChpShow, ChpProyecto)"
+      - "ChpHoja APK"
+      - "ChpStickers - armar APK"
+      - "Construir Chepe Instalador"
+      - "Construir Chepe Video"
+      - "Construir ChpAyuda"
+      - "Construir ChpBiblia"
+      - "Construir ChpChange"
+      - "Construir ChpChat"
+      - "Construir ChpCine"
+      - "Construir ChpDj"
+      - "Construir ChpEstudio"
+      - "Construir ChpInicio"
+      - "Construir ChpLinks"
+      - "Construir ChpMeme"
+      - "Construir ChpMente"
+      - "Construir ChpRemoto"
+      - "Construir ChpSaludos"
+      - "Construir ChpScan"
+      - "Construir ChpSplit"
+      - "Construir ChpTronic"
+      - "Construir ChpWeb"
+      - "Construir ChpWindows"
+      - "Construir Foto Shop"
+      - "Construir Mi Barra"
+      - "Construir Mi Barra (v2)"
+      - "Construir Mi Control"
+      - "Construir Mi Inventor"
+      - "Construir MiCatalogo"
+      - "Construir Mis Chats"
+      - "Construir Play Doly"
+      - "Construir ScannerChepeGallego"
+      - "Construir apps sueltas Chp (sacadas de ChpBar)"
+    types: [completed]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: versiones
+  cancel-in-progress: false
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar versiones.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, datetime
+          T = os.environ["GH_TOKEN"]
+          def api(u):
+              r = urllib.request.Request("https://api.github.com" + u, headers={"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json", "User-Agent": "versiones"})
+              return json.load(urllib.request.urlopen(r, timeout=60))
+          def paginas(u, maxp=10):
+              out = []
+              for p in range(1, maxp + 1):
+                  a = api(u + ("&" if "?" in u else "?") + "per_page=100&page=%d" % p)
+                  out += a
+                  if len(a) < 100: break
+              return out
+          DUENO = "JoseCampos46"
+          REPOS = ["mi-barra", "mi-inventor", "ChpBusca", "ChpComercial", "ChpPagos", "mi-salud", "hablemos-english"]
+          salida = {"generado": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "repos": {}}
+          for repo in REPOS:
+              try:
+                  rels = paginas("/repos/%s/%s/releases" % (DUENO, repo))
+              except Exception as e:
+                  print("sin", repo, e); continue
+              msg = {}
+              try:
+                  for c in paginas("/repos/%s/%s/commits" % (DUENO, repo), 3):
+                      msg[c["sha"]] = c["commit"]["message"].split("\n")[0].strip()
+                  tag_sha = {t["name"]: t["commit"]["sha"] for t in paginas("/repos/%s/%s/tags" % (DUENO, repo))}
+              except Exception as e:
+                  print("sin mensajes", repo, e); tag_sha = {}
+              lista = []
+              for r in rels:
+                  if r.get("draft"): continue
+                  apks = [{"name": a["name"], "browser_download_url": a["browser_download_url"], "size": a["size"]}
+                          for a in r.get("assets", []) if a["name"].lower().endswith(".apk")]
+                  if not apks: continue
+                  q = (r.get("body") or "").strip().split("\n")[0].strip()
+                  if not q: q = msg.get(tag_sha.get(r["tag_name"], ""), "")
+                  if len(q) > 160: q = q[:157].rstrip() + "…"
+                  lista.append({"tag_name": r["tag_name"], "published_at": r.get("published_at") or "", "assets": apks[:1], "que_trae": q})
+              salida["repos"][repo] = lista
+              print(repo, len(lista))
+          viejo = None
+          try: viejo = json.load(open("versiones.json"))
+          except Exception: pass
+          if viejo and viejo.get("repos") == salida["repos"]:
+              print("sin cambios"); open("sin_cambios", "w").close()
+          else:
+              json.dump(salida, open("versiones.json", "w"), ensure_ascii=False, separators=(",", ":"))
+          PY
+      - name: Guardar si cambió
+        run: |
+          if [ -f sin_cambios ]; then exit 0; fi
+          git config user.name "Lista de versiones"
+          git config user.email "actions@github.com"
+          git add versiones.json
+          git commit -m "versiones.json al día" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
