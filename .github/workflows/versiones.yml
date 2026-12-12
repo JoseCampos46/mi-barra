@@ -75,10 +75,11 @@ jobs:
                   rels = paginas("/repos/%s/%s/releases" % (DUENO, repo))
               except Exception as e:
                   print("sin", repo, e); continue
-              msg = {}
+              msg = {}; padre = {}
               try:
                   for c in paginas("/repos/%s/%s/commits" % (DUENO, repo), 3):
                       msg[c["sha"]] = c["commit"]["message"].split("\n")[0].strip()
+                      padre[c["sha"]] = c["parents"][0]["sha"] if c.get("parents") else ""
                   tag_sha = {t["name"]: t["commit"]["sha"] for t in paginas("/repos/%s/%s/tags" % (DUENO, repo))}
               except Exception as e:
                   print("sin mensajes", repo, e); tag_sha = {}
@@ -89,7 +90,12 @@ jobs:
                           for a in r.get("assets", []) if a["name"].lower().endswith(".apk")]
                   if not apks: continue
                   q = (r.get("body") or "").strip().split("\n")[0].strip()
-                  if not q: q = msg.get(tag_sha.get(r["tag_name"], ""), "")
+                  if not q:
+                      sha = tag_sha.get(r["tag_name"], "")
+                      for _ in range(20):   # el commit de esta misma lista no dice nada: se busca el de antes
+                          if not msg.get(sha, "").startswith("versiones.json"): break
+                          sha = padre.get(sha, "")
+                      q = msg.get(sha, "")
                   if len(q) > 160: q = q[:157].rstrip() + "…"
                   lista.append({"tag_name": r["tag_name"], "published_at": r.get("published_at") or "", "assets": apks[:1], "que_trae": q})
               salida["repos"][repo] = lista
