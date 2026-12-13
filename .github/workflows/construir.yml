@@ -1,6 +1,6 @@
 name: Construir Mi Barra
 on:
-  push:
+  # v73: ya no corre con cada subida (publicaba versiones de ChpBar sin cambios)
   workflow_dispatch:
 permissions:
   contents: write
