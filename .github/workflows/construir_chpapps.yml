@@ -51,8 +51,8 @@ jobs:
           test -f ${{ matrix.manifiesto }}
           cp ${{ matrix.manifiesto }} app/src/main/AndroidManifest.xml
           sed -i "s/applicationId 'co.jose.mibarra'/applicationId 'co.jose.chp${{ matrix.id }}'/" app/build.gradle
-          # el dictado sin internet (Vosk) solo lo necesita ChpMedir; a las demás se les quita para que pesen poco
-          if [ "${{ matrix.id }}" != "medir" ] && [ "${{ matrix.id }}" != "teclado" ]; then printf "\nandroid { packaging { jniLibs { excludes += ['**/libvosk.so', '**/libjnidispatch.so'] } } }\n" >> app/build.gradle; fi
+          # el dictado sin internet (Vosk) lo necesitan ChpMedir, ChpTeclado y ChpNotas (Escribir bien, v75); a las demás se les quita para que pesen poco
+          if [ "${{ matrix.id }}" != "medir" ] && [ "${{ matrix.id }}" != "teclado" ] && [ "${{ matrix.id }}" != "notas" ]; then printf "\nandroid { packaging { jniLibs { excludes += ['**/libvosk.so', '**/libjnidispatch.so'] } } }\n" >> app/build.gradle; fi
           grep -n applicationId app/build.gradle
       - uses: actions/setup-java@v4
         if: env.SALTAR != '1'
