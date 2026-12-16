@@ -69,7 +69,7 @@ jobs:
                   if len(a) < 100: break
               return out
           DUENO = "JoseCampos46"
-          REPOS = ["mi-barra", "mi-inventor", "ChpBusca", "ChpComercial", "ChpPagos", "mi-salud", "hablemos-english"]
+          REPOS = ["mi-barra", "mi-inventor", "ChpBusca", "ChpComercial", "ChpPagos", "mi-salud", "hablemos-english", "ChpArchivos"]
           salida = {"generado": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "repos": {}}
           for repo in REPOS:
               try:
