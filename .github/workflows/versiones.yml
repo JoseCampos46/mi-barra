@@ -19,6 +19,7 @@ on:
       - "Construir ChpInicio"
       - "Construir ChpLinks"
       - "Construir ChpMeme"
+      - "Construir ChpMusic"
       - "Construir ChpMente"
       - "Construir ChpRemoto"
       - "Construir ChpSaludos"
