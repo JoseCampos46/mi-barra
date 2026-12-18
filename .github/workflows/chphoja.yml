@@ -19,16 +19,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.5'
-      - name: Compilar ChpHoja
+      - name: Compilar ChpExcel (antes ChpHoja)
         working-directory: build_chphoja/chphoja
         run: gradle assembleRelease --no-daemon
       - name: Version
         id: v
         run: echo "ver=$(grep versionName build_chphoja/chphoja/app/build.gradle | sed -E 's/.*"(.*)".*/\1/')" >> $GITHUB_OUTPUT
       - name: Nombrar APK
-        run: cp build_chphoja/chphoja/app/build/outputs/apk/release/app-release.apk ChpHoja-v${{ steps.v.outputs.ver }}.apk
+        run: cp build_chphoja/chphoja/app/build/outputs/apk/release/app-release.apk ChpExcel-v${{ steps.v.outputs.ver }}.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: chphoja-v${{ steps.v.outputs.ver }}
-          name: ChpHoja v${{ steps.v.outputs.ver }}
-          files: ChpHoja-v${{ steps.v.outputs.ver }}.apk
+          name: ChpExcel v${{ steps.v.outputs.ver }}
+          files: ChpExcel-v${{ steps.v.outputs.ver }}.apk
+          make_latest: false
