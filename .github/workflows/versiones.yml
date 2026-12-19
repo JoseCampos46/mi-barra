@@ -12,6 +12,7 @@ on:
       - "Construir ChpAyuda"
       - "Construir ChpBiblia"
       - "Construir ChpChange"
+      - "Construir ChpCuerdas"
       - "Construir ChpChat"
       - "Construir ChpCine"
       - "Construir ChpDj"
