@@ -14,6 +14,7 @@ on:
       - "Construir ChpChange"
       - "Construir ChpCuerdas"
       - "Construir ChpPercusión"
+      - "Construir ChpRemix"
       - "Construir ChpChat"
       - "Construir ChpCine"
       - "Construir ChpDj"
