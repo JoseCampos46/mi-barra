@@ -15,6 +15,8 @@ on:
       - "Construir ChpCuerdas"
       - "Construir ChpPercusión"
       - "Construir ChpRemix"
+      - "Construir ChpCorMus"
+      - "Construir ChpViento"
       - "Construir ChpChat"
       - "Construir ChpCine"
       - "Construir ChpDj"

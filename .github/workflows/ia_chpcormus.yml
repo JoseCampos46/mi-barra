@@ -1,0 +1,26 @@
+name: Guardar la IA de ChpCorMus
+on:
+  push:
+    paths:
+      - '.github/workflows/ia_chpcormus.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  guardar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar la IA que separa la voz (UVR MDX-Net Voc_FT, gratis)
+        run: |
+          curl -sSL -o voc_ft.onnx https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Voc_FT.onnx
+          ls -la voc_ft.onnx
+          test "$(stat -c %s voc_ft.onnx)" = "66762490"
+      - name: Dejarla en mi-barra para que ChpCorMus la descargue
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpcormus-ia
+          name: IA de ChpCorMus (separar la voz)
+          body: "La IA gratis que ChpCorMus descarga una sola vez (64 MB). No hay que instalar nada aquí."
+          files: voc_ft.onnx
+          make_latest: false
+          prerelease: true
