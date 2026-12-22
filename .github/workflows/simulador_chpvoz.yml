@@ -2,6 +2,8 @@ name: Simulador ChpVoz
 on:
   push:
     branches: [chpvoz-prueba]
+permissions:
+  contents: write
 jobs:
   probar:
     runs-on: ubuntu-latest
@@ -27,6 +29,8 @@ jobs:
           disk-size: 6000M
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -audio none
           script: python3 simulador/probar.py ChpVoz/app/build/outputs/apk/debug/app-debug.apk m.wav
-      - uses: actions/upload-artifact@v4
+      - name: Guardar las fotos en una rama aparte
         if: always()
-        with: { name: fotos-chpvoz, path: fotos, retention-days: 3 }
+        run: |
+          git config user.name "Simulador"; git config user.email "actions@github.com"
+          git checkout -q --orphan chpvoz-fotos && git rm -rfq --cached . && git add -f fotos && git commit -qm "Fotos de la prueba" && git push -qf origin chpvoz-fotos

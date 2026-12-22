@@ -29,10 +29,11 @@ if any("datos del celular" in e for e in estado()): tocar("DESCARGAR",True) or t
 for i in range(90):
     time.sleep(5); e=estado()
     if not any("motor" in a.lower() for a in e): break
+    if not any("Mi voz" in a for a in e): print("SE SALIO",e); print(sh(f"run-as {P} cat files/que_paso.txt")); sys.exit(1)
 print("DESPUES DE BAJAR",estado())
 sh(f"""am start -n {P}/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "'Buenos días, don Carlos. Ya le tengo lista la cotización de la reja. Vale 350.000 pesos.'" """); time.sleep(2); foto("5_texto")
 tocar("Crear audio"); time.sleep(8); foto("6_creando")
-for i in range(120):
+for i in range(70):
     time.sleep(5); e=estado()
     if any("Se demoró" in a or "⚠" in a for a in e): break
 print("FIN",e); foto("7_listo")
