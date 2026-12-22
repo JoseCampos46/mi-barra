@@ -16,7 +16,7 @@ jobs:
       - run: |
           pip -q install piper-tts && python -m piper.download_voices es_MX-ald-medium
           python -m piper -m es_MX-ald-medium -f v.wav -- "Buenos días, ¿cómo está? Le cuento que ya tengo listo el trabajo que me encargó. Quedó muy bonito y muy firme, como a usted le gusta. ¿A qué hora le queda bien que se lo lleve? Yo puedo pasar mañana temprano, o por la tarde."
-          ffmpeg -loglevel error -y -i v.wav -ar 48000 -ac 1 -t 18 m.wav
+          python -c "import wave,numpy as np; w=wave.open('v.wav'); r=w.getframerate(); x=np.frombuffer(w.readframes(10**9),np.int16); n=min(len(x)*48000//r,18*48000); y=np.interp(np.arange(n)*r/48000,np.arange(len(x)),x).astype(np.int16); o=wave.open('m.wav','wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(48000); o.writeframes(y.tobytes())"
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
