@@ -1,0 +1,77 @@
+name: Construir ChpVoz
+on:
+  push:
+    paths:
+      - 'ChpVoz_v*.zip'
+      - '.github/workflows/construir_chpvoz.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpVoz_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -o "$Z" -d .
+          V=$(grep versionName ChpVoz/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpVoz
+        run: gradle assembleRelease --no-daemon
+      - name: Voz de muestra en español para la prueba (libre, de Piper)
+        run: |
+          pip -q install piper-tts faster-whisper
+          python -m piper.download_voices es_MX-ald-medium
+          python -m piper -m es_MX-ald-medium -f muestra.wav -- "Buenos días, ¿cómo está? Le cuento que ya tengo listo el trabajo que me encargó. Quedó muy bonito y muy firme, como a usted le gusta. ¿A qué hora le queda bien que se lo lleve? Yo puedo pasar mañana temprano, o por la tarde, después del almuerzo. Si necesita cambiar algo, me avisa con tiempo y lo arreglamos. Muchas gracias por la confianza, y saludos a toda la familia."
+      - name: Probar el motor de verdad (aprender la voz y crear audios)
+        working-directory: ChpVoz
+        run: gradle testReleaseUnitTest --no-daemon -Dchpvoz.motor=$GITHUB_WORKSPACE/motor -Dchpvoz.muestra=$GITHUB_WORKSPACE/muestra.wav -Dchpvoz.salida=$GITHUB_WORKSPACE/prueba
+      - name: Revisar que se entienda (otra IA escucha los audios y los escribe)
+        run: |
+          python - <<'PY'
+          import glob, re, unicodedata, wave
+          import numpy as np
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          def n(s): return re.findall(r"[a-z0-9ñ]+", "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not unicodedata.combining(c)))
+          def dist(a, b):
+              d = list(range(len(b) + 1))
+              for i, x in enumerate(a, 1):
+                  p, d[0] = d[0], i
+                  for j, y in enumerate(b, 1): p, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, p + (x != y))
+              return d[-1]
+          def oir(f):
+              x = np.frombuffer(wave.open(f).readframes(10**9), np.int16).astype(np.float32) / 32768
+              return x[:len(x) // 3 * 3].reshape(-1, 3).mean(1)
+          for f in sorted(glob.glob("prueba/audio*.wav")):
+              q = open(f[:-3] + "txt", encoding="utf-8").read()
+              o = " ".join(s.text for s in m.transcribe(oir(f), language="es")[0])
+              print(f"OIDO {f} error={dist(n(q), n(o)) / len(n(q)):.2f}\n  escrito: {q}\n  oído:    {o}")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prueba-chpvoz
+          path: prueba
+          retention-days: 5
+      - name: Copiar el instalador con su número
+        run: cp ChpVoz/app/build/outputs/apk/release/app-release.apk ChpVoz_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpvoz-v${{ env.V }}
+          name: ChpVoz v${{ env.V }}
+          body: "Lee sus escritos con su propia voz, gratis y dentro del celular (versión de prueba)"
+          files: ChpVoz_v${{ env.V }}.apk
+          make_latest: false
