@@ -1,0 +1,4 @@
+stream|codec_type=audio|duration=20.038821|nb_frames=863
+stream|codec_type=video|width=852|height=480|duration=19.966667|nb_frames=596
+stream|codec_type=audio|duration=20.038821|nb_frames=863
+stream|codec_type=video|width=852|height=480|duration=20.000000|nb_frames=596

@@ -1,0 +1,42 @@
+12-23 13:37:09.807  5842  5842 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 13:37:09.813  5842  5842 I AndroidRuntime: Using default boot image
+12-23 13:37:09.813  5842  5842 I AndroidRuntime: Leaving lock profiling enabled
+12-23 13:37:09.898  5842  5842 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-23 13:37:10.334  5855  5879 I TestRunner: run started: 1 tests
+12-23 13:37:10.334  5855  5879 I TestRunner: started: todo(co.jose.chepevideo.Prueba)
+12-23 13:37:15.374  5855  5879 I PRUEBA  : foto s01_vacio.png
+12-23 13:37:15.776  5855  5879 I PRUEBA  : abrir ok en 400
+12-23 13:37:19.878  5855  5879 I PRUEBA  : foto s02_base.png
+12-23 13:37:23.203  5855  5879 I PRUEBA  : capa ok en 3321
+12-23 13:37:40.134  5855  5879 I PRUEBA  : primeros cuadros ok en 16910
+12-23 13:37:40.134  5855  5879 I PRUEBA  : listo todo? false
+12-23 13:37:42.333  5855  5879 I PRUEBA  : foto s03_pregunta.png
+12-23 13:37:45.459  5855  5879 I PRUEBA  : foto s04_preparando.png
+12-23 13:37:48.951  5855  5879 I PRUEBA  : foto s05_andando.png
+12-23 13:38:54.158  5855  5879 I PRUEBA  : capa lista ok en 65200
+12-23 13:38:55.481  5855  5879 I PRUEBA  : foto s06_lista.png
+12-23 13:38:55.583  5855  5879 I PRUEBA  : musica ok en 100
+12-23 13:38:59.611  5855  5879 I PRUEBA  : foto s07_musica.png
+12-23 13:39:03.620  5855  5879 I PRUEBA  : foto s08_musica_corrida.png
+12-23 13:39:06.609  5855  5879 I PRUEBA  : foto s09_mudos.png
+12-23 13:39:10.533  5855  5879 I PRUEBA  : foto s10_encima_escogido.png
+12-23 13:39:17.141  5855  5879 I PRUEBA  : foto s11_encima_recortado.png
+12-23 13:39:19.232  5855  5879 I PRUEBA  : foto s12_sonido_base.png
+12-23 13:39:41.076  5855  5879 I PRUEBA  : foto s13_base_dividida.png
+12-23 13:39:41.118  5855  5879 I PRUEBA  : guardando ok en 0
+12-23 13:39:44.037  5855  5879 I PRUEBA  : foto s14_guardando.png
+12-23 13:41:45.231  5855  5879 I PRUEBA  : guardado ok en 121194
+12-23 13:41:49.880  5855  5879 I PRUEBA  : foto s15_guardado.png
+12-23 13:41:50.299  5855  5879 I PRUEBA  : capa2 ok en 402
+12-23 13:41:50.335  5855  5879 I PRUEBA  : espera=2
+12-23 13:41:51.647  5855  5879 I PRUEBA  : foto s16_espera_guardar.png
+12-23 13:42:01.087  5855  5879 I PRUEBA  : empieza solo ok en 9440
+12-23 13:43:59.743  5855  5879 I PRUEBA  : guardado2 ok en 118651
+12-23 13:44:12.278  5855  5879 I PRUEBA  : foto s17_acostado.png
+12-23 13:44:47.308  5855  5879 I PRUEBA  : foto s18_menu.png
+12-23 13:44:50.859  5855  5879 I PRUEBA  : foto s19_pedazos.png
+12-23 13:45:12.953  5855  5879 I PRUEBA  : foto s20_cerrar.png
+12-23 13:45:12.953  5855  5879 I PRUEBA  : TODO BIEN
+12-23 13:45:12.954  5855  5879 I TestRunner: finished: todo(co.jose.chepevideo.Prueba)
+12-23 13:45:13.705  5855  5879 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-23 13:45:13.952  5842  5842 I AndroidRuntime: VM exiting with result code 0.
