@@ -59,10 +59,10 @@ jobs:
           target: google_apis
           profile: pixel_4
           script: |
-            adb install -r -g --abi arm64-v8a ChpBelleza/app/build/outputs/apk/debug/app-debug.apk
-            adb install -r ChpBelleza/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-            adb shell am instrument -w co.jose.chpbelleza.test/androidx.test.runner.AndroidJUnitRunner > prueba.txt; cat prueba.txt
-            adb logcat -d | grep -E "BELLEZA|AndroidRuntime|TestRunner" > logcat.txt; cat logcat.txt
+            adb shell getprop ro.product.cpu.abilist > prueba.txt; adb install -r -g --abi arm64-v8a ChpBelleza/app/build/outputs/apk/debug/app-debug.apk >> prueba.txt 2>&1 || true
+            adb install -r ChpBelleza/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb shell am instrument -w co.jose.chpbelleza.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
+            adb logcat -d | grep -E "BELLEZA|AndroidRuntime|TestRunner|DEBUG|libc|INSTALL|PackageManager" > logcat.txt; cat logcat.txt
             mkdir -p pantallas && adb exec-out run-as co.jose.chpbelleza tar c -C files prueba | tar x -C pantallas || true
             grep -q "^OK (" prueba.txt
       - name: Dejar el registro y los pantallazos de la prueba para Claude
