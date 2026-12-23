@@ -26,22 +26,21 @@ adb logcat -c
 adb shell am start -n co.jose.chpboton/co.jose.mibarra.FrenoAlias; sleep 6; foto 01_inicio
 tocar "Pausar apps"; sleep 3; foto 02_pausar
 tocar "Pausar 1 app"; sleep 2; foto 03_trabajando; sleep 9; foto 04_resultado; echo "== PAUSA WHATSAPP 1"; quieta
-tocar "Pausar apps"; sleep 3; tocar "WhatsApp 1"; sleep 1; tocar "WhatsApp 2"; sleep 1; foto 05_gemelo; tocar "Pausar 1 app"; sleep 11; foto 06_gemelo_fin; echo "== PAUSA WHATSAPP 2"; quieta
-adb shell am start -n $W; sleep 5; foto 07_la_abrio; quieta
+tocar "Reanudar"; sleep 4; foto 05a_reanudado; echo "== REANUDAR"; quieta
+adb shell am start -n co.jose.chpboton/co.jose.mibarra.FrenoAlias; sleep 4
+tocar "Pausar apps"; sleep 3; tocar "WhatsApp 1"; sleep 1; tocar "WhatsApp 2"; sleep 1; foto 05_gemelo; tocar "Pausar 1 app"; sleep 12; foto 06_gemelo_fin; echo "== PAUSA WHATSAPP 2"; quieta
+adb shell am start --user $U -n $W; sleep 5; foto 07_abrio_gemelo; tocar "Frenarla"; sleep 11; echo "== FRENARLA OTRA VEZ"; quieta
 adb shell am start -n co.prueba.otra/co.prueba.Uno; sleep 2
 adb shell am start -n co.jose.chpboton/co.jose.mibarra.FrenoAlias; sleep 4
-tocar "Cerrar todo"; sleep 6; foto 08_cerrar; tocar "Cerrar 1 app"; sleep 10; foto 09_cerrado; adb shell dumpsys package co.prueba.otra | grep "User 0:"
-tocar "Nunca se cierran"; sleep 3; foto 10_nunca; adb shell input keyevent 4; sleep 2; tocar "Antes del bloqueo"; sleep 4; foto 11_antes
-adb shell cmd package set-home-activity co.jose.chpinicio/co.jose.mibarra.InicioActivity; adb shell input keyevent 3; sleep 10; foto 12_home
-adb shell input swipe 540 1500 540 600 200; sleep 3; foto 13_buscar
-tocar "Buscar…"; sleep 2; adb shell input text whatsapp; sleep 3; foto 14_whatsapp; adb shell input keyevent 66; sleep 3; foto 15_enter
-adb shell am force-stop --user 0 com.whatsapp; adb shell am force-stop --user $U com.whatsapp; adb logcat -c
-tocar "WhatsApp 2"; sleep 5; foto 16_abrio2; adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity"
-echo "== PERFIL APAGADO (el celular no contesta por el gemelo)"
-adb shell input keyevent 3; sleep 2; adb shell am stop-user -f $U; adb shell pm remove-user $U; sleep 5; adb shell am force-stop co.jose.chpinicio; adb shell input keyevent 3; sleep 8
-adb shell input swipe 540 1500 540 600 200; sleep 3; tocar "Buscar…"; sleep 2; adb shell input text whatsapp; sleep 3; foto 17_recordado
-tocar "WhatsApp 2"; sleep 3; foto 18_no_original; adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity"
-adb shell am start -n co.jose.chpinicio/co.jose.mibarra.InicioActivity; sleep 2; adb shell input swipe 540 1500 540 600 200; sleep 3; tocar "Buscar…"; sleep 2; adb shell input text apagar; sleep 3; foto 19_apagar
-tocar "ChpApagar"; sleep 4; echo "== PANTALLA"; adb shell dumpsys power | grep -E "mWakefulness="
-adb logcat -d | grep -E "AndroidRuntime|FATAL" | head -40
+tocar "Cerrar todo"; sleep 7; foto 08_cerrar; tocar "✋ Cerrar"; sleep 25; foto 09_cerrado; echo "== CERRAR"; adb shell dumpsys package co.prueba.otra | grep "User 0:" | head -1
+tocar "Nunca se cierran"; sleep 3; foto 10_nunca; adb shell input keyevent 4; sleep 2; foto 11_inicio
+adb shell cmd package set-home-activity co.jose.chpinicio/co.jose.mibarra.InicioActivity; for x in READ_PHONE_STATE READ_PHONE_NUMBERS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION RECORD_AUDIO; do adb shell pm grant co.jose.chpinicio android.permission.$x; done
+adb shell input keyevent 3; sleep 10; tocar "Ahora no"; sleep 2; foto 12_home
+adb shell input swipe 540 1500 540 600 200; sleep 3; tocar "Buscar…"; sleep 2; adb shell input text whatsapp; sleep 3; foto 14_whatsapp; adb shell input keyevent 66; sleep 3; foto 15_enter; echo "== ENTER NO ABRE"; adb shell dumpsys activity activities | grep -E "topResumedActivity"
+for v in 2 1; do tocar "WhatsApp $v"; sleep 5; foto 16_abrio$v; echo "== ABRIO WHATSAPP $v"; adb shell dumpsys activity activities | grep -E "topResumedActivity"
+adb shell input keyevent 3; sleep 3; adb shell input swipe 540 1500 540 600 200; sleep 3; tocar "Buscar…"; sleep 2; adb shell input text whatsapp; sleep 3; done
+adb shell input text "%sdos"; sleep 2; foto 17_dos
+adb shell am start -n co.jose.chpboton/co.jose.mibarra.FrenoAlias; sleep 2; adb shell input keyevent 3; sleep 2; adb shell am start -n co.jose.chpboton/co.jose.mibarra.BotonAlias; sleep 3; foto 18_boton
+adb shell input swipe 5 200 600 200 250; sleep 3; foto 19_menu
+adb logcat -d | grep -E "FATAL|Process: co.jose" | head
 exit 0
