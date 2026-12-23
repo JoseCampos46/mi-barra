@@ -1,0 +1,1301 @@
+12-23 13:40:33.692   172   172 W libc    : Unable to set property "ro.boottime.init.fsck.data" to "23": error code: 0xb
+12-23 13:40:33.703   172   172 W libc    : Unable to set property "ro.boottime.init.mount.data" to "7": error code: 0xb
+12-23 13:40:33.771     1     1 W libc    : Unable to set property "ro.crypto.state" to "unsupported": error code: 0xb
+12-23 13:40:35.454   134   134 W libc    : Unable to set property "ro.hardware.egl" to "emulation": error code: 0xb
+12-23 13:40:35.590   345   345 I libc    : malloc_limit: Allocation limit enabled, max size 415463820 bytes
+12-23 13:40:35.817   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-23 13:40:35.866   285   285 I AndroidRuntime: Using default boot image
+12-23 13:40:35.866   285   285 I AndroidRuntime: Leaving lock profiling enabled
+12-23 13:40:35.992   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-23 13:40:36.047   286   286 I AndroidRuntime: Using default boot image
+12-23 13:40:36.047   286   286 I AndroidRuntime: Leaving lock profiling enabled
+12-23 13:40:36.175   426   426 I libc    : malloc_limit: Allocation limit enabled, max size 134217728 bytes
+12-23 13:40:36.309   425   425 I libc    : malloc_limit: Allocation limit enabled, max size 415463820 bytes
+12-23 13:40:37.889   494   494 D CompatConfig: Found a config file: /system/etc/compatconfig/libcore-platform-compat-config.xml
+12-23 13:40:38.006   494   494 I SystemServerTiming: StartPackageManagerService
+12-23 13:40:38.013   494   494 I PackageManagerTiming: create package manager
+12-23 13:40:38.014   494   494 I PackageManagerTiming: createSubComponents
+12-23 13:40:38.027   494   494 D PackageManagerTiming: createSubComponents took to complete: 13ms
+12-23 13:40:38.027   494   494 I PackageManagerTiming: addSharedUsers
+12-23 13:40:38.028   494   494 D PackageManagerTiming: addSharedUsers took to complete: 0ms
+12-23 13:40:38.028   494   494 I PackageManagerTiming: get system config
+12-23 13:40:38.028   494   494 D PackageManagerTiming: get system config took to complete: 0ms
+12-23 13:40:38.029   494   494 D PackageManager: Directories scanned as system partitions: [/system:0, /vendor:524288, /odm:4194304, /oem:262144, /product:1048576, /system_ext:2097152, /apex/com.android.apex.cts.shim:8388608, /apex/com.android.permission:8388608, /apex/com.android.mediaprovider:8388608, /apex/com.android.media.swcodec:8388608, /apex/com.android.neuralnetworks:8388608, /apex/com.android.ipsec:8388608, /apex/com.android.art:8388608, /apex/com.android.conscrypt:8388608, /apex/com.android.extservices:8388608, /apex/com.android.tzdata:8388608, /apex/com.android.media:8388608, /apex/com.android.cellbroadcast:8388608, /apex/com.android.i18n:8388608, /apex/com.android.resolv:8388608, /apex/com.android.tethering:8388608, /apex/com.android.vndk.v30:8388608, /apex/com.android.adbd:8388608, /apex/com.android.wifi:8388608, /apex/com.android.os.statsd:8388608, /apex/com.android.sdkext:8388608, /apex/com.android.telephony:8388608, /apex/com.android.runtime:8388608]
+12-23 13:40:38.031   494   494 I PackageManagerTiming: loadFallbacks
+12-23 13:40:38.032   494   494 D PackageManagerTiming: loadFallbacks took to complete: 0ms
+12-23 13:40:38.032   494   494 I PackageManagerTiming: read user settings
+12-23 13:40:38.032   494   494 I PackageManager: No settings file; creating initial state
+12-23 13:40:38.032   494   494 D PackageManagerTiming: read user settings took to complete: 1ms
+12-23 13:40:39.926   494   494 D PackageManager: No files in app dir /system_ext/overlay
+12-23 13:40:39.927   494   494 I PackageManager: /product/overlay/SystemUIEmulationPixel3 changed; collecting certs
+12-23 13:40:39.936   494   494 I PackageManager: /product/overlay/SystemUIEmulationPixel4 changed; collecting certs
+12-23 13:40:39.937   494   494 I PackageManager: /product/overlay/DisplayCutoutEmulationEmu01 changed; collecting certs
+12-23 13:40:39.937   494   494 I PackageManager: /product/overlay/IconPackFilledThemePicker changed; collecting certs
+12-23 13:40:39.938   494   494 I PackageManager: /product/overlay/IconShapeTeardrop changed; collecting certs
+12-23 13:40:39.939   494   494 I PackageManager: /product/overlay/IconShapeTaperedRect changed; collecting certs
+12-23 13:40:39.941   494   494 I PackageManager: /product/overlay/BuiltInPrintService__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.941   494   494 I PackageManager: /product/overlay/AccentColorBlack changed; collecting certs
+12-23 13:40:39.942   494   494 I PackageManager: /product/overlay/IconPackCircularSettings changed; collecting certs
+12-23 13:40:39.944   494   494 I PackageManager: /product/overlay/AccentColorGreen changed; collecting certs
+12-23 13:40:39.952   494   494 I PackageManager: /product/overlay/IconPackFilledSystemUI changed; collecting certs
+12-23 13:40:39.953   494   494 I PackageManager: /product/overlay/DisplayCutoutEmulationDouble changed; collecting certs
+12-23 13:40:39.954   494   494 I PackageManager: /product/overlay/AccentColorOcean changed; collecting certs
+12-23 13:40:39.955   494   494 I PackageManager: /product/overlay/NavigationBarMode3Button changed; collecting certs
+12-23 13:40:39.955   494   494 I PackageManager: /product/overlay/IconShapeSquircle changed; collecting certs
+12-23 13:40:39.956   494   494 I PackageManager: /product/overlay/SystemUIEmulationPixel4a changed; collecting certs
+12-23 13:40:39.957   494   494 I PackageManager: /product/overlay/IconPackRoundedThemePicker changed; collecting certs
+12-23 13:40:39.957   494   494 I PackageManager: /product/overlay/IconPackRoundedLauncher changed; collecting certs
+12-23 13:40:39.958   494   494 I PackageManager: /product/overlay/TelephonyProvider__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.959   494   494 I PackageManager: /product/overlay/AccentColorSpace changed; collecting certs
+12-23 13:40:39.961   494   494 I PackageManager: /product/overlay/IconPackRoundedSettings changed; collecting certs
+12-23 13:40:39.962   494   494 I PackageManager: /product/overlay/EmulatorTetheringGoogleConfigOverlay.apk changed; collecting certs
+12-23 13:40:39.963   494   494 I PackageManager: /product/overlay/ManagedProvisioning__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.963   494   494 I PackageManager: /product/overlay/IconPackRoundedSystemUI changed; collecting certs
+12-23 13:40:39.966   494   494 I PackageManager: /product/overlay/NavigationBarModeGestural changed; collecting certs
+12-23 13:40:39.967   494   494 I PackageManager: /product/overlay/SystemUIEmulationPixel3XL changed; collecting certs
+12-23 13:40:39.967   494   494 I PackageManager: /product/overlay/SystemUIEmulationPixel3aXL changed; collecting certs
+12-23 13:40:39.968   494   494 I PackageManager: /product/overlay/NavigationBarModeGesturalExtraWideBack changed; collecting certs
+12-23 13:40:39.969   494   494 I PackageManager: /product/overlay/GooglePermissionControllerOverlay.apk changed; collecting certs
+12-23 13:40:39.969   494   494 I PackageManager: /product/overlay/IconPackFilledLauncher changed; collecting certs
+12-23 13:40:39.971   494   494 I PackageManager: /product/overlay/NexusLauncherRelease__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.972   494   494 I PackageManager: /product/overlay/IconPackCircularSystemUI changed; collecting certs
+12-23 13:40:39.972   494   494 I PackageManager: /product/overlay/PixelConfigOverlayCommon.apk changed; collecting certs
+12-23 13:40:39.974   494   494 I PackageManager: /product/overlay/CarrierConfig__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.974   494   494 I PackageManager: /product/overlay/IconPackFilledSettings changed; collecting certs
+12-23 13:40:39.976   494   494 I PackageManager: /product/overlay/IconPackCircularAndroid changed; collecting certs
+12-23 13:40:39.977   494   494 I PackageManager: /product/overlay/ContactsProvider__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.978   494   494 I PackageManager: /product/overlay/SystemUIEmulationPixel5 changed; collecting certs
+12-23 13:40:39.978   494   494 I PackageManager: /product/overlay/DisplayCutoutEmulationTall changed; collecting certs
+12-23 13:40:39.980   494   494 I PackageManager: /product/overlay/IconPackRoundedAndroid changed; collecting certs
+12-23 13:40:39.980   494   494 I PackageManager: /product/overlay/FontNotoSerifSource changed; collecting certs
+12-23 13:40:39.982   494   494 I PackageManager: /product/overlay/NavigationBarModeGesturalWideBack changed; collecting certs
+12-23 13:40:39.982   494   494 I PackageManager: /product/overlay/AccentColorCinnamon changed; collecting certs
+12-23 13:40:39.983   494   494 I PackageManager: /product/overlay/EmulationPixel4XL changed; collecting certs
+12-23 13:40:39.984   494   494 I PackageManager: /product/overlay/AccentColorOrchid changed; collecting certs
+12-23 13:40:39.984   494   494 I PackageManager: /product/overlay/NfcNci__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.985   494   494 I PackageManager: /product/overlay/SettingsProvider__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.985   494   494 I PackageManager: /product/overlay/EmulationPixel4a changed; collecting certs
+12-23 13:40:39.986   494   494 I PackageManager: /product/overlay/TeleService__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.986   494   494 I PackageManager: /product/overlay/IconShapeRoundedRect changed; collecting certs
+12-23 13:40:39.987   494   494 I PackageManager: /product/overlay/EmulationPixel2XL changed; collecting certs
+12-23 13:40:39.987   494   494 I PackageManager: /product/overlay/IconPackCircularLauncher changed; collecting certs
+12-23 13:40:39.988   494   494 I PackageManager: /product/overlay/IconPackFilledAndroid changed; collecting certs
+12-23 13:40:39.989   494   494 I PackageManager: /product/overlay/Settings__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.989   494   494 I PackageManager: /product/overlay/EmulationPixel4 changed; collecting certs
+12-23 13:40:39.990   494   494 I PackageManager: /product/overlay/IconShapePebble changed; collecting certs
+12-23 13:40:39.990   494   494 I PackageManager: /product/overlay/GoogleConfigOverlay.apk changed; collecting certs
+12-23 13:40:39.991   494   494 I PackageManager: /product/overlay/EmulationPixel5 changed; collecting certs
+12-23 13:40:39.991   494   494 I PackageManager: /product/overlay/SystemUIEmulationPixel3a changed; collecting certs
+12-23 13:40:39.992   494   494 I PackageManager: /product/overlay/EmulatorConfigOverlay.apk changed; collecting certs
+12-23 13:40:39.993   494   494 I PackageManager: /product/overlay/framework-res__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.993   494   494 I PackageManager: /product/overlay/SystemUIEmulationPixel2XL changed; collecting certs
+12-23 13:40:39.994   494   494 I PackageManager: /product/overlay/DisplayCutoutEmulationHole changed; collecting certs
+12-23 13:40:39.994   494   494 I PackageManager: /product/overlay/NavigationBarModeGesturalNarrowBack changed; collecting certs
+12-23 13:40:39.995   494   494 I PackageManager: /product/overlay/AccentColorPurple changed; collecting certs
+12-23 13:40:39.995   494   494 I PackageManager: /product/overlay/Telecom__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.996   494   494 I PackageManager: /product/overlay/SystemUIGoogle__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.996   494   494 I PackageManager: /product/overlay/GoogleWebViewOverlay.apk changed; collecting certs
+12-23 13:40:39.997   494   494 I PackageManager: /product/overlay/SimAppDialog__auto_generated_rro_product.apk changed; collecting certs
+12-23 13:40:39.997   494   494 I PackageManager: /product/overlay/IconPackCircularThemePicker changed; collecting certs
+12-23 13:40:39.998   494   494 I PackageManager: /product/overlay/DisplayCutoutEmulationWaterfall changed; collecting certs
+12-23 13:40:39.999   494   494 I PackageManager: /product/overlay/EmulationPixel3XL changed; collecting certs
+12-23 13:40:39.999   494   494 I PackageManager: /product/overlay/NavigationBarMode2Button changed; collecting certs
+12-23 13:40:40.000   494   494 I PackageManager: /product/overlay/SystemUIEmulationPixel4XL changed; collecting certs
+12-23 13:40:40.000   494   494 I PackageManager: /product/overlay/DisplayCutoutEmulationCorner changed; collecting certs
+12-23 13:40:40.001   494   494 I PackageManager: /product/overlay/IconShapeVessel changed; collecting certs
+12-23 13:40:40.001   494   494 D PackageManager: No files in app dir /oem/overlay
+12-23 13:40:40.001   494   494 D PackageManager: No files in app dir /odm/overlay
+12-23 13:40:40.001   494   494 D PackageManager: No files in app dir /vendor/overlay
+12-23 13:40:40.004   494   494 W PackageManager: Failed to parse /system/framework/x86: Missing base APK in /system/framework/x86
+12-23 13:40:40.004   494   494 W PackageManager: Failed to parse /system/framework/oat: Missing base APK in /system/framework/oat
+12-23 13:40:40.005   494   494 W PackageManager: Failed to parse /system/framework/x86_64: Missing base APK in /system/framework/x86_64
+12-23 13:40:40.018   494   494 I PackageManager: /system/framework/framework-res.apk changed; collecting certs
+12-23 13:40:40.020   494   494 E PackageManager: Adding duplicate shared id: 1000 name=android
+12-23 13:40:40.025   494   494 I PackageManager: /system/priv-app/NetworkPermissionConfigGoogle changed; collecting certs
+12-23 13:40:40.033   494   494 E PackageManager: Adding duplicate shared id: 1073 name=com.google.android.networkstack.permissionconfig
+12-23 13:40:40.034   494   494 I PackageManager: /system/priv-app/TagGoogle changed; collecting certs
+12-23 13:40:40.035   494   494 I PackageManager: /system/priv-app/MusicFX changed; collecting certs
+12-23 13:40:40.036   494   494 I PackageManager: /system/priv-app/BackupRestoreConfirmation changed; collecting certs
+12-23 13:40:40.037   494   494 I PackageManager: /system/priv-app/LocalTransport changed; collecting certs
+12-23 13:40:40.038   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.localtransport
+12-23 13:40:40.038   494   494 I PackageManager: /system/priv-app/TelephonyProvider changed; collecting certs
+12-23 13:40:40.039   494   494 E PackageManager: Adding duplicate shared id: 1001 name=com.android.providers.telephony
+12-23 13:40:40.042   494   494 I PackageManager: New shared user android.uid.shared: id=10079
+12-23 13:40:40.042   494   494 I PackageManager: /system/priv-app/ContactsProvider changed; collecting certs
+12-23 13:40:40.045   494   494 E PackageManager: Adding duplicate app id: 10079 name=com.android.providers.contacts
+12-23 13:40:40.046   494   494 I PackageManager: /system/priv-app/CellBroadcastLegacyApp changed; collecting certs
+12-23 13:40:40.048   494   494 I PackageManager: New shared user android.media: id=10081
+12-23 13:40:40.048   494   494 I PackageManager: /system/priv-app/MediaProviderLegacy changed; collecting certs
+12-23 13:40:40.049   494   494 E PackageManager: Adding duplicate app id: 10081 name=com.android.providers.media
+12-23 13:40:40.050   494   494 I PackageManager: /system/priv-app/UserDictionaryProvider changed; collecting certs
+12-23 13:40:40.051   494   494 E PackageManager: Adding duplicate app id: 10079 name=com.android.providers.userdictionary
+12-23 13:40:40.051   494   494 I PackageManager: /system/priv-app/DownloadProviderUi changed; collecting certs
+12-23 13:40:40.053   494   494 E PackageManager: Adding duplicate app id: 10081 name=com.android.providers.downloads.ui
+12-23 13:40:40.055   494   494 I PackageManager: /system/priv-app/DownloadProvider changed; collecting certs
+12-23 13:40:40.057   494   494 E PackageManager: Adding duplicate app id: 10081 name=com.android.providers.downloads
+12-23 13:40:40.057   494   494 I PackageManager: /system/priv-app/StatementService changed; collecting certs
+12-23 13:40:40.058   494   494 I PackageManager: /system/priv-app/ProxyHandler changed; collecting certs
+12-23 13:40:40.059   494   494 I PackageManager: /system/priv-app/ONS changed; collecting certs
+12-23 13:40:40.060   494   494 E PackageManager: Adding duplicate shared id: 1001 name=com.android.ons
+12-23 13:40:40.061   494   494 I PackageManager: New shared user android.uid.calendar: id=10084
+12-23 13:40:40.061   494   494 I PackageManager: /system/priv-app/CalendarProvider changed; collecting certs
+12-23 13:40:40.063   494   494 E PackageManager: Adding duplicate app id: 10084 name=com.android.providers.calendar
+12-23 13:40:40.064   494   494 I PackageManager: /system/priv-app/SettingsProvider changed; collecting certs
+12-23 13:40:40.065   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.providers.settings
+12-23 13:40:40.069   494   494 I PackageManager: /system/priv-app/TimeZoneUpdater changed; collecting certs
+12-23 13:40:40.071   494   494 I PackageManager: /system/priv-app/InputDevices changed; collecting certs
+12-23 13:40:40.071   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.inputdevices
+12-23 13:40:40.073   494   494 I PackageManager: /system/priv-app/SoundPicker changed; collecting certs
+12-23 13:40:40.074   494   494 E PackageManager: Adding duplicate app id: 10081 name=com.android.soundpicker
+12-23 13:40:40.075   494   494 I PackageManager: /system/priv-app/BlockedNumberProvider changed; collecting certs
+12-23 13:40:40.076   494   494 E PackageManager: Adding duplicate app id: 10079 name=com.android.providers.blockednumber
+12-23 13:40:40.079   494   494 I PackageManager: /system/priv-app/ExternalStorageProvider changed; collecting certs
+12-23 13:40:40.080   494   494 I PackageManager: /system/priv-app/TeleService changed; collecting certs
+12-23 13:40:40.082   494   494 E PackageManager: Adding duplicate shared id: 1001 name=com.android.phone
+12-23 13:40:40.082   494   494 I PackageManager: /system/priv-app/VpnDialogs changed; collecting certs
+12-23 13:40:40.084   494   494 I PackageManager: /system/priv-app/Shell changed; collecting certs
+12-23 13:40:40.085   494   494 E PackageManager: Adding duplicate shared id: 2000 name=com.android.shell
+12-23 13:40:40.090   494   494 I PackageManager: /system/priv-app/MtpService changed; collecting certs
+12-23 13:40:40.092   494   494 E PackageManager: Adding duplicate app id: 10081 name=com.android.mtp
+12-23 13:40:40.097   494   494 I PackageManager: /system/priv-app/GooglePackageInstaller changed; collecting certs
+12-23 13:40:40.101   494   494 I PackageManager: /system/priv-app/BuiltInPrintService changed; collecting certs
+12-23 13:40:40.103   494   494 I PackageManager: /system/priv-app/CallLogBackup changed; collecting certs
+12-23 13:40:40.103   494   494 E PackageManager: Adding duplicate app id: 10079 name=com.android.calllogbackup
+12-23 13:40:40.106   494   494 I PackageManager: /system/priv-app/SharedStorageBackup changed; collecting certs
+12-23 13:40:40.107   494   494 I PackageManager: /system/priv-app/FusedLocation changed; collecting certs
+12-23 13:40:40.107   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.location.fused
+12-23 13:40:40.111   494   494 I PackageManager: /system/priv-app/MmsService changed; collecting certs
+12-23 13:40:40.111   494   494 E PackageManager: Adding duplicate shared id: 1001 name=com.android.mms.service
+12-23 13:40:40.113   494   494 I PackageManager: /system/priv-app/Telecom changed; collecting certs
+12-23 13:40:40.114   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.server.telecom
+12-23 13:40:40.117   494   494 I PackageManager: /system/priv-app/NetworkStackGoogle changed; collecting certs
+12-23 13:40:40.120   494   494 E PackageManager: Adding duplicate shared id: 1073 name=com.google.android.networkstack
+12-23 13:40:40.120   494   494 I PackageManager: /system/priv-app/ManagedProvisioning changed; collecting certs
+12-23 13:40:40.123   494   494 I PackageManager: /system/priv-app/DynamicSystemInstallationService changed; collecting certs
+12-23 13:40:40.123   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.dynsystem
+12-23 13:40:40.123   494   494 I PackageManager: /system/priv-app/DocumentsUIGoogle changed; collecting certs
+12-23 13:40:40.134   494   494 I PackageManager: /system/app/BookmarkProvider changed; collecting certs
+12-23 13:40:40.136   494   494 I PackageManager: /system/app/GooglePrintRecommendationService changed; collecting certs
+12-23 13:40:40.137   494   494 I PackageManager: /system/app/CarrierDefaultApp changed; collecting certs
+12-23 13:40:40.139   494   494 I PackageManager: /system/app/RcsService changed; collecting certs
+12-23 13:40:40.140   494   494 E PackageManager: Adding duplicate shared id: 1001 name=com.android.service.ims
+12-23 13:40:40.141   494   494 I PackageManager: /system/app/PartnerBookmarksProvider changed; collecting certs
+12-23 13:40:40.142   494   494 I PackageManager: /system/app/HTMLViewer changed; collecting certs
+12-23 13:40:40.144   494   494 I PackageManager: /system/app/BluetoothMidiService changed; collecting certs
+12-23 13:40:40.145   494   494 I PackageManager: /system/app/LiveWallpapersPicker changed; collecting certs
+12-23 13:40:40.146   494   494 I PackageManager: /system/app/CertInstaller changed; collecting certs
+12-23 13:40:40.147   494   494 I PackageManager: /system/app/KeyChain changed; collecting certs
+12-23 13:40:40.149   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.keychain
+12-23 13:40:40.149   494   494 I PackageManager: /system/app/NfcNci changed; collecting certs
+12-23 13:40:40.153   494   494 E PackageManager: Adding duplicate shared id: 1027 name=com.android.nfc
+12-23 13:40:40.154   494   494 I PackageManager: /system/app/Bluetooth changed; collecting certs
+12-23 13:40:40.158   494   494 E PackageManager: Adding duplicate shared id: 1002 name=com.android.bluetooth
+12-23 13:40:40.159   494   494 I PackageManager: /system/app/EasterEgg changed; collecting certs
+12-23 13:40:40.161   494   494 I PackageManager: /system/app/WallpaperBackup changed; collecting certs
+12-23 13:40:40.162   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.wallpaperbackup
+12-23 13:40:40.162   494   494 I PackageManager: /system/app/SecureElement changed; collecting certs
+12-23 13:40:40.163   494   494 E PackageManager: Adding duplicate shared id: 1068 name=com.android.se
+12-23 13:40:40.163   494   494 I PackageManager: /system/app/GoogleExtShared changed; collecting certs
+12-23 13:40:40.165   494   494 I PackageManager: /system/app/SafetyRegulatoryInfo changed; collecting certs
+12-23 13:40:40.167   494   494 I PackageManager: /system/app/PresencePolling changed; collecting certs
+12-23 13:40:40.168   494   494 E PackageManager: Adding duplicate shared id: 1001 name=com.android.service.ims.presence
+12-23 13:40:40.169   494   494 I PackageManager: /system/app/BasicDreams changed; collecting certs
+12-23 13:40:40.170   494   494 I PackageManager: /system/app/Stk changed; collecting certs
+12-23 13:40:40.171   494   494 E PackageManager: Adding duplicate shared id: 1001 name=com.android.stk
+12-23 13:40:40.171   494   494 I PackageManager: /system/app/Traceur changed; collecting certs
+12-23 13:40:40.172   494   494 I PackageManager: /system/app/SimAppDialog changed; collecting certs
+12-23 13:40:40.172   494   494 I PackageManager: /system/app/PacProcessor changed; collecting certs
+12-23 13:40:40.173   494   494 I PackageManager: /system/app/CompanionDeviceManager changed; collecting certs
+12-23 13:40:40.174   494   494 I PackageManager: /system/app/CaptivePortalLoginGoogle changed; collecting certs
+12-23 13:40:40.175   494   494 I PackageManager: /system/app/PrintSpooler changed; collecting certs
+12-23 13:40:40.176   494   494 D PackageManager: No files in app dir /vendor/priv-app
+12-23 13:40:40.176   494   494 D PackageManager: No files in app dir /vendor/app
+12-23 13:40:40.176   494   494 D PackageManager: No files in app dir /odm/priv-app
+12-23 13:40:40.176   494   494 D PackageManager: No files in app dir /odm/app
+12-23 13:40:40.176   494   494 D PackageManager: No files in app dir /oem/app
+12-23 13:40:40.179   494   494 I PackageManager: /product/priv-app/SettingsIntelligence changed; collecting certs
+12-23 13:40:40.188   494   494 I PackageManager: /product/priv-app/AndroidMigratePrebuilt changed; collecting certs
+12-23 13:40:40.191   494   494 I PackageManager: /product/priv-app/WellbeingPrebuilt changed; collecting certs
+12-23 13:40:40.223   494   494 I PackageManager: /product/priv-app/SetupWizardPrebuilt changed; collecting certs
+12-23 13:40:40.225   494   494 I PackageManager: /product/priv-app/PartnerSetupPrebuilt changed; collecting certs
+12-23 13:40:40.226   494   494 I PackageManager: /product/priv-app/CarrierServices changed; collecting certs
+12-23 13:40:40.228   494   494 I PackageManager: New shared user com.google.android.projection.gearhead: id=10117
+12-23 13:40:40.229   494   494 I PackageManager: /product/priv-app/AndroidAutoFullPrebuilt changed; collecting certs
+12-23 13:40:40.231   494   494 E PackageManager: Adding duplicate app id: 10117 name=com.google.android.projection.gearhead
+12-23 13:40:40.232   494   494 I PackageManager: /product/priv-app/ConfigUpdater changed; collecting certs
+12-23 13:40:40.232   494   494 I PackageManager: New shared user com.google.uid.shared: id=10119
+12-23 13:40:40.232   494   494 I PackageManager: /product/priv-app/PrebuiltGmsCore changed; collecting certs
+12-23 13:40:40.237   494   494 E PackageManager: Adding duplicate app id: 10119 name=com.google.android.gms
+12-23 13:40:40.242   494   494 I PackageManager: /product/priv-app/Dialer changed; collecting certs
+12-23 13:40:40.244   494   494 I PackageManager: /product/priv-app/Contacts changed; collecting certs
+12-23 13:40:40.246   494   494 I PackageManager: /product/priv-app/GoogleRestorePrebuilt changed; collecting certs
+12-23 13:40:40.261   494   494 I PackageManager: /product/priv-app/Velvet changed; collecting certs
+12-23 13:40:40.269   494   494 I PackageManager: /product/app/PrebuiltGoogleTelemetryTvp changed; collecting certs
+12-23 13:40:40.276   494   494 I PackageManager: /product/app/ModuleMetadataGoogle changed; collecting certs
+12-23 13:40:40.278   494   494 I PackageManager: /product/app/TrichromeLibrary changed; collecting certs
+12-23 13:40:40.282   494   494 I PackageManager: /product/app/NexusWallpapersStubPrebuilt2018 changed; collecting certs
+12-23 13:40:40.284   494   494 I PackageManager: /product/app/PrebuiltDeskClockGoogle changed; collecting certs
+12-23 13:40:40.290   494   494 I PackageManager: /product/app/LicenseChecker changed; collecting certs
+12-23 13:40:40.297   494   494 I PackageManager: /product/app/GoogleTTS changed; collecting certs
+12-23 13:40:40.298   494   494 I PackageManager: /product/app/Chrome changed; collecting certs
+12-23 13:40:40.301   494   494 I PackageManager: /product/app/PrebuiltGmail changed; collecting certs
+12-23 13:40:40.304   494   494 I PackageManager: /product/app/LatinIMEGooglePrebuilt changed; collecting certs
+12-23 13:40:40.307   494   494 I PackageManager: /product/app/Camera2 changed; collecting certs
+12-23 13:40:40.309   494   494 I PackageManager: /product/app/Photos changed; collecting certs
+12-23 13:40:40.317   494   494 I PackageManager: /product/app/MarkupGoogle changed; collecting certs
+12-23 13:40:40.321   494   494 I PackageManager: /product/app/WallpapersBReel2018 changed; collecting certs
+12-23 13:40:40.324   494   494 I PackageManager: New shared user com.google.android.apps.maps: id=10138
+12-23 13:40:40.324   494   494 I PackageManager: /product/app/Maps changed; collecting certs
+12-23 13:40:40.326   494   494 E PackageManager: Adding duplicate app id: 10138 name=com.google.android.apps.maps
+12-23 13:40:40.328   494   494 I PackageManager: /product/app/SoundPickerPrebuilt changed; collecting certs
+12-23 13:40:40.332   494   494 I PackageManager: /product/app/YouTubeMusicPrebuilt changed; collecting certs
+12-23 13:40:40.342   494   494 I PackageManager: /product/app/Drive changed; collecting certs
+12-23 13:40:40.345   494   494 I PackageManager: /product/app/Videos changed; collecting certs
+12-23 13:40:40.346   494   494 I PackageManager: /product/app/GoogleContactsSyncAdapter changed; collecting certs
+12-23 13:40:40.347   494   494 I PackageManager: /product/app/WebViewGoogle changed; collecting certs
+12-23 13:40:40.348   494   494 I PackageManager: New shared user com.google.android.calendar.uid.shared: id=10145
+12-23 13:40:40.348   494   494 I PackageManager: /product/app/CalendarGooglePrebuilt changed; collecting certs
+12-23 13:40:40.349   494   494 E PackageManager: Adding duplicate app id: 10145 name=com.google.android.calendar
+12-23 13:40:40.350   494   494 I PackageManager: /product/app/PrebuiltBugle changed; collecting certs
+12-23 13:40:40.352   494   494 I PackageManager: /product/app/YouTube changed; collecting certs
+12-23 13:40:40.357   494   494 I PackageManager: /system_ext/priv-app/GoogleOneTimeInitializer changed; collecting certs
+12-23 13:40:40.363   494   494 I PackageManager: /system_ext/priv-app/GoogleFeedback changed; collecting certs
+12-23 13:40:40.364   494   494 I PackageManager: /system_ext/priv-app/WallpaperPickerGooglePrebuilt changed; collecting certs
+12-23 13:40:40.370   494   494 I PackageManager: /system_ext/priv-app/GoogleServicesFramework changed; collecting certs
+12-23 13:40:40.374   494   494 E PackageManager: Adding duplicate app id: 10119 name=com.google.android.gsf
+12-23 13:40:40.375   494   494 W PackageManager: Skipping provider name com.android.car.ui.CarUiInstaller (in package com.google.android.gsf): name already used by com.android.managedprovisioning
+12-23 13:40:40.375   494   494 I PackageManager: /system_ext/priv-app/GoogleSdkSetup changed; collecting certs
+12-23 13:40:40.377   494   494 I PackageManager: /system_ext/priv-app/QuickAccessWallet changed; collecting certs
+12-23 13:40:40.379   494   494 I PackageManager: /system_ext/priv-app/NexusLauncherRelease changed; collecting certs
+12-23 13:40:40.381   494   494 I PackageManager: /system_ext/priv-app/MultiDisplayProvider changed; collecting certs
+12-23 13:40:40.382   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.emulator.multidisplay
+12-23 13:40:40.383   494   494 I PackageManager: /system_ext/priv-app/StorageManager changed; collecting certs
+12-23 13:40:40.384   494   494 I PackageManager: /system_ext/priv-app/EmulatorRadioConfig changed; collecting certs
+12-23 13:40:40.385   494   494 I PackageManager: /system_ext/priv-app/CarrierConfig changed; collecting certs
+12-23 13:40:40.388   494   494 I PackageManager: New shared user android.uid.systemui: id=10157
+12-23 13:40:40.388   494   494 I PackageManager: /system_ext/priv-app/SystemUIGoogle changed; collecting certs
+12-23 13:40:40.390   494   494 E PackageManager: Adding duplicate app id: 10157 name=com.android.systemui
+12-23 13:40:40.397   494   494 I PackageManager: /system_ext/priv-app/Settings changed; collecting certs
+12-23 13:40:40.397   494   494 E PackageManager: Adding duplicate shared id: 1000 name=com.android.settings
+12-23 13:40:40.400   494   494 I PackageManager: New shared user com.android.emergency.uid: id=10158
+12-23 13:40:40.400   494   494 I PackageManager: /system_ext/app/EmergencyInfoGoogleNoUi changed; collecting certs
+12-23 13:40:40.401   494   494 E PackageManager: Adding duplicate app id: 10158 name=com.android.emergency
+12-23 13:40:40.402   494   494 I PackageManager: /apex/com.android.apex.cts.shim/priv-app/CtsShimPriv changed; collecting certs
+12-23 13:40:40.404   494   494 I PackageManager: /apex/com.android.apex.cts.shim/app/CtsShim changed; collecting certs
+12-23 13:40:40.414   494   494 I PackageManager: /apex/com.android.permission/priv-app/GooglePermissionController changed; collecting certs
+12-23 13:40:40.416   494   494 D PackageManager: No files in app dir /apex/com.android.permission/app
+12-23 13:40:40.420   494   494 I PackageManager: /apex/com.android.mediaprovider/priv-app/MediaProviderGoogle changed; collecting certs
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.mediaprovider/app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.media.swcodec/priv-app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.media.swcodec/app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.neuralnetworks/priv-app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.neuralnetworks/app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.ipsec/priv-app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.ipsec/app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.art/priv-app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.art/app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.conscrypt/priv-app
+12-23 13:40:40.421   494   494 D PackageManager: No files in app dir /apex/com.android.conscrypt/app
+12-23 13:40:40.423   494   494 I PackageManager: /apex/com.android.extservices/priv-app/GoogleExtServices changed; collecting certs
+12-23 13:40:40.424   494   494 D PackageManager: No files in app dir /apex/com.android.extservices/app
+12-23 13:40:40.425   494   494 D PackageManager: No files in app dir /apex/com.android.tzdata/priv-app
+12-23 13:40:40.425   494   494 D PackageManager: No files in app dir /apex/com.android.tzdata/app
+12-23 13:40:40.425   494   494 D PackageManager: No files in app dir /apex/com.android.media/priv-app
+12-23 13:40:40.425   494   494 D PackageManager: No files in app dir /apex/com.android.media/app
+12-23 13:40:40.427   494   494 I PackageManager: /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastServiceModule changed; collecting certs
+12-23 13:40:40.427   494   494 E PackageManager: Adding duplicate shared id: 1073 name=com.google.android.cellbroadcastservice
+12-23 13:40:40.434   494   494 I PackageManager: /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp changed; collecting certs
+12-23 13:40:40.435   494   494 D PackageManager: No files in app dir /apex/com.android.cellbroadcast/app
+12-23 13:40:40.435   494   494 D PackageManager: No files in app dir /apex/com.android.i18n/priv-app
+12-23 13:40:40.435   494   494 D PackageManager: No files in app dir /apex/com.android.i18n/app
+12-23 13:40:40.435   494   494 D PackageManager: No files in app dir /apex/com.android.resolv/priv-app
+12-23 13:40:40.435   494   494 D PackageManager: No files in app dir /apex/com.android.resolv/app
+12-23 13:40:40.437   494   494 I PackageManager: /apex/com.android.tethering/priv-app/TetheringGoogle changed; collecting certs
+12-23 13:40:40.438   494   494 E PackageManager: Adding duplicate shared id: 1073 name=com.google.android.networkstack.tethering
+12-23 13:40:40.438   494   494 D PackageManager: No files in app dir /apex/com.android.tethering/app
+12-23 13:40:40.438   494   494 D PackageManager: No files in app dir /apex/com.android.vndk.v30/priv-app
+12-23 13:40:40.438   494   494 D PackageManager: No files in app dir /apex/com.android.vndk.v30/app
+12-23 13:40:40.438   494   494 D PackageManager: No files in app dir /apex/com.android.adbd/priv-app
+12-23 13:40:40.438   494   494 D PackageManager: No files in app dir /apex/com.android.adbd/app
+12-23 13:40:40.442   494   494 I PackageManager: /apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle changed; collecting certs
+12-23 13:40:40.445   494   494 I PackageManager: /apex/com.android.wifi/app/OsuLoginGoogle changed; collecting certs
+12-23 13:40:40.446   494   494 D PackageManager: No files in app dir /apex/com.android.os.statsd/priv-app
+12-23 13:40:40.446   494   494 D PackageManager: No files in app dir /apex/com.android.os.statsd/app
+12-23 13:40:40.446   494   494 D PackageManager: No files in app dir /apex/com.android.sdkext/priv-app
+12-23 13:40:40.446   494   494 D PackageManager: No files in app dir /apex/com.android.sdkext/app
+12-23 13:40:40.446   494   494 D PackageManager: No files in app dir /apex/com.android.telephony/priv-app
+12-23 13:40:40.446   494   494 D PackageManager: No files in app dir /apex/com.android.telephony/app
+12-23 13:40:40.446   494   494 D PackageManager: No files in app dir /apex/com.android.runtime/priv-app
+12-23 13:40:40.446   494   494 D PackageManager: No files in app dir /apex/com.android.runtime/app
+12-23 13:40:40.449   494   494 I PackageManager: Finished scanning system apps. Time: 2417 ms, packageCount: 201 , timePerPackage: 12 , cached: 0
+12-23 13:40:40.449   494   494 D PackageManager: No files in app dir /data/app
+12-23 13:40:40.452   494   494 I PackageManager: Finished scanning non-system apps. Time: 2 ms, packageCount: 0 , timePerPackage: 0 , cached: 0
+12-23 13:40:40.452   494   494 E PackageManager: Shared lib without setting: SharedLibraryInfo{name:com.google.android.trichromelibrary, type:static, version:410410686}
+12-23 13:40:40.453   494   494 E PackageManager: Shared lib without setting: SharedLibraryInfo{name:com.google.android.trichromelibrary, type:static, version:410410686}
+12-23 13:40:40.455   494   494 I PackageManager: Time to scan packages: 2.422 seconds
+12-23 13:40:40.455   494   494 I PackageManager: Permission ownership changed. Updating all permissions.
+12-23 13:40:40.463   494   494 W PackageManager: Unknown package com.google.android.apps.docs.editors.docs in sysconfig <app-link>
+12-23 13:40:40.463   494   494 W PackageManager: Unknown package com.google.android.apps.docs.editors.sheets in sysconfig <app-link>
+12-23 13:40:40.463   494   494 W PackageManager: Unknown package com.google.android.apps.docs.editors.slides in sysconfig <app-link>
+12-23 13:40:40.463   494   494 W PackageManager: Sysconfig <app-link> package 'com.android.vending' does not handle web links
+12-23 13:40:40.464   494   494 W PackageManager: Unknown package com.google.android.apps.plus in sysconfig <app-link>
+12-23 13:40:40.464   494   494 W PackageManager: Unknown package com.google.android.apps.tycho in sysconfig <app-link>
+12-23 13:40:40.464   494   494 W PackageManager: Unknown package com.google.android.talk in sysconfig <app-link>
+12-23 13:40:40.464   494   494 V PackageManager: reconcileAppsData for null u0 0x1 migrateAppData=true
+12-23 13:40:40.481   494   494 V PackageManager: reconcileAppsData finished 22 packages
+12-23 13:40:40.481   494   494 I PackageManagerTiming: write settings
+12-23 13:40:40.492   494   494 D PackageManagerTiming: write settings took to complete: 11ms
+12-23 13:40:40.492   494   494 E PackageManager: There should probably be a verifier, but, none were found
+12-23 13:40:40.494   494   494 V PackageManager: Ephemeral resolver found; pkg: com.google.android.gms, info:ResolveInfo{776d25d com.google.android.gms/.chimera.PersistentBoundBrokerService m=0x108000}
+12-23 13:40:40.494   494   494 D PackageManager: Set ephemeral resolver: Pair{ComponentInfo{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService} android.intent.action.RESOLVE_INSTANT_APP_PACKAGE}
+12-23 13:40:40.494   494   494 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:40.494   494   494 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:40.499   494   494 I PackageManagerTiming: GC
+12-23 13:40:40.542   494   494 D PackageManagerTiming: GC took to complete: 43ms
+12-23 13:40:40.542   494   494 D PackageManagerTiming: create package manager took to complete: 2530ms
+12-23 13:40:40.546   494   494 D SystemServerTiming: StartPackageManagerService took to complete: 2539ms
+12-23 13:40:40.722   494   560 I PackageManager: Deferred reconcileAppsData finished 179 packages
+12-23 13:40:40.915   494   525 W ShortcutManager: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.talk/com.google.android.talk.SigningInActivity}
+12-23 13:40:40.915   494   525 W ShortcutManager: 	at android.app.ApplicationPackageManager.getActivityInfo(ApplicationPackageManager.java:467)
+12-23 13:40:41.860   494   494 W PackageManager: No disk maintenance in 1798033241860; running immediately
+12-23 13:40:41.884   494   494 I ContentCaptureHelper: Setting logging level to DEBUG
+12-23 13:40:42.104   494   494 E AppIdleHistory: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-23 13:40:42.104   494   494 E AppIdleHistory: 	at libcore.io.Linux.open(Native Method)
+12-23 13:40:42.104   494   494 E AppIdleHistory: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:40:42.104   494   494 E AppIdleHistory: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-23 13:40:42.104   494   494 E AppIdleHistory: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-23 13:40:42.120   494   636 W FileUtils: 	at libcore.io.Linux.chmod(Native Method)
+12-23 13:40:42.120   494   636 W FileUtils: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:85)
+12-23 13:40:42.120   494   636 W FileUtils: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:80)
+12-23 13:40:42.144   494   494 I SystemServerTiming: MakePackageManagerServiceReady
+12-23 13:40:42.168   334   334 W libc    : Unable to set property "vendor.wlan.firmware.version" to "1.0": error code: 0x18
+12-23 13:40:42.172   334   334 W libc    : Unable to set property "vendor.wlan.driver.version" to "1.0": error code: 0x18
+12-23 13:40:42.173   494   494 I PackageManager: Permission ownership changed. Updating all permissions.
+12-23 13:40:42.190   494   494 E DefaultPermGrantPolicy: Permission not found: com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE
+12-23 13:40:42.220   494   494 E DefaultPermGrantPolicy: Permission not found: com.google.android.permission.INSTALL_WEARABLE_PACKAGES
+12-23 13:40:42.274   494   494 D SystemServerTiming: MakePackageManagerServiceReady took to complete: 131ms
+12-23 13:40:42.394   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:42.394   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:42.399   494   651 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:42.399   494   651 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:42.489   494   494 I PackageManager: Permission ownership changed. Updating all permissions.
+12-23 13:40:42.586   494   651 D PackageManager: Size of mPackageChangeObservers after registry is 1
+12-23 13:40:42.672   839   839 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-23 13:40:42.714   851   851 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-23 13:40:42.868   494   534 W system_server: Long monitor contention with owner statsCompanionService.bg (926) at java.lang.String com.android.server.pm.PackageManagerService.getInstantAppPackageName(int)(PackageManagerService.java:7137) waiters=1 in java.lang.String com.android.server.pm.PackageManagerService.getInstantAppPackageName(int) for 186ms
+12-23 13:40:42.869   494   494 W system_server: Long monitor contention with owner statsCompanionService.bg (926) at java.lang.String com.android.server.pm.PackageManagerService.getInstantAppPackageName(int)(PackageManagerService.java:7137) waiters=0 in java.lang.String com.android.server.pm.PackageManagerService.getInstantAppPackageName(int) for 191ms
+12-23 13:40:42.996   708   897 E vol.VolumeDialogControl: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6804)
+12-23 13:40:42.996   708   897 E vol.VolumeDialogControl: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:2723)
+12-23 13:40:42.996   708   897 E vol.VolumeDialogControl: 	at com.android.server.pm.PackageManagerService.getComponentEnabledSetting(PackageManagerService.java:21417)
+12-23 13:40:42.996   708   897 E vol.VolumeDialogControl: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3216)
+12-23 13:40:42.996   708   897 E vol.VolumeDialogControl: 	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+12-23 13:40:43.512   494   651 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:43.512   494   651 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:43.717   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:43.717   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:45.413  1341  1390 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-23 13:40:45.533  1139  1406 I NativeLibraryUtils: Extraction to /data/user_de/0/com.google.android.gms/app_extracted_libs/x86/libconscrypt_gmscore_jni.so true
+12-23 13:40:45.561  1139  1406 I NativeLibraryUtils: Extraction to /data/user_de/0/com.google.android.gms/app_extracted_libs/x86_64/libconscrypt_gmscore_jni.so true
+12-23 13:40:45.944   494   524 V PackageManager: reconcileAppsData for null u0 0x2 migrateAppData=true
+12-23 13:40:47.796   494   524 V PackageManager: reconcileAppsData finished 201 packages
+12-23 13:40:47.944   494  1285 W system_server: Long monitor contention with owner android.bg (532) at java.lang.String com.android.server.pm.PackageManagerService.getInstantAppPackageName(int)(PackageManagerService.java:7137) waiters=5 in int com.android.server.pm.permission.PermissionManagerService.checkUidPermission(java.lang.String, int) for 101ms
+12-23 13:40:48.130   494   636 W FileUtils: 	at libcore.io.Linux.chmod(Native Method)
+12-23 13:40:48.130   494   636 W FileUtils: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:85)
+12-23 13:40:48.130   494   636 W FileUtils: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:80)
+12-23 13:40:48.133   494   636 W FileUtils: 	at libcore.io.Linux.chmod(Native Method)
+12-23 13:40:48.133   494   636 W FileUtils: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:85)
+12-23 13:40:48.133   494   636 W FileUtils: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:80)
+12-23 13:40:48.483   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 13:40:48.595   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 13:40:48.828   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 13:40:48.869  1559  1559 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 13:40:48.974  1559  1559 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 13:40:48.974  1559  1559 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 13:40:48.974  1559  1559 I AndroidRuntime: Using default boot image
+12-23 13:40:48.974  1559  1559 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 13:40:48.974  1559  1559 I AndroidRuntime: Leaving lock profiling enabled
+12-23 13:40:48.974  1559  1559 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 13:40:49.463   494  1637 W system_server: Long monitor contention with owner backup (659) at android.content.pm.ApplicationInfo com.android.server.pm.PackageManagerService.getApplicationInfoInternal(java.lang.String, int, int, int)(PackageManagerService.java:4971) waiters=7 in android.content.pm.ApplicationInfo com.android.server.pm.PackageManagerService.getApplicationInfoInternal(java.lang.String, int, int, int) for 149ms
+12-23 13:40:49.629   494   963 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:49.629   494   963 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:49.685   494   965 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:49.685   494   965 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:49.943  1435  1756 W DataFileManager: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-23 13:40:49.943  1435  1756 W DataFileManager: 	at libcore.io.Linux.open(Native Method)
+12-23 13:40:49.943  1435  1756 W DataFileManager: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:40:49.943  1435  1756 W DataFileManager: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-23 13:40:49.943  1435  1756 W DataFileManager: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:40:49.943  1435  1756 W DataFileManager: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-23 13:40:49.953   494   675 W system_server: Long monitor contention with owner backup (659) at com.android.server.pm.PackageSetting com.android.server.pm.PackageManagerService.getPackageSettingInternal(java.lang.String, int)(PackageManagerService.java:25244) waiters=1 in android.content.pm.PackageInfo com.android.server.pm.PackageManagerService.getPackageInfoInternal(java.lang.String, long, int, int, int) for 216ms
+12-23 13:40:50.174  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.mkdir(BlockGuardOs.java:235)
+12-23 13:40:50.174  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.mkdir(ForwardingOs.java:156)
+12-23 13:40:50.174  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:78)
+12-23 13:40:50.174  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:85)
+12-23 13:40:50.990   494   659 W system_server: Long monitor contention with owner PackageManager (550) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:1797) waiters=2 in android.content.pm.ServiceInfo com.android.server.pm.PackageManagerService.getServiceInfo(android.content.ComponentName, int, int) for 109ms
+12-23 13:40:51.101  1559  1559 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 13:40:51.555   494  1725 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:51.555   494  1725 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:51.808   494  1725 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:51.808   494  1725 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:51.907   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:51.907   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:51.926  1559  1559 D AndroidRuntime: Shutting down VM
+12-23 13:40:53.011   494   522 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:53.011   494   522 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:53.913   494   651 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:53.913   494   651 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:53.957   494  2165 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:53.957   494  2165 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:53.973  1787  2361 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-23 13:40:54.277   494  2165 W system_server: Long monitor contention with owner PackageManager (550) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Intent, android.content.IIntentReceiver, java.lang.String[], boolean, int, int[])(ActivityManagerService.java:19454) waiters=0 in boolean com.android.server.am.ActivityManagerService.refContentProvider(android.os.IBinder, int, int) for 195ms
+12-23 13:40:54.278   494  1285 W system_server: Long monitor contention with owner PackageManager (550) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Intent, android.content.IIntentReceiver, java.lang.String[], boolean, int, int[])(ActivityManagerService.java:19454) waiters=2 in java.lang.String com.android.server.am.ActivityManagerService.checkContentProviderAccess(java.lang.String, int) for 196ms
+12-23 13:40:54.294  1817  2326 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-23 13:40:54.323   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:54.323   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:54.525   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 13:40:54.570   494  1777 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:54.570   494  1777 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:54.583   494  1777 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:54.583   494  1777 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:54.652   494  1777 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:54.652   494  1777 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:54.889   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:54.889   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:54.892   494   522 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:54.892   494   522 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:54.892   494   522 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:54.892   494   522 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:54.892   494   522 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:54.892   494   522 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:55.133   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:55.133   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:55.339   494  1777 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:55.339   494  1777 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:55.368   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:55.368   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:55.421  1796  2347 D StrictMode: 	at libcore.io.ClassPathURLStreamHandler.<init>(ClassPathURLStreamHandler.java:46)
+12-23 13:40:55.423  1796  2347 D StrictMode: 	at libcore.io.ClassPathURLStreamHandler.<init>(ClassPathURLStreamHandler.java:51)
+12-23 13:40:56.325   494  2165 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:56.325   494  2165 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:56.578   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:56.578   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:56.626   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:56.626   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:57.588   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:57.588   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:58.275   494   965 W system_server: Long monitor contention with owner android.bg (532) at android.content.pm.ProviderInfo com.android.server.pm.ComponentResolver.queryProvider(java.lang.String, int, int)(ComponentResolver.java:375) waiters=16 in java.lang.String com.android.server.pm.PackageManagerService.getInstantAppPackageName(int) for 239ms
+12-23 13:40:58.694   494  1777 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:58.694   494  1777 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:58.734   494  1725 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:58.734   494  1725 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:59.064   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:59.064   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:59.064   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:59.064   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:59.154   494   550 I PackageManager: Integrity check passed for file:///data/app/vmdl414404172.tmp
+12-23 13:40:59.680   494  1123 W system_server: Long monitor contention with owner android.bg (532) at void com.android.server.pm.Settings$RuntimePermissionPersistence.writePermissionsSync(int)(Settings.java:5502) waiters=3 in android.content.pm.ApplicationInfo com.android.server.pm.PackageManagerService.getApplicationInfoInternal(java.lang.String, int, int, int) for 280ms
+12-23 13:40:59.681   494  2626 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:59.681   494  2626 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:59.681   494  2165 W system_server: Long monitor contention with owner android.bg (532) at void com.android.server.pm.Settings$RuntimePermissionPersistence.writePermissionsSync(int)(Settings.java:5502) waiters=7 in android.content.pm.PackageInfo com.android.server.pm.PackageManagerService.getPackageInfoInternal(java.lang.String, long, int, int, int) for 274ms
+12-23 13:40:59.681   494  1764 W system_server: Long monitor contention with owner android.bg (532) at void com.android.server.pm.Settings$RuntimePermissionPersistence.writePermissionsSync(int)(Settings.java:5502) waiters=11 in java.lang.String com.android.server.pm.PackageManagerService.getInstantAppPackageName(int) for 233ms
+12-23 13:40:59.682   494   783 W system_server: Long monitor contention with owner android.bg (532) at void com.android.server.pm.Settings$RuntimePermissionPersistence.writePermissionsSync(int)(Settings.java:5502) waiters=14 in int com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.getUidTargetSdkVersion(int) for 187ms
+12-23 13:40:59.683   494   634 W system_server: Long monitor contention with owner android.bg (532) at void com.android.server.pm.Settings$RuntimePermissionPersistence.writePermissionsSync(int)(Settings.java:5502) waiters=1 in java.lang.String com.android.server.pm.PackageManagerService.getInstantAppPackageName(int) for 284ms
+12-23 13:40:59.683   494   965 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:40:59.683   494   965 D PackageManager: Clear ephemeral installer activity
+12-23 13:40:59.695   494  2376 W system_server: Long monitor contention with owner android.bg (532) at void com.android.server.pm.Settings$RuntimePermissionPersistence.writePermissionsSync(int)(Settings.java:5502) waiters=10 in android.content.pm.PackageInfo com.android.server.pm.PackageManagerService.getPackageInfoInternal(java.lang.String, long, int, int, int) for 286ms
+12-23 13:40:59.696   494   550 W system_server: Long monitor contention with owner android.bg (532) at void com.android.server.pm.Settings$RuntimePermissionPersistence.writePermissionsSync(int)(Settings.java:5502) waiters=15 in com.android.server.pm.PackageManagerService$PrepareResult com.android.server.pm.PackageManagerService.preparePackageLI(com.android.server.pm.PackageManagerService$InstallArgs, com.android.server.pm.PackageManagerService$PackageInstalledInfo) for 196ms
+12-23 13:40:59.766  1796  2347 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:249)
+12-23 13:40:59.766  1796  2347 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:40:59.766  1796  2347 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-23 13:40:59.766  1796  2347 D StrictMode: 	at libcore.io.BlockGuardOs.fstat(BlockGuardOs.java:174)
+12-23 13:40:59.766  1796  2347 D StrictMode: 	at libcore.io.ForwardingOs.fstat(ForwardingOs.java:106)
+12-23 13:40:59.766  1796  2347 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:481)
+12-23 13:40:59.766  1796  2347 D StrictMode: 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:304)
+12-23 13:40:59.766  1796  2347 D StrictMode: 	at libcore.io.ForwardingOs.read(ForwardingOs.java:176)
+12-23 13:40:59.766  1796  2347 D StrictMode: 	at libcore.io.IoBridge.read(IoBridge.java:509)
+12-23 13:41:00.336   494   550 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:00.336   494   550 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:00.336   494  1725 W system_server: Long monitor contention with owner PackageManager (550) at void com.android.server.pm.PackageManagerService.updateSettingsInternalLI(com.android.server.pm.parsing.pkg.AndroidPackage, com.android.server.pm.PackageManagerService$InstallArgs, int[], com.android.server.pm.PackageManagerService$PackageInstalledInfo)(PackageManagerService.java:16213) waiters=0 in int com.android.server.pm.permission.PermissionManagerService.checkUidPermission(java.lang.String, int) for 340ms
+12-23 13:41:00.336   494   533 W system_server: Long monitor contention with owner PackageManager (550) at void com.android.server.pm.PackageManagerService.updateSettingsInternalLI(com.android.server.pm.parsing.pkg.AndroidPackage, com.android.server.pm.PackageManagerService$InstallArgs, int[], com.android.server.pm.PackageManagerService$PackageInstalledInfo)(PackageManagerService.java:16213) waiters=2 in boolean com.android.server.pm.PackageManagerService$PackageManagerInternalImpl.isPermissionsReviewRequired(java.lang.String, int) for 337ms
+12-23 13:41:00.656   735  2913 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-23 13:41:00.656   735  2913 E BackupHelper: 	at libcore.io.Linux.open(Native Method)
+12-23 13:41:00.656   735  2913 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:41:00.656   735  2913 E BackupHelper: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-23 13:41:00.656   735  2913 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:41:00.656   735  2913 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-23 13:41:00.937   494   550 I PackageManager: Integrity check passed for file:///data/app/vmdl1191638212.tmp
+12-23 13:41:01.096   494   550 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.096   494   550 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.524   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.524   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.584   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.584   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.585   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.585   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.585   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.585   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.615  3012  3012 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 13:41:01.619  3012  3012 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 13:41:01.619  3012  3012 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 13:41:01.619  3012  3012 I AndroidRuntime: Using default boot image
+12-23 13:41:01.619  3012  3012 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 13:41:01.619  3012  3012 I AndroidRuntime: Leaving lock profiling enabled
+12-23 13:41:01.619  3012  3012 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 13:41:01.669   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.669   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.669   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.669   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.669   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.669   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.669   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.669   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.678   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.678   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.679   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.679   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.679   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.679   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.679   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.679   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.679   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.679   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.679   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.679   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.681   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.681   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.681   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.681   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.688   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.688   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.690   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.690   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.691   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.691   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.691   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.691   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.691   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.691   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.691   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.692   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.692   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.692   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.692   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.692   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.692   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.692   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.692   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.692   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.692   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.692   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.692   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.692   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.692   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.692   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:01.695   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:01.695   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.126  3012  3012 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-23 13:41:02.151   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.151   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.160   494   636 W FileUtils: 	at libcore.io.Linux.chmod(Native Method)
+12-23 13:41:02.160   494   636 W FileUtils: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:85)
+12-23 13:41:02.160   494   636 W FileUtils: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:80)
+12-23 13:41:02.228   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.228   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.234   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.234   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.234   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.234   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.234   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.234   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.235   494  2634 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.235   494  2634 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.235   494  2634 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.235   494  2634 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.235   494  2634 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.235   494  2634 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.277   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.277   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.282   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.282   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.282   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.282   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.282   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.282   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.299   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.299   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.299   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.299   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.299   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.299   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.300   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.300   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.301   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.301   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.301   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.301   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.301   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.301   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.305   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.305   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.305   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.305   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.306   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.306   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.306   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.306   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.306   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.306   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.306   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.306   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.307   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.307   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.307   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.307   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.307   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.307   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.309   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.309   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.310   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.310   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.310   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.310   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.310   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.310   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.310   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.310   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.311   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.311   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.311   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.311   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.315   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.315   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.331   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.332   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.380   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.380   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.445   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.445   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.454   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.454   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.455   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.455   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.483   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.483   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.489   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.489   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.580   494   783 W PackageManager: Cannot suspend the platform package: android
+12-23 13:41:02.581   494   783 W PackageManager: Cannot suspend package "com.google.android.permissioncontroller": required for permissions management
+12-23 13:41:02.581   494   783 W PackageManager: Cannot suspend package "com.android.dialer": is the default dialer
+12-23 13:41:02.581   494   783 W PackageManager: Cannot suspend package "com.google.android.packageinstaller": required for package installation
+12-23 13:41:02.582   494   783 W PackageManager: Cannot suspend package "com.google.android.apps.nexuslauncher": contains the active launcher
+12-23 13:41:02.593   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.593   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.594   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.594   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.787  1364  2717 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-23 13:41:02.885   494  2634 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.885   494  2634 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.885   494  2634 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.885   494  2634 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.885   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.885   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.886   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.886   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.886   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.886   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.913  2969  3020 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:02.913  2969  3020 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:02.918   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.918   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.918   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.918   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.918   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.918   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:02.999   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:02.999   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.164   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.164   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.165   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.165   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.165   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.165   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.165   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.165   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.165   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.165   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.165   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.165   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.173   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.173   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.175   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.175   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.179   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.179   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.191   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.191   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.192   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.192   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.281   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.281   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.282   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.282   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.282   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.282   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.327   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.327   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.359   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.359   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.383   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.383   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.385   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.385   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.386   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.386   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.386   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.386   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.387   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.387   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.387   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.387   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.387   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.387   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.435   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.435   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.436   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.436   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.463   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.463   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.463   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.463   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.464   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.464   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.464   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.464   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.464   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.464   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.465   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.465   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.465   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.465   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.465   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.465   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.466   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.466   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.466   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.466   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.466   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.466   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.466   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.466   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.467   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.467   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.467   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.467   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.468   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.468   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.473   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.473   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.473   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.473   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.473   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.473   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.473   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.473   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.475   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.475   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.475   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.476   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.476   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.476   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.554   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.554   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.656   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.656   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.657   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.657   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.746   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.746   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.747   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.747   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.747   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.747   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.747   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.747   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.747   494  1776 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.747   494  1776 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.881  3098  3246 I TestRunner: run started: 1 tests
+12-23 13:41:03.882  3098  3246 I TestRunner: started: todo(co.jose.chpbelleza.Prueba)
+12-23 13:41:03.895   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.895   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.896   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.896   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.896   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.896   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.896   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.896   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.896   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.896   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.896   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.896   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.907   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.907   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.907   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.907   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.909   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.909   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.920   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.920   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.920   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.920   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.920   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.920   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.920   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.920   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.921   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.921   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.921   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.921   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.921   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.921   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.921   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.921   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.927   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.927   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.959  2463  2489 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-23 13:41:03.959  2463  2489 E BugleRcsEngine: 	at libcore.io.Linux.open(Native Method)
+12-23 13:41:03.959  2463  2489 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:41:03.959  2463  2489 E BugleRcsEngine: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-23 13:41:03.959  2463  2489 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:41:03.959  2463  2489 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-23 13:41:03.995   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.995   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.995   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.995   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.995   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.995   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.996   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.996   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:03.997   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:03.997   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:04.084   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:04.084   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:04.087   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:04.087   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:04.113   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:04.113   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:04.113   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:04.113   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:04.674   494  1763 W PackageManager: Cannot suspend the platform package: android
+12-23 13:41:04.674   494  1763 W PackageManager: Cannot suspend package "com.google.android.permissioncontroller": required for permissions management
+12-23 13:41:04.675   494  1763 W PackageManager: Cannot suspend package "com.android.dialer": is the default dialer
+12-23 13:41:04.675   494  1763 W PackageManager: Cannot suspend package "com.google.android.packageinstaller": required for package installation
+12-23 13:41:04.675   494  1763 W PackageManager: Cannot suspend package "com.google.android.apps.nexuslauncher": contains the active launcher
+12-23 13:41:04.826  3098  3246 I System.out: BELLEZA analizar ms 934 puntos 478
+12-23 13:41:04.833  3098  3246 I System.out: BELLEZA pelo 13977 piel 13563 de 336000
+12-23 13:41:04.901   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:04.901   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.019   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.019   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.020   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.020   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.241   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.241   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.242   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.243   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.277   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.277   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.277   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.277   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.277  3098  3246 I System.out: BELLEZA Cara ovalada · piel muy clara, fondo cálido largo 1.1877264 frente 0.8756559 quijada 0.8422018 sep 1.2754834
+12-23 13:41:05.320   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.320   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.320   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.320   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.325   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.325   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.329   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.329   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.329   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.329   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.468   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.468   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.483   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.483   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.484   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.484   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.484   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.484   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.484   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.484   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.484   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.484   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.484   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.484   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.495   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.495   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.496   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.496   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.496   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.496   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.496   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.496   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.497   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.497   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.497   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.497   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.497   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.497   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.497   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.497   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.497   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.497   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.510   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.510   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.586   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.586   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.588   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.588   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.590   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.590   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.623   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.623   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.648   494  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.648   494  1766 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.648   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.648   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.648   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.648   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.651   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.651   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.651   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.651   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.651   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.651   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.651   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.651   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.651   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.651   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.651   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.651   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.651   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.651   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.652   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.652   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.652   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.652   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.656   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.656   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.660   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.660   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.665   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.665   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.666   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.666   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.680   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.680   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.691   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.691   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.691   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.691   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.691   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.691   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.692   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.692   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.692   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.692   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.692   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.692   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.692   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.692   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.692   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.692   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:05.743   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:05.743   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:06.540  2969  3330 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:06.540  2969  3330 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:06.973  2969  3224 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:06.973  2969  3224 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:06.976  3098  3246 I System.out: BELLEZA pintar ms 1698
+12-23 13:41:07.033   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:07.033   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:07.033   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:07.033   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:07.034   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:07.034   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:07.034   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:07.034   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:07.725  2969  3020 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:07.725  2969  3020 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:71)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:72)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:71)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:72)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:71)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:72)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:249)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.fstat(BlockGuardOs.java:174)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.fstat(ForwardingOs.java:106)
+12-23 13:41:09.038  1599  1599 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:481)
+12-23 13:41:09.041  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:417)
+12-23 13:41:09.041  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:240)
+12-23 13:41:09.041  1599  1599 D StrictMode: 	at libcore.io.IoBridge.write(IoBridge.java:535)
+12-23 13:41:09.041  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:78)
+12-23 13:41:09.041  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:85)
+12-23 13:41:09.041  1599  1599 D StrictMode: 	at libcore.io.BlockGuardOs.stat(BlockGuardOs.java:389)
+12-23 13:41:09.041  1599  1599 D StrictMode: 	at libcore.io.ForwardingOs.stat(ForwardingOs.java:221)
+12-23 13:41:09.191   494  1123 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.191   494  1123 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.782   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.782   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.825   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.825   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.827   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.827   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.828   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.828   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.830   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.830   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.831   494  1955 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.831   494  1955 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.831   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.831   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.832   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.832   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.832   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.832   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.832   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.832   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.832   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.832   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.836   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.836   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.899   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.899   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.899   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.899   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:09.948   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:09.948   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.112   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.112   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.112   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.112   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.113   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.113   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.114   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.114   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.114   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.114   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.115   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.115   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.116   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.116   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.120   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.120   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.123   494  1763 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.123   494  1763 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.124   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.124   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.124   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.124   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.124   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.124   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.124   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.124   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.125   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.125   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.125   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.125   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.125   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.125   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.397   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.397   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.397   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.397   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.397   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.397   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.398   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.398   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.398   494  2625 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.398   494  2625 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.428   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.428   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.450  3609  3654 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-23 13:41:10.465   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:10.465   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:10.731   494  1763 W system_server: Long monitor contention with owner PackageManager (550) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:1797) waiters=2 in int com.android.server.pm.permission.PermissionManagerService.checkUidPermission(java.lang.String, int) for 178ms
+12-23 13:41:10.739   494  2373 W system_server: Long monitor contention with owner PackageManager (550) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:1797) waiters=4 in android.content.pm.ApplicationInfo com.android.server.pm.PackageManagerService.getApplicationInfoInternal(java.lang.String, int, int, int) for 180ms
+12-23 13:41:10.739   494  1776 W system_server: Long monitor contention with owner PackageManager (550) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:1797) waiters=6 in int com.android.server.pm.permission.PermissionManagerService.checkUidPermission(java.lang.String, int) for 179ms
+12-23 13:41:10.740   494  2626 W system_server: Long monitor contention with owner PackageManager (550) at void com.android.server.pm.PackageManagerService$PackageHandler.doHandleMessage(android.os.Message)(PackageManagerService.java:1797) waiters=7 in android.content.pm.PackageInfo com.android.server.pm.PackageManagerService.getPackageInfoInternal(java.lang.String, long, int, int, int) for 177ms
+12-23 13:41:11.419  2969  3074 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:11.419  2969  3074 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:12.007  2969  3330 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:12.007  2969  3330 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:12.150   494  2626 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:12.151   494  2626 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:12.151   494  2626 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:12.151   494  2626 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:12.382   494  1268 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:12.382   494  1268 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:12.402   494   651 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:12.402   494   651 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:12.549   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 13:41:12.558   494  2624 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:12.558   494  2624 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:12.884   494   522 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:12.884   494   522 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:13.232   494   782 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:13.232   494   782 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:13.309   494   782 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:13.309   494   782 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:13.312   494   522 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:13.312   494   522 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:13.551   494   532 V PackageManager: [Optimistic Bind] Binding to instant app resolver
+12-23 13:41:13.620   494   494 D PackageManager: Connected to instant app resolver
+12-23 13:41:13.621   494   532 I PackageManager: Optimistic bind succeeded.
+12-23 13:41:13.821  2969  3330 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:13.821  2969  3330 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:14.291  2969  3020 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:14.291  2969  3020 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:14.389   494  1954 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:14.389   494  1954 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:14.390   494  1954 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:14.390   494  1954 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:15.126  2969  3196 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:15.126  2969  3196 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:15.899  2969  3196 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:15.899  2969  3196 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:17.234   494  2626 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:17.234   494  2626 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:17.398  2969  3020 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:17.398  2969  3020 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:17.472   494   522 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:17.472   494   522 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:18.371  2969  3020 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:18.371  2969  3020 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:18.507   494  1767 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:18.507   494  1767 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:18.579   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:18.579   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:18.975   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:18.975   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:19.079   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:19.079   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:19.079   494   783 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:19.079   494   783 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:19.373  2969  2986 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:19.374  2969  2986 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:19.493  4177  4205 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-23 13:41:19.788  4315  4343 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-23 13:41:19.933   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:19.933   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:19.933   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:19.933   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:19.933   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:19.933   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:19.933   494  2630 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:19.933   494  2630 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.083   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.083   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.091   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.091   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.091   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.091   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.091   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.091   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.091   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.091   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.091   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.091   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.311   494  1285 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.311   494  1285 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.313   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.313   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.340   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.340   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:20.418   494  2376 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:20.418   494  2376 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:21.354   494   963 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:21.354   494   963 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:21.355   494   963 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:21.355   494   963 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:21.360  1364  4441 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-23 13:41:21.583  2463  4354 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-23 13:41:21.583  2463  4354 E BugleRcsEngine: 	at libcore.io.Linux.open(Native Method)
+12-23 13:41:21.583  2463  4354 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:41:21.583  2463  4354 E BugleRcsEngine: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-23 13:41:21.583  2463  4354 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-23 13:41:21.583  2463  4354 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-23 13:41:21.658   494  1285 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:21.658   494  1285 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:21.658   494  1285 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:21.658   494  1285 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:21.658   494  1285 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:21.658   494  1285 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:21.660   494  1285 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:21.660   494  1285 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:21.998   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:21.998   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:21.999   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:21.999   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:22.120  2969  4651 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:22.120  2969  4651 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:22.342   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:22.342   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:22.343   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:22.343   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:22.395  4662  4662 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-23 13:41:22.498   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:22.498   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:22.518   494   675 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:22.518   494   675 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:22.859   494  2165 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:22.859   494  2165 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:22.860   494   964 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:22.860   494   964 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:23.077   494  2373 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:23.077   494  2373 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:23.358  2969  3020 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:23.358  2969  3020 E libc    : Access denied finding property "service.adb.tls.port"
+12-23 13:41:24.435   494   784 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:24.435   494   784 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:24.661   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:24.661   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:24.954   494  1725 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:24.955   494  1725 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:25.049   494   782 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:25.049   494   782 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:25.143   494  2166 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:25.143   494  2166 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:25.417  4941  4985 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-23 13:41:26.150   494  2396 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:26.150   494  2396 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:26.205  1364  4441 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-23 13:41:26.251   494  2166 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:26.251   494  2166 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:26.251   494  2166 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:26.251   494  2166 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:26.255   494  2166 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:26.255   494  2166 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:26.477  5153  5183 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-23 13:41:27.365  1364  4442 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-23 13:41:29.286   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 13:41:30.662  3098  3246 I TestRunner: finished: todo(co.jose.chpbelleza.Prueba)
+12-23 13:41:31.225  3098  3246 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-23 13:41:31.464  3012  3012 I AndroidRuntime: VM exiting with result code 0.
+12-23 13:41:32.173  5470  5541 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-23 13:41:32.437   494   963 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:32.437   494   963 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:32.632   494   521 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:32.632   494   521 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:33.696   494   651 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:33.696   494   651 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:33.697   494   651 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 13:41:33.697   494   651 D PackageManager: Clear ephemeral installer activity
+12-23 13:41:33.831  1364  5595 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-23 13:41:36.346  5744  5761 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-23 13:41:36.346  5744  5761 E libc    : Access denied finding property "service.adb.tls.port"
