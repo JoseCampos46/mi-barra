@@ -1,0 +1,57 @@
+restarting adbd as root
+Performing Streamed Install
+Success
+Added: co.jose.chpcormus
+NO ESTA: Wait
+prueba/Cancion de prueba.mp3: 1 file pushed, 0 skipped. 26.7 MB/s (1063332 bytes in 0.038s)
+Starting: Intent { cmp=co.jose.chpcormus/.MainActivity }
+Starting: Intent { cmp=co.jose.chpcormus/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+toque Más
+toque de antes)
+toque Usarlo
+VmHWM:	 1408660 kB
+VmRSS:	  997904 kB
+           TOTAL PSS:   886889            TOTAL RSS:   999048      TOTAL SWAP (KB):        0
+b99000d062ca3a079701c90826a8e2ea  /sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/pista.m4a
+3062857e90a30da1494938d27d599fb2  /sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/voz.m4a
+Starting: Intent { cmp=co.jose.chpcormus/.SeisActivity (has extras) }
+Starting: Intent { cmp=co.jose.chpcormus/.MainActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+toque Sacar todo
+toque todo ya
+VmHWM:	 1450580 kB
+VmRSS:	 1245252 kB
+           TOTAL PSS:  1127259            TOTAL RSS:  1243348      TOTAL SWAP (KB):        0
+3
+b99000d062ca3a079701c90826a8e2ea  /sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/pista.m4a
+3062857e90a30da1494938d27d599fb2  /sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/voz.m4a
+total 4324
+-rw-rw---- 1 u0_a187 media_rw      0 2026-12-23 05:46 .nomedia
+-rw-rw---- 1 u0_a187 media_rw   2322 2026-12-23 05:48 alex.json
+-rw-rw---- 1 u0_a187 media_rw 542051 2026-12-23 05:48 bajo.m4a
+-rw-rw---- 1 u0_a187 media_rw 718894 2026-12-23 05:48 bateria.m4a
+-rw-rw---- 1 u0_a187 media_rw 718894 2026-12-23 05:48 demas.m4a
+-rw-rw---- 1 u0_a187 media_rw 542051 2026-12-23 05:48 guitarra.m4a
+-rw-rw---- 1 u0_a187 media_rw   9919 2026-12-23 05:48 partes.json
+-rw-rw---- 1 u0_a187 media_rw 542051 2026-12-23 05:48 piano.m4a
+-rw-rw---- 1 u0_a187 media_rw 719228 2026-12-23 05:46 pista.m4a
+-rw-rw---- 1 u0_a187 media_rw 542676 2026-12-23 05:46 voz.m4a
+"seis":{"bateria":"bateria.m4a","bajo":"bajo.m4a","demas":"demas.m4a","voz":"voz.m4a","guitarra":"guitarra.m4a","piano":"piano.m4a"}
+==== 23/12/2026 05:45:03  ChpCorMus v2.0  Android 14  Google sdk_gphone64_x86_64
+Pidieron a Alex que escuche
+==== 23/12/2026 05:45:03  ChpCorMus v2.0  Android 14  Google sdk_gphone64_x86_64
+Alex arrancó (fila: 1)
+==== 23/12/2026 05:46:52  ChpCorMus v2.0  Android 14  Google sdk_gphone64_x86_64
+Alex se cerró (cancelado=false, trabajando=false)
+==== 23/12/2026 05:47:26  ChpCorMus v2.0  Android 14  Google sdk_gphone64_x86_64
+Pidieron a Alex que escuche
+==== 23/12/2026 05:47:26  ChpCorMus v2.0  Android 14  Google sdk_gphone64_x86_64
+Alex arrancó (fila: 1)
+==== 23/12/2026 05:47:37  ChpCorMus v2.0  Android 14  Google sdk_gphone64_x86_64
+Seis partes: 1676 / 1919 ms → cpu4
+==== 23/12/2026 05:48:55  ChpCorMus v2.0  Android 14  Google sdk_gphone64_x86_64
+Alex se cerró (cancelado=false, trabajando=false)
+seis.onnx
+voc_ft.onnx
+FALLAS
