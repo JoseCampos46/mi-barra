@@ -1,0 +1,12 @@
+Cali tramos 63315 nodos 46374 puntos 579581 nombres 1931 semaforos 1438 pare 32 cebra 5912 lugares 354 sitios 1163 casas 10161 pisos 3534 agua 114 verde 1037 arboles 455
+  carriles puestos 11697 de 33113 un sentido 10016 [(5, 15147), (6, 8494), (4, 3243), (3, 2436), (10, 1644), (2, 1236), (1, 433), (9, 428), (7, 52)]
+   nombre 6   lat0 4   lon0 6   kx 18   ky 6   b 27   nombres 31511   nodos 675547   vias 2541563   sem 20473   pare 446   cebra 84506   lugares 18307   sitios 66688   casas 638245   agua 54835   verde 116834   rios 102270   arboles 6696
+Candelaria tramos 22915 nodos 15915 puntos 199401 nombres 877 semaforos 136 pare 0 cebra 599 lugares 78 sitios 118 casas 511 pisos 9 agua 34 verde 128 arboles 87
+  carriles puestos 1720 de 9253 un sentido 1234 [(5, 4798), (10, 2195), (6, 1028), (4, 613), (3, 266), (1, 130), (2, 120), (9, 84), (7, 19)]
+   nombre 12   lat0 5   lon0 6   kx 18   ky 6   b 28   nombres 13730   nodos 244225   vias 855376   sem 2166   pare 2   cebra 9503   lugares 3966   sitios 7078   casas 30441   agua 21656   verde 8948   rios 55204   arboles 1217
+Medellín tramos 68223 nodos 53876 puntos 757369 nombres 2250 semaforos 1542 pare 119 cebra 10318 lugares 359 sitios 2859 casas 157125 pisos 2091 agua 103 verde 4991 arboles 12810
+  carriles puestos 13794 de 39025 un sentido 12238 [(5, 17904), (6, 10496), (4, 3973), (3, 2485), (2, 1613), (9, 855), (1, 745), (7, 666), (10, 248), (8, 40)]
+   nombre 15   lat0 5   lon0 6   kx 18   ky 6   b 27   nombres 35899   nodos 794614   vias 3361468   sem 22261   pare 1791   cebra 149301   lugares 17647   sitios 168546   casas 8604822   agua 18276   verde 627606   rios 220344   arboles 178998
+-rw-r--r-- 1 runner runner  3473133 Dec 23 19:53 cali.json
+-rw-r--r-- 1 runner runner   996424 Dec 23 19:53 candelaria.json
+-rw-r--r-- 1 runner runner 11264901 Dec 23 19:53 medellin.json
