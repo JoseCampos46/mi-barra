@@ -18,6 +18,7 @@ on:
       - "Construir ChpRemix"
       - "Construir ChpCorMus"
       - "Construir ChpViento"
+      - "Construir ChpVial"
       - "Construir ChpVoz"
       - "Construir ChpChat"
       - "Construir ChpCine"
