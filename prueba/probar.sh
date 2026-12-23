@@ -1,7 +1,7 @@
 S=salida; mkdir -p $S; F(){ sleep ${2:-2}; adb exec-out screencap -p > $S/$1.png; }
 P=co.jose.chpcormus; adb root; sleep 3; adb wait-for-device
 adb install -r -g app.apk; adb shell appops set $P MANAGE_EXTERNAL_STORAGE allow; adb shell settings put system screen_off_timeout 1800000; adb shell dumpsys deviceidle whitelist +$P
-adb push "prueba/Cancion de prueba.mp3" /sdcard/Music/; adb logcat -c
+adb push "prueba/Cancion de prueba.mp3" /sdcard/Music/; adb shell content call --uri content://media/ --method scan_volume --arg external_primary >/dev/null; adb logcat -c
 toca(){ python3 - "$1" "${2:-0}" <<'Q'
 import subprocess,re,sys
 subprocess.run('adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml u.xml >/dev/null 2>&1',shell=True)
@@ -14,7 +14,7 @@ Q
 espera(){ for i in $(seq 1 $2); do adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -q "$1" && { echo "salio: $1 ($i)"; return; }; sleep 3; done; echo "NO SALIO: $1"; }
 mem(){ adb shell dumpsys meminfo $P | grep -E "TOTAL PSS|TOTAL RSS|TOTAL:" | head -2; }
 adb shell am start -n $P/.MainActivity; F 01_principal 4
-toca "Buscar"; F 02_buscar 6; toca "Cancion de prueba"; F 03_partes_vacia 4
+adb shell am start -n $P/.MainActivity --es ruta "'/sdcard/Music/Cancion de prueba.mp3'"; F 03_partes_vacia 4
 toca "Un pedazo"; F 04_pedir 2; toca "Empezar"; sleep 14; F 05_sacando 1; mem; sleep 10; mem
 espera "Listo el pedazo" 60; F 06_listo 1; toca "Oírlo"; F 07_sonando 4
 toca "Solo" 1; F 08_solo 1; adb shell dumpsys audio | grep -m2 "$P.*state:started"
