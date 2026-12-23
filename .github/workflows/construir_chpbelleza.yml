@@ -40,12 +40,13 @@ jobs:
         run: |
           set -o pipefail
           gradle assembleRelease --no-daemon 2>&1 | tee ../registro.txt
+          unzip -l app/build/outputs/apk/release/app-release.apk | grep -E 'lib/|assets/' | tee -a ../registro.txt
           cp app/build/outputs/apk/release/app-release.apk /tmp/ChpBelleza_v${{ env.V }}.apk
       - name: Armar la copia de prueba
         working-directory: ChpBelleza
         run: |
           set -o pipefail
-          gradle assembleDebug assembleDebugAndroidTest -Pabi=x86_64 --no-daemon 2>&1 | tee -a ../registro.txt
+          gradle assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee -a ../registro.txt
       - name: Prender el acelerador del celular de prueba
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -58,7 +59,7 @@ jobs:
           target: google_apis
           profile: pixel_4
           script: |
-            adb install -r -g ChpBelleza/app/build/outputs/apk/debug/app-debug.apk
+            adb install -r -g --abi arm64-v8a ChpBelleza/app/build/outputs/apk/debug/app-debug.apk
             adb install -r ChpBelleza/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb shell am instrument -w co.jose.chpbelleza.test/androidx.test.runner.AndroidJUnitRunner > prueba.txt; cat prueba.txt
             adb logcat -d | grep -E "BELLEZA|AndroidRuntime|TestRunner" > logcat.txt; cat logcat.txt
