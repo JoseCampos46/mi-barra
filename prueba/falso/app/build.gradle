@@ -1,0 +1,3 @@
+plugins { id 'com.android.application' }
+android { namespace 'com.whatsapp'; compileSdk 35
+ defaultConfig { applicationId 'com.whatsapp'; minSdk 24; targetSdk 34; versionCode 1; versionName '1' } }
