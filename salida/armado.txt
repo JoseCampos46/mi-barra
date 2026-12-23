@@ -1,0 +1,6 @@
+-rw-r--r-- 1 runner runner   146128 Dec 23 03:22 alex.apk
+-rw-r--r-- 1 runner runner   572156 Dec 23 03:21 boton.apk
+-rw-r--r-- 1 runner runner     9571 Dec 23 03:22 falso.apk
+-rw-r--r-- 1 runner runner   497816 Dec 23 03:20 inicio.apk
+-rw-r--r-- 1 runner runner 27795847 Dec 23 03:21 notas.apk
+-rw-r--r-- 1 runner runner   496904 Dec 23 03:21 radio.apk

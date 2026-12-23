@@ -1,0 +1,32 @@
+  Window #0 Window{45fab31 u0 ScreenDecorOverlayBottom}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,2214][1080,2280] last=[0,0][1080,2280] insetsChanged=false
+  Window #1 Window{9cc2cec u0 ScreenDecorOverlay}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,0][1080,66] last=[0,0][1080,66] insetsChanged=false
+  Window #2 Window{e165387 u0 co.jose.chpboton}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,100][50,276] last=[0,100][50,276] insetsChanged=false
+  Window #3 Window{8b880f9 u0 SecondaryHomeHandle0}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[540,1140][540,1140] last=[0,0][0,0] insetsChanged=false
+  Window #4 Window{fc679b0 u0 EdgeBackGestureHandler0}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[395,771][684,1508] last=[395,771][684,1508] insetsChanged=false
+  Window #5 Window{f69224e u0 NavigationBar0}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,2148][1080,2280] last=[0,2148][1080,2280] insetsChanged=false
+  Window #6 Window{fcf2d7d u0 NotificationShade}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,0][1080,2280] last=[0,0][1080,2280] insetsChanged=false
+  Window #7 Window{fde5e04 u0 StatusBar}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,0][1080,66] last=[0,0][1080,66] insetsChanged=false
+  Window #8 Window{4fc59c9 u0 co.jose.chpalex}:
+    Frames: parent=[0,66][1080,2214] display=[-100000,-100000][100000,100000] frame=[1031,781][1080,957] last=[1031,781][1080,957] insetsChanged=false
+  Window #9 Window{d228c4f u0 ShellDropTarget}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,0][1080,2280] last=[0,0][1080,2280] insetsChanged=false
+  Window #10 Window{983a3f6 u0 InputMethod}:
+    Frames: parent=[0,66][1080,2280] display=[0,66][1080,2280] frame=[0,66][1080,2280] last=[0,66][1080,2280] insetsChanged=false
+  Window #11 Window{9209ca1 u0 co.jose.chpinicio/co.jose.mibarra.InicioActivity}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,0][1080,2280] last=[0,0][1080,2280] insetsChanged=false
+  Window #12 Window{e7b21dd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,0][1080,2280] last=[0,0][1080,2280] insetsChanged=false
+  Window #13 Window{768566 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+    Frames: parent=[0,0][1080,2280] display=[0,0][1080,2280] frame=[0,0][1080,2280] last=[0,0][1080,2280] insetsChanged=false
+  Window #14 Window{50997b u0 com.android.systemui.wallpapers.ImageWallpaper}:
+    Frames: parent=[0,0][1080,2280] display=[-100000,-100000][100000,100000] frame=[0,0][2053,2280] last=[0,0][2053,2280] insetsChanged=false
+    4 visible windows: [e165387 co.jose.chpboton, frame=[0,100,50,276], touchableRegion=SkRegion((0,100,50,276)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -0.0][0.0, 1.0, -100.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@88287c6, displayId=0, isClone=false, fde5e04 StatusBar, frame=[0,0,1080,66], touchableRegion=SkRegion((0,0,1080,66)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -0.0][0.0, 1.0, -0.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@1a62479, displayId=0, isClone=false, 4fc59c9 co.jose.chpalex, frame=[1031,781,1080,957], touchableRegion=SkRegion((1031,781,1080,957)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -1031.0][0.0, 1.0, -781.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@327b193, displayId=0, isClone=false, 9209ca1 co.jose.chpinicio/co.jose.mibarra.InicioActivity, frame=[0,0,1080,2280], touchableRegion=SkRegion((0,0,1080,2280)), scaleFactor=1.0, transform=Matrix{[1.0, -0.0, 0.0][-0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@4763d08, displayId=0, isClone=false]
+  Display #0: [e165387 co.jose.chpboton, frame=[0,100,50,276], touchableRegion=SkRegion((0,100,50,276)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -0.0][0.0, 1.0, -100.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@88287c6, displayId=0, isClone=false, fde5e04 StatusBar, frame=[0,0,1080,66], touchableRegion=SkRegion((0,0,1080,66)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -0.0][0.0, 1.0, -0.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@1a62479, displayId=0, isClone=false, 4fc59c9 co.jose.chpalex, frame=[1031,781,1080,957], touchableRegion=SkRegion((1031,781,1080,957)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -1031.0][0.0, 1.0, -781.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@327b193, displayId=0, isClone=false, 9209ca1 co.jose.chpinicio/co.jose.mibarra.InicioActivity, frame=[0,0,1080,2280], touchableRegion=SkRegion((0,0,1080,2280)), scaleFactor=1.0, transform=Matrix{[1.0, -0.0, 0.0][-0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@4763d08, displayId=0, isClone=false]

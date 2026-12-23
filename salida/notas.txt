@@ -1,0 +1,20 @@
+/data/data/co.jose.chpnotas/files/listas:
+total 24
+drwx------ 2 u0_a195 u0_a195 4096 2026-12-23 03:27 .
+drwxrwx--x 4 u0_a195 u0_a195 4096 2026-12-23 03:27 ..
+-rw------- 1 u0_a195 u0_a195   73 2026-12-23 03:27 alex_1797996402323.txt
+
+/data/data/co.jose.chpnotas/files/notas:
+total 32
+drwx------ 2 u0_a195 u0_a195 4096 2026-12-23 03:28 .
+drwxrwx--x 4 u0_a195 u0_a195 4096 2026-12-23 03:27 ..
+-rw------- 1 u0_a195 u0_a195   86 2026-12-23 03:28 alex_1797996485171.txt
+-rw------- 1 u0_a195 u0_a195   72 2026-12-23 03:27 alex_cortas.txt
+Nota 23/12/26 3:28 a. m.
+---TEXTO---
+El lunes hay que comprar 12 tubos de 3 pulgadas.Notas de Alex
+---TEXTO---
+23/12/26 03:27  La ventana mide 1 metro con 20Lista de Alex 23/12/26
+Arroz (libra)	2	u	3200
+Panela	1	u	3500
+Café	1	u	

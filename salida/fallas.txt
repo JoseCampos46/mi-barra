@@ -1,0 +1,150 @@
+12-23 03:24:34.415  5907  5907 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 03:24:34.431  5907  5907 I AndroidRuntime: Using default boot image
+12-23 03:24:34.431  5907  5907 I AndroidRuntime: Leaving lock profiling enabled
+12-23 03:24:34.434  5907  5907 I app_process: Core platform API reporting enabled, enforcing=false
+12-23 03:24:34.434  5907  5907 I app_process: Using CollectorTypeCC GC.
+12-23 03:24:34.455   520   606 D ActivityManager: freezing 1699 com.google.android.partnersetup
+12-23 03:24:34.516  5907  5907 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-23 03:24:34.528  5907  5907 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-23 03:24:34.528  5907  5907 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-23 03:24:34.532  4443  4543 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=f49ed2d0-7b3c-4562-a8a9-83635029d3ce, tags={ com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker, MDD.WIFI.CHARGING.PERIODIC.TASK } ]
+12-23 03:24:34.537   334   373 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-23 03:24:34.541  5907  5907 W app_process: Unexpected CPU variant for x86: x86_64.
+12-23 03:24:34.541  5907  5907 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-23 03:24:34.541   334   373 I netd    : bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-23 03:24:34.546  5907  5907 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+--
+12-23 03:24:34.582  5907  5907 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 03:24:34.585  5907  5907 D UiAutomationConnection: Created on user UserHandle{0}
+12-23 03:24:34.585  5907  5907 I UiAutomation: Initialized for user 0 on display 0
+12-23 03:24:34.585  5907  5907 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-23 03:24:34.586   520   939 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-23 03:24:34.586   520   939 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-23 03:24:34.598  5181  5181 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@f079680
+12-23 03:24:34.607   520   599 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10193; state: ENABLED
+12-23 03:24:34.615   520   939 W InputManager-JNI: Input channel object '2b95a23 co.jose.chpboton (client)' was disposed without first being removed with the input manager!
+12-23 03:24:34.616   520  2302 W WindowManager: Failed looking up window session=Session{f5dbde 5181:u0a10193} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-23 03:24:34.616   520  2302 I WindowManager: setOnBackInvokedCallback(): No window state for package:co.jose.chpboton
+12-23 03:24:34.620   520   939 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:34.620  5907  5938 V UiAutomation: Init UiAutomation@7cfe659[id=3, displayId=0, flags=0]
+--
+12-23 03:24:35.630  5907  5907 D AndroidRuntime: Shutting down VM
+12-23 03:24:35.633   520   520 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:35.633   520   520 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:35.636   520   589 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-23 03:24:35.636   520   939 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10193; state: DISABLED
+12-23 03:24:35.636   520   939 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10193; state: DISABLED
+12-23 03:24:35.639   520  1617 I ActivityManager: Background started FGS: Allowed [callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=co.jose.chpboton/co.jose.mibarra.BarraService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+12-23 03:24:35.663   520   589 D CoreBackPreview: Window{5d0a17d u0 co.jose.chpboton}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a0be17, mPriority=0, mIsAnimationCallback=false}
+12-23 03:24:35.666   520  2309 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-23 03:24:35.677   520   606 D ActivityManager: freezing 2478 com.google.android.apps.wallpaper
+12-23 03:24:35.701  5181  5231 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 03:24:35.868   520   520 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-23 03:24:35.870  1638  2081 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+--
+12-23 03:24:38.806  6021  6021 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 03:24:38.806   520   520 I PackageWatchdog: Syncing health check requests for packages: {}
+12-23 03:24:38.806   520   520 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-23 03:24:38.807   520   520 I ExplicitHealthCheckController: Explicit health check service is bound
+12-23 03:24:38.810  6021  6021 I AndroidRuntime: Using default boot image
+12-23 03:24:38.810  6021  6021 I AndroidRuntime: Leaving lock profiling enabled
+12-23 03:24:38.813  6021  6021 I app_process: Core platform API reporting enabled, enforcing=false
+12-23 03:24:38.813  6021  6021 I app_process: Using CollectorTypeCC GC.
+12-23 03:24:38.815  5357  5651 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-23 03:24:38.816  5357  5651 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-23 03:24:38.816  5357  5651 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-23 03:24:38.816  5357  5651 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-23 03:24:38.816  5357  5651 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-23 03:24:38.817  5357  5651 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-23 03:24:38.817  5357  5651 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-23 03:24:38.818  5357  5651 I NamespaceManager: Package 1 name not found! Using module version.
+12-23 03:24:38.820  5357  5651 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-23 03:24:38.822  5357  5651 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+--
+12-23 03:24:38.892  6021  6021 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 03:24:38.897  6021  6021 D UiAutomationConnection: Created on user UserHandle{0}
+12-23 03:24:38.897  6021  6021 I UiAutomation: Initialized for user 0 on display 0
+12-23 03:24:38.897  6021  6021 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-23 03:24:38.903   520  1731 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-23 03:24:38.903   520  1731 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-23 03:24:38.908   520  1731 W InputManager-JNI: Input channel object '5d0a17d co.jose.chpboton (client)' was disposed without first being removed with the input manager!
+12-23 03:24:38.909   520  1731 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:38.965  6021  6036 V UiAutomation: Init UiAutomation@25a4ffd[id=6, displayId=0, flags=0]
+12-23 03:24:38.966   520   745 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:38.967  5181  5181 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ad9c2d
+12-23 03:24:38.967   520  2304 W WindowManager: Cannot find window which accessibility connection is added to
+12-23 03:24:38.968   520  1726 W WindowManager: Failed looking up window session=Session{f5dbde 5181:u0a10193} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+--
+12-23 03:24:39.951  6021  6021 D AndroidRuntime: Shutting down VM
+12-23 03:24:39.954   520   520 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:39.954   520   520 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:39.960   520  1726 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-23 03:24:39.962   520  1726 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-23 03:24:39.982   520  1731 I ActivityManager: Background started FGS: Allowed [callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=co.jose.chpboton/co.jose.mibarra.BarraService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+12-23 03:24:39.984   520  1726 D CoreBackPreview: Window{ff8e406 u0 co.jose.chpboton}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5c334db, mPriority=0, mIsAnimationCallback=false}
+12-23 03:24:40.003  5181  5231 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 03:24:40.042  1018  1018 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-23 03:24:40.042   830  3542 I PermissionControllerServiceImpl: Updating user sensitive for uid 10131
+12-23 03:24:40.043  1018  1018 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-23 03:24:40.045   520   607 I RoleService: Granting default roles...
+12-23 03:24:40.049   828   828 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+--
+12-23 03:24:41.926  6082  6082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 03:24:41.928  6082  6082 I AndroidRuntime: Using default boot image
+12-23 03:24:41.928  6082  6082 I AndroidRuntime: Leaving lock profiling enabled
+12-23 03:24:41.929  6082  6082 I app_process: Core platform API reporting enabled, enforcing=false
+12-23 03:24:41.930  6082  6082 I app_process: Using CollectorTypeCC GC.
+12-23 03:24:41.996  6082  6082 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-23 03:24:42.011  6082  6082 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-23 03:24:42.011  6082  6082 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-23 03:24:42.019  6082  6082 W app_process: Unexpected CPU variant for x86: x86_64.
+12-23 03:24:42.019  6082  6082 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-23 03:24:42.020  6082  6082 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-23 03:24:42.021  6082  6082 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-23 03:24:42.035  6082  6082 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 03:24:42.037  6082  6082 D UiAutomationConnection: Created on user UserHandle{0}
+12-23 03:24:42.037  6082  6082 I UiAutomation: Initialized for user 0 on display 0
+12-23 03:24:42.037  6082  6082 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-23 03:24:42.039   520  1617 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-23 03:24:42.039   520  1617 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-23 03:24:42.042   520  1617 W InputManager-JNI: Input channel object 'ff8e406 co.jose.chpboton (client)' was disposed without first being removed with the input manager!
+12-23 03:24:42.042   520  1617 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:42.045  6082  6096 V UiAutomation: Init UiAutomation@a421f38[id=9, displayId=0, flags=0]
+12-23 03:24:42.045   520  1617 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:42.047  5181  5181 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d271961
+12-23 03:24:42.047   520  1733 W WindowManager: Failed looking up window session=Session{f5dbde 5181:u0a10193} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-23 03:24:42.047   520  1733 I WindowManager: setOnBackInvokedCallback(): No window state for package:co.jose.chpboton
+--
+12-23 03:24:43.080  6082  6082 D AndroidRuntime: Shutting down VM
+12-23 03:24:43.081   520   520 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-23 03:24:43.083   520  1617 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-23 03:24:43.087   520  2304 I ActivityManager: Background started FGS: Allowed [callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=co.jose.chpboton/co.jose.mibarra.BarraService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+12-23 03:24:43.089   520  1733 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-23 03:24:43.104   520  1733 D CoreBackPreview: Window{b0cb6eb u0 co.jose.chpboton}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aa3e8c, mPriority=0, mIsAnimationCallback=false}
+12-23 03:24:43.122  5181  5231 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 03:24:43.134  5357  5656 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-23 03:24:43.135  5357  5656 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-23 03:24:43.137  5357  5656 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-23 03:24:43.137  5357  5656 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-23 03:24:43.137  5357  5656 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-23 03:24:43.137  5357  5656 I NamespaceManager: Package com.android.media name not found! Using module version.
+--
+12-23 03:24:53.635  6176  6176 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 03:24:53.638  6176  6176 I AndroidRuntime: Using default boot image
+12-23 03:24:53.638  6176  6176 I AndroidRuntime: Leaving lock profiling enabled
+12-23 03:24:53.640  6176  6176 I app_process: Core platform API reporting enabled, enforcing=false
+12-23 03:24:53.640  6176  6176 I app_process: Using CollectorTypeCC GC.
+12-23 03:24:53.705  6176  6176 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-23 03:24:53.711  6176  6176 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-23 03:24:53.711  6176  6176 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-23 03:24:53.715  6176  6176 W app_process: Unexpected CPU variant for x86: x86_64.
+12-23 03:24:53.715  6176  6176 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-23 03:24:53.717  6176  6176 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-23 03:24:53.717  6176  6176 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-23 03:24:53.727  6176  6176 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 03:24:53.728  6176  6176 D UiAutomationConnection: Created on user UserHandle{0}
+12-23 03:24:53.728  6176  6176 I UiAutomation: Initialized for user 0 on display 0
+12-23 03:24:53.728  6176  6176 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-23 03:24:53.729   520  2302 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-23 03:24:53.729   520  2302 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-23 03:24:53.730   520  2302 D OomAdjuster: Not killing cached processes

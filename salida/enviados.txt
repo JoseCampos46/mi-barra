@@ -1,0 +1,8 @@
+--------- beginning of main
+12-23 03:25:41.522  6663  6663 I FALSO   : ENVIADO a 573001112233: No hay la medicina.
+12-23 03:25:54.922  6663  6663 I FALSO   : ENVIADO a 573004445566: Debe ir temprano a la casa.
+12-23 03:27:31.371  6663  6663 I FALSO   : ENVIADO a 573001112233: 🛒 Lista de compras
+12-23 03:27:31.371  6663  6663 I FALSO   : • Arroz, 2 libras = $6.400
+12-23 03:27:31.371  6663  6663 I FALSO   : • Panela = $3.500
+12-23 03:27:31.371  6663  6663 I FALSO   : • Café
+12-23 03:27:31.371  6663  6663 I FALSO   : Total: $9.900
