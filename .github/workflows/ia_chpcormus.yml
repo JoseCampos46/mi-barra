@@ -15,12 +15,18 @@ jobs:
           curl -sSL -o voc_ft.onnx https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR-MDX-NET-Voc_FT.onnx
           ls -la voc_ft.onnx
           test "$(stat -c %s voc_ft.onnx)" = "66762490"
+      - name: Bajar la IA que saca los seis instrumentos (HTDemucs 6s de Meta, licencia MIT, gratis)
+        run: |
+          curl -sSL -o seis.onnx https://huggingface.co/Andremi/audioweb-models/resolve/main/demucs_htdemucs_6s_s39_fp16w_ca.onnx
+          echo "761501fb6448709414eb4ce13d67dbd2866de165c94770c7d893d63b9ba0c2d1  seis.onnx" | sha256sum -c
       - name: Dejarla en mi-barra para que ChpCorMus la descargue
         uses: softprops/action-gh-release@v2
         with:
           tag_name: chpcormus-ia
-          name: IA de ChpCorMus (separar la voz)
-          body: "La IA gratis que ChpCorMus descarga una sola vez (64 MB). No hay que instalar nada aquí."
-          files: voc_ft.onnx
+          name: IA de ChpCorMus (separar los instrumentos)
+          body: "La IA gratis que ChpCorMus descarga una sola vez. No hay que instalar nada aquí."
+          files: |
+            voc_ft.onnx
+            seis.onnx
           make_latest: false
           prerelease: true
