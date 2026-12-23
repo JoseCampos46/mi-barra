@@ -30,8 +30,8 @@ else: subprocess.run(f'adb shell input tap {x} {y}',shell=True)
 print('toque',sys.argv[1],x,y)
 P
 }
-toca "~Buscar"; F 03_buscar 3; adb shell input keyevent 4; sleep 1
-toca Chp; F 04_chp 3; adb shell input keyevent 4; sleep 1
+toca "Ahora no"; sleep 2; toca "Ahora no"; sleep 1; toca "~Buscar"; sleep 2; F 03_buscar 3; adb shell input text alex; F 03b_buscar_alex 3; adb shell input keyevent 4; adb shell input keyevent 4; sleep 1
+toca Chp; F 04_chp 3; toca "~sin escribir"; adb shell input text gps; F 04b_chp_gps 3; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 1
 toca "⚡"; F 05_panel 3; toca Linterna; F 06_linterna 3; adb shell input keyevent 4; sleep 1; adb shell input keyevent 3; sleep 2
 adb shell am broadcast -a co.jose.mibarra.BARRA >/dev/null
 W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | cut -dx -f1)
@@ -48,7 +48,7 @@ orden "Alex siguiente" 6; adb shell dumpsys notification --noredact | grep -A2 "
 orden "Alex póngame música rock" 8; orden "Alex pare la música" 4
 orden "Alex hágame la lista arroz dos libras, panela, huevos una docena" 9; F 13_lista 1
 orden "Alex el arroz a 3200" 7; orden "Alex cuánto llevo" 6; F 14_total 1
-orden "Alex mándele la lista a Doly" 14; F 15_lista_enviada 1
+orden "Alex la panela a tres mil quinientos" 7; orden "Alex agregue café a la lista" 7; orden "Alex quite los huevos" 7; F 14b_cambios 1; orden "Alex mándele la lista a Doly" 14; F 15_lista_enviada 1
 orden "Alex anote que la ventana mide 1 metro con 20" 7
 orden "Alex tome nota" 7; orden "el lunes hay que comprar 12 tubos de 3 pulgadas" 6; orden "listo" 9; F 16_nota 1
 orden "Alex lléveme a la casa de Doly" 8; F 17_gps 1; adb shell dumpsys activity activities | grep -iE "google.navigation|dat=" | head -5
