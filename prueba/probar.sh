@@ -20,7 +20,7 @@ adb shell am start -n $P/.MainActivity --es ruta "'/sdcard/Music/Cancion de prue
 # v1.6 ya la conocía: solo se sacan los instrumentos (modo de antes primero)
 toca "Más"; F 14_mas 2; toca "de antes)"; sleep 2; toca "Usarlo"; F 20_antes 5; sleep 20; mem
 for i in $(seq 1 60); do adb shell "test -f '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/alex.json'" && break; sleep 4; done; sleep 6; adb shell md5sum "'/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/pista.m4a'" "'/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/voz.m4a'"
-sleep 15; adb shell am start -n $P/.SeisActivity --es ruta "'/sdcard/Music/Cancion de prueba.mp3'" || true; adb shell am start -n $P/.MainActivity --es ruta "'/sdcard/Music/Cancion de prueba.mp3'"; sleep 4; toca "Sacar todo"; F 21a 2; toca "SACAR TODO" 1; F 21b 20; mem; adb shell dumpsys activity services $P | grep -c ServicioAlex
+sleep 15; adb shell am start -n $P/.SeisActivity --es ruta "'/sdcard/Music/Cancion de prueba.mp3'" || true; adb shell am start -n $P/.MainActivity --es ruta "'/sdcard/Music/Cancion de prueba.mp3'"; sleep 4; toca "Sacar todo"; F 21a 2; toca "todo ya"; F 21b 20; mem; adb shell dumpsys activity services $P | grep -c ServicioAlex
 for i in $(seq 1 60); do adb shell "test -f '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/partes.json'" && break; sleep 4; done; F 21_completa 5
 adb shell "md5sum '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/pista.m4a' '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/voz.m4a'; ls -la '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba'; grep -o '.seis.:{[^}]*}' '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/alex.json'"
 adb shell "cat /sdcard/Download/MiBarra/ChpCorMus/que_paso.txt; ls /data/data/$P/files"
