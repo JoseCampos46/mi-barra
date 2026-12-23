@@ -1,0 +1,426 @@
++ mkdir -p fotos
++ adb root
+restarting adbd as root
++ sleep 3
++ adb shell setprop persist.sys.locale es-CO
++ adb shell stop
++ adb shell start
++ sleep 45
++ adb wait-for-device
++ adb shell input keyevent 82
++ adb shell svc power stayon true
++ adb install -r -g boton.apk
+Performing Streamed Install
+Success
++ adb install -r inicio.apk
+Performing Streamed Install
+Success
++ adb install -r falsa.apk
+Performing Streamed Install
+Success
++ adb install -r otra.apk
+Performing Streamed Install
+Success
+++ adb shell pm create-user --profileOf 0 --managed Gemelo
+++ grep -o '[0-9]*$'
++ U=10
++ adb shell am start-user 10
+Success: user started
++ sleep 8
++ adb shell pm install-existing --user 10 com.whatsapp
+Package com.whatsapp installed for user: 10
++ adb shell appops set co.jose.chpboton GET_USAGE_STATS allow
++ adb shell appops set co.jose.chpboton SYSTEM_ALERT_WINDOW allow
++ adb shell appops set co.jose.chpinicio GET_USAGE_STATS allow
++ adb shell settings put secure enabled_accessibility_services co.jose.chpboton/co.jose.mibarra.BarraService
++ adb shell settings put secure accessibility_enabled 1
++ sleep 4
++ W=com.whatsapp/co.prueba.Uno
++ adb shell am start -n com.whatsapp/co.prueba.Uno
+Starting: Intent { cmp=com.whatsapp/co.prueba.Uno }
++ sleep 2
++ adb shell am start --user 10 -n com.whatsapp/co.prueba.Uno
+Starting: Intent { cmp=com.whatsapp/co.prueba.Uno }
++ sleep 2
++ adb shell am start -n co.prueba.otra/co.prueba.Uno
+Starting: Intent { cmp=co.prueba.otra/co.prueba.Uno }
++ sleep 2
++ quieta
++ adb shell dumpsys package com.whatsapp
++ grep -E 'User (0|1[0-9]):'
+    User 0: ceDataInode=361244 deDataInode=73783 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 10: ceDataInode=278937 deDataInode=82241 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 0:
+    User 10:
++ adb logcat -c
++ adb shell am start -n co.jose.chpboton/co.jose.mibarra.FrenoAlias
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.FrenoAlias }
++ sleep 6
++ foto 01_inicio
++ adb exec-out screencap -p
++ tocar 'Pausar apps'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'Pausar apps' 0
+++ cat c.txt
++ echo 'TOCAR Pausar apps -> 540 526'
+TOCAR Pausar apps -> 540 526
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 540 526
++ sleep 3
++ foto 02_pausar
++ adb exec-out screencap -p
++ tocar 'Pausar 1 app'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'Pausar 1 app' 0
+++ cat c.txt
++ echo 'TOCAR Pausar 1 app -> 540 2132'
+TOCAR Pausar 1 app -> 540 2132
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 540 2132
++ sleep 2
++ foto 03_trabajando
++ adb exec-out screencap -p
++ sleep 9
++ foto 04_resultado
++ adb exec-out screencap -p
++ echo '== PAUSA WHATSAPP 1'
+== PAUSA WHATSAPP 1
++ quieta
++ adb shell dumpsys package com.whatsapp
++ grep -E 'User (0|1[0-9]):'
+    User 0: ceDataInode=361244 deDataInode=73783 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 10: ceDataInode=278937 deDataInode=82241 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 0:
+    User 10:
++ tocar Reanudar
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - Reanudar 0
+++ cat c.txt
++ echo 'TOCAR Reanudar -> 912 876'
+TOCAR Reanudar -> 912 876
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 912 876
++ sleep 4
++ foto 05a_reanudado
++ adb exec-out screencap -p
++ echo '== REANUDAR'
+== REANUDAR
++ quieta
++ adb shell dumpsys package com.whatsapp
++ grep -E 'User (0|1[0-9]):'
+    User 0: ceDataInode=361244 deDataInode=73783 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 10: ceDataInode=278937 deDataInode=82241 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 0:
+    User 10:
++ adb shell am start -n co.jose.chpboton/co.jose.mibarra.FrenoAlias
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.FrenoAlias }
+Warning: Activity not started, its current task has been brought to the front
++ sleep 4
++ tocar 'Pausar apps'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'Pausar apps' 0
+++ cat c.txt
++ echo 'TOCAR Pausar apps -> 540 526'
+TOCAR Pausar apps -> 540 526
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 540 526
++ sleep 3
++ tocar 'WhatsApp 1'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'WhatsApp 1' 0
+++ cat c.txt
++ echo 'TOCAR WhatsApp 1 -> 495 418'
+TOCAR WhatsApp 1 -> 495 418
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 495 418
++ sleep 1
++ tocar 'WhatsApp 2'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'WhatsApp 2' 0
+++ cat c.txt
++ echo 'TOCAR WhatsApp 2 -> 567 550'
+TOCAR WhatsApp 2 -> 567 550
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 567 550
++ sleep 1
++ foto 05_gemelo
++ adb exec-out screencap -p
++ tocar 'Pausar 1 app'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'Pausar 1 app' 0
+++ cat c.txt
++ echo 'TOCAR Pausar 1 app -> 540 2132'
+TOCAR Pausar 1 app -> 540 2132
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 540 2132
++ sleep 12
++ foto 06_gemelo_fin
++ adb exec-out screencap -p
++ echo '== PAUSA WHATSAPP 2'
+== PAUSA WHATSAPP 2
++ quieta
++ adb shell dumpsys package com.whatsapp
++ grep -E 'User (0|1[0-9]):'
+    User 0: ceDataInode=361244 deDataInode=73783 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 10: ceDataInode=278937 deDataInode=82241 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 0:
+    User 10:
++ adb shell am start --user 10 -n com.whatsapp/co.prueba.Uno
+Starting: Intent { cmp=com.whatsapp/co.prueba.Uno }
++ sleep 5
++ foto 07_abrio_gemelo
++ adb exec-out screencap -p
++ tocar Frenarla
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - Frenarla 0
+++ cat c.txt
++ echo 'TOCAR Frenarla -> '
+TOCAR Frenarla -> 
++ sleep 4
++ '[' -s c.txt ']'
++ sleep 11
++ echo '== FRENARLA OTRA VEZ'
+== FRENARLA OTRA VEZ
++ quieta
++ adb shell dumpsys package com.whatsapp
++ grep -E 'User (0|1[0-9]):'
+    User 0: ceDataInode=361244 deDataInode=73783 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 10: ceDataInode=278937 deDataInode=82241 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+    User 0:
+    User 10:
++ adb shell am start -n co.prueba.otra/co.prueba.Uno
+Starting: Intent { cmp=co.prueba.otra/co.prueba.Uno }
+Warning: Activity not started, its current task has been brought to the front
++ sleep 2
++ adb shell am start -n co.jose.chpboton/co.jose.mibarra.FrenoAlias
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.FrenoAlias }
+Warning: Activity not started, its current task has been brought to the front
++ sleep 4
++ tocar 'Cerrar todo'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'Cerrar todo' 0
+++ cat c.txt
++ echo 'TOCAR Cerrar todo -> 540 449'
+TOCAR Cerrar todo -> 540 449
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 540 449
++ sleep 7
++ foto 08_cerrar
++ adb exec-out screencap -p
++ tocar '✋ Cerrar'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - '✋ Cerrar' 0
+++ cat c.txt
++ echo 'TOCAR ✋ Cerrar -> 540 2132'
+TOCAR ✋ Cerrar -> 540 2132
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 540 2132
++ sleep 25
++ foto 09_cerrado
++ adb exec-out screencap -p
++ echo '== CERRAR'
+== CERRAR
++ adb shell dumpsys package co.prueba.otra
++ grep 'User 0:'
++ head -1
+    User 0: ceDataInode=361248 deDataInode=73789 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false quarantined=false
++ tocar 'Nunca se cierran'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'Nunca se cierran' 0
+++ cat c.txt
++ echo 'TOCAR Nunca se cierran -> 540 1041'
+TOCAR Nunca se cierran -> 540 1041
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 540 1041
++ sleep 3
++ foto 10_nunca
++ adb exec-out screencap -p
++ adb shell input keyevent 4
++ sleep 2
++ foto 11_inicio
++ adb exec-out screencap -p
++ adb shell cmd package set-home-activity co.jose.chpinicio/co.jose.mibarra.InicioActivity
+Success
++ for x in READ_PHONE_STATE READ_PHONE_NUMBERS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION RECORD_AUDIO
++ adb shell pm grant co.jose.chpinicio android.permission.READ_PHONE_STATE
++ for x in READ_PHONE_STATE READ_PHONE_NUMBERS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION RECORD_AUDIO
++ adb shell pm grant co.jose.chpinicio android.permission.READ_PHONE_NUMBERS
++ for x in READ_PHONE_STATE READ_PHONE_NUMBERS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION RECORD_AUDIO
++ adb shell pm grant co.jose.chpinicio android.permission.ACCESS_FINE_LOCATION
++ for x in READ_PHONE_STATE READ_PHONE_NUMBERS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION RECORD_AUDIO
++ adb shell pm grant co.jose.chpinicio android.permission.ACCESS_COARSE_LOCATION
++ for x in READ_PHONE_STATE READ_PHONE_NUMBERS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION RECORD_AUDIO
++ adb shell pm grant co.jose.chpinicio android.permission.RECORD_AUDIO
++ adb shell input keyevent 3
++ sleep 10
++ tocar 'Ahora no'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'Ahora no' 0
+++ cat c.txt
++ echo 'TOCAR Ahora no -> 689 1588'
+TOCAR Ahora no -> 689 1588
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 689 1588
++ sleep 2
++ foto 12_home
++ adb exec-out screencap -p
++ adb shell input swipe 540 1500 540 600 200
++ sleep 3
++ tocar Buscar…
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - Buscar… 0
+++ cat c.txt
++ echo 'TOCAR Buscar… -> 457 180'
+TOCAR Buscar… -> 457 180
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 457 180
++ sleep 2
++ adb shell input text whatsapp
++ sleep 3
++ foto 14_whatsapp
++ adb exec-out screencap -p
++ adb shell input keyevent 66
++ sleep 3
++ foto 15_enter
++ adb exec-out screencap -p
++ echo '== ENTER NO ABRE'
+== ENTER NO ABRE
++ adb shell dumpsys activity activities
++ grep -E topResumedActivity
+      topResumedActivity=ActivityRecord{cad3afa u0 co.jose.chpinicio/co.jose.mibarra.InicioActivity t16}
++ for v in 2 1
++ tocar 'WhatsApp 2'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'WhatsApp 2' 0
+++ cat c.txt
++ echo 'TOCAR WhatsApp 2 -> 336 473'
+TOCAR WhatsApp 2 -> 336 473
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 336 473
++ sleep 5
++ foto 16_abrio2
++ adb exec-out screencap -p
++ echo '== ABRIO WHATSAPP 2'
+== ABRIO WHATSAPP 2
++ adb shell dumpsys activity activities
++ grep -E topResumedActivity
+    topResumedActivity=ActivityRecord{f52b33d u10 com.whatsapp/co.prueba.Uno t14}
++ adb shell input keyevent 3
++ sleep 3
++ adb shell input swipe 540 1500 540 600 200
++ sleep 3
++ tocar Buscar…
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - Buscar… 0
+++ cat c.txt
++ echo 'TOCAR Buscar… -> 457 180'
+TOCAR Buscar… -> 457 180
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 457 180
++ sleep 2
++ adb shell input text whatsapp
++ sleep 3
++ for v in 2 1
++ tocar 'WhatsApp 1'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - 'WhatsApp 1' 0
+++ cat c.txt
++ echo 'TOCAR WhatsApp 1 -> 134 473'
+TOCAR WhatsApp 1 -> 134 473
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 134 473
++ sleep 5
++ foto 16_abrio1
++ adb exec-out screencap -p
++ echo '== ABRIO WHATSAPP 1'
+== ABRIO WHATSAPP 1
++ adb shell dumpsys activity activities
++ grep -E topResumedActivity
+    topResumedActivity=ActivityRecord{974ae25 u0 com.whatsapp/co.prueba.Uno t12}
++ adb shell input keyevent 3
++ sleep 3
++ adb shell input swipe 540 1500 540 600 200
++ sleep 3
++ tocar Buscar…
++ adb shell uiautomator dump /sdcard/u.xml
++ adb pull -q /sdcard/u.xml u.xml
++ python3 - Buscar… 0
+++ cat c.txt
++ echo 'TOCAR Buscar… -> 457 180'
+TOCAR Buscar… -> 457 180
++ sleep 4
++ '[' -s c.txt ']'
+++ cat c.txt
++ adb shell input tap 457 180
++ sleep 2
++ adb shell input text whatsapp
++ sleep 3
++ adb shell input text %sdos
++ sleep 2
++ foto 17_dos
++ adb exec-out screencap -p
++ adb shell am start -n co.jose.chpboton/co.jose.mibarra.FrenoAlias
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.FrenoAlias }
+Warning: Activity not started, its current task has been brought to the front
++ sleep 2
++ adb shell input keyevent 3
++ sleep 2
++ adb shell am start -n co.jose.chpboton/co.jose.mibarra.BotonAlias
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.BotonAlias }
++ sleep 3
++ foto 18_boton
++ adb exec-out screencap -p
++ adb shell input swipe 5 200 600 200 250
++ sleep 3
++ foto 19_menu
++ adb exec-out screencap -p
++ adb logcat -d
++ grep -E 'FATAL|Process: co.jose'
++ head
++ exit 0
