@@ -166,7 +166,7 @@ public final class Corazon {
 
     static short[][] separar(Context ctx, OrtEnvironment env, short[] L, short[] R, int n, File trozos, Mdx.Avance av, int base, int ancho) throws Exception {
         android.content.SharedPreferences sp = ctx.getSharedPreferences("chp", 0);
-        String modo = sp.getString("modoIA", "");
+        String modo = sp.getString("modoIA", "cpu");
         final int hilos = Math.max(2, Math.min(8, Runtime.getRuntime().availableProcessors()));
         final String[] actual = {modo.isEmpty() ? "xnn" : modo};
         final OrtSession[] ses = {crear(env, ctx, actual[0], hilos)};
@@ -203,6 +203,7 @@ public final class Corazon {
         try {
             OrtSession.SessionOptions so = new OrtSession.SessionOptions();
             so.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT);
+            so.setCPUArenaAllocator(false); so.setMemoryPatternOptimization(false);   // v2.0: mucha menos memoria (antes el celular la cerraba)
             if (modo.equals("xnn")) {
                 java.util.HashMap<String, String> op = new java.util.HashMap<>();
                 op.put("intra_op_num_threads", String.valueOf(hilos));
