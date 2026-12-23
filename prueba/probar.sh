@@ -16,14 +16,11 @@ espera(){ for i in $(seq 1 $2); do adb shell uiautomator dump /sdcard/u.xml >/de
 mem(){ adb shell 'grep -E "VmHWM|VmRSS" /proc/$(pidof co.jose.chpcormus)/status'; adb shell dumpsys meminfo $P | grep -E "TOTAL PSS|TOTAL RSS|TOTAL:" | head -2; }
 adb shell am start -n $P/.MainActivity; F 01_principal 4
 adb shell am start -n $P/.MainActivity --es ruta "'/sdcard/Music/Cancion de prueba.mp3'"; F 03_partes_vacia 4
-toca "Un pedazo"; F 04_pedir 2; toca "Empezar"; sleep 14; F 05_sacando 1; mem; sleep 10; mem
-espera "Listo el pedazo" 60; mem; F 06_listo 1; toca "Oírlo"; F 07_sonando 4
-toca "Stop"; sleep 5; mem
-adb shell cat /data/data/$P/shared_prefs/chp.xml; adb shell "ls /data/data/$P/files; cat /sdcard/Download/MiBarra/ChpCorMus/que_paso.txt"
 # v1.6 ya la conocía: solo se sacan los instrumentos (modo de antes primero)
 toca "Más"; F 14_mas 2; toca "de antes)"; sleep 2; toca "Usarlo"; F 20_antes 5
 for i in $(seq 1 60); do adb shell "test -f '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/alex.json'" && break; sleep 4; done; sleep 6; adb shell md5sum "'/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/pista.m4a'" "'/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/voz.m4a'"
-toca "Sacar todo"; sleep 2; toca "Sacar todo"
+sleep 15; toca "Sacar todo"; F 21a 2; toca "SACAR TODO" 1; F 21b 6; adb shell dumpsys activity services $P | grep -c ServicioAlex
 for i in $(seq 1 60); do adb shell "test -f '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/partes.json'" && break; sleep 4; done; F 21_completa 5
 adb shell "md5sum '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/pista.m4a' '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/voz.m4a'; ls -la '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba'; grep -o '.seis.:{[^}]*}' '/sdcard/Download/MiBarra/ChpCorMus/Cancion de prueba/alex.json'"
+adb shell "cat /sdcard/Download/MiBarra/ChpCorMus/que_paso.txt; ls /data/data/$P/files"
 adb logcat -d | grep -E "FATAL|Fatal signal|ANR in|lowmemorykiller.*chpcormus" -A14 | head -120 > $S/fallas.txt; echo FALLAS; cat $S/fallas.txt
