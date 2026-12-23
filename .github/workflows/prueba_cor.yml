@@ -1,23 +1,23 @@
-name: Banco cormus
-on: { push: { branches: ['prueba-cor'], paths: ['prueba/banco.py','.github/workflows/prueba_cor.yml'] } }
+name: Prueba cormus
+on: { push: { branches: ['prueba-cor'], paths: ['prueba/**','.github/workflows/prueba_cor.yml'] } }
 permissions: { contents: write }
 jobs:
-  banco:
+  prueba:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.11.1 }
       - run: |
-          set +e; mkdir salida; pip install -q onnxruntime==1.20.0 "numpy<2.2" onnx
-          H=https://huggingface.co
-          curl -sSLo salida/s39.onnx $H/Andremi/audioweb-models/resolve/main/demucs_htdemucs_6s_s39_fp16w_ca.onnx
-          curl -sSLo salida/demo.zip $H/Andremi/audioweb-models/resolve/main/demo/sunday-groove.zip
-          curl -sSLo voc_ft.onnx https://github.com/JoseCampos46/mi-barra/releases/download/chpcormus-ia/voc_ft.onnx
-          { python -c "
-          import onnx;m=onnx.load('voc_ft.onnx');i=m.graph.input[0].type.tensor_type.shape.dim[0];i.ClearField('dim_param');i.dim_value=1;onnx.save(m,'v1.onnx')"
-          for h in 1 2 4; do python prueba/banco.py v1.onnx $h sinarena; python prueba/banco.py salida/s39.onnx $h sinarena; done; } 2>&1 | tee salida/banco2.txt
+          mkdir salida; cd prueba/ChpCorMus; sed -i "s/abiFilters 'arm64-v8a'/abiFilters 'arm64-v8a', 'x86_64'/" app/build.gradle
+          set -o pipefail; gradle assembleRelease --no-daemon 2>&1 | tee ../../armado.log | grep -E "error:|BUILD|\.java:|FAILED" -A2 | tee ../../salida/armado.txt; ls -la app/build/outputs/apk/release; cp app/build/outputs/apk/release/app-release.apk ../../app.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_4, ram-size: 4096M, heap-size: 512M, script: "bash prueba/probar.sh 2>&1 | tee salida/registro.txt" }
       - if: always()
         run: |
-          git config user.name prueba; git config user.email p@p; git checkout -q --orphan salida-cor; git rm -rfq --cached .; git add -f salida; git commit -qm s2; git push -qf origin salida-cor
+          git config user.name prueba; git config user.email p@p; git checkout -q --orphan salida-cor; git rm -rfq --cached .; git add -f salida; git commit -qm s3; git push -qf origin salida-cor
