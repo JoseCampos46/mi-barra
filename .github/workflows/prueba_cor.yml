@@ -7,8 +7,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
       - run: |
-          mkdir salida; pip install -q onnxruntime==1.20.0 "numpy<2.2" onnx
+          set +e; mkdir salida; pip install -q onnxruntime==1.20.0 "numpy<2.2" onnx
           H=https://huggingface.co
           curl -sSLo s39.onnx $H/Andremi/audioweb-models/resolve/main/demucs_htdemucs_6s_s39_fp16w_ca.onnx
           curl -sSLo s78.onnx $H/Andremi/audioweb-models/resolve/main/demucs_htdemucs_6s_s78_fp16w_ca.onnx
