@@ -1,0 +1,84 @@
+name: Construir ChpBelleza
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ChpBelleza_v*.zip'
+      - '.github/workflows/construir_chpbelleza.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpBelleza_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -qo "$Z" -d .
+          V=$(grep versionName ChpBelleza/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - name: Bajar los modelos gratis de Google (rostro, y pelo y piel)
+        run: |
+          A=ChpBelleza/app/src/main/assets; mkdir -p $A
+          B=https://storage.googleapis.com/mediapipe-models
+          curl -fL --retry 3 -o $A/cara.task $B/face_landmarker/face_landmarker/float16/latest/face_landmarker.task
+          curl -fL --retry 3 -o $A/partes.tflite $B/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite
+          ls -la $A
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpBelleza
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee ../registro.txt
+          cp app/build/outputs/apk/release/app-release.apk /tmp/ChpBelleza_v${{ env.V }}.apk
+      - name: Armar la copia de prueba
+        working-directory: ChpBelleza
+        run: |
+          set -o pipefail
+          gradle assembleDebug assembleDebugAndroidTest -Pabi=x86_64 --no-daemon 2>&1 | tee -a ../registro.txt
+      - name: Prender el acelerador del celular de prueba
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Probarla en un celular de mentiras
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          script: |
+            adb install -r -g ChpBelleza/app/build/outputs/apk/debug/app-debug.apk
+            adb install -r ChpBelleza/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w co.jose.chpbelleza.test/androidx.test.runner.AndroidJUnitRunner > prueba.txt; cat prueba.txt
+            adb logcat -d | grep -E "BELLEZA|AndroidRuntime|TestRunner" > logcat.txt; cat logcat.txt
+            mkdir -p pantallas && adb exec-out run-as co.jose.chpbelleza tar c -C files prueba | tar x -C pantallas || true
+            grep -q "^OK (" prueba.txt
+      - name: Dejar el registro y los pantallazos de la prueba para Claude
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r registro.txt prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          git config user.name "ChpBelleza"
+          git config user.email "chpbelleza@users.noreply.github.com"
+          git checkout -qf --orphan registros-chpbelleza && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && [ -f registro.txt ] && tail -300 registro.txt > r && mv r registro.txt
+          git add -f . && git commit -qm "Registro de ChpBelleza v${{ env.V }}" && git push -qf origin registros-chpbelleza
+      - name: Publicar para descargar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpbelleza-v${{ env.V }}
+          name: ChpBelleza v${{ env.V }}
+          body: "Centro de estética con Alex: maquillaje, cejas, labios, color de pelo, rayitos, barba y pigmentación. La foto se sube una sola vez"
+          target_commitish: ${{ github.sha }}
+          files: /tmp/ChpBelleza_v${{ env.V }}.apk
+          make_latest: false
