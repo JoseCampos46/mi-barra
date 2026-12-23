@@ -46,13 +46,7 @@ jobs:
         working-directory: ChpBelleza
         run: |
           set -o pipefail
-          gradle assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee -a ../registro.txt
-      - name: Ver qué versiones del buscador de rostros traen librería para el celular de prueba
-        run: |
-          M=https://dl.google.com/android/maven2/com/google/mediapipe/tasks-vision
-          curl -s $M/maven-metadata.xml | grep -o "<version>[^<]*" | tr '\n' ' ' > libs.txt
-          for v in $(grep -o "0[0-9.]*" libs.txt | sort -V | tail -6); do echo "== $v" >> libs.txt; curl -sL -o /tmp/a.aar $M/$v/tasks-vision-$v.aar; unzip -l /tmp/a.aar | grep "\.so" >> libs.txt || true; done
-          cat libs.txt
+          gradle assembleDebug assembleDebugAndroidTest -Pabi=x86_64 --no-daemon 2>&1 | tee -a ../registro.txt
       - name: Prender el acelerador del celular de prueba
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -65,7 +59,7 @@ jobs:
           target: google_apis
           profile: pixel_4
           script: |
-            adb shell getprop ro.product.cpu.abilist > prueba.txt; adb install -r -g --abi arm64-v8a ChpBelleza/app/build/outputs/apk/debug/app-debug.apk >> prueba.txt 2>&1 || true
+            adb shell getprop ro.product.cpu.abilist > prueba.txt; adb install -r -g ChpBelleza/app/build/outputs/apk/debug/app-debug.apk >> prueba.txt 2>&1 || true
             adb install -r ChpBelleza/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
             adb shell am instrument -w co.jose.chpbelleza.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
             adb logcat -d | grep -E " F |mediapipe|tflite|native|BELLEZA|chpbelleza" | tail -200 > caida.txt
@@ -75,7 +69,7 @@ jobs:
       - name: Dejar el registro y los pantallazos de la prueba para Claude
         if: always()
         run: |
-          mkdir -p /tmp/r && cp -r registro.txt caida.txt libs.txt prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          mkdir -p /tmp/r && cp -r registro.txt caida.txt prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
           git config user.name "ChpBelleza"
           git config user.email "chpbelleza@users.noreply.github.com"
           git checkout -qf --orphan registros-chpbelleza && git rm -rfq --cached . && git clean -fdxq
