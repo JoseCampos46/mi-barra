@@ -36,7 +36,7 @@ final class Seis6 {
     /** Segundos de trabajo por cada segundo de música (0 = todavía no se ha medido). */
     static float velocidad(Context c) { return c.getSharedPreferences("chp", 0).getFloat("vel6", 0); }
     static String demora(Context c, double segundos) {
-        double m = segundos * velocidad(c) * 1.25 / 60 + 0.5;   // y un poquito más para notas, acordes y guardar
+        double m = segundos * velocidad(c) * 1.4 / 60 + 0.5;   // y un poquito más para notas, acordes y guardar
         return m < 1.5 ? "1 minuto" : m < 90 ? Math.round(m) + " minutos" : String.format(java.util.Locale.US, "%.1f horas", m / 60).replace('.', ',');
     }
 
@@ -46,8 +46,7 @@ final class Seis6 {
         so.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT);
         so.setCPUArenaAllocator(false); so.setMemoryPatternOptimization(false);   // gasta mucha menos memoria
         int hilos = Math.max(1, Math.min(Runtime.getRuntime().availableProcessors(), modo.charAt(3) - '0'));
-        if (modo.startsWith("xnn")) { HashMap<String, String> op = new HashMap<>(); op.put("intra_op_num_threads", String.valueOf(hilos)); so.addXnnpack(op); so.setIntraOpNumThreads(1); }
-        else so.setIntraOpNumThreads(hilos);
+        so.setIntraOpNumThreads(hilos);   // XNNPACK no: con esta red gasta casi el doble de memoria
         return env.createSession(IA.archivo6(ctx).getAbsolutePath(), so);
     }
 
@@ -57,7 +56,7 @@ final class Seis6 {
         long falta = n * 4L * 6 + 60_000_000L - pesoDe(dir), libre = ctx.getFilesDir().getUsableSpace();
         if (libre < falta) throw new Exception("Falta espacio en el celular: se necesitan unos " + (falta >> 20) + " MB libres mientras trabaja (después se borran). Hay " + (libre >> 20) + " MB.");
         OrtEnvironment env = OrtEnvironment.getEnvironment(); SharedPreferences sp = ctx.getSharedPreferences("chp", 0);
-        final String[] pruebas = {"cpu4", "cpu8", "xnn4"}; String modo = sp.getString("modoIA6", "");
+        final String[] pruebas = {"cpu4", "cpu8"}; String modo = sp.getString("modoIA6", "");
         final boolean probar = modo.isEmpty(); final int[] vuelta = {0}; final long[] dur = new long[pruebas.length];
         final String[] actual = {probar ? pruebas[0] : modo};
         if (probar) sp.edit().putString("modoIA6", "cpu4").commit();   // si una prueba tumba la app, la próxima vez ya va por la segura
@@ -79,7 +78,7 @@ final class Seis6 {
                     dur[vuelta[0]] = System.currentTimeMillis() - t; vuelta[0]++;
                     String sig;
                     if (vuelta[0] < pruebas.length) sig = pruebas[vuelta[0]];
-                    else { int m = 0; for (int i = 1; i < dur.length; i++) if (dur[i] < dur[m]) m = i; sig = pruebas[m]; sp.edit().putString("modoIA6", sig).apply(); Registro.anotar(ctx, "Seis partes: " + dur[0] + " / " + dur[1] + " / " + dur[2] + " ms → " + sig, null); }
+                    else { int m = 0; for (int i = 1; i < dur.length; i++) if (dur[i] < dur[m]) m = i; sig = pruebas[m]; sp.edit().putString("modoIA6", sig).apply(); Registro.anotar(ctx, "Seis partes: " + dur[0] + " / " + dur[1] + " ms → " + sig, null); }
                     if (!sig.equals(actual[0])) {
                         ses[0].close(); ses[0] = null;
                         try { ses[0] = crear(env, ctx, sig); actual[0] = sig; }
