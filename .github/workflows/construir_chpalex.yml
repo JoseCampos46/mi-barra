@@ -1,6 +1,7 @@
 name: Construir ChpAlex
 on:
   push:
+    branches: [main, prueba-chpalex]
     paths:
       - 'ChpAlex_v*.zip'
       - '.github/workflows/construir_chpalex.yml'
@@ -31,19 +32,51 @@ jobs:
         run: |
           set -o pipefail
           gradle assembleRelease --no-daemon 2>&1 | tee ../armado.log
-      - name: Si falla, dejar el informe para Claude
-        if: failure()
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: chpalex-informe
-          name: ChpAlex informe de armado
-          files: armado.log
-          make_latest: false
-          prerelease: true
-      - name: Copiar el instalador con su número
+      - name: Armar la copia de prueba y el WhatsApp de mentiras
+        working-directory: ChpAlex
         run: |
-          cp ChpAlex/app/build/outputs/apk/release/app-release.apk ChpAlex_v${{ env.V }}.apk
+          set -o pipefail
+          gradle :app:assembleDebug :app:assembleDebugAndroidTest :falso:assembleDebug --no-daemon 2>&1 | tee -a ../armado.log
+      - name: Prender el acelerador del celular de prueba
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Probarla en un celular de mentiras
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 25
+            adb install -r -g ChpAlex/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
+            adb install -r ChpAlex/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb install -r ChpAlex/falso/build/outputs/apk/debug/falso-debug.apk >> prueba.txt 2>&1 || true
+            adb shell appops set co.jose.chpalex SYSTEM_ALERT_WINDOW allow
+            adb shell appops set co.jose.chpalex MANAGE_EXTERNAL_STORAGE allow
+            adb shell settings put secure enabled_accessibility_services co.jose.chpalex/co.jose.chpalex.AccesoService
+            adb shell settings put secure accessibility_enabled 1
+            adb shell am instrument -w co.jose.chpalex.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
+            adb logcat -d | grep -E "FALSO|ALEX|AndroidRuntime|TestRunner|chpalex" | tail -300 > logcat.txt
+            mkdir -p pantallas && adb exec-out run-as co.jose.chpalex tar c -C files prueba | tar x -C pantallas || true
+            grep -q "^OK (" prueba.txt
+      - name: Dejar el registro y los pantallazos para Claude
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          [ -f armado.log ] && tail -200 armado.log > /tmp/r/registro.txt || true
+          cp ChpAlex/app/build/outputs/apk/release/app-release.apk /tmp/alex.apk || true
+          git config user.name "ChpAlex"; git config user.email "chpalex@users.noreply.github.com"
+          git checkout -qf --orphan registros-chpalex && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && git add -f . && git commit -qm "Registro de ChpAlex v${{ env.V }}" && git push -qf origin registros-chpalex
+      - name: Copiar el instalador con su número
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp /tmp/alex.apk ChpAlex_v${{ env.V }}.apk
       - name: Publicar para descargar
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: chpalex-v${{ env.V }}
