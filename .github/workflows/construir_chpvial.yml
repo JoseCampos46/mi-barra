@@ -52,6 +52,8 @@ jobs:
           target: google_apis
           profile: pixel_4
           script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 25
             adb shell getprop ro.product.cpu.abilist > prueba.txt; adb install -r -g ChpVial/app/build/outputs/apk/debug/app-debug.apk >> prueba.txt 2>&1 || true
             adb install -r ChpVial/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
             adb shell am instrument -w co.jose.chpvial.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
