@@ -1,0 +1,158 @@
+Performing Streamed Install
+Success
+>> Anote cita médica el martes a las 9 y media, llevar la fórmula
+>> A Carolina le di 150 para venir el martes el jueves y el sábado
+ok 150.000
+>> Carolina vino hoy
+ok Van 1 de 3
+>> recuérdeme pagar el agua el 30
+>> cumpleaños de Karime el 5 de enero
+>> anote reunión mañana a las 3
+>> Calendario
+>> hoy
+ok Carolina
+>> mes siguiente
+>> hoy
+>> Calcule 3 por 42.000 más 5 mil
+ok = 131.000
+>> Opciones
+>> calendario
+>> llevar el saco de Doly
+>> cita con el doctor Pérez el 15 de enero a la 1
+>> Una libra de café
+ok afé
+>> Silencio
+campana 0
+>> Suba el volumen
+campana 2
+Teléfono -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Contactos -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Mensajes -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Gmail -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Arreglar -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Alex -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Alexa -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+inDrive -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Calendario -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Compras -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Aquí estoy -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Escáner -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Control TV -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Proyectar -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+
+Pantallazo -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Grabar pant. -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Wi-Fi -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Bluetooth -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Opciones -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Buscar cel -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Casa Doly -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Guardia -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+Cuentas -> mCurrentFocus=Window{9f2956f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLaunche
+>> familia
+OK
+>> Silencio
+SMS b'OK\r\n'
+SMS b'OK\r\n'
+volumen alarma - STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 7
+   streamVolume:7
+   Current: 2 (speaker): 7, 40000000 (default): 6
+--
+
+SMS b'OK\r\n'
+OK
+ubicación:                 android.title=String (📍 Jose preguntó dónde está este celular)
+                android.text=String (Ya se le contestó)
+
+24/12 14:57	Jose	buscó este celular
+24/12 14:58	Jose	preguntó dónde está este celular
+SMS b'OK\r\n'
+ok Apagar
+SMS b'OK\r\n'
+ok ya llegue
+SMS b'OK\r\n'
+>> buscar celular
+ok 8:20
+>> Silencio
+OK
+OK
+OK
+OK
+>> aquí estoy
+>> guarde este lugar como Casa Doly
+ok Casa Doly
+>> lléveme a la casa de Doly
+ok Abrir inDrive
+>> abra Alexa
+ok Alex Campos
+>> Alexa, ponga música de Diomedes Díaz en Spotify
+ok Diomedes
+>> casa de Doly
+>> ya compré la medicina, voy para la casa
+ok medicina, voy
+>> guardia
+>> José
+ok Ya le avis
+SMS b'OK\r\n'
+ok Prender la guardia
+SMS b'OK\r\n'
+ok pide que prenda
+>> recado que traiga la medicina
+>> control remoto
+>> Opciones
+>> Calendario
+>> hoy
+>> Silencio
+>> anote tomar la medicina hoy a las 15:04
+        co.jose.chpwom
+    
+    Restricted packages:
+    Stats:
+--
+    RTC_WAKEUP #6: Alarm{47f0a40 type 0 origWhen 1798124640000 whenElapsed 807638 co.jose.chpwom}
+      tag=*walarm*:co.jose.chpwom/co.jose.mibarra.Alarmas$Receptor
+      type=RTC_WAKEUP origWhen=2026-12-24 15:04:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+1m27s27ms app_standby=-1s986ms device_idle=-- battery_saver=-- tare=-1s986ms
+      whenElapsed=+1m27s27ms maxWhenElapsed=+1m27s27ms
+--
+        showIntent=PendingIntent{cb70d79: PendingIntentRecord{4a1cabe co.jose.chpwom startActivity}}
+      operation=PendingIntent{19d671f: PendingIntentRecord{66a8a6c co.jose.chpwom broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #7: Alarm{d120835 type 3 origWhen 824260 whenElapsed 824260 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.vision.DEPENDENCY
+--
+  Next wake from idle: Alarm{47f0a40 type 0 origWhen 1798124640000 whenElapsed 807638 co.jose.chpwom}
+    tag=*walarm*:co.jose.chpwom/co.jose.mibarra.Alarmas$Receptor
+    type=RTC_WAKEUP origWhen=2026-12-24 15:04:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+
+ok 5 minutos
+        co.jose.chpwom
+    
+    Restricted packages:
+    Stats:
+--
+    RTC_WAKEUP #15: Alarm{7618f6a type 0 origWhen 1798124952921 whenElapsed 1120558 co.jose.chpwom}
+      tag=*walarm*:co.jose.chpwom/co.jose.mibarra.Alarmas$Receptor
+      type=RTC_WAKEUP origWhen=2026-12-24 15:09:12.921 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+4m56s895ms app_standby=-1s896ms device_idle=-- battery_saver=-- tare=-1s896ms
+      whenElapsed=+4m56s895ms maxWhenElapsed=+4m56s895ms
+--
+        showIntent=PendingIntent{4388c5b: PendingIntentRecord{4a1cabe co.jose.chpwom startActivity}}
+      operation=PendingIntent{39acf8: PendingIntentRecord{66a8a6c co.jose.chpwom broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #16: Alarm{1065088 type 3 origWhen 1825328 whenElapsed 1825328 android}
+      tag=*alarm*:com.android.server.action.NETWORK_STATS_POLL
+--
+  Next wake from idle: Alarm{7618f6a type 0 origWhen 1798124952921 whenElapsed 1120558 co.jose.chpwom}
+    tag=*walarm*:co.jose.chpwom/co.jose.mibarra.Alarmas$Receptor
+    type=RTC_WAKEUP origWhen=2026-12-24 15:09:12.921 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+
+FALLAS: ninguna
+Performing Streamed Install
+Success
+Starting: Intent { cmp=co.jose.chpwom/co.jose.mibarra.WomActivity }
+10
