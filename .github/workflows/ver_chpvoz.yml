@@ -14,11 +14,13 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: 8.11.1}
-      - run: cd ChpVoz && gradle assembleDebug --no-daemon -Psimulador=1
+      - run: cd ChpVoz && gradle testDebugUnitTest --tests '*Natural2Test' --tests '*LocutorTest' assembleDebug --no-daemon -Psimulador=1
       - run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y espeak-ng ffmpeg > /dev/null
-          espeak-ng -v es-419 -w v.wav "Bienvenidos a nuestro almacén. Aquí encontrará gran surtido y gran variedad. Aproveche esta época de Navidad."
+          espeak-ng -v es-419 -s 140 -w v.wav "¡Atención, Cali! ¿Por qué la vendo? ¡Está como nueva! Un mes de uso, y tiene garantía. Solo recibo dinero en efectivo."
+          ffmpeg -loglevel error -y -i v.wav -ar 48000 -ac 1 -fflags +bitexact -flags:a +bitexact -map_metadata -1 seco.wav
           ffmpeg -loglevel error -y -i v.wav -ar 48000 -ac 1 -b:a 64k ultimo.m4a
+          ffmpeg -loglevel error -y -f lavfi -i "sine=330:d=12,tremolo=f=3:d=0.7" -ar 44100 -ac 2 Musica_prueba.mp3
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
