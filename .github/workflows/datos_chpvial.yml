@@ -2,7 +2,7 @@ name: Datos de ChpVial
 on:
   push:
     branches: [datos-chpvial]
-    paths: ['armar.py', '.github/workflows/datos_chpvial.yml']
+    paths: ['armar.py', 'lugares.py', '.github/workflows/datos_chpvial.yml']
 permissions:
   contents: write
 jobs:
@@ -24,6 +24,15 @@ jobs:
         run: |
           python3 armar.py 2>&1 | tee registro.txt
           ls -la *.json | tee -a registro.txt
+      - name: Bajar los sitios libres de Overture
+        run: |
+          pip install overturemaps
+          overturemaps download --bbox=-76.60,3.31,-76.44,3.53 -f geojson --type=place -o /tmp/ov_cali.geojson
+          overturemaps download --bbox=-76.49,3.33,-76.27,3.48 -f geojson --type=place -o /tmp/ov_candelaria.geojson
+          overturemaps download --bbox=-75.66,6.14,-75.50,6.35 -f geojson --type=place -o /tmp/ov_medellin.geojson
+          python3 lugares.py > lugares.txt 2>&1 || true
+          overturemaps download --bbox=-76.49,3.38,-76.43,3.43 -f geojson --type=building -o /tmp/ov_b.geojson && python3 -c "
+          import json;d=json.load(open('/tmp/ov_b.geojson'));print('casas Poblado',len(d['features']),json.dumps(d['features'][0])[:600])" >> lugares.txt || true
       - name: Guardar
         run: |
           git config user.name "ChpVial"; git config user.email "chpvial@users.noreply.github.com"
