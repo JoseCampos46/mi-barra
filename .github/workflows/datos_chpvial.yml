@@ -11,7 +11,15 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Bajar los sitios libres de Overture
+        timeout-minutes: 15
+        continue-on-error: true
+        run: |
+          (python3 -m venv /tmp/v && /tmp/v/bin/pip install -q duckdb && /tmp/v/bin/python lugares.py) > lugares.txt 2>&1 || true
+          tail -c 3000 lugares.txt
       - name: Bajar el mapa libre de Colombia (OpenStreetMap)
+        continue-on-error: true
+        if: contains(github.event.head_commit.message, 'mapa')
         run: |
           sudo apt-get update -q && sudo apt-get install -yq osmium-tool
           pip install osmium
@@ -21,15 +29,11 @@ jobs:
           osmium extract -s complete_ways -b -75.66,6.14,-75.50,6.35 /tmp/co.pbf -o /tmp/medellin.pbf
           osmium fileinfo -e -g header.option.osmosis_replication_timestamp /tmp/co.pbf || true
       - name: Armar los mapas livianos
+        continue-on-error: true
+        if: contains(github.event.head_commit.message, 'mapa')
         run: |
           python3 armar.py 2>&1 | tee registro.txt
           ls -la *.json | tee -a registro.txt
-      - name: Bajar los sitios libres de Overture
-        timeout-minutes: 15
-        continue-on-error: true
-        run: |
-          (python3 -m venv /tmp/v && /tmp/v/bin/pip install -q duckdb && /tmp/v/bin/python lugares.py) > lugares.txt 2>&1 || true
-          tail -c 3000 lugares.txt
       - name: Guardar
         run: |
           git config user.name "ChpVial"; git config user.email "chpvial@users.noreply.github.com"
