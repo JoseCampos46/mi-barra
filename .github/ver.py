@@ -10,8 +10,8 @@ def nodos():
         time.sleep(1)
     return ''
 def toca(t):
-    for m in re.finditer(r'<node[^>]*>',nodos()):
-        n=m.group(0)
+    x=re.findall(r'<node[^>]*>',nodos()); x=[n for n in x if '&#10;'+t+'"' in n or 'text="'+t+'"' in n]+x
+    for n in x:
         if t in n:
             b=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n).group(1)))); a('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2)); time.sleep(1.5); return True
     d('NO VI '+t); return False
@@ -35,14 +35,10 @@ def pal(ren,fr): a('shell','input','tap',str(int(b[0]+fr*(b[2]-b[0]))),str(int(b
 pal(0,.29); foto('v04_cali'); toca('Play'); time.sleep(5); foto('v05_sonando'); time.sleep(14)
 pal(2,.38); toca('Eco susurrado'); pal(4,.68); toca('Golpe'); toca('Oír palabra'); foto('v06_tres'); toca('Después'); time.sleep(2); toca('Listo'); time.sleep(8); foto('v07_vuelve')
 d(a('shell','run-as',P,'cat','shared_prefs/chp.xml').decode()); toca('Play'); time.sleep(2); foto('v08_play'); toca('Stop')
-toca('Mi voz en mis apps'); time.sleep(2); foto('v09_apps'); toca('Video'); time.sleep(3); foto('v10_guardado'); toca('Cerrar'); 
-toca('Voz y música'); 
-for m in re.finditer(r'<node[^>]*>',nodos()):
-    n=m.group(0)
-    if '\n' in n and 'DJ' in n or '&#10;DJ' in n:
-        q=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n).group(1)))); a('shell','input','tap',str((q[0]+q[2])//2),str((q[1]+q[3])//2)); time.sleep(3); break
-foto('v11_musica'); toca('Musica_prueba'); time.sleep(12); foto('v12_unida')
-a('shell','am','force-stop',P); a('shell','am','start','-n',P+'/.MainActivity'); time.sleep(4); toca('Leer y grabar'); time.sleep(3); foto('v13_leyendo'); time.sleep(3); toca('Listo'); time.sleep(5); foto('v14_silencio'); toca('Entendido'); toca('La app lo lee'); foto('v15_app_lee')
+toca('Mi voz en mis apps'); time.sleep(2); foto('v09_apps'); toca('Video'); time.sleep(3); foto('v10_guardado'); toca('CERRAR') or toca('Cerrar')
+toca('Voz y música'); toca('DJ'); time.sleep(2)
+foto('v11_musica'); toca('Musica_prueba'); time.sleep(12); foto('v12_unida'); toca('CERRAR')
+a('shell','am','force-stop',P); a('shell','am','start','-n',P+'/.MainActivity'); time.sleep(4); toca('Leer y grabar'); time.sleep(3); foto('v13_leyendo'); time.sleep(3); a('shell','input','tap','810','2010'); time.sleep(5); foto('v14_silencio'); toca('Entendido'); toca('La app lo lee'); foto('v15_app_lee')
 a('shell','am','start','-n',P+'/.MainActivity','--ez','cuna','true'); time.sleep(3); foto('v16_cuna')
 d(a('shell','ls','-lR','/sdcard/Download/MiBarra').decode())
 for f in a('shell','find','/sdcard/Download/MiBarra','-name','*.m4a').decode().strip().split('\n'):
