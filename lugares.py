@@ -1,14 +1,15 @@
-import json,sys,glob
+import duckdb,json,re,urllib.request
 from collections import Counter
-for c in('cali','candelaria','medellin'):
-    d=json.load(open(f'/tmp/ov_{c}.geojson'));F=d['features'];print(c,'lugares Overture',len(F))
-    print(json.dumps(F[0],ensure_ascii=False)[:1500])
-    cc=Counter();cf=Counter();ds=Counter()
-    for f in F:
-        p=f['properties'];k=(p.get('categories') or {}).get('primary');cc[k]+=1;cf[round((p.get('confidence') or 0),1)]+=1
-        for s in p.get('sources') or []:ds[s.get('dataset')]+=1
-    print(cf.most_common(),ds.most_common());print(cc.most_common(120))
-    if c=='candelaria':
-        for f in F:
-            x,y=f['geometry']['coordinates']
-            if abs(x+76.4584)<.006 and abs(y-3.4096)<.006: print(round(x,5),round(y,5),(f['properties'].get('names') or {}).get('primary'),(f['properties'].get('categories') or {}).get('primary'),round(f['properties'].get('confidence') or 0,2))
+c=duckdb.connect();c.execute("INSTALL httpfs;LOAD httpfs;INSTALL spatial;LOAD spatial;SET s3_region='us-west-2'")
+x=urllib.request.urlopen('https://overturemaps-us-west-2.s3.amazonaws.com/?list-type=2&prefix=release/&delimiter=/',timeout=60).read().decode()
+R=sorted(re.findall(r'<Prefix>release/([^<]+)/</Prefix>',x));print('versiones',R)
+B={'cali':(-76.60,3.31,-76.44,3.53),'candelaria':(-76.49,3.33,-76.27,3.48),'medellin':(-75.66,6.14,-75.50,6.35)}
+for r in reversed(R):
+    try:
+        print(c.execute(f"DESCRIBE SELECT * FROM read_parquet('s3://overturemaps-us-west-2/release/{r}/theme=places/type=place/*',hive_partitioning=1)").fetchall());break
+    except Exception as e: print(r,str(e)[:300])
+P=f"s3://overturemaps-us-west-2/release/{r}/theme=places/type=place/*"
+for n,(a,b,d,e) in B.items():
+    q=c.execute(f"SELECT ST_X(geometry),ST_Y(geometry),names.primary,categories.primary,confidence FROM read_parquet('{P}',hive_partitioning=1) WHERE bbox.xmin BETWEEN {a} AND {d} AND bbox.ymin BETWEEN {b} AND {e}").fetchall()
+    json.dump([[round(z[0],6),round(z[1],6),z[2],z[3],round(z[4] or 0,2)] for z in q if z[2]],open(f'ov_{n}.json','w'),ensure_ascii=False,separators=(',',':'))
+    print(n,len(q),Counter(round(z[4] or 0,1) for z in q).most_common());print(Counter(z[3] for z in q).most_common(150))
