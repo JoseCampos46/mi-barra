@@ -1,0 +1,14 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chpalex.Prueba:.
+
+Time: 128.779
+
+OK (1 test)
+
+

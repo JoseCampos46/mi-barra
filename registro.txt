@@ -1,0 +1,200 @@
+> Task :app:sdkReleaseDependencyData
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :falso:preBuild UP-TO-DATE
+> Task :app:optimizeReleaseResources
+> Task :falso:preReleaseBuild UP-TO-DATE
+> Task :falso:javaPreCompileRelease
+> Task :falso:checkReleaseAarMetadata
+> Task :falso:generateReleaseResValues
+> Task :falso:mapReleaseSourceSetPaths
+> Task :falso:generateReleaseResources
+> Task :falso:packageReleaseResources
+> Task :falso:mergeReleaseResources
+> Task :falso:createReleaseCompatibleScreenManifests
+> Task :falso:extractDeepLinksRelease
+> Task :falso:parseReleaseLocalResources
+> Task :falso:processReleaseMainManifest
+> Task :falso:processReleaseManifest
+> Task :falso:processReleaseManifestForPackage
+> Task :falso:extractProguardFiles
+> Task :falso:mergeReleaseJniLibFolders
+> Task :falso:mergeReleaseNativeLibs NO-SOURCE
+> Task :falso:stripReleaseDebugSymbols NO-SOURCE
+> Task :falso:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :falso:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :falso:checkReleaseDuplicateClasses
+> Task :falso:desugarReleaseFileDependencies
+> Task :falso:mergeReleaseStartupProfile
+> Task :falso:mergeExtDexRelease
+> Task :falso:mergeReleaseArtProfile
+> Task :falso:mergeReleaseShaders
+> Task :falso:compileReleaseShaders NO-SOURCE
+> Task :falso:generateReleaseAssets UP-TO-DATE
+> Task :falso:mergeReleaseAssets
+> Task :falso:compressReleaseAssets
+> Task :falso:extractReleaseVersionControlInfo
+> Task :falso:processReleaseJavaRes NO-SOURCE
+> Task :falso:mergeReleaseJavaResource
+> Task :falso:collectReleaseDependencies
+> Task :falso:sdkReleaseDependencyData
+> Task :falso:writeReleaseAppMetadata
+> Task :falso:writeReleaseSigningConfigVersions
+> Task :falso:processReleaseResources
+> Task :app:mergeDexRelease
+> Task :falso:compileReleaseJavaWithJavac
+> Task :app:compileReleaseArtProfile
+> Task :falso:generateReleaseLintVitalReportModel
+> Task :falso:dexBuilderRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :falso:mergeReleaseGlobalSynthetics
+> Task :falso:mergeDexRelease
+> Task :falso:compileReleaseArtProfile
+> Task :falso:optimizeReleaseResources
+> Task :falso:packageRelease
+> Task :falso:createReleaseApkListingFileRedirect
+> Task :falso:lintVitalAnalyzeRelease
+> Task :falso:lintVitalReportRelease
+> Task :falso:lintVitalRelease
+> Task :falso:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798143667823.json
+[Incubating] Problems report is available at: file:///home/runner/work/mi-barra/mi-barra/ChpAlex/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 26s
+80 actionable tasks: 80 executed
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:javaPreCompileDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:processDebugManifestForPackage
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeDebugJavaResource
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:generateDebugAndroidTestResources
+> Task :app:mergeDebugAndroidTestResources
+> Task :app:mergeProjectDexDebug
+> Task :app:processDebugAndroidTestManifest
+> Task :app:mergeDebugAndroidTestShaders
+> Task :app:compileDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:processDebugAndroidTestJavaRes NO-SOURCE
+> Task :app:packageDebug
+> Task :app:processDebugAndroidTestResources
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeDebugAndroidTestGlobalSynthetics
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :falso:preBuild UP-TO-DATE
+> Task :falso:preDebugBuild UP-TO-DATE
+> Task :falso:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :falso:checkDebugAarMetadata
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :falso:javaPreCompileDebug
+> Task :falso:generateDebugResValues
+> Task :falso:mapDebugSourceSetPaths
+> Task :falso:generateDebugResources
+> Task :falso:mergeDebugResources
+> Task :falso:packageDebugResources
+> Task :falso:createDebugCompatibleScreenManifests
+> Task :falso:parseDebugLocalResources
+> Task :falso:extractDeepLinksDebug
+> Task :falso:processDebugMainManifest
+> Task :falso:processDebugManifest
+> Task :falso:mergeDebugShaders
+> Task :falso:compileDebugShaders NO-SOURCE
+> Task :falso:generateDebugAssets UP-TO-DATE
+> Task :falso:mergeDebugAssets
+> Task :falso:compressDebugAssets
+> Task :falso:desugarDebugFileDependencies
+> Task :falso:processDebugManifestForPackage
+> Task :falso:processDebugJavaRes NO-SOURCE
+> Task :falso:mergeDebugJavaResource
+> Task :falso:checkDebugDuplicateClasses
+> Task :falso:mergeDebugJniLibFolders
+> Task :falso:mergeExtDexDebug
+> Task :falso:mergeDebugNativeLibs NO-SOURCE
+> Task :falso:stripDebugDebugSymbols NO-SOURCE
+> Task :falso:mergeLibDexDebug
+> Task :falso:validateSigningDebug
+> Task :falso:writeDebugAppMetadata
+> Task :falso:writeDebugSigningConfigVersions
+> Task :falso:processDebugResources
+> Task :falso:compileDebugJavaWithJavac
+> Task :falso:dexBuilderDebug
+> Task :falso:mergeDebugGlobalSynthetics
+> Task :falso:mergeProjectDexDebug
+> Task :falso:packageDebug
+> Task :falso:createDebugApkListingFileRedirect
+> Task :falso:assembleDebug
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798143694687.json
+[Incubating] Problems report is available at: file:///home/runner/work/mi-barra/mi-barra/ChpAlex/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 22s
+90 actionable tasks: 90 executed
