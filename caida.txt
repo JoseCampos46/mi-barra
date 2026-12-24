@@ -1,0 +1,134 @@
+12-24 03:30:32.472   500   546 I ActivityManager: Start proc 2844:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-24 03:30:36.298  1181  2335 I anhw    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-24 03:30:40.928  2985  3061 W .apps.messagin: Verification of void org.chromium.net.impl.CronetUrlRequestContext.startNetLogToFile(java.lang.String, boolean) took 187.113ms (160.33 bytecodes/s) (1336B approximate peak alloc)
+12-24 03:30:48.990   500   568 V BackupManagerService: [UserID:0] restoreAtInstall pkg=co.jose.chpvial token=1 restoreSet=0
+12-24 03:30:49.067  1827  1827 I MediaProvider: Invalidating LocalCallingIdentity cache for package co.jose.chpvial. Reason: package android.intent.action.PACKAGE_ADDED
+12-24 03:30:49.067  1759  1759 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 (has extras) }
+12-24 03:30:49.082   727   727 D AvrcpMediaPlayerList: Name of package changed: co.jose.chpvial
+12-24 03:30:49.116  1181  2979 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 03:30:49.124  1181  2979 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 03:30:49.179   727   727 D AvrcpMediaPlayerList: Name of package changed: co.jose.chpvial
+12-24 03:30:49.186  1413  3464 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 03:30:49.187  1413  3194 I FontsPackageChangeOp: Package co.jose.chpvial has no metadata
+12-24 03:30:49.195  1181  4321 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:co.jose.chpvial flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 03:30:49.221  1413  3464 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://yiMm-9uekf-avgkTYPdkBfB3c2dQ2KBgu33mPdzTIpdggZbAM4BDdc3np4IEw1WHEckQQxCOdNbDr4rcjP01Og==@co.jose.chpvial/ was not found. Marking affiliation data as stale...
+12-24 03:30:49.491   500   568 V BackupManagerService: [UserID:0] restoreAtInstall pkg=co.jose.chpvial.test token=2 restoreSet=0
+12-24 03:30:49.528  1827  1827 I MediaProvider: Invalidating LocalCallingIdentity cache for package co.jose.chpvial.test. Reason: package android.intent.action.PACKAGE_ADDED
+12-24 03:30:49.529   727   727 D AvrcpMediaPlayerList: Name of package changed: co.jose.chpvial.test
+12-24 03:30:49.530  1759  1759 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 (has extras) }
+12-24 03:30:49.587   727   727 D AvrcpMediaPlayerList: Name of package changed: co.jose.chpvial.test
+12-24 03:30:49.604   500   546 I ActivityManager: Start proc 4336:com.android.chrome/u0a131 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-24 03:30:49.651  1413  3464 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 03:30:49.651  1413  2356 I FontsPackageChangeOp: Package co.jose.chpvial.test has no metadata
+12-24 03:30:49.659  1181  2118 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 03:30:49.659  1181  2118 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 03:30:49.679  1413  3464 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://yiMm-9uekf-avgkTYPdkBfB3c2dQ2KBgu33mPdzTIpdggZbAM4BDdc3np4IEw1WHEckQQxCOdNbDr4rcjP01Og==@co.jose.chpvial.test/ was not found. Marking affiliation data as stale...
+12-24 03:30:49.714  1181  4351 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:co.jose.chpvial.test flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 03:30:50.221   500  1279 I ActivityManager: Force stopping co.jose.chpvial appid=10167 user=0: start instr
+12-24 03:30:50.251   500   546 I ActivityManager: Start proc 4476:co.jose.chpvial/u0a167 for added application co.jose.chpvial
+12-24 03:30:50.380  4476  4476 I chatty  : uid=10167(co.jose.chpvial) identical 1 line
+12-24 03:30:50.460  4476  4476 I chatty  : uid=10167(co.jose.chpvial) identical 2 lines
+12-24 03:30:50.552  4476  4547 I TestRequestBuilder: Scanning classpath to find tests in paths [/data/app/~~OC-YrI3K9vtxkYTdOZQ1Sw==/co.jose.chpvial.test-PLJwXpRVCgmry8XUa--TAw==/base.apk]
+12-24 03:30:50.790  4476  4547 I TestRunner: started: todo(co.jose.chpvial.Prueba)
+12-24 03:30:50.814   500  2087 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=co.jose.chpvial/.MainActivity} from uid 10167
+12-24 03:30:50.924  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: PRE_ON_CREATE
+12-24 03:30:51.250  4476  4476 I TetheringManager: registerTetheringEventCallback:co.jose.chpvial
+12-24 03:30:51.279   500   546 I ActivityManager: Start proc 4625:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-24 03:30:51.295  4476  4476 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/co.jose.chpvial/cache/WebView/Crashpad: No such file or directory (2)
+12-24 03:30:51.299   500   546 I ActivityManager: Start proc 4636:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {co.jose.chpvial/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 03:30:51.400   500  1870 D ConnectivityService: requestNetwork for uid/pid:10167/4476 NetworkRequest [ TRACK_DEFAULT id=33, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: co.jose.chpvial] ]
+12-24 03:30:51.403   500   675 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=33, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: co.jose.chpvial] ] with score 60 and providerId 3
+12-24 03:30:51.403   500   675 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=33, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: co.jose.chpvial] ] with score 60 and providerId 3
+12-24 03:30:51.404  1076  1076 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=33, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: co.jose.chpvial] ] with score 60 and providerId 3
+12-24 03:30:51.475  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: CREATED
+12-24 03:30:51.476  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: STARTED
+12-24 03:30:51.476  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: RESUMED
+12-24 03:30:52.114   500   544 D ArtManagerInternalImpl: /data/misc/iorapd/co.jose.chpvial/11/co.jose.chpvial.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-24 03:30:52.192   500   544 I ActivityTaskManager: Displayed co.jose.chpvial/.MainActivity: +1s166ms
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{91d6182 co.jose.chpvial/10167} -> PackageSetting{1c45093 com.google.android.youtube/10146} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{1c45093 com.google.android.youtube/10146} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{91d6182 co.jose.chpvial/10167} -> PackageSetting{8df90c9 com.google.android.gm/10132} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{8df90c9 com.google.android.gm/10132} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{91d6182 co.jose.chpvial/10167} -> PackageSetting{9c413ce com.google.android.setupwizard/10114} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{9c413ce com.google.android.setupwizard/10114} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{91d6182 co.jose.chpvial/10167} -> PackageSetting{5d962ef com.google.android.apps.wellbeing/10113} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{5d962ef com.google.android.apps.wellbeing/10113} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{c57705e com.google.android.apps.maps/10140} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{91d6182 co.jose.chpvial/10167} -> PackageSetting{d8e21fc com.google.android.videos/10141} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{d8e21fc com.google.android.videos/10141} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{91d6182 co.jose.chpvial/10167} -> PackageSetting{8c77085 com.google.android.apps.photos/10137} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{8c77085 com.google.android.apps.photos/10137} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{91d6182 co.jose.chpvial/10167} -> PackageSetting{f5edc82 com.google.android.projection.gearhead/10117} BLOCKED
+12-24 03:30:56.364   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{f5edc82 com.google.android.projection.gearhead/10117} BLOCKED
+12-24 03:30:58.409  4476  4547 I System.out: VIAL abrir ms 7614
+12-24 03:31:01.728  4476  4547 I System.out: VIAL medellin ms 1277
+12-24 03:31:02.347   500  2109 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-24 03:31:02.347   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 03:31:02.347   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 03:31:02.347   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 03:31:02.347   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 03:31:02.348   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 03:31:02.372  1181  4352 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:co.jose.chpvial flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 03:31:02.374   500   593 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-24 03:31:02.374   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 03:31:02.374   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 03:31:02.374   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 03:31:02.374   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 03:31:02.374   500   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:co.jose.chpvial.test flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 03:31:02.640  1181  4352 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:co.jose.chpvial.test flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 03:31:03.595   500  5358 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~OC-YrI3K9vtxkYTdOZQ1Sw==/co.jose.chpvial.test-PLJwXpRVCgmry8XUa--TAw==/base.apk pkg=co.jose.chpvial.test isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~OC-YrI3K9vtxkYTdOZQ1Sw==/co.jose.chpvial.test-PLJwXpRVCgmry8XUa--TAw==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}}
+12-24 03:31:03.599   432   587 V installd: DexInv: --- BEGIN '/data/app/~~OC-YrI3K9vtxkYTdOZQ1Sw==/co.jose.chpvial.test-PLJwXpRVCgmry8XUa--TAw==/base.apk' ---
+12-24 03:31:04.054  5361  5361 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~OC-YrI3K9vtxkYTdOZQ1Sw==/co.jose.chpvial.test-PLJwXpRVCgmry8XUa--TAw== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-24 03:31:04.454  4476  4547 I System.out: VIAL cali ms 1142
+12-24 03:31:05.807   432   587 V installd: DexInv: --- END '/data/app/~~OC-YrI3K9vtxkYTdOZQ1Sw==/co.jose.chpvial.test-PLJwXpRVCgmry8XUa--TAw==/base.apk' (success) ---
+12-24 03:31:06.384  4476  4547 I System.out: VIAL cuadro ms 16.41249999999968
+12-24 03:31:07.097   500  5358 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~sCXKH0WT12ySRVjgjv1W1g==/co.jose.chpvial-f50mu-bSRD2qnVS-zDM7gw==/base.apk pkg=co.jose.chpvial isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~sCXKH0WT12ySRVjgjv1W1g==/co.jose.chpvial-f50mu-bSRD2qnVS-zDM7gw==/oat classLoaderContext=PCL[]{}
+12-24 03:31:07.101   432   587 V installd: DexInv: --- BEGIN '/data/app/~~sCXKH0WT12ySRVjgjv1W1g==/co.jose.chpvial-f50mu-bSRD2qnVS-zDM7gw==/base.apk' ---
+12-24 03:31:07.195  5607  5607 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~sCXKH0WT12ySRVjgjv1W1g==/co.jose.chpvial-f50mu-bSRD2qnVS-zDM7gw== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-24 03:31:07.431   432   587 V installd: DexInv: --- END '/data/app/~~sCXKH0WT12ySRVjgjv1W1g==/co.jose.chpvial-f50mu-bSRD2qnVS-zDM7gw==/base.apk' (success) ---
+12-24 03:31:07.597   500  5358 I BackgroundDexOptService: Pinning optimized code {co.jose.chpvial.test, android, co.jose.chpvial}
+12-24 03:31:07.600   500  5358 D IorapForwardingService: onPackagesUpdated: co.jose.chpvial.test
+12-24 03:31:07.607   500  5358 D IorapForwardingService: onPackagesUpdated: co.jose.chpvial
+12-24 03:31:17.365  1827  1846 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpvial
+12-24 03:31:19.682   500   568 I AppsFilter: interaction: PackageSetting{91d6182 co.jose.chpvial/10167} -> PackageSetting{8df90c9 com.google.android.gm/10132} BLOCKED
+12-24 03:31:19.682   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{8df90c9 com.google.android.gm/10132} BLOCKED
+12-24 03:31:25.530  4476  4547 I System.out: VIAL boya 0 H antes "mas" despues "[null,1,0,751,\"cv\"]"
+12-24 03:31:29.734  4476  4547 I System.out: VIAL boya 1 H antes "mas" despues "[null,1,0,751,\"cv\"]"
+12-24 03:31:33.903  4476  4547 I System.out: VIAL boya 2 H antes "mas" despues "[null,1,0,751,\"dlg\"]"
+12-24 03:31:37.675  1827  5796 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpvial
+12-24 03:31:43.005  1827  5796 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpvial
+12-24 03:31:54.059   500   568 I AppsFilter: interaction: PackageSetting{5d548d0 co.jose.chpvial.test/10168} -> PackageSetting{255d32f com.google.android.googlequicksearchbox/10123} BLOCKED
+12-24 03:32:01.875  4476  4547 I System.out: VIAL oido prendido true
+12-24 03:32:05.460  4476  4547 I System.out: VIAL alex "Le escucho"
+12-24 03:32:09.305   500  3736 I ActivityTaskManager: START u0 {cmp=co.jose.chpvial/.WazeActivity (has extras)} from uid 10167
+12-24 03:32:09.378  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: PAUSED
+12-24 03:32:09.403  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.WazeActivity@836f669 in: PRE_ON_CREATE
+12-24 03:32:09.462  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.WazeActivity@836f669 in: CREATED
+12-24 03:32:09.466  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.WazeActivity@836f669 in: STARTED
+12-24 03:32:09.467  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.WazeActivity@836f669 in: RESUMED
+12-24 03:32:09.777   500   544 I ActivityTaskManager: Displayed co.jose.chpvial/.WazeActivity: +472ms
+12-24 03:32:09.935  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: STOPPED
+12-24 03:32:10.859  4476  4476 I chromium: [INFO:CONSOLE(2)] "Uncaught SyntaxError: Unexpected token '='", source: https://web-assets.waze.com/livemap/prod/iframe-58b18dd0fd1d5c7aa924.js (2)
+12-24 03:32:31.435  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.WazeActivity@836f669 in: PAUSED
+12-24 03:32:31.436  4476  4547 I System.out: VIAL waze 200 / about:blank / about:blank / aviso 8 Cargando Waze…
+12-24 03:32:31.439  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: RESTARTED
+12-24 03:32:31.439  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: STARTED
+12-24 03:32:31.440  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: RESUMED
+12-24 03:32:31.987  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.WazeActivity@836f669 in: STOPPED
+12-24 03:32:31.989  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.WazeActivity@836f669 in: DESTROYED
+12-24 03:32:32.036  4476  4476 W cr_AwContents: 	at org.chromium.android_webview.AwContents.t(chromium-TrichromeWebViewGoogle.apk-stable-410410686:2)
+12-24 03:32:32.036  4476  4476 W cr_AwContents: 	at Mt.loadingStateChanged(chromium-TrichromeWebViewGoogle.apk-stable-410410686:2)
+12-24 03:32:39.083  4476  4547 I TestRunner: finished: todo(co.jose.chpvial.Prueba)
+12-24 03:32:39.094  4476  4476 I MonitoringInstr: Finishing activity: co.jose.chpvial.MainActivity@1ccc36e
+12-24 03:32:39.102  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: PAUSED
+12-24 03:32:39.199  4476  4547 I chatty  : uid=10167(co.jose.chpvial) identical 1 line
+12-24 03:32:39.350  4476  4547 I chatty  : uid=10167(co.jose.chpvial) identical 1 line
+12-24 03:32:39.501  4476  4547 I chatty  : uid=10167(co.jose.chpvial) identical 1 line
+12-24 03:32:39.661  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: STOPPED
+12-24 03:32:39.694  4476  4476 D LifecycleMonitor: Lifecycle status change: co.jose.chpvial.MainActivity@1ccc36e in: DESTROYED
+12-24 03:32:39.742   500   679 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=33, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: co.jose.chpvial] ] (release request)
+12-24 03:32:39.749  4476  4476 E chromium: [ERROR:aw_browser_terminator.cc(125)] Renderer process (4636) crash detected (code -1).
+12-24 03:32:39.848   500   593 I ActivityManager: Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 4636) has died: cch+5 CEM 
+12-24 03:32:39.865   500   593 W ActivityManager: Scheduling restart of crashed service co.jose.chpvial/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
+12-24 03:32:39.933   500  2080 I ActivityManager: Force stopping co.jose.chpvial appid=10167 user=0: finished inst
+12-24 03:32:39.960   500  2080 I ActivityManager: Killing 4476:co.jose.chpvial/u0a167 (adj 0): stop co.jose.chpvial due to finished inst

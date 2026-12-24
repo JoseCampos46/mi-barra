@@ -1,0 +1,13 @@
+x86_64,x86,arm64-v8a,armeabi-v7a,armeabi
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chpvial.Prueba:.
+
+Time: 108.894
+
+OK (1 test)
+
+
