@@ -11,7 +11,7 @@ permissions:
 jobs:
   construir:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
       - name: Escoger el zip con el número más alto
