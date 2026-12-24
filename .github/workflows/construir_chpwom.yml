@@ -1,0 +1,67 @@
+name: Construir ChpWom
+on:
+  push:
+    branches: [main, prueba-chpwom]
+    paths:
+      - 'ChpWom_v*.zip'
+      - '.github/workflows/construir_chpwom.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpWom_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -qo "$Z" -d ChpWom
+          V=$(grep versionName ChpWom/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app y la copia de prueba
+        working-directory: ChpWom
+        run: |
+          set -o pipefail
+          gradle assembleRelease assembleDebug --no-daemon 2>&1 | tee ../armado.log
+          cp app/build/outputs/apk/release/app-release.apk ../ChpWom_v${{ env.V }}.apk
+          ls -la ../ChpWom_v${{ env.V }}.apk | tee -a ../armado.log
+      - name: Prender el acelerador del celular de prueba
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Probarla en un celular de mentiras
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          script: bash ChpWom/taller/prueba.sh ChpWom_v${{ env.V }}.apk
+      - name: Dejar el registro y los pantallazos para Claude
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r prueba.txt logcat.txt caidas.txt resultado.txt pantallas /tmp/r/ 2>/dev/null || true
+          [ -f armado.log ] && tail -200 armado.log > /tmp/r/registro.txt || true
+          cp ChpWom_v${{ env.V }}.apk /tmp/wom.apk || true
+          git config user.name "ChpWom"; git config user.email "chpwom@users.noreply.github.com"
+          git checkout -qf --orphan registros-chpwom && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && git add -f . && git commit -qm "Registro de ChpWom v${{ env.V }}" && git push -qf origin registros-chpwom
+          cp /tmp/wom.apk ChpWom_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpwom-v${{ env.V }}
+          name: ChpWom v${{ env.V }}
+          files: ChpWom_v${{ env.V }}.apk
+          make_latest: false

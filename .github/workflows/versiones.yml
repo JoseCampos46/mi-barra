@@ -19,6 +19,7 @@ on:
       - "Construir ChpCorMus"
       - "Construir ChpViento"
       - "Construir ChpVial"
+      - "Construir ChpWom"
       - "Construir ChpVoz"
       - "Construir ChpChat"
       - "Construir ChpCine"
