@@ -19,9 +19,9 @@ time.sleep(20); d(a('install','-r','-g','ChpVoz/app/build/outputs/apk/debug/app-
 a('push','ultimo.m4a','/data/local/tmp/ultimo.m4a'); a('shell','chmod','644','/data/local/tmp/ultimo.m4a')
 a('shell','am','start','-n',P+'/.MainActivity'); time.sleep(4); foto('v1')
 a('shell','run-as',P,'cp','/data/local/tmp/ultimo.m4a','files/ultimo.m4a'); d(a('shell','run-as',P,'ls','-l','files').decode())
-toca('Grabar'); time.sleep(3); foto('v2_texto'); toca('Otro texto'); time.sleep(3); foto('v3_otro'); toca('Cancelar'); time.sleep(1); toca('Mis tomas'); foto('v4_tomas'); toca('Entendido')
+toca('Grabar'); time.sleep(3); foto('v2_texto'); a('shell','input','tap','537','2050'); time.sleep(3); foto('v3_otro'); a('shell','input','tap','198','2050'); time.sleep(3); toca('Mis tomas'); foto('v4_tomas'); toca('Entendido')
 a('shell','am','start','-n',P+'/.MainActivity','--ez','cuna','true'); time.sleep(3); foto('v5_cuna')
-toca('Usar el audio creado'); time.sleep(5); foto('v6_hecha'); toca('Eco al final'); time.sleep(6); foto('v7_eco'); toca('Guardar'); time.sleep(3); foto('v8_guardada')
+toca('Usar el audio creado'); time.sleep(5); foto('v6_hecha'); time.sleep(6); toca('Eco al final'); time.sleep(12); foto('v7_eco'); toca('Guardar'); time.sleep(3); foto('v8_guardada')
 d(a('shell','ls','-lR','/sdcard/Download/MiBarra').decode()); f=a('shell','find','/sdcard/Download/MiBarra','-name','*.m4a').decode().strip().split('\n')[0]
-if f: open('fotos/cuna.m4a','wb').write(a('exec-out','cat',"'"+f+"'"))
+if f: open('fotos/cuna.m4a','wb').write(a('exec-out',"cat '"+f+"'"))
 d(a('shell','logcat','-d','-b','crash').decode()[-3000:])
