@@ -1,0 +1,31 @@
+Performing Streamed Install
+Success
+
+total 1152
+drwx------ 2 u0_a167 u0_a167    4096 2026-12-24 21:09 motor
+-rw-r--r-- 1 u0_a167 u0_a167 1070560 2026-12-24 21:09 seco.wav
+-rw-r--r-- 1 u0_a167 u0_a167   89863 2026-12-24 21:09 ultimo.m4a
+
+letras [47, 319, 1033, 748]
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="texto">¡Atención, Cali!&#10;¿Por qué la vendo?&#10;¡Está como nueva!&#10;Un mes de uso, y tiene garantía.&#10;Solo recibo dinero en efectivo.</string>
+    <float name="dur" value="12.501208" />
+    <string name="textoSeco">¡Atención, Cali!&#10;¿Por qué la vendo?&#10;¡Está como nueva!&#10;Un mes de uso, y tiene garantía.&#10;Solo recibo dinero en efectivo.</string>
+    <string name="marcas">1,1,45,0;8,2,45,0;20,4,45,80;</string>
+    <string name="nombre">Voz Atención Cali Por qué 24_12_26 21.10.33</string>
+    <boolean name="secoApp" value="false" />
+</map>
+
+NO VI Stop
+/sdcard/Download/MiBarra:
+total 8
+drwx------ 2 u0_a166 u0_a166 4096 2026-12-24 21:11 ChpVoz
+
+/sdcard/Download/MiBarra/ChpVoz:
+total 428
+-rwx------ 1 u0_a166 u0_a166 271300 2026-12-24 21:11 Voz Atención Cali Por qué 24_12_26 21.10.33 con música.m4a
+-rwx------ 1 u0_a166 u0_a166 152993 2026-12-24 21:11 Voz Atención Cali Por qué 24_12_26 21.10.33.m4a
+
+
+
