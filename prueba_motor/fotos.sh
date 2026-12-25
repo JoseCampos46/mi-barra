@@ -26,7 +26,7 @@ sleep 6; foto a7 0
 toque "Todo"; foto a8 1
 adb shell input tap 540 1100; foto a9 1
 toque "ChpWork"; foto b1 6
-adb shell input tap 330 1000; sleep 1; toque "Color"; foto b2 2
+toque "Todo"; sleep 1; adb shell input tap 560 1240; sleep 1; toque "Color"; foto b2 2
 toque "Azul"; foto b3 2
 toque "Enviar"; foto b4 2
 adb shell input swipe 500 1500 500 500; sleep 1
@@ -45,6 +45,8 @@ adb shell am start -n co.jose.chpdwgdxf/.MainActivity; sleep 3; adb shell input 
 toque "Convertidos"; sleep 1; toque "DEMO-01"; foto c1 3
 toque "ChpWork"; foto c2 5
 toque "Extruir"; foto c3 6
+toque "DONE"; foto c4 4
+toque "Extruir"; foto c5 5
 adb pull /sdcard/Download/MiBarra salida_cel; find salida_cel -type f | head -80
 adb logcat -d | grep -E "FATAL|AndroidRuntime|co.jose" | grep -v "ActivityTaskManager\|ActivityManager: Start" | tail -80 > fotos/log.txt; tail -40 fotos/log.txt
 cp salida_cel/ChpWork/Planos/* fotos/ 2>/dev/null
