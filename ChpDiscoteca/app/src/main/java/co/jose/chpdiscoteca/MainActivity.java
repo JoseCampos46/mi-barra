@@ -363,7 +363,7 @@ public class MainActivity extends Activity {
                 break;
             case "cantantes": cab.addView(titulo("Cantantes"));
                 for (Map.Entry<String, List<Cancion>> g : Biblioteca.grupos(Cancion::quien).entrySet()) fs.add(new Fila(g.getKey(), MusicaService.cuantas(g.getValue().size()), "cantante", g.getKey())); break;
-            case "epocas": cab.addView(titulo("Épocas"));
+            case "epocas": avisoDudas(cab); cab.addView(titulo("Épocas"));
                 for (Map.Entry<String, List<Cancion>> g : Biblioteca.epocas().entrySet()) fs.add(new Fila(g.getKey(), MusicaService.cuantas(g.getValue().size()), "epoca", g.getKey())); break;
             case "albumes": cab.addView(titulo("Álbumes"));
                 for (Map.Entry<String, List<Cancion>> g : Biblioteca.grupos(c -> c.album.isEmpty() ? "Sin álbum" : c.album).entrySet()) fs.add(new Fila(g.getKey(), MusicaService.cuantas(g.getValue().size()), "album", g.getKey())); break;
@@ -441,17 +441,19 @@ public class MainActivity extends Activity {
     }
 
     List<Cancion> dudosas() { List<Cancion> l = new ArrayList<>(); for (Cancion c : Biblioteca.todas) if (c.duda) l.add(c); return l; }
+    List<Cancion> sinFecha() { List<Cancion> l = new ArrayList<>(); for (Cancion c : Biblioteca.todas) if (c.anio == 0) l.add(c); return l; }
     void avisoDudas(LinearLayout cab) {
-        int n = dudosas().size();
+        final boolean ep = aqui[0].equals("epocas");
+        int n = ep ? sinFecha().size() : dudosas().size();
         if (n == 0) return;
         LinearLayout f = fila();
         f.setBackground(fondo(AMARILLO, 8, 0));
         f.setPadding(dp(10), dp(6), dp(6), dp(6));
-        f.addView(texto(MusicaService.cuantas(n) + " con ritmo por averiguar", 15, 0xFF412402, false), new LinearLayout.LayoutParams(0, -2, 1));
+        f.addView(texto(MusicaService.cuantas(n) + (ep ? " sin fecha" : " con ritmo por averiguar"), 15, 0xFF412402, false), new LinearLayout.LayoutParams(0, -2, 1));
         TextView b = texto("Averiguar", 15, 0xFF412402, true);
         b.setPadding(dp(10), dp(8), dp(10), dp(8)); b.setBackground(fondo(0xFFFAC775, 8, 0));
         b.setOnClickListener(v -> averiguar());
-        f.setOnClickListener(v -> abrir("dudosas", ""));
+        if (!ep) f.setOnClickListener(v -> abrir("dudosas", ""));
         f.addView(b);
         cab.addView(f, lp(-1, -2, 0, 2, 0, 4));
     }
@@ -617,7 +619,7 @@ public class MainActivity extends Activity {
         int ic = so ? R.drawable.ic_stop : R.drawable.ic_play;
         bPlay.setImageResource(ic); gPlay.setImageResource(ic);
         tPlay.setText(so ? "Parar" : "Play"); gtPlay.setText(so ? "Parar" : "Play");
-        miniT.setText(x == null ? "Toque un botón y suena" : x.titulo);
+        miniT.setText(x == null ? "Toque Play" : x.titulo);
         miniA.setText(x == null ? "" : x.quien());
         gT.setText(x == null ? "" : x.titulo); gA.setText(x == null ? "" : x.quien());
         gR.setText(x == null ? "" : (x.ritmo.isEmpty() ? "" : x.ritmo) + (x.anio > 0 ? " · " + x.anio : ""));
@@ -837,12 +839,13 @@ public class MainActivity extends Activity {
 
     void averiguar() {
         List<Cancion> l = dudosas();
-        if (l.isEmpty()) { aviso("Todas las canciones ya tienen ritmo"); return; }
+        for (Cancion c : sinFecha()) if (!l.contains(c)) l.add(c);
+        if (l.isEmpty()) { aviso("Todas las canciones ya tienen ritmo y año"); return; }
         if (Datos.leer(this, "gemini").isEmpty()) { clave(true); return; }
         if (trabajando) return;
         trabajando = true;
         LinearLayout h = hoja(); h.setGravity(Gravity.CENTER);
-        TextView t = texto("Averiguando el ritmo de " + MusicaService.cuantas(l.size()) + "…", 18, NEGRO, true);
+        TextView t = texto("Averiguando ritmo y año de " + MusicaService.cuantas(l.size()) + "…", 18, NEGRO, true);
         ProgressBar p = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal); p.setMax(l.size());
         h.addView(centro(t)); h.addView(p, lp(-1, -2, 0, 14, 0, 14)); h.addView(centro(texto("Puede seguir oyendo música mientras tanto. Solo se envían los nombres, no los audios.", 15, GRIS, false)));
         new Thread(() -> {

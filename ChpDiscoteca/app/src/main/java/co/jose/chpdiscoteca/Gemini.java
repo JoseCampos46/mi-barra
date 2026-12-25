@@ -39,8 +39,9 @@ public class Gemini {
                 if (n < 0 || n >= l.size() || seg < 40) continue;
                 Cancion x = l.get(n);
                 String rit = Ritmos.normalizar(j.optString("ritmo"));
-                if (rit.isEmpty()) continue;
                 int y = j.optInt("anio");
+                if (!x.duda) { if (x.anio == 0 && y > 1900 && y < 2100) { Biblioteca.corregir(c, x, null, null, y, false); bien++; } continue; }
+                if (rit.isEmpty()) continue;
                 Biblioteca.corregir(c, x, rit, x.artista.isEmpty() ? j.optString("cantante") : null, x.anio == 0 && y > 1900 && y < 2100 ? y : 0, seg < 70);
                 bien++;
             }

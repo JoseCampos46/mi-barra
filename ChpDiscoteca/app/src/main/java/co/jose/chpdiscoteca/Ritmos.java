@@ -161,6 +161,11 @@ public class Ritmos {
         c.titulo = t.isEmpty() ? (base.isEmpty() ? "Sin nombre" : base) : t;
     }
 
+    /** Vieja por el año, o porque la carpeta lo dice («Salsa vieja»). */
+    public static boolean vieja(Cancion c) {
+        return c.anio > 0 ? c.anio < 1990 : tiene(limpio(c.carpeta.substring(c.carpeta.lastIndexOf('/') + 1)), "vieja|viejas|viejo|viejos|antigua|antiguas|recuerdo|recuerdos|clasicos");
+    }
+
     /** Entiende «salsa vieja», «rock de los 80», «Darío Gómez»: devuelve las canciones que caen ahí. */
     public static List<Cancion> pedir(List<Cancion> todas, String pedido) {
         String q = limpio(pedido).replaceAll("^(alex )?(pongame|ponga|ponme|pon|quiero oir|quiero|toque|reproduce|reproducir|armeme|arme)\\b", "").trim();
@@ -170,6 +175,7 @@ public class Ritmos {
         int desde = 0, hasta = 9999;
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\b(?:de )?(?:los )?(?:anos )?(19[0-9]0|20[0-2]0|[2-9]0)s?\\b").matcher(q);
         String resto = q;
+        boolean vieja = false;
         if (m.find()) {
             int d = Integer.parseInt(m.group(1));
             if (d < 100) d += 1900;
@@ -177,15 +183,16 @@ public class Ritmos {
             resto = (q.substring(0, m.start()) + " " + q.substring(m.end())).trim();
         }
         if (tiene(resto, "vieja|viejas|viejo|antigua|antiguas|del recuerdo|clasicos")) {
-            hasta = Math.min(hasta, 1989);
+            vieja = true;
             resto = (" " + resto + " ").replaceAll(" (viejas?|viejo|antiguas?|del recuerdo|clasicos) ", " ").trim();
         }
         List<String> rit = null;
         for (Map.Entry<String, List<String>> f : FAMILIAS.entrySet()) if (limpio(f.getKey()).equals(resto)) rit = f.getValue();
         if (rit == null) { String x = porPalabra(resto); if (!x.isEmpty()) rit = Arrays.asList(x); }
-        boolean conFecha = desde > 0 || hasta < 9999;
-        if (rit != null || (conFecha && resto.isEmpty()) || (conFecha && resto.equals("musica"))) {
-            for (Cancion c : todas) if ((rit == null || rit.contains(c.ritmo)) && (!conFecha || (c.anio > 0 && c.anio >= desde && c.anio <= hasta))) r.add(c);
+        boolean conFecha = desde > 0, filtra = conFecha || vieja;
+        final boolean v = vieja;
+        if (rit != null || (filtra && resto.isEmpty()) || (filtra && resto.equals("musica"))) {
+            for (Cancion c : todas) if ((rit == null || rit.contains(c.ritmo)) && (!conFecha || (c.anio >= desde && c.anio <= hasta)) && (!v || vieja(c))) r.add(c);
             if (!r.isEmpty()) return r;
         }
         return buscar(todas, q);

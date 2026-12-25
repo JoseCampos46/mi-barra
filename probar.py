@@ -17,7 +17,7 @@ def tocar(t,k=0,exacto=True,largo=False):
     x=arbol(); r=[]
     for m in re.finditer(r'<node [^>]*?>',x):
         s=m.group(0); a=re.search(r' text="([^"]*)"',s).group(1); d=re.search(r'content-desc="([^"]*)"',s).group(1)
-        if (t in (a,d)) if exacto else (t in a or t in d):
+        if (t.lower() in (a.lower(),d.lower())) if exacto else (t in a or t in d):
             b=list(map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',s).groups())); r.append(((b[0]+b[2])//2,(b[1]+b[3])//2))
     if len(r)<=k: di("NO ESTA:",t); return False
     X,Y=map(str,r[k])
@@ -50,7 +50,8 @@ x=sh("shell","dumpsys","media.audio_flinger"); di("efectos activos:",sorted(set(
 tocar("Cerrar"); hay("Mejorar")
 tocar("Parlante"); time.sleep(1); foto("parlante"); tocar("Cerrar")
 x=arbol(); m=re.search(r'text="(Cancion [A-Z][a-z]+)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x[x.rfind("Mejorar")-9000:])
-sh("shell","input","tap","180","1870"); time.sleep(3); foto("grande"); di("barra grande"); tocar("Repetir"); tocar("Favorita"); tocar("Bajar")
+z=[m for m in re.finditer(r'text="Cancion [A-Z][a-z]+"[^>]*?bounds="\[(\d+),(\d+)\]',arbol()) if int(m.group(2))>1850]
+sh("shell","input","tap",str(int(z[-1].group(1))+30),str(int(z[-1].group(2))+20)) if z else di("NO ESTA el mini"); time.sleep(3); foto("grande"); di("barra grande"); tocar("Repetir"); tocar("Favorita",0); foto("grande_repetir"); tocar("Bajar")
 tocar("Época"); foto("epocas"); hay("Años 80"); tocar("Cantante"); foto("cantantes"); hay("Grupo Niche"); hay("Camilo Sesto")
 tocar("Mis listas"); foto("listas"); tocar("+ Hacer una lista nueva"); sh("shell","input","text","Moto"); time.sleep(1); tocar("Guardar"); time.sleep(2); foto("escoger"); tocar("Cancion Cuatro",exacto=False); tocar("Guardar 1 canción"); hay("Moto")
 tocar("Buscar"); tocar("Salsa vieja, rock de los 80, un cantante…"); sh("shell","input","text","salsa%sde%slos%s80"); time.sleep(3); foto("buscar"); hay("Grupo Niche"); back()
@@ -62,7 +63,11 @@ sh("shell","input","keyevent","26"); time.sleep(6); di("pantalla apagada",estado
 sh("shell","input","keyevent","127"); time.sleep(1); di("boton de pausa del timon",estado()); sh("shell","input","keyevent","126"); time.sleep(2); di("boton play del timon",estado())
 sh("shell","cmd","statusbar","expand-notifications"); time.sleep(2); foto("cortina"); sh("shell","cmd","statusbar","collapse")
 sh("shell","am","start","-a",P+".PONER","--es","que","'rock de los 80'",P); time.sleep(4); di("pedido de Alex",estado()); foto("alex")
-# mezcla suave: queda una canción cerca del final
+sh("shell","am","start","-n",P+"/.MainActivity"); time.sleep(1)
+tocar("Ritmo"); tocar("Tropical"); tocar("Menú"); tocar("Mezcla suave entre canciones"); tocar("4 segundos"); a=estado()[1]; time.sleep(24); b=estado()[1]; di("mezcla suave:",a,"->",b)
+x=sh("shell","dumpsys","media.audio_flinger")
+tocar("Menú"); tocar("Dormir: apagar sola"); foto("dormir"); back()
+sh("shell","am","start","-n",P+"/.CarroPrueba"); time.sleep(7); di("en el carro:",estado()); di("\n".join(l[l.find("CARROPRUEBA"):] for l in sh("logcat","-d","-s","CARROPRUEBA").splitlines()))
 sh("shell","am","start","-n",P+"/.MainActivity"); tocar("Cerrar"); time.sleep(3); di("cerrada; servicio:",P+"/.MusicaService" in sh("shell","dumpsys","activity","services",P))
 sh("shell","am","start","-n",P+"/.MainActivity"); time.sleep(5); foto("abierta_otra_vez")
 di("lista m3u:",sh("shell","cat","/sdcard/Download/MiBarra/ChpDiscoteca/Listas/Moto.m3u"))

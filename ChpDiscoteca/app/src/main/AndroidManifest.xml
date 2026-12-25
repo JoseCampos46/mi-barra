@@ -55,6 +55,7 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".CarroPrueba" android:exported="true" />
         <service
             android:name=".MusicaService"
             android:exported="true"

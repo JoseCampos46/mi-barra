@@ -78,10 +78,32 @@ public class Biblioteca {
         oidas = Datos.json(c, "oidas.json");
         listas = Datos.json(c, "listas.json");
         List<Cancion> l = leer(c, Datos.carpetas(c));
+        etiquetas(c, l);
         for (Cancion x : l) aplicar(x);
         l.sort((a, b) -> Ritmos.limpio(a.titulo).compareTo(Ritmos.limpio(b.titulo)));
         todas = l;
         cargada = true;
+    }
+
+    /** Año y ritmo escritos dentro del MP3, cuando Android no los vio. Cada archivo se lee una sola vez. */
+    static void etiquetas(Context c, List<Cancion> l) {
+        JSONObject s = Datos.json(c, "etiquetas.json");
+        boolean nuevas = false;
+        for (Cancion x : l) {
+            if (x.anio > 0 && !x.duda || !x.ruta.toLowerCase(java.util.Locale.ROOT).endsWith(".mp3")) continue;
+            try {
+                JSONObject j = s.optJSONObject(x.ruta);
+                if (j == null) {
+                    Etiquetas e = Etiquetas.leer(c.getContentResolver().openInputStream(uri(x)));
+                    j = new JSONObject().put("y", e.anio).put("r", e.ritmo);
+                    s.put(x.ruta, j);
+                    nuevas = true;
+                }
+                if (x.anio == 0) x.anio = j.optInt("y");
+                if (x.duda && !j.optString("r").isEmpty()) Ritmos.clasificar(x, j.optString("r"));
+            } catch (Exception ignored) { }
+        }
+        if (nuevas) Datos.json(c, "etiquetas.json", s);
     }
 
     static void aplicar(Cancion x) {
@@ -154,7 +176,7 @@ public class Biblioteca {
     public static Map<String, List<Cancion>> familias() {
         Map<String, List<Cancion>> m = new LinkedHashMap<>();
         List<Cancion> v = new ArrayList<>();
-        for (Cancion c : todas) if (c.anio > 0 && c.anio < 1990) v.add(c);
+        for (Cancion c : todas) if (Ritmos.vieja(c)) v.add(c);
         if (!v.isEmpty()) m.put("Música vieja", v);
         for (Map.Entry<String, List<String>> f : Ritmos.FAMILIAS.entrySet()) {
             List<Cancion> l = new ArrayList<>();
