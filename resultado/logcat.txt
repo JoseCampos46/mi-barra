@@ -1,0 +1,678 @@
+12-25 14:35:52.946   954   954 I MediaPlayerList: init: Browsable Player list size is 0
+12-25 14:35:52.946   954   954 D MediaPlayerList: Initializing list of current media players
+12-25 14:35:53.488   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+12-25 14:35:53.609   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:53.609   954   954 D MediaPlayerList: Name of package changed: android
+12-25 14:35:53.611   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-25 14:35:53.612   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:35:53.622   954   954 I MediaPlayerList: Adding wrapped media player: com.google.android.googlequicksearchbox at key: 1
+12-25 14:35:53.682   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:53.682   954   954 D MediaPlayerList: Name of package changed: com.android.systemui
+12-25 14:35:54.104   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-25 14:35:54.105   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:35:54.106   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:35:54.891   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:54.893   954   954 D MediaPlayerList: Name of package changed: com.google.android.youtube
+12-25 14:35:54.935   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:54.941   954   954 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
+12-25 14:35:55.006   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:55.006   954   954 D MediaPlayerList: Name of package changed: com.google.android.providers.media.module
+12-25 14:35:55.095   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:55.095   954   954 D MediaPlayerList: Name of package changed: com.google.android.as
+12-25 14:35:55.700   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:55.700   954   954 D MediaPlayerList: Name of package changed: com.google.android.gm
+12-25 14:35:55.731   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:55.731   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.wellbeing
+12-25 14:35:55.746   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:55.746   954   954 D MediaPlayerList: Name of package changed: com.google.android.contacts
+12-25 14:35:55.753   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:55.753   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:35:56.037   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:56.038   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.youtube.music
+12-25 14:35:58.587   480   536 W ziparchive: Unable to open '/data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww==/base.dm': No such file or directory
+12-25 14:35:58.587   480   536 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww==/base.apk pkg=co.jose.chpdiscoteca isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww==/oat classLoaderContext=PCL[]{}
+12-25 14:35:58.607   419   559 V installd: DexInv: --- BEGIN '/data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww==/base.apk' ---
+12-25 14:35:58.607   419   559 V installd: Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww==/oat/x86_64/base.odex
+12-25 14:35:58.721  3157  3157 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww== --class-loader-context=PCL[]{} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:34 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+12-25 14:35:58.721  3157  3157 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+12-25 14:35:58.930   419   559 V installd: DexInv: --- END '/data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww==/base.apk' (success) ---
+12-25 14:35:59.017   480   536 V BackupManagerService: [UserID:0] restoreAtInstall pkg=co.jose.chpdiscoteca token=1 restoreSet=0
+12-25 14:35:59.633   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-25 14:35:59.633   954   954 D MediaPlayerList: Name of package changed: co.jose.chpdiscoteca
+12-25 14:35:59.684   480   737 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='co.jose.chpdiscoteca'}
+12-25 14:35:59.889   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:35:59.889   954   954 D MediaPlayerList: Name of package changed: co.jose.chpdiscoteca
+12-25 14:36:00.123   480  1605 W BackupTransportManager: Package co.jose.chpdiscoteca enabled setting: 0
+12-25 14:36:00.521  3274  3274 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:36:00.524  3274  3274 I AndroidRuntime: Using default boot image
+12-25 14:36:00.524  3274  3274 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:36:00.769  3274  3274 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-25 14:36:01.197   981   981 D CarrierSvcBindHelper: onPackageAdded: co.jose.chpdiscoteca
+12-25 14:36:01.336   981   981 D CarrierSvcBindHelper: onPackageModified: co.jose.chpdiscoteca
+12-25 14:36:02.475   981   981 D ImsResolver: maybeAddedImsService, packageName: co.jose.chpdiscoteca
+12-25 14:36:02.476   981   981 D ImsResolver: maybeAddedImsService, packageName: co.jose.chpdiscoteca
+12-25 14:36:04.997   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:04.997   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.messaging
+12-25 14:36:05.142   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:05.142   954   954 D MediaPlayerList: Name of package changed: com.google.android.gm
+12-25 14:36:05.257   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:05.257   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:36:05.270   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:05.270   954   954 D MediaPlayerList: Name of package changed: com.google.android.partnersetup
+12-25 14:36:05.293   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:05.293   954   954 D MediaPlayerList: Name of package changed: com.android.carrierdefaultapp
+12-25 14:36:05.366   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:05.367   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.youtube.music
+12-25 14:36:05.488   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:05.488   954   954 D MediaPlayerList: Name of package changed: com.google.android.cellbroadcastreceiver
+12-25 14:36:12.448   428  3817 E MediaPlayerService: Couldn't open fd for content://settings/system/notification_sound
+12-25 14:36:12.448   759  3851 E MediaPlayerNative: Unable to create media player
+12-25 14:36:12.448   759  3851 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 14:36:12.448   759  3851 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 14:36:12.453   759  3851 W RingtonePlayer: 	at android.media.MediaPlayer.nativeSetDataSource(Native Method)
+12-25 14:36:12.453   759  3851 W RingtonePlayer: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1200)
+12-25 14:36:12.453   759  3851 W RingtonePlayer: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1187)
+12-25 14:36:12.453   759  3851 W RingtonePlayer: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1091)
+12-25 14:36:12.453   759  3851 W RingtonePlayer: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1023)
+12-25 14:36:14.481  1285  3805 I BlockstoreStorage: Clearing Blockstore Data for package co.jose.chpdiscoteca [CONTEXT service_id=258 ]
+12-25 14:36:15.416   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:15.416   954   954 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
+12-25 14:36:15.441   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:15.441   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:36:15.460   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:15.460   954   954 D MediaPlayerList: Name of package changed: com.android.settings
+12-25 14:36:15.499   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:15.499   954   954 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
+12-25 14:36:16.031   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:16.032   954   954 D MediaPlayerList: Name of package changed: com.android.remoteprovisioner
+12-25 14:36:18.503  1591  1591 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=40, reason=co.jose.chpdiscoteca is added]
+12-25 14:36:27.037   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:27.037   954   954 D MediaPlayerList: Name of package changed: com.google.android.youtube
+12-25 14:36:27.053   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:27.053   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.messaging
+12-25 14:36:27.092   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:27.092   954   954 D MediaPlayerList: Name of package changed: com.android.vending
+12-25 14:36:27.116   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:27.116   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.docs
+12-25 14:36:27.140   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:27.140   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.maps
+12-25 14:36:27.193   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:27.193   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:36:28.846   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:28.846   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.docs
+12-25 14:36:31.455   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:31.455   954   954 D MediaPlayerList: Name of package changed: com.google.android.as
+12-25 14:36:32.626   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:32.626   954   954 D MediaPlayerList: Name of package changed: com.google.android.as
+12-25 14:36:35.346   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:35.346   954   954 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
+12-25 14:36:37.304  3274  3274 D AndroidRuntime: Shutting down VM
+12-25 14:36:39.681   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:39.681   954   954 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
+12-25 14:36:40.890   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:40.890   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:36:42.261   480  1057 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=co.jose.chpdiscoteca/.MainActivity} from uid 2000
+12-25 14:36:42.524   480   512 I ActivityManager: Start proc 4808:co.jose.chpdiscoteca/u0a174 for next-top-activity {co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}
+12-25 14:36:42.549  4808  4808 I se.chpdiscoteca: Using CollectorTypeCC GC.
+12-25 14:36:42.549  4808  4808 W se.chpdiscoteca: Unexpected CPU variant for x86: x86_64.
+12-25 14:36:42.549  4808  4808 W se.chpdiscoteca: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-25 14:36:42.588   480  1853 D CoreBackPreview: Window{8b7ddc7 u0 Splash Screen co.jose.chpdiscoteca}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@20d1992, mPriority=0}
+12-25 14:36:42.705  4808  4808 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~p7Cr506Tsf41ADzsKw9L1Q==/co.jose.chpdiscoteca-QoIT66ZB19c8di2K0lJRww==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/co.jose.chpdiscoteca
+12-25 14:36:42.717  4808  4808 V GraphicsEnvironment: ANGLE Developer option for 'co.jose.chpdiscoteca' set to: 'default'
+12-25 14:36:42.721  4808  4808 V GraphicsEnvironment: ANGLE GameManagerService for co.jose.chpdiscoteca: false
+12-25 14:36:43.280   480  1175 D CoreBackPreview: Window{2f84295 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7079b, mPriority=0}
+12-25 14:36:44.704   480   500 I ActivityTaskManager: Displayed co.jose.chpdiscoteca/.MainActivity: +2s387ms
+12-25 14:36:44.721   480  1844 D CoreBackPreview: Window{8b7ddc7 u0 Splash Screen co.jose.chpdiscoteca}: Setting back callback null
+12-25 14:36:44.738  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:36:44.743   480  1069 W InputManager-JNI: Input channel object '8b7ddc7 Splash Screen co.jose.chpdiscoteca (client)' was disposed without first being removed with the input manager!
+12-25 14:36:48.611  4908  4908 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:36:48.647  4908  4908 I AndroidRuntime: Using default boot image
+12-25 14:36:48.647  4908  4908 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:36:48.763   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:48.763   954   954 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
+12-25 14:36:49.016  4908  4908 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:36:50.185  4908  4908 D AndroidRuntime: Shutting down VM
+12-25 14:36:52.931   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:52.931   954   954 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
+12-25 14:36:52.931   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:36:52.931   954   954 D MediaPlayerList: Name of package changed: com.google.android.gsf
+12-25 14:36:55.460  5003  5003 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:36:55.490  5003  5003 I AndroidRuntime: Using default boot image
+12-25 14:36:55.490  5003  5003 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:36:56.017  5003  5003 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:36:57.108  5003  5003 D AndroidRuntime: Shutting down VM
+12-25 14:36:58.117   760   760 V GrantPermissionsViewModel: Logged buttons presented and clicked permissionGroupName=android.permission-group.NOTIFICATIONS uid=10174 selectedPrecision=0 package=co.jose.chpdiscoteca presentedButtons=9 clickedButton=1 sessionId=8457372049590299479 targetSdk=34
+12-25 14:36:58.134   760   760 V GrantPermissionsViewModel: Permission grant result requestId=8457372049590299479 callingUid=10174 callingPackage=co.jose.chpdiscoteca permission=android.permission.POST_NOTIFICATIONS isImplicit=false result=4
+12-25 14:36:59.986  5031  5031 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:36:59.989  5031  5031 I AndroidRuntime: Using default boot image
+12-25 14:36:59.989  5031  5031 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:00.098  5031  5031 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:01.121  5031  5031 D AndroidRuntime: Shutting down VM
+12-25 14:37:01.971   760   760 V GrantPermissionsViewModel: Logged buttons presented and clicked permissionGroupName=android.permission-group.READ_MEDIA_AURAL uid=10174 selectedPrecision=0 package=co.jose.chpdiscoteca presentedButtons=9 clickedButton=1 sessionId=8457372049590299479 targetSdk=34
+12-25 14:37:01.972   760   760 V GrantPermissionsViewModel: Permission grant result requestId=8457372049590299479 callingUid=10174 callingPackage=co.jose.chpdiscoteca permission=android.permission.READ_MEDIA_AUDIO isImplicit=false result=4
+12-25 14:37:02.363   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:02.366   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.messaging
+12-25 14:37:02.490  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:37:07.812   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:07.812   954   954 D MediaPlayerList: Name of package changed: com.google.android.calendar
+12-25 14:37:07.839   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:07.847   954   954 D MediaPlayerList: Name of package changed: com.android.traceur
+12-25 14:37:08.381  5347  5347 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:08.389  5347  5347 I AndroidRuntime: Using default boot image
+12-25 14:37:08.389  5347  5347 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:08.570  5347  5347 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:08.846   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:08.846   954   954 D MediaPlayerList: Name of package changed: com.android.nfc
+12-25 14:37:08.886   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:08.886   954   954 D MediaPlayerList: Name of package changed: com.android.camera2
+12-25 14:37:09.663  5347  5347 D AndroidRuntime: Shutting down VM
+12-25 14:37:10.109   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:10.110   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.maps
+12-25 14:37:10.136   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:10.136   954   954 D MediaPlayerList: Name of package changed: com.android.remoteprovisioner
+12-25 14:37:11.269   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:11.269   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.maps
+12-25 14:37:11.282   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:11.282   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.photos
+12-25 14:37:12.434   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:12.434   954   954 D MediaPlayerList: Name of package changed: com.google.android.apps.wellbeing
+12-25 14:37:12.660  5592  5592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:12.668  5592  5592 I AndroidRuntime: Using default boot image
+12-25 14:37:12.670  5592  5592 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:12.749   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:12.749   954   954 D MediaPlayerList: Name of package changed: com.google.android.gm
+12-25 14:37:12.923  5592  5592 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:13.713   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:13.713   954   954 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
+12-25 14:37:13.757   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:13.758   954   954 D MediaPlayerList: Name of package changed: com.google.android.gm
+12-25 14:37:14.002  5592  5592 D AndroidRuntime: Shutting down VM
+12-25 14:37:14.394   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:14.394   954   954 D MediaPlayerList: Name of package changed: com.google.android.permissioncontroller
+12-25 14:37:14.690   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:14.690   954   954 D MediaPlayerList: Name of package changed: com.google.android.settings.intelligence
+12-25 14:37:15.639   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:15.639   954   954 D MediaPlayerList: Name of package changed: com.google.android.setupwizard
+12-25 14:37:15.653   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:15.653   954   954 D MediaPlayerList: Name of package changed: com.google.android.projection.gearhead
+12-25 14:37:16.912  5930  5930 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:16.924  5930  5930 I AndroidRuntime: Using default boot image
+12-25 14:37:16.924  5930  5930 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:17.118  5930  5930 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:18.192  5930  5930 D AndroidRuntime: Shutting down VM
+12-25 14:37:18.465   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:18.466   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:20.998  6019  6019 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:21.008  6019  6019 I AndroidRuntime: Using default boot image
+12-25 14:37:21.008  6019  6019 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:21.121  6019  6019 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:22.185  6019  6019 D AndroidRuntime: Shutting down VM
+12-25 14:37:22.770   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:22.770   954   954 D MediaPlayerList: Name of package changed: com.google.android.gm
+12-25 14:37:22.777  5759  5759 I HibernationPolicy: ed_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.systemui.navbar.twobutton=Thu Jan 01 00:00:00 UTC 1970, com.google.android.as=Fri Dec 25 14:35:53 UTC 2026, com.google.android.gm=Fri Dec 25 14:37:12 UTC 2026, com.android.internal.systemui.navbar.gestural_extra_wide_back=Thu Jan 01 00:00:00 UTC 1970, com.google.android.permissioncontroller=Fri Dec 25 14:37:14 UTC 2026, com.android.systemui.emulation.pixel_3=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_4=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_5=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_6=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_7=Thu Jan 01 00:00:00 UTC 1970, com.google.android.setupwizard=Fri Dec 25 14:35:42 UTC 2026, com.android.emulator.radio.config=Thu Jan 01 00:00:00 UTC 1970, com.google.android.bluetooth=Fri Dec 25 14:35:34 UTC 2026, co.jose.chpdiscoteca=Fri Dec 25 14:37:02 UTC 2026, com.android.providers.settings=Thu Jan 01 00:00:00 UTC 1970, com.android.sharedstoragebackup=Thu Jan 01 00:00:00 UTC 1970, com.android.nfc.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.printspooler=Fri Dec 25 14:35:44 UTC 2026, com.android.emergency.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.connectivity.resources.goldfish.overlay=Thu Jan 01 00:00:00 UTC 1970, com.android.dreams.basic=Thu Jan 01 00:00:00 UTC 1970, com.google.android.networkstack.tethering.emulator=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.settings.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.as.oss=Fri Dec 25 14:35:48 UTC 2026, com.android.se=Fri Dec 25 14:35:34 UTC 2026, com.android.inputdevices=Thu Jan 01 00:00:00 UTC 1970, com.android.traceur.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.wellbeing=Fri Dec 25 14:37:16 UTC 2026, com.google.android.dialer=Fri Dec 25 14:37:08 UTC 2026, com.android.bips=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_3=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_4=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_5=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_6=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_7=Thu Jan 01 00:00:00 UTC 1970, com.google.android.captiveportallogin=Thu Jan 01 00:00:00 UTC 1970, com.android.musicfx=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.docs=Fri Dec 25 14:36:24 UTC 2026, com.google.android.modulemetadata=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.emu01=Thu Jan 01 00:00:00 UTC 1970, com.google.android.markup=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.settings.auto_generated_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.cellbroadcastreceiver=Fri Dec 25 14:35:37 UTC 2026, com.google.android.webview=Fri Dec 25 14:35:56 UTC 2026, com.google.android.networkstack=Fri Dec 25 14:35:34 UTC 2026, com.google.android.contacts=Fri Dec 25 14:35:50 UTC 2026, com.android.server.telecom=Fri Dec 25 14:35:33 UTC 2026, com.android.keychain=Fri Dec 25 14:35:46 UTC 2026, com.android.server.telecom.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.googleconfig=Thu Jan 01 00:00:00 UTC 1970, com.android.chrome=Fri Dec 25 14:35:48 UTC 2026, com.android.bips.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.packageinstaller=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.customization.pixel=Thu Jan 01 00:00:00 UTC 1970, com.google.android.gms=Fri Dec 25 14:37:16 UTC 2026, com.google.android.gsf=Fri Dec 25 14:36:52 UTC 2026, com.google.android.ims=Fri Dec 25 14:36:10 UTC 2026, com.google.android.tag=Thu Jan 01 00:00:00 UTC 1970, com.google.android.tts=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.permissioncontroller=Thu Jan 01 00:00:00 UTC 1970, com.android.calllogbackup=Thu Jan 01 00:00:00 UTC 1970, com.google.andr
+12-25 14:37:24.063   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:24.063   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:25.120   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:25.120   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:25.447  6216  6216 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:25.450  6216  6216 I AndroidRuntime: Using default boot image
+12-25 14:37:25.457  6216  6216 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:25.732  6216  6216 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:26.473   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:26.473   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:26.851  6216  6216 D AndroidRuntime: Shutting down VM
+12-25 14:37:30.308   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:30.308   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:31.163  5486  5486 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:31.594  6323  6323 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:31.748  6343  6343 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:31.946   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:31.946   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:33.391   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:33.393   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:34.369  6384  6384 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:34.387  6384  6384 I AndroidRuntime: Using default boot image
+12-25 14:37:34.387  6384  6384 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:34.644  6384  6384 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:35.782  6384  6384 D AndroidRuntime: Shutting down VM
+12-25 14:37:36.745  6448  6448 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:36.775  6449  6449 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:36.777  6449  6449 I AndroidRuntime: Using default boot image
+12-25 14:37:36.777  6449  6449 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:36.879  6467  6467 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:36.894  6449  6449 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:36.954   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:36.954   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:37.119  6498  6498 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:37.396  6522  6522 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:37.979  6449  6449 D AndroidRuntime: Shutting down VM
+12-25 14:37:38.938  6545  6545 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:38.947  6545  6545 I AndroidRuntime: Using default boot image
+12-25 14:37:38.947  6545  6545 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:39.114  6545  6545 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:40.183  6545  6545 D AndroidRuntime: Shutting down VM
+12-25 14:37:40.269   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:40.269   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:41.072  6578  6578 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:41.075  6578  6578 I AndroidRuntime: Using default boot image
+12-25 14:37:41.075  6578  6578 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:41.150  6578  6578 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:42.218  6578  6578 D AndroidRuntime: Shutting down VM
+12-25 14:37:42.897   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:42.897   954   954 D MediaPlayerList: Name of package changed: com.google.android.gm
+12-25 14:37:42.923   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:42.923   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:43.248  6644  6644 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:43.255  6644  6644 I AndroidRuntime: Using default boot image
+12-25 14:37:43.255  6644  6644 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:43.374  6644  6644 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:44.451  6644  6644 D AndroidRuntime: Shutting down VM
+12-25 14:37:45.347  6696  6696 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:45.352  6696  6696 I AndroidRuntime: Using default boot image
+12-25 14:37:45.352  6696  6696 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:45.451  6696  6696 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:37:45.619   954   954 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 14:37:45.620   954   954 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-25 14:37:46.496  6696  6696 D AndroidRuntime: Shutting down VM
+12-25 14:37:47.502   289   337 E EffectDP: DP_reset(0x72242215dfe0): null DynamicsProcessing
+12-25 14:37:47.505   289   337 E EffectDP: DP_reset(0x72242215dfe0): null DynamicsProcessing
+12-25 14:37:47.507   289   337 E EffectDP: DP_reset(0x72242215dfe0): null DynamicsProcessing
+12-25 14:37:47.508   289   337 E EffectDP: DP_reset(0x72242215dfe0): null DynamicsProcessing
+12-25 14:37:47.527   480  1845 I MediaSessionStack: addSession to bottom of stack | record: co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:37:47.535   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-25 14:37:47.537   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:37:47.539   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:37:47.558   480  1846 I MediaFocusControl: requestAudioFocus() from uid/pid 10174/4808 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@bdd53dfco.jose.chpdiscoteca.MusicaService$$ExternalSyntheticLambda1@a44d82c callingPack=co.jose.chpdiscoteca req=1 flags=0x0 sdk=34
+12-25 14:37:47.625   428  3641 D MediaPlayerService: OMX service is not available
+12-25 14:37:47.686   480  1845 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:37:47.691   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-25 14:37:47.691   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: co.jose.chpdiscoteca
+12-25 14:37:47.697   954   954 I MediaPlayerList: Adding wrapped media player: co.jose.chpdiscoteca at key: 2
+12-25 14:37:47.697   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:37:47.697   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:37:48.003   480   480 D MediaSessionService: Media button session is changed to co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:37:48.088   954   954 I MediaPlayerList: onMediaKeyEventSessionChanged: token=co.jose.chpdiscoteca
+12-25 14:37:48.238   954   954 D MediaPlayerList: setActivePlayer(): setting player to co.jose.chpdiscoteca
+12-25 14:37:48.240   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:37:48.240   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:37:48.245   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=429, buffered position=0, speed=1.0, updated=167917, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:37:48.308   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-25 14:37:48.308   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: co.jose.chpdiscoteca
+12-25 14:37:48.308   954   954 D MediaPlayerList: Already have a controller for the player: co.jose.chpdiscoteca, updating instead
+12-25 14:37:48.318   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:37:48.318   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:37:48.318   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=507, buffered position=0, speed=1.0, updated=167995, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:37:48.321   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:37:48.322   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:37:48.369   759   759 D MediaResumeListener: Checking for service component for co.jose.chpdiscoteca
+12-25 14:37:48.391   759   809 D MediaResumeListener: Testing if we can connect to ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:37:48.457   759   809 D ResumeMediaBrowser: Service connected for ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:37:48.457   759   809 D MediaResumeListener: Connected to ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:37:48.460   759   809 D ResumeMediaBrowser: Child found but not playable for ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:37:48.460   759   809 E MediaResumeListener: Cannot resume with ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:37:49.100  6761  6761 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:49.218  6781  6781 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:49.324  6798  6798 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 14:37:59.708  6940  6940 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:37:59.733  6940  6940 I AndroidRuntime: Using default boot image
+12-25 14:37:59.733  6940  6940 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:37:59.957  6940  6940 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:38:10.053  6940  6940 D AndroidRuntime: Shutting down VM
+12-25 14:38:10.913   480  1545 I MediaFocusControl: requestAudioFocus() from uid/pid 10174/4808 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@bdd53dfco.jose.chpdiscoteca.MusicaService$$ExternalSyntheticLambda1@a44d82c callingPack=co.jose.chpdiscoteca req=1 flags=0x0 sdk=34
+12-25 14:38:10.915  4808  4808 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 14:38:10.915  4808  4808 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 14:38:10.952   428  3817 D MediaPlayerService: OMX service is not available
+12-25 14:38:10.964   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=190636, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:38:10.964   954   954 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca tried to update with no new data
+12-25 14:38:10.967   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:38:10.967   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:38:10.968   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:38:10.968   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=8, buffered position=0, speed=1.0, updated=190644, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:38:10.974   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=190647, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:38:10.975   954   954 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca tried to update with no new data
+12-25 14:38:11.023   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:38:11.024   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:38:11.024   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:38:11.024   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=53, buffered position=0, speed=1.0, updated=190700, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:38:15.773  6995  6995 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:38:15.775  6995  6995 I AndroidRuntime: Using default boot image
+12-25 14:38:15.775  6995  6995 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:38:15.869  6995  6995 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:38:26.107  6995  6995 D AndroidRuntime: Shutting down VM
+12-25 14:38:27.009   480  1852 D CoreBackPreview: Window{fd8d08d u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b0de0af, mPriority=0}
+12-25 14:38:27.391  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:38:35.095  7026  7026 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:38:35.098  7026  7026 I AndroidRuntime: Using default boot image
+12-25 14:38:35.098  7026  7026 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:38:35.201  7026  7026 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:38:36.230  7026  7026 D AndroidRuntime: Shutting down VM
+12-25 14:38:39.239  7081  7081 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:38:39.243  7081  7081 I AndroidRuntime: Using default boot image
+12-25 14:38:39.243  7081  7081 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:38:39.335  7081  7081 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:38:40.366  7081  7081 D AndroidRuntime: Shutting down VM
+12-25 14:38:41.211   480  1069 D CoreBackPreview: Window{fd8d08d u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback null
+12-25 14:38:41.219   480  2150 W InputManager-JNI: Input channel object 'fd8d08d co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 14:38:41.252  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:38:43.090  7111  7111 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:38:43.093  7111  7111 I AndroidRuntime: Using default boot image
+12-25 14:38:43.093  7111  7111 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:38:43.217  7111  7111 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:38:49.767   480  1349 I MediaFocusControl: requestAudioFocus() from uid/pid 10174/4808 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@bdd53dfco.jose.chpdiscoteca.MusicaService$$ExternalSyntheticLambda1@a44d82c callingPack=co.jose.chpdiscoteca req=1 flags=0x0 sdk=34
+12-25 14:38:49.767  4808  4808 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 14:38:49.767  4808  4808 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 14:38:49.778   428  3330 D MediaPlayerService: OMX service is not available
+12-25 14:38:49.784   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=229460, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:38:49.785   954   954 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca tried to update with no new data
+12-25 14:38:49.786  4808  4808 W MediaPlayer: mediaplayer went away with unhandled events
+12-25 14:38:49.788   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:38:49.788   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:38:49.788   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:38:49.788   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=4, buffered position=0, speed=1.0, updated=229464, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:38:49.793   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=229470, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:38:49.793   954   954 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca tried to update with no new data
+12-25 14:38:49.831   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:38:49.831   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:38:49.831   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:38:49.831   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=38, buffered position=0, speed=1.0, updated=229508, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:38:50.947  7111  7111 D AndroidRuntime: Shutting down VM
+12-25 14:38:51.893  7147  7147 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:38:51.897  7147  7147 I AndroidRuntime: Using default boot image
+12-25 14:38:51.897  7147  7147 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:38:51.996  7147  7147 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:02.008  7147  7147 D AndroidRuntime: Shutting down VM
+12-25 14:39:02.873   480  1545 D CoreBackPreview: Window{36e9e08 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@74b8a52, mPriority=0}
+12-25 14:39:02.946  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:39:05.984  7177  7177 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:05.988  7177  7177 I AndroidRuntime: Using default boot image
+12-25 14:39:05.988  7177  7177 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:06.070  7177  7177 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:07.104  7177  7177 D AndroidRuntime: Shutting down VM
+12-25 14:39:07.957   480  1817 D CoreBackPreview: Window{36e9e08 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback null
+12-25 14:39:07.959   480  1545 W InputManager-JNI: Input channel object '36e9e08 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 14:39:08.001  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:39:09.810  7199  7199 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:09.812  7199  7199 I AndroidRuntime: Using default boot image
+12-25 14:39:09.812  7199  7199 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:09.879  7199  7199 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:20.044  7199  7199 D AndroidRuntime: Shutting down VM
+12-25 14:39:24.230  7239  7239 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:24.234  7239  7239 I AndroidRuntime: Using default boot image
+12-25 14:39:24.234  7239  7239 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:24.318  7239  7239 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:26.421  4808  4808 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 14:39:26.421  4808  4808 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 14:39:26.428   480  1817 I MediaFocusControl: abandonAudioFocus() from uid/pid 10174/4808 clientId=android.media.AudioManager@bdd53dfco.jose.chpdiscoteca.MusicaService$$ExternalSyntheticLambda1@a44d82c
+12-25 14:39:26.432   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=1, position=0, buffered position=0, speed=0.0, updated=266107, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:39:26.441  4808  4808 W MediaPlayer: mediaplayer went away with unhandled events
+12-25 14:39:26.447   480   928 I MediaSessionStack: removeSession | record: co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:39:26.462   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:39:26.462   954   954 W MediaPlayerList: mediaUpdatedCallback(): Tried to update with null state
+12-25 14:39:26.462   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-25 14:39:26.466   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:39:26.466   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:39:26.466   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-25 14:39:26.467   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:39:26.468   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:39:26.468   954   954 W AudioMediaPlayerWrapper: The session was destroyed co.jose.chpdiscoteca
+12-25 14:39:26.468   954   954 D MediaPlayerList: sessionUpdatedCallback(): packageName: co.jose.chpdiscoteca
+12-25 14:39:26.469   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:39:26.470   954   954 D MediaPlayerList: sendMediaUpdate state=null
+12-25 14:39:26.472   954   954 D MediaPlayerList: Removing media player co.jose.chpdiscoteca
+12-25 14:39:26.472   954   954 D MediaPlayerList: co.jose.chpdiscoteca doesn't have a browse service. Recycle player ID.
+12-25 14:39:27.611  7239  7239 D AndroidRuntime: Shutting down VM
+12-25 14:39:28.523  7260  7260 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:28.526  7260  7260 I AndroidRuntime: Using default boot image
+12-25 14:39:28.526  7260  7260 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:28.600  7260  7260 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:29.706  7260  7260 D AndroidRuntime: Shutting down VM
+12-25 14:39:32.601  7286  7286 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:32.604  7286  7286 I AndroidRuntime: Using default boot image
+12-25 14:39:32.604  7286  7286 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:32.675  7286  7286 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:33.704  7286  7286 D AndroidRuntime: Shutting down VM
+12-25 14:39:34.446   480   928 W NotificationService: Toast already killed. pkg=co.jose.chpdiscoteca token=android.os.BinderProxy@7531879
+12-25 14:39:34.579  7306  7306 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:34.582  7306  7306 I AndroidRuntime: Using default boot image
+12-25 14:39:34.582  7306  7306 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:34.653  7306  7306 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:35.682  7306  7306 D AndroidRuntime: Shutting down VM
+12-25 14:39:38.747  7335  7335 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:38.750  7335  7335 I AndroidRuntime: Using default boot image
+12-25 14:39:38.750  7335  7335 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:38.835  7335  7335 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:39.875  7335  7335 D AndroidRuntime: Shutting down VM
+12-25 14:39:40.753  7356  7356 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:40.756  7356  7356 I AndroidRuntime: Using default boot image
+12-25 14:39:40.756  7356  7356 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:40.837  7356  7356 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:41.872  7356  7356 D AndroidRuntime: Shutting down VM
+12-25 14:39:44.990  7399  7399 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:44.994  7399  7399 I AndroidRuntime: Using default boot image
+12-25 14:39:44.994  7399  7399 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:45.077  7399  7399 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:46.117  7399  7399 D AndroidRuntime: Shutting down VM
+12-25 14:39:46.992  7418  7418 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:46.994  7418  7418 I AndroidRuntime: Using default boot image
+12-25 14:39:46.994  7418  7418 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:47.067  7418  7418 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:48.116  7418  7418 D AndroidRuntime: Shutting down VM
+12-25 14:39:49.018  7436  7436 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:49.021  7436  7436 I AndroidRuntime: Using default boot image
+12-25 14:39:49.021  7436  7436 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:49.095  7436  7436 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:50.135  7436  7436 D AndroidRuntime: Shutting down VM
+12-25 14:39:53.214  7465  7465 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:53.217  7465  7465 I AndroidRuntime: Using default boot image
+12-25 14:39:53.217  7465  7465 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:53.298  7465  7465 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:39:54.334  7465  7465 D AndroidRuntime: Shutting down VM
+12-25 14:39:55.204   480  1349 D CoreBackPreview: Window{4713556 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5443730, mPriority=0}
+12-25 14:39:55.473  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:39:57.291   480  1069 D ContentCapturePerUserService: Notified activity assist data for activity: Token{9c49bf5 ActivityRecord{4b93d8a u0 co.jose.chpdiscoteca/.MainActivity} t9}} without a session Id
+12-25 14:39:57.312  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x1(Normal) imeOptions=0x6 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=1 initialSelEnd=1 initialCapsMode=0x0 hintText=non-empty label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:39:57.355  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x1(Normal) imeOptions=0x6 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=1 initialSelEnd=1 initialCapsMode=0x0 hintText=non-empty label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:39:57.390  1481  1481 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x1(Normal) imeOptions=0x6 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=1 initialSelEnd=1 initialCapsMode=0x0 hintText=non-empty label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-25 14:39:57.490   480  1776 D CoreBackPreview: Window{4713556 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@46084fd, mPriority=0}
+12-25 14:39:59.283  7524  7524 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:39:59.289  7524  7524 I AndroidRuntime: Using default boot image
+12-25 14:39:59.289  7524  7524 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:39:59.502  7524  7524 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:00.781  7524  7524 D AndroidRuntime: Shutting down VM
+12-25 14:40:03.972  7558  7558 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:03.975  7558  7558 I AndroidRuntime: Using default boot image
+12-25 14:40:03.975  7558  7558 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:04.067  7558  7558 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:05.104  7558  7558 D AndroidRuntime: Shutting down VM
+12-25 14:40:05.992  7576  7576 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:05.995  7576  7576 I AndroidRuntime: Using default boot image
+12-25 14:40:05.995  7576  7576 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:06.083  7576  7576 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:07.129  7576  7576 D AndroidRuntime: Shutting down VM
+12-25 14:40:08.008  7593  7593 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:08.010  7593  7593 I AndroidRuntime: Using default boot image
+12-25 14:40:08.010  7593  7593 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:08.078  7593  7593 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:09.090  7593  7593 D AndroidRuntime: Shutting down VM
+12-25 14:40:09.973  7611  7611 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:09.975  7611  7611 I AndroidRuntime: Using default boot image
+12-25 14:40:09.975  7611  7611 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:10.047  7611  7611 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:11.059  7611  7611 D AndroidRuntime: Shutting down VM
+12-25 14:40:11.936  7629  7629 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:11.939  7629  7629 I AndroidRuntime: Using default boot image
+12-25 14:40:11.939  7629  7629 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:12.011  7629  7629 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:13.022  7629  7629 D AndroidRuntime: Shutting down VM
+12-25 14:40:17.907  7663  7663 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:17.910  7663  7663 I AndroidRuntime: Using default boot image
+12-25 14:40:17.910  7663  7663 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:18.007  7663  7663 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:19.061  7663  7663 D AndroidRuntime: Shutting down VM
+12-25 14:40:19.980   480   496 D CoreBackPreview: Window{4713556 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@69d88e9, mPriority=0}
+12-25 14:40:20.969  7686  7686 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:20.972  7686  7686 I AndroidRuntime: Using default boot image
+12-25 14:40:20.972  7686  7686 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:21.065  7686  7686 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:22.095  7686  7686 D AndroidRuntime: Shutting down VM
+12-25 14:40:22.971  7704  7704 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:22.973  7704  7704 I AndroidRuntime: Using default boot image
+12-25 14:40:22.973  7704  7704 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:23.054  7704  7704 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:24.080  7704  7704 D AndroidRuntime: Shutting down VM
+12-25 14:40:25.248  7726  7726 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:25.251  7726  7726 I AndroidRuntime: Using default boot image
+12-25 14:40:25.251  7726  7726 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:25.341  7726  7726 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:26.361  7726  7726 D AndroidRuntime: Shutting down VM
+12-25 14:40:28.493  7748  7748 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:28.497  7748  7748 I AndroidRuntime: Using default boot image
+12-25 14:40:28.497  7748  7748 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:28.608  7748  7748 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:29.635  7748  7748 D AndroidRuntime: Shutting down VM
+12-25 14:40:30.515  7765  7765 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:30.518  7765  7765 I AndroidRuntime: Using default boot image
+12-25 14:40:30.518  7765  7765 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:30.613  7765  7765 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:31.629  7765  7765 D AndroidRuntime: Shutting down VM
+12-25 14:40:32.500  7782  7782 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:32.503  7782  7782 I AndroidRuntime: Using default boot image
+12-25 14:40:32.503  7782  7782 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:32.593  7782  7782 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:33.607  7782  7782 D AndroidRuntime: Shutting down VM
+12-25 14:40:34.772  7805  7805 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:34.775  7805  7805 I AndroidRuntime: Using default boot image
+12-25 14:40:34.775  7805  7805 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:34.868  7805  7805 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:35.891  7805  7805 D AndroidRuntime: Shutting down VM
+12-25 14:40:36.766  7828  7828 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:36.769  7828  7828 I AndroidRuntime: Using default boot image
+12-25 14:40:36.769  7828  7828 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:36.840  7828  7828 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:37.862  7828  7828 D AndroidRuntime: Shutting down VM
+12-25 14:40:38.997  7850  7850 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:39.000  7850  7850 I AndroidRuntime: Using default boot image
+12-25 14:40:39.000  7850  7850 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:39.100  7850  7850 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:40.144  7850  7850 D AndroidRuntime: Shutting down VM
+12-25 14:40:42.266   480  1817 D CoreBackPreview: Window{4713556 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback null
+12-25 14:40:42.269   480   928 W InputManager-JNI: Input channel object '4713556 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 14:40:42.304  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:40:43.332  7878  7878 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:43.335  7878  7878 I AndroidRuntime: Using default boot image
+12-25 14:40:43.335  7878  7878 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:43.423  7878  7878 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:44.451  7878  7878 D AndroidRuntime: Shutting down VM
+12-25 14:40:47.400  7925  7925 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:40:47.403  7925  7925 I AndroidRuntime: Using default boot image
+12-25 14:40:47.403  7925  7925 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:40:47.495  7925  7925 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:40:48.526  7925  7925 D AndroidRuntime: Shutting down VM
+12-25 14:40:49.391   289   289 E EffectDP: DP_reset(0x72242215e1f0): null DynamicsProcessing
+12-25 14:40:49.392   289   289 E EffectDP: DP_reset(0x72242215e1f0): null DynamicsProcessing
+12-25 14:40:49.395   289   289 E EffectDP: DP_reset(0x72242215e1f0): null DynamicsProcessing
+12-25 14:40:49.396   289   289 E EffectDP: DP_reset(0x72242215e1f0): null DynamicsProcessing
+12-25 14:40:49.409   480   754 I MediaSessionStack: addSession to bottom of stack | record: co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:40:49.409   480   754 D MediaSessionService: Media button session is changed to co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:40:49.410   954   954 W MediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
+12-25 14:40:49.411   954   954 I MediaPlayerList: Adding wrapped media player: co.jose.chpdiscoteca at key: 2
+12-25 14:40:49.411   954   954 I MediaPlayerList: onMediaKeyEventSessionChanged: token=co.jose.chpdiscoteca
+12-25 14:40:49.412   954   954 D MediaPlayerList: setActivePlayer(): setting player to co.jose.chpdiscoteca
+12-25 14:40:49.413   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:40:49.413   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:40:49.413   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=1, position=0, buffered position=0, speed=0.0, updated=349089, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:40:49.415   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-25 14:40:49.415   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:40:49.415   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:40:49.416   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=1, position=0, buffered position=0, speed=0.0, updated=349089, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:40:49.417   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:40:49.417   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:40:49.417   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:40:49.417   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=1, position=0, buffered position=0, speed=0.0, updated=349089, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:40:49.417   480   496 I MediaFocusControl: requestAudioFocus() from uid/pid 10174/4808 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@1abedbbco.jose.chpdiscoteca.MusicaService$$ExternalSyntheticLambda1@24562d8 callingPack=co.jose.chpdiscoteca req=1 flags=0x0 sdk=34
+12-25 14:40:49.425   428  3703 D MediaPlayerService: OMX service is not available
+12-25 14:40:49.436   480   496 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:40:49.437   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=349113, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:40:49.437   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:40:49.438   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:40:49.438   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:40:49.438   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=1, buffered position=0, speed=1.0, updated=349114, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:40:49.438   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-25 14:40:49.438   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: co.jose.chpdiscoteca
+12-25 14:40:49.438   954   954 D MediaPlayerList: Already have a controller for the player: co.jose.chpdiscoteca, updating instead
+12-25 14:40:49.440   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:40:49.441   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:40:49.441   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=4, buffered position=0, speed=1.0, updated=349117, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:40:49.443   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:40:49.444   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:40:49.445   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=349121, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:40:49.447   954   954 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca tried to update with no new data
+12-25 14:40:49.474   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:40:49.474   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:40:49.474   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:40:49.475   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=29, buffered position=0, speed=1.0, updated=349150, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:40:49.636   759   759 D MediaResumeListener: Checking for service component for co.jose.chpdiscoteca
+12-25 14:40:49.637   759   809 D MediaResumeListener: Testing if we can connect to ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:40:49.675   759   809 D ResumeMediaBrowser: Service connected for ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:40:49.679   759   809 D MediaResumeListener: Connected to ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:40:49.680   759   809 D ResumeMediaBrowser: Child found but not playable for ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:40:49.680   759   809 E MediaResumeListener: Cannot resume with ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 14:40:55.177   428   832 D MediaPlayerService: OMX service is not available
+12-25 14:40:58.336   759  7977 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 14:40:58.336   759  7977 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 14:41:00.470  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:41:02.594   480   754 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=362267000000, downTime=362267000000, deviceId=-1, source=0x0, displayId=-1 } to co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:41:02.600   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=2, position=12168, buffered position=0, speed=0.0, updated=362273, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:41:02.604   480   856 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=362267000000, downTime=362267000000, deviceId=-1, source=0x0, displayId=-1 } to co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:41:02.605   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:41:02.605   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:41:02.605   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:41:02.605   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=2, position=12168, buffered position=0, speed=0.0, updated=362273, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:41:03.635   480  1847 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=363312000000, downTime=363312000000, deviceId=-1, source=0x0, displayId=-1 } to co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:41:03.636   480   496 I MediaFocusControl: requestAudioFocus() from uid/pid 10174/4808 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@1abedbbco.jose.chpdiscoteca.MusicaService$$ExternalSyntheticLambda1@24562d8 callingPack=co.jose.chpdiscoteca req=1 flags=0x0 sdk=34
+12-25 14:41:03.641   480   856 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:41:03.642   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=3, position=12405, buffered position=0, speed=1.0, updated=363318, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:41:03.651   480  1872 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=363312000000, downTime=363312000000, deviceId=-1, source=0x0, displayId=-1 } to co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:41:03.652   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:41:03.652   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:41:03.652   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:41:03.652   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=12415, buffered position=0, speed=1.0, updated=363328, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:41:08.840   480  1872 I ActivityTaskManager: START u0 {act=co.jose.chpdiscoteca.PONER flg=0x10000000 pkg=co.jose.chpdiscoteca cmp=co.jose.chpdiscoteca/.MainActivity (has extras)} from uid 2000
+12-25 14:41:08.980  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)
+12-25 14:41:12.779   480   496 W NotificationService: Toast already killed. pkg=co.jose.chpdiscoteca token=android.os.BinderProxy@d2a94c9
+12-25 14:41:13.228   480   496 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=co.jose.chpdiscoteca/.MainActivity} from uid 2000
+12-25 14:41:13.337  8085  8085 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 14:41:13.344  8085  8085 I AndroidRuntime: Using default boot image
+12-25 14:41:13.344  8085  8085 I AndroidRuntime: Leaving lock profiling enabled
+12-25 14:41:13.452  8085  8085 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 14:41:23.875  8085  8085 D AndroidRuntime: Shutting down VM
+12-25 14:41:24.726  4808  4808 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-25 14:41:24.726  4808  4808 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-25 14:41:24.743   480  1872 I MediaFocusControl: abandonAudioFocus() from uid/pid 10174/4808 clientId=android.media.AudioManager@1abedbbco.jose.chpdiscoteca.MusicaService$$ExternalSyntheticLambda1@24562d8
+12-25 14:41:24.744   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-25 14:41:24.744   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:41:24.745   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:41:24.745   954   954 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): co.jose.chpdiscoteca : PlaybackState {state=1, position=0, buffered position=0, speed=0.0, updated=384420, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:41:24.751   954   954 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for co.jose.chpdiscoteca
+12-25 14:41:24.751   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:41:24.751   954   954 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-25 14:41:24.751   954   954 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=1, position=0, buffered position=0, speed=0.0, updated=384420, actions=3895, custom actions=[Action:mName='Al azar, mIcon=2130771969, mExtras=null, Action:mName='Favorita, mIcon=2130771977, mExtras=null], active item id=-1, error=null}
+12-25 14:41:24.773   480  1847 I MediaSessionStack: removeSession | record: co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 14:41:24.774   954   954 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-25 14:41:24.775   954   954 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-25 14:41:24.775   954   954 D MediaPlayerList: Already have a controller for the player: com.google.android.googlequicksearchbox, updating instead
+12-25 14:41:24.775   954   954 W AudioMediaPlayerWrapper: The session was destroyed co.jose.chpdiscoteca
+12-25 14:41:24.775   954   954 D MediaPlayerList: sessionUpdatedCallback(): packageName: co.jose.chpdiscoteca
+12-25 14:41:24.775   954   954 D MediaPlayerList: sendMediaUpdate
+12-25 14:41:24.776   954   954 D MediaPlayerList: sendMediaUpdate state=null
+12-25 14:41:24.776   954   954 D MediaPlayerList: Removing media player co.jose.chpdiscoteca
+12-25 14:41:24.776   954   954 D MediaPlayerList: co.jose.chpdiscoteca doesn't have a browse service. Recycle player ID.
+12-25 14:41:25.384   480  1175 W InputManager-JNI: Input channel object '2f84295 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 14:41:25.430   480  1506 E WindowManager: setOnBackInvokedCallback(): No window state for package:co.jose.chpdiscoteca
+12-25 14:41:29.566   480  1506 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=co.jose.chpdiscoteca/.MainActivity} from uid 2000
+12-25 14:41:29.579   480  1854 D CoreBackPreview: Window{efba520 u0 Splash Screen co.jose.chpdiscoteca}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8a8109e, mPriority=0}
+12-25 14:41:29.726   480  1854 D CoreBackPreview: Window{46f9302 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f529650, mPriority=0}
+12-25 14:41:30.047   480   500 I ActivityTaskManager: Displayed co.jose.chpdiscoteca/.MainActivity: +453ms
+12-25 14:41:30.079   480  1872 W InputManager-JNI: Input channel object 'efba520 Splash Screen co.jose.chpdiscoteca (client)' was disposed without first being removed with the input manager!
+12-25 14:41:30.083   480  1871 D CoreBackPreview: Window{efba520 u0 Splash Screen co.jose.chpdiscoteca EXITING}: Setting back callback null
+12-25 14:41:30.089  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpdiscoteca fieldId=-1 fieldName=null extras=null}, false)

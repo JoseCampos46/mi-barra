@@ -1,0 +1,49 @@
+Performing Streamed Install
+Success
+
+
+
+
+
+bien  se ve: Tropical
+bien  se ve: Baladas
+bien  se ve: Rock
+MAL   se ve: Música vieja
+bien  se ve: Salsa
+estado (('3', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+estado 3s después (('3', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+siguiente (('3', '0'), 'Cancion Tres, Joe Arroyo, Salsa vieja')
+efectos activos: [('', 'Dynamics Processing'), ('Dynamics Processing', '')]
+bien  se ve: Mejorar
+barra grande
+NO ESTA: Repetir
+NO ESTA: Bajar
+MAL   se ve: Años 80
+bien  se ve: Grupo Niche
+bien  se ve: Camilo Sesto
+NO ESTA: Guardar
+NO ESTA: Cancion Cuatro
+NO ESTA: Guardar 1 canción
+bien  se ve: Moto
+NO ESTA: Buscar
+NO ESTA: Salsa vieja, rock de los 80, un cantante…
+MAL   se ve: Grupo Niche
+NO ESTA: Ritmo
+NO ESTA: Menú
+NO ESTA: Repetidas
+MAL   se ve: 2 canciones
+NO ESTA: Menú
+NO ESTA: Modo carro
+NO ESTA: Cerrar
+NO ESTA: Más opciones
+NO ESTA: Corregir ritmo o cantante
+NO ESTA: Parar
+parada (None, None)
+play (('3', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+pantalla apagada (('3', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+boton de pausa del timon (('2', '12168'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+boton play del timon (('3', '12405'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+pedido de Alex (('3', '12405'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+cerrada; servicio: False
+lista m3u: 
+sin reventones
