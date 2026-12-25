@@ -39,6 +39,8 @@ final class Marca {
         w = m + 6; h = ls.length * letra * 1.25f + 4;
     }
 
+    float anchoDe(String t) { Paint p = new Paint(); p.setTypeface(TIPO); p.setTextSize(letra * 10); return p.measureText(t) / 10; }
+
     Bitmap imagen() {
         if (img == null && !archivo.isEmpty()) img = BitmapFactory.decodeFile(archivo);
         return img;

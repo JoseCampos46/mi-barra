@@ -35,6 +35,8 @@ def murio():
     if "FATAL" in x: di("REVENTÓ:",x[-3000:]); sh("logcat","-b","crash","-c")
 G=subprocess.Popen(["python3","gemini_falso.py"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL)
 sh("root"); time.sleep(4); sh("wait-for-device"); sh("logcat","-c")
+for t,n in (("chppdf-v1.0","ChpPdf-v1.0.apk"),("chpescan-v82","ChpEscan_v82.apk")):
+    subprocess.run(["curl","-sfLo",n,"https://github.com/JoseCampos46/mi-barra/releases/download/%s/%s"%(t,n)]); di("la vieja",n,sh("install",n,t=180))
 for a in ("chppdf/app/build/outputs/apk/release/app-release.apk","barra/app/build/outputs/apk/release/app-release.apk"): di(a,sh("install","-r",a,t=180))
 try:
     sh("shell","am","start","-n",P+"/.MainActivity"); time.sleep(4); foto("inicio"); hay("Abrir PDF"); hay("v2.0")
@@ -59,7 +61,7 @@ try:
     tocar("Pausa"); time.sleep(1); hay("Seguir"); tocar("Seguir"); tocar("Voz"); foto("voz"); back(); tocar("Parar"); time.sleep(1)
     di("LEYO:\n"+"\n".join(l[l.find("VOZFALSA"):] for l in sh("logcat","-d","-s","VOZFALSA").splitlines()))
     tocar("Hojas"); time.sleep(6); foto("hojas"); 
-    sh("shell","input","tap","280","700"); time.sleep(1); foto("hojas_escogida"); dedo(1000,350,150,350); tocar("Girar"); time.sleep(3); foto("hojas_girada"); tocar("✓ Listo") or tocar("Listo",exacto=False); time.sleep(5); foto("hojas_vuelve"); hay("Hoja 1 de 3")
+    sh("shell","input","tap","280","700"); time.sleep(1); foto("hojas_escogida"); dedo(1000,260,150,260); foto("cinta"); tocar("Girar"); time.sleep(3); foto("hojas_girada"); tocar("✓ Listo") or tocar("Listo",exacto=False); time.sleep(5); foto("hojas_vuelve"); hay("Hoja 1 de 3")
     tocar("Menú"); foto("menu"); tocar("Modo noche",exacto=False); time.sleep(1); foto("noche"); tocar("Menú"); tocar("Quitar modo noche",exacto=False)
     tocar("Imprimir"); time.sleep(6); foto("imprimir"); back(); time.sleep(1)
     tocar("WhatsApp"); foto("whatsapp"); tocar("Mandar esta hoja como foto",exacto=False); time.sleep(4); foto("whatsapp_no_esta"); murio()

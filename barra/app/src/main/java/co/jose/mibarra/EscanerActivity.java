@@ -668,11 +668,12 @@ public class EscanerActivity extends Base implements SensorEventListener {
         }
         // Versión 91: pasar a limpio lo hecho a mano
         LinearLayout lim = horizontal();
+        lim.setBaselineAligned(false);
         Button dib = boton("📐 Dibujo a líneas", 0xFF8E24AA);
         dib.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         dib.setOnClickListener(v -> limpio(0));
         lim.addView(dib, new LinearLayout.LayoutParams(0, dp(56), 1));
-        Button let = boton("✍ Letra a mano a máquina", 0xFF6A1B9A);
+        Button let = boton("✍ Letra a máquina", 0xFF6A1B9A);
         let.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         let.setOnClickListener(v -> limpio(1));
         LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(0, dp(56), 1);
@@ -716,6 +717,7 @@ public class EscanerActivity extends Base implements SensorEventListener {
         Button wa = boton("💬 PDF a WhatsApp", 0xFF128C7E);
         wa.setOnClickListener(v -> { Uri u = hacerPdf(); if (u != null) enviar(WHATSAPP, "application/pdf", u); });
         otros.addView(wa, peso(1));
+        for (Button q : new Button[]{img, pdf, wa}) { q.setTextSize(12); q.setMinHeight(0); q.setMinimumHeight(0); q.setPadding(dp(2), 0, dp(2), 0); q.getLayoutParams().height = dp(50); }
         raiz.addView(otros, ancho(54));
         Button nuevo = boton("✖  Empezar de nuevo", 0xFF6D4C41);
         nuevo.setOnClickListener(v -> { for (File f : paginas) f.delete(); paginas.clear(); pantallaCamara(); });
@@ -775,7 +777,7 @@ public class EscanerActivity extends Base implements SensorEventListener {
                     else if (k == 1) startActivity(new Intent(this, CodigoActivity.class));
                     else if (k == 2) startActivity(new Intent(this, LlaveActivity.class));
                     else new android.app.AlertDialog.Builder(this).setTitle("Ayuda").setPositiveButton("Entendido", null).setMessage(
-                            "1. Ponga el celular derecho sobre la hoja: el marco se pone verde y toma la foto sola.\n2. Cuadre las 4 esquinas y toque Listo.\n3. Escoja qué hacer: mandar por WhatsApp, guardar en PDF o pasar a limpio.\n\n«Dibujo a líneas»: el dibujo a mano alzada queda en líneas derechas, sin pedirle medidas.\n\n«Letra a mano a máquina»: lo escrito a mano queda en letras que se pueden corregir, copiar y mandar.\n\nAntes esta aplicación se llamaba ChpEscán.").show();
+                            "1. Ponga el celular derecho sobre la hoja: el marco se pone verde y toma la foto sola.\n2. Cuadre las 4 esquinas y toque Listo.\n3. Escoja qué hacer: mandar por WhatsApp, guardar en PDF o pasar a limpio.\n\n«Dibujo a líneas»: el dibujo a mano alzada queda en líneas derechas, sin pedirle medidas.\n\n«Letra a máquina»: lo escrito a mano queda en letras que se pueden corregir, copiar y mandar.\n\nAntes esta aplicación se llamaba ChpEscán.").show();
                 }).show();
         return true;
     }

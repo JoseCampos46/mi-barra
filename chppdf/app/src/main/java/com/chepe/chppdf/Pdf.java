@@ -129,7 +129,8 @@ final class Pdf {
                             if (t.isEmpty()) continue;
                             cs.beginText();
                             cs.setFont(f, m.letra);
-                            cs.setTextMatrix(new Matrix(1, 0, 0, -1, m.x + 3, m.y + 2 + m.letra * (1 + i * 1.25f)));
+                            float aqui = f.getStringWidth(t) / 1000f * m.letra, kx = aqui < 0.5f ? 1 : Math.max(0.7f, Math.min(1.35f, m.anchoDe(t) / aqui)); // del mismo ancho que se ve en la pantalla
+                            cs.setTextMatrix(new Matrix(kx, 0, 0, -1, m.x + 3, m.y + 2 + m.letra * (1 + i * 1.25f)));
                             cs.showText(t);
                             cs.endText();
                         }
