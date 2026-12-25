@@ -5,40 +5,44 @@ Success
 
 
 
+NO ESTA: Allow
 bien  se ve: Tropical
 bien  se ve: Baladas
 bien  se ve: Rock
 bien  se ve: Música vieja
 bien  se ve: Salsa
-estado (('3', '0'), 'Cancion Tres, Joe Arroyo, Salsa vieja')
-estado 3s después (('3', '0'), 'Cancion Tres, Joe Arroyo, Salsa vieja')
-siguiente (('3', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+estado (('3', '0'), 'Cancion Uno, Grupo Niche, Salsa vieja')
+estado 3s después (('3', '0'), 'Cancion Uno, Grupo Niche, Salsa vieja')
+siguiente (('3', '0'), 'Cancion Tres, Joe Arroyo, Salsa vieja')
 efectos activos: [('', 'Dynamics Processing'), ('Dynamics Processing', '')]
 bien  se ve: Mejorar
-barra grande
-NO ESTA: Bajar
+MAL   se ve: Toda la lista
+da la vuelta (('3', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+sigue sola (None, None)
 bien  se ve: Años 80
 bien  se ve: Grupo Niche
 bien  se ve: Camilo Sesto
-MAL   se ve: Moto
+bien  se ve: Moto
 bien  se ve: Grupo Niche
 bien  se ve: 2 canciones
 NO ESTA: Parar
 parada (None, None)
 play (('3', '0'), 'Cancion Siete, Queen, Rock')
 pantalla apagada (('3', '0'), 'Cancion Siete, Queen, Rock')
-boton de pausa del timon (('2', '11408'), 'Cancion Siete, Queen, Rock')
-boton play del timon (('3', '11409'), 'Cancion Siete, Queen, Rock')
+boton de pausa del timon (('2', '14501'), 'Cancion Siete, Queen, Rock')
+boton play del timon (('3', '14619'), 'Cancion Siete, Queen, Rock')
 pedido de Alex (('3', '0'), 'Cancion Siete, Queen, Rock')
-mezcla suave: Cancion Dos, Fruko y sus Tesos, Salsa vieja -> Cancion Dos, Fruko y sus Tesos, Salsa vieja
-en el carro: (('3', '0'), 'Cancion Cinco, Roberto Carlos, Baladas')
+mezcla suave: Cancion Uno, Grupo Niche, Salsa vieja -> Cancion Dos, Fruko y sus Tesos, Salsa vieja
+en el carro: (('3', '0'), 'Cancion Cuatro, Camilo Sesto, Baladas')
 n
+m
+l
 CARROPRUEBA: conectado
 CARROPRUEBA: raiz => Ármeme una lista[abre], Ritmo[abre], Cantante[abre], Mis listas[abre], 
 CARROPRUEBA: ver_familia => Música vieja[suena], Tropical[suena], Rock[suena], Baladas[suena], De todo un poco[suena], 
 CARROPRUEBA: ver_ritmo => Balada[abre], Salsa[abre], Rock[abre], Rock en español[abre], Sin ritmo todavía[abre], 
 CARROPRUEBA: ver_cantante => Banda X[abre], Camilo Sesto[abre], Fruko y sus Tesos[abre], Grupo Niche[abre], Joe Arroyo[abre], Queen[abre], Roberto Carlos[abre], Sin cantante[abre], Soda Stereo[abre], 
-CARROPRUEBA: ver_lista => Mis favoritas[suena], Mtoo[abre], 
+CARROPRUEBA: ver_lista => Mis favoritas[suena], Moto[abre], 
 cerrada; servicio: False
 lista m3u: 
 sin reventones
