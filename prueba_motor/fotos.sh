@@ -45,7 +45,7 @@ adb shell am start -n co.jose.chpdwgdxf/.MainActivity; sleep 3; adb shell input 
 toque "Convertidos"; sleep 1; toque "DEMO-01"; foto c1 3
 toque "ChpWork"; foto c2 5
 toque "Extruir"; foto c3 6
-toque "DONE"; sleep 2; adb shell input tap 540 790; foto c4 4
+toque "DONE"; sleep 2; adb shell input tap 540 1320; foto c4 4
 toque "Extruir"; foto c5 5
 adb pull /sdcard/Download/MiBarra salida_cel; find salida_cel -type f | head -80
 adb logcat -d | grep -E "FATAL|AndroidRuntime|co.jose" | grep -v "ActivityTaskManager\|ActivityManager: Start" | tail -80 > fotos/log.txt; tail -40 fotos/log.txt
