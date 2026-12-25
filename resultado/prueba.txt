@@ -1,0 +1,16 @@
+la vieja ChpPdf-v1.0.apk Performing Streamed Install
+Success
+
+la vieja ChpEscan_v82.apk Performing Streamed Install
+Success
+
+chppdf/app/build/outputs/apk/release/app-release.apk Performing Streamed Install
+Success
+
+barra/app/build/outputs/apk/release/app-release.apk Performing Streamed Install
+Success
+
+NO ESTA: Girar
+NO ESTA: Duplicar
+MAL   se ve: de 4
+MAL   se ve: de 12
