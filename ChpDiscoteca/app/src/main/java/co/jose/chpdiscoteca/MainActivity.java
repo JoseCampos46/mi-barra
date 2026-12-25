@@ -111,8 +111,9 @@ public class MainActivity extends Activity {
         pedido(getIntent());
     }
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); pedido(i); }
-    @Override protected void onResume() { super.onResume(); alCambiar(); ui.removeCallbacks(reloj); ui.post(reloj); }
-    @Override protected void onPause() { super.onPause(); ui.removeCallbacks(reloj); oidoParar(); }
+    @Override protected void onResume() { super.onResume(); alFrente = true; alCambiar(); }
+    boolean alFrente;
+    @Override protected void onPause() { super.onPause(); alFrente = false; ui.removeCallbacks(reloj); oidoParar(); }
     @Override protected void onDestroy() { if (MusicaService.alCambiar != null && isFinishing()) MusicaService.alCambiar = null; btParar(); super.onDestroy(); }
 
     @Override public void onBackPressed() {
@@ -643,16 +644,17 @@ public class MainActivity extends Activity {
         }
         if (carroPantalla != null) carroPantalla.run();
         if (eqRefrescar != null) eqRefrescar.run();
-        avance();
+        ui.removeCallbacks(reloj);
+        if (alFrente) ui.post(reloj);
     }
     void avance() {
         Cancion x = MusicaService.actual();
         int p = MusicaService.ahora();
         int m = x == null || x.duracion == 0 ? 0 : (int) Math.min(1000, p * 1000L / x.duracion);
         miniP.setProgress(m);
-        if (!arrastrando) { gBarra.setProgress(m); gAhora.setText(Cancion.tiempo(p)); }
+        if (!arrastrando && grande.getVisibility() == View.VISIBLE) { gBarra.setProgress(m); gAhora.setText(Cancion.tiempo(p)); }
     }
-    final Runnable reloj = new Runnable() { @Override public void run() { avance(); ui.postDelayed(this, MusicaService.sonando ? 500 : 2000); } };
+    final Runnable reloj = new Runnable() { @Override public void run() { avance(); if (MusicaService.sonando) ui.postDelayed(this, 1000); } };
 
     // ================================================================ opciones de una canción
 

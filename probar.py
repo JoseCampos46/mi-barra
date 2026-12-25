@@ -7,12 +7,12 @@ log=open(R+"prueba.txt","w")
 def di(*a): print(*a); print(*a,file=log,flush=True)
 n=[0]
 def foto(x): n[0]+=1; open(R+"%02d_%s.png"%(n[0],x),"wb").write(subprocess.run(["adb","exec-out","screencap","-p"],capture_output=True).stdout)
-def arbol(): 
-    for _ in range(3):
-        sh("shell","uiautomator","dump","/sdcard/u.xml"); x=sh("shell","cat","/sdcard/u.xml")
+def arbol():
+    for _ in range(8):
+        sh("shell","rm","-f","/sdcard/u.xml"); sh("shell","uiautomator","dump","/sdcard/u.xml"); x=sh("shell","cat","/sdcard/u.xml")
         if "<node" in x: return x
-        time.sleep(1)
-    return ""
+        time.sleep(0.7)
+    di("SIN PANTALLA"); return ""
 def tocar(t,k=0,exacto=True,largo=False):
     x=arbol(); r=[]
     for m in re.finditer(r'<node [^>]*?>',x):
