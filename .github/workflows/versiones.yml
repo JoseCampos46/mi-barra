@@ -14,6 +14,7 @@ on:
       - "Construir ChpBiblia"
       - "Construir ChpChange"
       - "Construir ChpCuerdas"
+      - "Construir ChpDiscoteca"
       - "Construir ChpPercusión"
       - "Construir ChpRemix"
       - "Construir ChpCorMus"
