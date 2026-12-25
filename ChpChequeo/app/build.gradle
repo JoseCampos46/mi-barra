@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'co.jose.chpchequeo'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'co.jose.chpchequeo'
+        minSdk 29
+        targetSdk 34
+        versionCode 10
+        versionName '1.0'
+    }
+    signingConfigs {
+        fija {
+            storeFile file('chpchequeo.jks')
+            storePassword 'chpchequeo2026'
+            keyAlias 'chpchequeo'
+            keyPassword 'chpchequeo2026'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fija
+        }
+        debug { signingConfig signingConfigs.fija }
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Shizuku: el permiso prestado para congelar y devolver apps, sin root
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>ChpChequeo</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:15px/1.35 -apple-system,Roboto,sans-serif;background:#F2F2F7;color:#111;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;text-align:inherit}
+header{display:flex;align-items:center;padding:4px 6px;flex:none}
+header b{flex:1;font-size:19px}header small{font-weight:400;font-size:13px;color:#555}
+.ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{flex:1;overflow-y:auto;padding:0 10px 14px}
+nav{display:flex;background:#fff;border-top:1px solid #ddd;flex:none}
+nav button{flex:1;text-align:center;padding:6px 0 7px;font-size:12px;color:#555}nav svg{display:block;margin:0 auto 1px}
+nav .on{color:#1556C0;font-weight:600}
+.c{background:#fff;border-radius:14px;padding:4px 12px;margin-bottom:10px}
+h2{font-size:16px;margin:12px 4px 6px}
+.f{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #ececf0;width:100%}.c>.f:first-child{border-top:0}
+.f>.t{flex:1;min-width:0;overflow-wrap:anywhere}.g{color:#555;font-size:13px}
+.b{border-radius:9px;padding:8px 11px;font-size:14px;font-weight:600;white-space:nowrap;background:#E3ECFB;color:#0F418F}
+.b.r{background:#FBE4E2;color:#9B1C12}.b.v{background:#DDF3E3;color:#14622F}.b.a{background:#FFF0C9;color:#6D4A00}
+.G{display:block;width:100%;background:#1556C0;color:#fff;text-align:center;border-radius:12px;padding:12px;font-weight:600;font-size:16px;margin:10px 0}
+.G.s{background:#E3ECFB;color:#0F418F}.G.r{background:#B3261E}
+.k{display:flex;gap:8px}.k .c{flex:1;text-align:center;padding:9px 4px}.k b{font-size:21px;display:block}
+.rj b{color:#B3261E}.am b{color:#8A5A00}.vd b{color:#14622F}
+.p{border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#FFF0C9;color:#5C3E00}.p.r{background:#FBE4E2;color:#8A170E}.p.v{background:#DDF3E3;color:#125629}
+img.m{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#e6e6ec;flex:none}img.i{width:36px;height:36px;flex:none}
+.q{width:26px;height:26px;border:2px solid #888;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}.q.x{background:#1556C0;border-color:#1556C0}.q svg{width:18px;height:18px;stroke-width:3}
+.bar{height:16px;border-radius:8px;overflow:hidden;display:flex;background:#e2e2e8;margin:8px 0}
+.l{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;padding-bottom:8px}.l i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.seg{display:flex;background:#e2e2e8;border-radius:10px;padding:2px;margin:2px 0 10px}.seg button{flex:1;text-align:center;padding:7px 2px;border-radius:8px;font-size:14px}.seg .on{background:#fff;font-weight:600}
+table{width:100%;border-collapse:collapse}td{padding:7px 4px 7px 0;border-top:1px solid #ececf0;vertical-align:top;overflow-wrap:anywhere}tr:first-child td{border-top:0}td:first-child{color:#555;width:33%}
+input,textarea{font:inherit;border:1px solid #bbb;border-radius:9px;padding:8px;background:#fff;color:#111;width:100%}
+.vel{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:5}.hoja{background:#F2F2F7;border-radius:18px 18px 0 0;width:100%;max-height:88vh;overflow:auto;padding:14px}
+.hoja h3{margin:0 0 8px;font-size:18px}
+#av{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:12px 14px 18px;z-index:9;box-shadow:0 -4px 16px #0002}
+#av div{height:8px;background:#e2e2e8;border-radius:4px;overflow:hidden;margin-top:8px}#av i{display:block;height:100%;background:#1556C0;width:0}
+[hidden]{display:none!important}
+ol{padding-left:22px;margin:6px 0}li{margin:5px 0}
+</style></head><body>
+<header><button class="ico" onclick="menu()" aria-label="Menú"><svg><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b>ChpChequeo <small id="ver"></small></b><button class="ico" onclick="A.cerrar()" aria-label="Cerrar"><svg><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<main id="m"></main>
+<nav id="n"></nav>
+<div id="v" class="vel" hidden onclick="if(event.target===this)cerrarHoja()"><div class="hoja" id="h"></div></div>
+<div id="av" hidden><span id="avt"></span><button id="avp" class="b r" style="float:right" onclick="A.parar()" hidden>Parar</button><div><i id="avb"></i></div></div>
+<script>
+const A=window.Android, $=x=>document.getElementById(x);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>', OK=S('M5 12l5 5 9-10');
+const gb=b=>b>=1073741824?(b/1073741824).toFixed(1).replace('.',',')+' GB':b>=1048576?Math.round(b/1048576)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const D2=x=>String(x).padStart(2,'0');
+const fecha=t=>{const d=new Date(t);return D2(d.getDate())+' '+D2(d.getMonth()+1)+' '+D2(d.getFullYear()%100)+' '+D2(d.getHours())+':'+D2(d.getMinutes())};
+const hace=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<1?'hoy':d<2?'ayer':'hace '+d+' días'};
+const ICO={chequear:S('M10 4a6 6 0 100 12 6 6 0 000-12zM15 15l5 5'),limpiar:S('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'),proteger:S('M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'),deshacer:S('M9 7L4 12l5 5M4 12h11a5 5 0 010 8h-2'),informe:S('M6 3h8l4 4v14H6zM9 12h6M9 16h6')};
+const NOM={chequear:'Chequear',limpiar:'Limpiar',proteger:'Proteger',deshacer:'Deshacer',informe:'Informe'};
+let tab='chequear',sub='repetidos',R={},P={},esp={},nid=0,ocupado=false,sel=new Set(),cam=null,fam='todas';
+try{R=JSON.parse(A.leer('ultimo')||'{}')}catch(e){}
+function pedir(q,d){return new Promise((ok,no)=>{const i=++nid;esp[i]=[ok,no];A.pedir(i,q,JSON.stringify(d||{}))})}
+function listo(i,b,r){const e=esp[i];delete esp[i];if(e)e[b?0:1](r)}
+function avance(t,p){if(!ocupado)return;$('avt').textContent=t;$('avb').style.width=Math.min(100,p)+'%'}
+async function trabajar(texto,f,parar){if(ocupado){A.aviso('Espere, ya estoy trabajando');return}
+ ocupado=true;$('av').hidden=false;$('avp').hidden=!parar;avance(texto,2);
+ try{return await f()}catch(e){aviso('No se pudo',esc(e))}finally{ocupado=false;$('av').hidden=true;pintar()}}
+function hoja(h){$('h').innerHTML=h;$('v').hidden=false;$('h').scrollTop=0}
+function cerrarHoja(){$('v').hidden=true}
+function aviso(t,x){hoja('<h3>'+t+'</h3><div class="c" style="padding:12px">'+x+'</div><button class="G" onclick="cerrarHoja()">Entendido</button>')}
+let siF=null;function preguntar(t,x,b,f,rojo){siF=f;hoja('<h3>'+t+'</h3><div class="c" style="padding:12px">'+x+'</div><button class="G '+(rojo?'r':'')+'" onclick="cerrarHoja();siF()">'+b+'</button><button class="G s" onclick="cerrarHoja()">No, dejar así</button>')}
+function atras(){if(!$('v').hidden){cerrarHoja();return true}if(tab!='chequear'){ver('chequear');return true}return false}
+function volvio(){P=JSON.parse(A.permisos());if(!ocupado&&$('v').hidden)pintar(true)}
+function ver(t){tab=t;pintar();if(t=='deshacer')cargarCambios()}
+const fila=(a,b,c)=>'<div class="f">'+(c||'')+'<div class="t">'+a+'</div>'+(b||'')+'</div>';
+const bt=(t,f,k)=>'<button class="b '+(k||'')+'" onclick="'+f+'">'+t+'</button>';
+// las rutas y los paquetes nunca van dentro del onclick: van por número
+let ref=[];const nr=x=>ref.push(x)-1;
+function pintar(quieto){const y=$('m').scrollTop;ref=[];$('n').innerHTML=Object.keys(NOM).map(k=>'<button class="'+(k==tab?'on':'')+'" onclick="ver(\''+k+'\')">'+ICO[k]+NOM[k]+'</button>').join('');
+ $('m').innerHTML=(({chequear:pChequear,limpiar:pLimpiar,proteger:pProteger,deshacer:pDeshacer,informe:pInforme})[tab])();if(quieto===true)$('m').scrollTop=y;else $('m').scrollTop=0}
+function faltan(cuales){let h='';
+ if(cuales.includes('a')&&!P.archivos)h+=fila('<b>Permiso de archivos</b><div class="g">Para encontrar repetidos y tener papelera</div>',bt('Permitir',"A.ir('archivos','')"));
+ if(cuales.includes('u')&&!P.uso)h+=fila('<b>Permiso de uso</b><div class="g">Para saber cuánto pesa y cuándo usó cada app. En la lista busque ChpChequeo</div>',bt('Permitir',"A.ir('uso','')"));
+ return h?'<div class="c">'+h+'</div>':''}
+// ------------------------------------------------ Chequear
+function cuentas(){const a=R.archivos,ap=R.apps,p=R.proteger;let q=0,m=0,f=0;
+ if(a){if(a.copias)q++;if(a.instaladores.some(x=>!x.mio))q++;if(a.grandes.length)m++}
+ if(ap){if(ap.lista.some(x=>x.color=='verde'&&!x.dormida))q++;if(olvidadas().length)m++}
+ if(R.partes&&R.partes.discoLibre<R.partes.disco*.1)m++;
+ if(p){if(p.virus.length)f++;if(p.sospechosas.length)f++;if(p.playProtect=='apagado')f++;if(!p.filtro)f++;if(p.usb)f++;if(p.avisos.length)m++}
+ if(R.partes){if(!R.partes.clave)f++;if(R.partes.raro.length)f++;if(R.partes.diasParche>365)f++}
+ return[q,m,f]}
+function olvidadas(){return((R.apps||{}).lista||[]).filter(x=>x.color=='instalada'&&!x.dormida&&x.icono&&R.apps.uso&&(Date.now()-(x.uso||x.instalada))>60*864e5).sort((a,b)=>(b.peso||0)-(a.peso||0))}
+function pChequear(){let h=faltan('au')+'<button class="G" onclick="chequear()">'+(R.cuando?'Chequear otra vez':'Chequear a fondo')+'</button>';
+ if(!R.cuando)return h+'<div class="c" style="padding:12px">Revisa las partes reales del celular, los archivos repetidos, las apps y la seguridad. <b>Chequear no borra ni cambia nada.</b></div>';
+ const[q,m,f]=cuentas();
+ h+='<div class="k"><div class="c rj"><b>'+q+'</b>Quitar</div><div class="c am"><b>'+m+'</b>Mejorar</div><div class="c vd"><b>'+f+'</b>Reforzar</div></div><div class="g" style="margin:0 4px 8px">Último chequeo: '+fecha(R.cuando)+'</div>';
+ const p=R.partes;if(!p)return h;
+ if(p.raro.length)h+='<div class="p r"><b>Ojo, hay cosas que no cuadran</b><br>'+p.raro.map(x=>'• '+esc(x)).join('<br>')+'</div>';
+ const cr=+A.leer('cajaRam'),cd=+A.leer('cajaDisco'),mal=(c,r)=>c?(c>r?' <span class="b r">Menos que la caja</span>':' <span class="b v">Igual</span>'):'';
+ const dg=Math.pow(2,Math.ceil(Math.log2(p.disco/1e9*.98)));
+ h+='<h2>Partes reales</h2><div class="c"><table>'
+ +T('Celular',esc(p.marca+' '+p.modelo))+T('Android',esc(p.android)+'<div class="g">Seguridad al '+esc(p.parche)+(p.diasParche>365?' · muy vieja':'')+'</div>')
+ +T('Cerebro',esc(p.cerebro)+'<div class="g">'+p.nucleos+' núcleos'+(p.velocidad?': '+esc(p.velocidad):'')+' · '+p.bits+' bits</div>')
+ +T('Fuerza',p.fuerza+' puntos<div class="g">Para comparar un celular suyo con otro: entre más, mejor</div>')
+ +T('Memoria',p.ramGB+' GB'+mal(cr,p.ramGB)+'<div class="g">'+gb(p.ram)+' ve el sistema · libre ahora '+gb(p.ramLibre)+'</div>')
+ +T('Espacio','unos '+dg+' GB'+mal(cd,dg)+'<div class="g">Libre '+gb(p.discoLibre)+'</div>')
+ +T('Batería',p.bateria+' % · '+esc(p.batSalud)+'<div class="g">'+String(p.batTemp).replace('.',',')+' °C'+(p.batFabrica?' · de fábrica '+p.batFabrica+' mAh':'')+(p.batReal?' · le caben ahora unos '+p.batReal+' mAh':'')+(p.batCiclos?' · '+p.batCiclos+' cargas':'')+'</div>')
+ +T('Llamadas',esc(p.sim))+T('Pantalla',esc(p.pantalla)+' puntos')+T('Cámaras',p.camaras.map(esc).join('<br>')||'No informa')
+ +(p.sinSensores.length?T('Le falta','Sensor de '+p.sinSensores.map(esc).join(', ')):'')+'</table></div>';
+ h+='<h2>¿Qué dice la caja?</h2><div class="c" style="padding:10px 12px"><div class="k"><label style="flex:1">Memoria (GB)<input inputmode="numeric" id="cr" value="'+(cr||'')+'" onchange="A.guardar(\'cajaRam\',this.value);pintar(true)"></label><label style="flex:1">Espacio (GB)<input inputmode="numeric" id="cd" value="'+(cd||'')+'" onchange="A.guardar(\'cajaDisco\',this.value);pintar(true)"></label></div></div>';
+ h+='<h2>Probar si el espacio es de verdad</h2><div class="c">'+fila('Escribe datos, los vuelve a leer y los compara. Solo prueba hasta donde escribe.'+(R.disco?'<div class="g"><b>'+textoDisco(R.disco)+'</b></div>':''))+'<div class="k" style="padding-bottom:12px">'+bt('1 GB','disco(1024)')+bt('4 GB','disco(4096)')+bt('Todo','discoTodo()','a')+'</div></div>';
+ const a=R.archivos;if(a){const C=['#1556C0','#7B3FA0','#00838F','#C77700','#B3261E','#777'],s=a.tipos.reduce((x,t)=>x+t.peso,0)||1;
+ h+='<h2>En qué se va el espacio</h2><div class="c"><div class="bar">'+a.tipos.map((t,i)=>'<i style="width:'+100*t.peso/s+'%;background:'+C[i]+'"></i>').join('')+'</div><div class="l">'+a.tipos.map((t,i)=>'<span><i style="background:'+C[i]+'"></i>'+t.nombre+' '+gb(t.peso)+'</span>').join('')+'</div><div class="l">De eso, WhatsApp: <b>'+gb(a.whats)+'</b></div></div>'}
+ return h}
+const T=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
+const textoDisco=d=>d.malos?'⚠ Falló la prueba: lo que leyó no es igual a lo que escribió. El espacio puede ser falso o estar dañado':(d.parada?'Prueba parada. ':'')+'Bien hasta '+gb(d.mb*1048576)+' · escribe a '+d.escribe+' MB por segundo';
+function guardarR(){A.guardar('ultimo',JSON.stringify(R))}
+async function chequear(){await trabajar('Mirando las partes',async()=>{const n={};
+ n.partes=await pedir('partes');n.disco=R.disco;P=JSON.parse(A.permisos());
+ if(P.archivos){avance('Mirando archivos',5);n.archivos=await pedir('archivos')}
+ avance('Mirando apps',5);n.apps=await pedir('apps');
+ avance('Mirando la seguridad',5);n.proteger=await pedir('proteger');
+ n.cuando=Date.now();R=n;marcarCopias();guardarR()})}
+async function disco(mb){await trabajar('Preparando la prueba',async()=>{R.disco=await pedir('disco',{mb});guardarR()},true)}
+function discoTodo(){preguntar('Probar todo el espacio','Llena casi todo el espacio libre y se puede demorar mucho rato.<br><br><b>Hágalo solo en un celular sin nada importante</b>, como el chino nuevo: si la memoria es falsa, la prueba puede dañar archivos que estén guardados ahí.','Probar todo',()=>disco(99999999),true)}
+// ------------------------------------------------ Limpiar
+function marcarCopias(){sel=new Set();((R.archivos||{}).grupos||[]).forEach(g=>g.copias.forEach(c=>{if(!c.mio)sel.add(c.ruta)}))}
+marcarCopias();
+function pLimpiar(){let h='<div class="seg">'+[['repetidos','Repetidos'],['grandes','Grandes'],['apps','Apps']].map(x=>'<button class="'+(sub==x[0]?'on':'')+'" onclick="sub=\''+x[0]+'\';pintar()">'+x[1]+'</button>').join('')+'</div>';
+ if(sub=='apps')return h+pApps();
+ h+=faltan('a');if(!R.archivos)return h+'<button class="G" onclick="chequear()">Chequear primero</button>';
+ return h+(sub=='repetidos'?pRepetidos():pGrandes())}
+const mini=(f,gr)=>f.tipo<2?'<img class="m" loading="lazy" src="https://chp.local/mini?p='+encodeURIComponent(f.ruta)+'" onclick="A.ir(\'ver\',ref['+gr+'])">':'<button class="m b" style="width:46px;padding:0;text-align:center;font-size:11px" onclick="A.ir(\'ver\',ref['+gr+'])">'+esc((f.nombre.split('.').pop()||'').slice(0,5))+'</button>';
+const caja=(r)=>'<button class="q '+(sel.has(ref[r])?'x':'')+'" onclick="tocar(this,'+r+')" aria-label="Escoger">'+OK+'</button>';
+function tocar(b,r){const x=ref[r];sel.has(x)?sel.delete(x):sel.add(x);b.classList.toggle('x');const t=$('tot');if(t)t.innerHTML=totalSel()}
+function visibles(){return sub=='repetidos'?R.archivos.grupos.flatMap(g=>g.copias):[...R.archivos.grandes,...R.archivos.instaladores.filter(x=>!R.archivos.grandes.some(y=>y.ruta==x.ruta))]}
+function totalSel(){const v=visibles().filter(c=>sel.has(c.ruta));return v.length?'Pasar '+v.length+' a la papelera ('+gb(v.reduce((s,c)=>s+c.peso,0))+')':'Escoja lo que se va'}
+let tope=40;
+function pRepetidos(){const g=R.archivos.grupos;if(!g.length)return'<div class="p v">No hay archivos repetidos. Todo limpio.</div>';
+ let h='<button class="G" id="tot" onclick="botar(true)">'+totalSel()+'</button><div class="g" style="margin:0 4px 8px">Son iguales por dentro, no solo por el nombre. Se queda siempre la copia más antigua. Si quita una foto de la carpeta de WhatsApp, en ese chat ya no se verá.</div>';
+ h+=g.slice(0,tope).map(x=>'<div class="c">'+fila('<b>'+esc(x.queda.nombre)+'</b><div class="g">Se queda · '+gb(x.queda.peso)+' · '+esc(x.queda.carpeta)+'</div>','',mini(x.queda,nr(x.queda.ruta)))
+ +x.copias.map(c=>{const r=nr(c.ruta);return fila('Copia · '+fecha(c.fecha)+'<div class="g">'+esc(c.carpeta)+'/'+esc(c.nombre)+(c.mio?'<br><b>Carpeta de sus apps Chp: mejor dejarla</b>':'')+'</div>',caja(r))}).join('')+'</div>').join('');
+ return h+(g.length>tope?'<button class="G s" onclick="tope+=80;pintar(true)">Ver más ('+(g.length-tope)+')</button>':'')}
+function pGrandes(){const a=R.archivos,l=visibles();if(!l.length)return'<div class="p v">No hay archivos pesados.</div>';
+ return'<button class="G" id="tot" onclick="botar(false)">'+totalSel()+'</button><div class="g" style="margin:0 4px 8px">Los de más de 50 MB y los instaladores guardados. Aquí nada viene escogido: <b>no son copias, mire bien cada uno.</b></div><div class="c">'
+ +l.map(c=>{const r=nr(c.ruta);return fila('<b>'+gb(c.peso)+'</b> '+esc(c.nombre)+'<div class="g">'+esc(c.carpeta)+' · '+fecha(c.fecha)+(c.mio?'<br><b>De sus apps Chp</b>':'')+'</div>',caja(r),mini(c,r))}).join('')+'</div>'}
+function botar(copias){const l=visibles().filter(c=>sel.has(c.ruta)).map(c=>c.ruta);if(!l.length)return;
+ preguntar('¿Pasar '+l.length+' a la papelera?','Quedan guardados y los puede devolver desde <b>Deshacer</b>. El espacio se libera cuando vacíe la papelera.'+(copias?'':'<br><br><b>Estos no son copias:</b> si vacía la papelera, se pierden.'),'Sí, a la papelera',()=>trabajar('Pasando a la papelera',async()=>{
+ const r=await pedir('botar',{rutas:l,copias});avance('Revisando cómo quedó',5);R.archivos=await pedir('archivos');marcarCopias();guardarR();
+ aviso(r.bien+' a la papelera','Pesan '+gb(r.peso)+'.'+(r.mal.length?'<br><br>No se movieron '+r.mal.length+':<br>'+r.mal.slice(0,8).map(esc).join('<br>'):''))}))}
+const pesoA=x=>(x.peso?gb(x.peso):'')+(x.uso?' · la usó '+hace(x.uso):R.apps.uso&&x.icono?' · sin uso en un año':'');
+function pApps(){if(!R.apps)return faltan('u')+'<button class="G" onclick="chequear()">Chequear primero</button>';
+ let h=faltan('u')+shiz();const L=R.apps.lista,ic=x=>'<img class="i" loading="lazy" src="https://chp.local/icono?p='+encodeURIComponent(x.paquete)+'">';
+ const v=L.filter(x=>x.color=='verde'),o=olvidadas(),am=L.filter(x=>x.color=='amarillo'),rj=L.filter(x=>x.color=='rojo'),d=x=>x.dormida?'<span class="b">Dormida</span>':bt('Congelar','congelar('+nr(x)+')','v');
+ h+='<h2>De fábrica que sobran</h2><div class="c">'+(v.length?v.map(x=>fila('<b>'+esc(x.nombre)+'</b><div class="g">'+esc(x.que||'')+'<br>'+pesoA(x)+'</div>',d(x),ic(x))).join(''):fila('No encontré de las conocidas.'))+'</div>';
+ h+='<h2>Suyas sin usar hace más de 60 días</h2><div class="c">'+(o.length?o.map(x=>{const i=nr(x);return fila('<b>'+esc(x.nombre)+'</b><div class="g">'+pesoA(x)+'</div>','<div style="display:flex;flex-direction:column;gap:6px;text-align:center">'+bt('Congelar','congelar('+i+')')+bt('Desinstalar','desinstalar('+i+')','r')+'</div>',ic(x))}).join(''):fila(R.apps.uso?'Ninguna.':'Falta el permiso de uso para saberlo.'))+'</div>';
+ h+='<h2>Las que más pesan</h2><div class="c">'+(L.filter(x=>x.peso).sort((a,b)=>b.peso-a.peso).slice(0,10).map(x=>fila('<b>'+esc(x.nombre)+'</b><div class="g">'+pesoA(x)+'</div>',bt('Ver','A.ir(\'info\',ref['+nr(x.paquete)+'])'),ic(x))).join('')||fila('Falta el permiso de uso.'))+'</div>';
+ h+='<div class="c">'+fila('<b>'+am.length+' de fábrica que no conozco</b><div class="g">No se tocan. Van en el informe para que Claude las revise</div>',bt('Ver','lista(\'amarillo\')','a'))+fila('<b>'+rj.length+' vitales</b><div class="g">Bloqueadas siempre: llamadas, pantalla, teclado…</div>',bt('Ver','lista(\'rojo\')','r'))+'</div>';
+ return h}
+function lista(k){hoja('<h3>'+(k=='rojo'?'Vitales, bloqueadas':'De fábrica, por revisar')+'</h3><div class="c">'+R.apps.lista.filter(x=>x.color==k).map(x=>fila(esc(x.nombre)+'<div class="g">'+esc(x.paquete)+'</div>')).join('')+'</div><button class="G" onclick="cerrarHoja()">Cerrar</button>')}
+function shiz(){const e=P.shizuku;if(e==3)return'<div class="p v">Shizuku está listo. Van '+R.apps.tanda+' de '+R.apps.tope+' apps en esta tanda.</div>';
+ return'<div class="p"><b>Para congelar falta Shizuku</b><br>'+['Es una app gratis que presta el permiso.','Está instalada pero apagada. Hay que prenderla cada vez que se reinicia el celular.','Está prendida; falta que le dé permiso a ChpChequeo.'][e||0]+'<div class="k" style="margin-top:8px">'+bt(['Instalar','Abrir Shizuku','Dar permiso'][e||0],"A.ir('shizuku','')")+bt('Paso a paso','guiaShizuku()')+'</div></div>'}
+function guiaShizuku(){aviso('Prender Shizuku','<ol><li>Conéctese al Wi‑Fi.</li><li>En Ajustes, busque <b>Número de compilación</b> (en Xiaomi: <b>Versión del SO</b>) y tóquelo 7 veces. Quedan activas las Opciones de desarrollador.</li><li>Abra Shizuku y toque <b>Vinculación</b> (Pairing).</li><li>Toque <b>Opciones de desarrollador</b> y prenda <b>Depuración inalámbrica</b>.</li><li>Entre ahí y toque <b>Vincular dispositivo con código</b>.</li><li>Escriba ese código en el aviso de Shizuku.</li><li>Vuelva a Shizuku y toque <b>Iniciar</b> (Start).</li><li>Regrese aquí y toque <b>Dar permiso</b>.</li></ol>En Xiaomi también hay que prender <b>Depuración USB (ajustes de seguridad)</b> en las mismas opciones.<br><br><b>Al terminar de limpiar, apague la Depuración inalámbrica:</b> es una puerta que no conviene dejar abierta.')}
+function congelar(i){const x=ref[i];if(P.shizuku!=3){aviso('Falta Shizuku','Toque <b>Paso a paso</b> en el aviso amarillo de arriba.');return}
+ preguntar('¿Congelar '+esc(x.nombre)+'?',(x.que?esc(x.que)+'.<br><br>':'')+'Queda dormida: no gasta batería, no manda avisos y desaparece de la pantalla, pero <b>guarda sus datos</b>. La puede despertar desde Deshacer.','Congelar',()=>trabajar('Congelando',async()=>{const r=await pedir('congelar',{paquete:x.paquete});R.apps=await pedir('apps');guardarR();A.aviso(r)}))}
+function desinstalar(i){const x=ref[i];preguntar('¿Desinstalar '+esc(x.nombre)+'?','<b>Esto no se puede deshacer aquí</b>: se borran sus datos. Si tiene dudas, mejor congélela.','Desinstalar',()=>A.ir('desinstalar',x.paquete),true)}
+// ------------------------------------------------ Proteger
+function pProteger(){const p=R.proteger;if(!p)return'<button class="G" onclick="chequear()">Chequear primero</button>';let h='<button class="G" onclick="proteger()">Revisar la seguridad otra vez</button>';
+ const pp=p.playProtect,z=R.partes||{};
+ h+='<div class="c">'+fila('<b>Play Protect</b><div class="g">'+({prendido:'Prendido. Déjelo siempre así: trabaja junto con ChpChequeo',apagado:'Está APAGADO. Es la primera defensa del celular',nose:'El celular no me deja verlo. Ábralo y mire que esté prendido'})[pp]+'</div>',bt(pp=='apagado'?'Prender':'Abrir',"A.ir('playprotect','')",pp=='apagado'?'r':''))
+ +fila('<b>Virus</b><div class="g">'+(!p.listaContesta?'La lista mundial no contestó. Revise el internet y repita':p.virus.length?'¡Encontré '+p.virus.length+'!':p.revisadas+' apps e instaladores de fuera de Play Store: ninguno está en la lista de virus conocidos')+(p.sinRespuesta?'. '+p.sinRespuesta+' sin respuesta':'')+'</div>','<span class="b '+(!p.listaContesta?'a':p.virus.length?'r':'v')+'">'+(!p.listaContesta?'Sin revisar':p.virus.length?'Peligro':'Bien')+'</span>')
+ +p.virus.map(x=>fila('<b>⚠ '+esc(x.nombre)+'</b><div class="g">'+(x.paquete?'Está instalada':'Instalador guardado: '+esc(x.ruta))+'</div>','<div style="display:flex;flex-direction:column;gap:6px;text-align:center">'+(x.paquete?bt('Quitar','A.ir(\'desinstalar\',ref['+nr(x.paquete)+'])','r'):'')+bt('Detalle','A.ir(\'virustotal\',ref['+nr(x.md5)+'])')+'</div>')).join('')
+ +fila('<b>Publicidad</b><div class="g">'+(p.filtro?'Filtro prendido. No quita la de YouTube ni Facebook: YouTube, en Brave':'Filtro apagado. Quita mucha propaganda de juegos y páginas')+'</div>',p.filtro?'<span class="b v">Prendido</span>':bt('Prender','filtro()'))
+ +(z.clave===false?fila('<b>Clave de pantalla</b><div class="g">No tiene. Si se pierde el celular, entran a todo</div>',bt('Ajustes',"A.ir('ajustes','')",'r')):'')
+ +(p.usb?fila('<b>Depuración USB prendida</b><div class="g">Se necesita para Shizuku. Apáguela cuando no la use</div>','<span class="b a">Ojo</span>'):'')+'</div>';
+ h+='<h2>Apps para mirar con cuidado</h2><div class="c">'+(p.sospechosas.length?p.sospechosas.map(x=>fila('<b>'+esc(x.nombre)+'</b><div class="g">'+x.senales.map(esc).join(' · ')+'</div>',bt('Ver','A.ir(\'info\',ref['+nr(x.paquete)+'])','a'))).join('')+fila('<span class="g">Tener estas señales no quiere decir que sea virus. Si usted no la conoce, pregúntele a Claude.</span>'):fila('Ninguna con señales raras.'))+'</div>';
+ h+='<h2>Las que más avisos mandan (7 días)</h2><div class="c">'+(p.avisos.length?p.avisos.map(x=>fila('<b>'+esc(x.nombre)+'</b><div class="g">'+x.cuantos+' avisos</div>',bt('Callar','callar('+nr(x)+')'))).join(''):fila(p.uso?'Ninguna está molestando.':'Falta el permiso de uso para contarlos.'))+'</div>';
+ h+='<h2>Pueden tapar la pantalla</h2><div class="c">'+(p.encima.length?p.encima.map(x=>fila('<b>'+esc(x.nombre)+'</b>'+(x.suya?'<div class="g">Es suya: lo necesita para sus botones</div>':''),x.suya?'':bt('Revisar','A.ir(\'encima\',ref['+nr(x.paquete)+'])','a'))).join(''):fila('Ninguna.'))+'</div>';
+ h+='<h2>Quién tiene permiso de…</h2><div class="c">'+p.permisos.map((g,i)=>fila('<b>'+g.nombre+'</b><div class="g">'+g.apps.length+' apps</div>',g.apps.length?bt('Ver','quien('+i+')'):'')).join('')+'</div>';
+ return h}
+let Q=[];function quien(i){const g=R.proteger.permisos[i];Q=g.apps;hoja('<h3>Usan: '+g.nombre+'</h3><div class="c">'+Q.map((x,j)=>fila(esc(x.nombre),bt('Cambiar',"A.ir('info',Q["+j+"].paquete)"))).join('')+'</div><button class="G" onclick="cerrarHoja()">Cerrar</button>')}
+function callar(i){const x=ref[i],im=/whatsapp|telegram|bank|banco|nequi|daviplata|dialer|messaging|deskclock|calendar/i.test(x.paquete);
+ preguntar('Callar '+esc(x.nombre),(im?'<b>Ojo: esta puede ser importante</b> (mensajes, banco, alarmas o llamadas).<br><br>':'')+'Se abre la pantalla de avisos de esa app. Ahí apague <b>Permitir notificaciones</b>. Para volver a oírla, se prende en el mismo sitio.','Abrir',()=>A.ir('avisos',x.paquete))}
+async function proteger(){await trabajar('Mirando la seguridad',async()=>{R.partes=await pedir('partes');R.proteger=await pedir('proteger');guardarR()})}
+function filtro(){if(P.shizuku==3){preguntar('Prender el filtro','Las direcciones que consulta el celular pasan por AdGuard, una empresa que tapa las de propaganda. Ellos alcanzan a ver qué páginas se consultan. Se puede devolver en Deshacer.','Prender',()=>trabajar('Prendiendo el filtro',async()=>{A.aviso(await pedir('filtro'));R.proteger.filtro=true;guardarR()}));return}
+ A.copiar('dns.adguard-dns.com');siF=()=>A.ir('ajustes','');hoja('<h3>Prender el filtro</h3><div class="c" style="padding:12px">Ya le copié la dirección. Ahora:<ol><li>Toque <b>Abrir Ajustes</b>, aquí abajo.</li><li>En la lupa escriba <b>DNS privado</b> y tóquelo.</li><li>Escoja <b>Nombre de host del proveedor</b>.</li><li>Deje el dedo en el renglón y toque <b>Pegar</b>.</li><li>Toque <b>Guardar</b>.</li></ol>Si algo deja de abrir, vuelva ahí y escoja <b>Automático</b>.<br><br>AdGuard, la empresa del filtro, alcanza a ver qué páginas se consultan.</div><button class="G" onclick="cerrarHoja();siF()">Abrir Ajustes</button><button class="G s" onclick="cerrarHoja()">Ahora no</button>')}
+// ------------------------------------------------ Deshacer
+async function cargarCambios(){try{cam=await pedir('cambios')}catch(e){}if(tab=='deshacer')pintar(true)}
+let dz=60;
+function pDeshacer(){if(!cam)return'';const l=[...cam.lista].reverse();if(!l.length)return'<div class="p v">No hay nada que devolver: ChpChequeo no ha cambiado nada.</div>';
+ const ap=l.filter(x=>x.tipo=='congelar'||x.tipo=='quitar'),ar=l.filter(x=>x.tipo=='archivo'),ot=l.filter(x=>x.tipo=='dns'),pesa=ar.reduce((s,x)=>s+(x.peso||0),0),vi=ar.filter(x=>cam.ahora-x.cuando>30*864e5);
+ let h='';const re=ap.filter(x=>Math.max(x.arranque,x.arranque2||0)<cam.arranque&&A.leer('bien'+x.id)!=(x.tipo));
+ if(re.length)h+='<div class="p"><b>El celular ya se reinició. ¿Todo funciona bien?</b><br>'+re.map(x=>esc(x.nombre)).join(', ')+'<div class="k" style="margin-top:8px">'+bt('Sí, todo bien','todoBien()','v')+bt('No, devolver','devolver('+nr(re.map(x=>x.id))+')','r')+'</div></div>';
+ window._re=re;
+ if(ap.length+ot.length)h+=shizD();
+ h+='<button class="G s" onclick="devolverTodo()">Devolver todo como estaba</button>';
+ if(ap.length)h+='<h2>Apps</h2><div class="c">'+ap.map(x=>{const d=Math.floor((cam.ahora-x.cuando)/864e5),q=x.tipo=='congelar',fb=((R.apps||{}).lista||[]).find(y=>y.paquete==x.paquete);
+  return fila('<b>'+esc(x.nombre)+'</b><div class="g">'+(q?'Congelada':'Quitada')+' · '+fecha(q?x.cuando:x.quitada)+(q&&fb&&fb.fabrica?(d>=7?'<br>Ya lleva 7 días sin fallas: se puede quitar':'<br>Se puede quitar en '+(7-d)+' días'):'')+'</div>','<div style="display:flex;flex-direction:column;gap:6px;text-align:center">'+bt('Devolver','devolver('+nr([x.id])+')')+(q&&fb&&fb.fabrica&&d>=7?bt('Quitar','quitar('+nr(x)+')','r'):'')+'</div>')}).join('')+'</div>';
+ if(ot.length)h+='<h2>Ajustes</h2><div class="c">'+ot.map(x=>fila('<b>'+esc(x.nombre)+'</b><div class="g">Prendido · '+fecha(x.cuando)+'</div>',bt('Devolver','devolver('+nr([x.id])+')'))).join('')+'</div>';
+ if(ar.length){h+='<h2>Papelera · '+ar.length+(ar.length==1?' archivo · ':' archivos · ')+''+gb(pesa)+'</h2>'+(vi.length?'<div class="p">Ya cumplieron 30 días: '+vi.length+'<div style="margin-top:8px">'+bt('Vaciar esos','vaciar(false,'+vi.length+')','a')+'</div></div>':'')
+  +'<div class="c">'+ar.slice(0,dz).map(x=>fila(esc(x.nombre)+'<div class="g">'+gb(x.peso)+' · '+fecha(x.cuando)+' · quedan '+Math.max(0,30-Math.floor((cam.ahora-x.cuando)/864e5))+' días</div>',bt('Devolver','devolver('+nr([x.id])+')'),/\.(jpe?g|png|webp|gif|heic|bmp|mp4|mkv|mov|3gp|webm)$/i.test(x.nombre)?'<img class="m" loading="lazy" src="https://chp.local/mini?p='+encodeURIComponent(x.en)+'">':'')).join('')+'</div>'
+  +(ar.length>dz?'<button class="G s" onclick="dz+=100;pintar(true)">Ver más ('+(ar.length-dz)+')</button>':'')+'<button class="G r" onclick="vaciar(true,'+ar.length+')">Vaciar la papelera</button>'}
+ return h}
+const shizD=()=>P.shizuku==3?'':'<div class="p"><b>Para devolver apps hay que prender Shizuku</b><div class="k" style="margin-top:8px">'+bt(['Instalar','Abrir Shizuku','Dar permiso'][P.shizuku||0],"A.ir('shizuku','')")+bt('Paso a paso','guiaShizuku()')+'</div></div>';
+function todoBien(){window._re.forEach(x=>A.guardar('bien'+x.id,x.tipo));pintar(true)}
+function devolver(i){devolverIds(ref[i])}
+function devolverIds(ids){return trabajar('Devolviendo',async()=>{const r=await pedir('devolver',{ids});cam=await pedir('cambios');
+ if(R.archivos&&P.archivos)R.archivos=await pedir('archivos');if(R.apps)R.apps=await pedir('apps');marcarCopias();guardarR();
+ r.mal.length?aviso('Devueltos: '+r.bien,'No se pudo con '+r.mal.length+':<br>'+r.mal.slice(0,8).map(esc).join('<br>')):A.aviso('Devuelto: '+r.bien)})}
+function devolverTodo(){const n=cam.lista.length;preguntar('¿Devolver todo?',(n==1?'Vuelve <b>1 cambio</b>':'Vuelven <b>'+n+' cambios</b>')+' a como estaban: archivos a su carpeta, apps despiertas y ajustes de antes.','Devolver todo',()=>devolverIds(cam.lista.map(x=>x.id)))}
+function quitar(i){const x=ref[i];preguntar('¿Quitar '+esc(x.nombre)+'?','Lleva más de 7 días congelada sin fallas. Se puede devolver, porque la copia de fábrica sigue en el celular, pero <b>podría volver sin sus datos</b>. Libera poco espacio.','Quitar',()=>trabajar('Quitando',async()=>{A.aviso(await pedir('quitar',{id:x.id}));cam=await pedir('cambios');R.apps=await pedir('apps');guardarR()}),true)}
+function vaciar(todo,n){preguntar('¿Vaciar la papelera?','Se borran <b>'+n+' archivos para siempre</b>. Esto no se puede deshacer.','Borrar para siempre',()=>trabajar('Vaciando',async()=>{const r=await pedir('vaciar',{todo});cam=await pedir('cambios');aviso('Papelera vacía','Se liberaron '+gb(r.peso)+'.')}),true)}
+// ------------------------------------------------ Informe
+function textoInforme(){const p=R.partes,a=R.archivos,ap=R.apps,s=R.proteger,L=[];const l=x=>L.push(x);
+ l('PARA: Claude\nDE: Chepe Gallego · ChpChequeo v'+A.version()+'\nASUNTO: Informe de chequeo\nFECHA: '+fecha(R.cuando)+'\n');
+ l('Diga qué quitar, qué mejorar y qué reforzar. Para aprobar apps de fábrica, conteste un renglón por cada una: VERDE nombre.del.paquete\n');
+ l('== PARTES ==');['marca','modelo','aparato','tarjeta','android','nivel','parche','kernel','cerebro','nucleos','velocidad','bits','fuerza','ramGB','sim','pantalla','bateria','batSalud','batTemp','batFabrica','batReal','batCiclos','clave'].forEach(k=>{if(p[k]!==undefined)l(k+': '+p[k])});
+ l('ram: '+gb(p.ram)+' (libre '+gb(p.ramLibre)+')\nespacio: '+gb(p.disco)+' (datos '+gb(p.discoDatos)+', libre '+gb(p.discoLibre)+')\ncamaras: '+p.camaras.join(', ')+'\nsin sensores: '+(p.sinSensores.join(', ')||'ninguno'));
+ l('caja dice: '+(A.leer('cajaRam')||'?')+' GB de memoria, '+(A.leer('cajaDisco')||'?')+' GB de espacio\nprueba del espacio: '+(R.disco?textoDisco(R.disco):'sin hacer')+'\nno cuadra: '+(p.raro.join(' | ')||'nada'));
+ if(a){l('\n== ARCHIVOS ==\n'+a.total+' archivos');a.tipos.forEach(t=>l(t.nombre+': '+t.cuantos+' · '+gb(t.peso)));l('WhatsApp: '+gb(a.whats)+'\nRepetidos: '+a.copias+' copias · '+gb(a.sobra)+' (de WhatsApp '+gb(a.sobraWhats)+')\nInstaladores: '+a.instaladores.length+' · '+gb(a.pesoInstaladores)+'\nWhatsApp gemelo: '+(a.gemelo?'se ve':'no se ve'));
+  const c={};a.grandes.forEach(x=>{const k=x.carpeta;c[k]=c[k]||[0,0];c[k][0]++;c[k][1]+=x.peso});l('Carpetas con archivos de más de 50 MB:');Object.entries(c).sort((x,y)=>y[1][1]-x[1][1]).slice(0,25).forEach(x=>l('  '+x[0]+': '+x[1][0]+' · '+gb(x[1][1])))}
+ if(s){l('\n== SEGURIDAD ==\nPlay Protect: '+s.playProtect+'\nFiltro de publicidad: '+(s.filtro?'prendido':'apagado')+'\nVirus: '+(s.listaContesta?s.virus.length+' (revisadas '+s.revisadas+')':'la lista no contestó'));s.virus.forEach(x=>l('  VIRUS '+x.nombre+' '+x.paquete+' '+x.md5));
+  s.sospechosas.forEach(x=>l('  MIRAR '+x.nombre+' ('+x.paquete+'): '+x.senales.join(', ')));l('Avisos en 7 días: '+(s.avisos.map(x=>x.nombre+' '+x.cuantos).join(', ')||'nada'));l('Tapan la pantalla: '+(s.encima.map(x=>x.nombre).join(', ')||'ninguna'));s.permisos.forEach(g=>l(g.nombre+': '+(g.apps.map(x=>x.nombre).join(', ')||'ninguna')))}
+ if(ap){const f=(t,k)=>{const q=ap.lista.filter(x=>x.color==k);l('\n== APPS '+t+' ('+q.length+') ==');q.sort((x,y)=>(y.peso||0)-(x.peso||0)).forEach(x=>l((x.dormida?'[dormida] ':'')+x.nombre+' | '+x.paquete+(x.peso?' | '+gb(x.peso):'')+(x.uso?' | '+hace(x.uso):'')))};
+  f('DE FÁBRICA POR REVISAR','amarillo');f('DE FÁBRICA QUE SOBRAN','verde');f('INSTALADAS','instalada');f('SUYAS CHP','suya')}
+ return L.join('\n')}
+function pInforme(){let h=faltan('a');if(!R.partes)return h+'<button class="G" onclick="chequear()">Chequear primero</button>';
+ return h+'<button class="G" onclick="informe()">Guardar informe para Claude</button><div class="c" style="padding:12px">Es un solo archivo de texto, liviano. Queda en <b>Descargas/MiBarra/ChpChequeo/Informes</b> y usted lo sube al chat.<br><br>Lleva el nombre de sus apps y carpetas. <b>No lleva</b> sus chats, fotos, contactos, número ni IMEI.</div><button class="G s" onclick="respuesta()">Pegar respuesta de Claude</button><div class="c" style="padding:12px"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.4 monospace;margin:0">'+esc(textoInforme().slice(0,3500))+'\n…</pre></div>'}
+async function informe(){await trabajar('Guardando',async()=>{const r=await pedir('informe',{texto:textoInforme()});aviso('Informe guardado','<ol><li>Abra el chat de Claude.</li><li>Toque el <b>+</b> y escoja Archivos.</li><li>Entre a <b>'+r.carpeta.replace(/\//g,' → ')+'</b>.</li><li>Escoja <b>'+esc(r.archivo)+'</b> y envíelo.</li></ol>')})}
+function respuesta(){hoja('<h3>Respuesta de Claude</h3><div class="g" style="margin-bottom:8px">Copie el mensaje de Claude y péguelo aquí. Solo lee los renglones que dicen VERDE. Lo vital sigue bloqueado aunque venga ahí.</div><textarea id="rc" rows="7"></textarea><button class="G" onclick="leerClaude($(\'rc\').value)">Leer</button><button class="G s" onclick="cerrarHoja()">Cancelar</button>')}
+function leerClaude(t){cerrarHoja();trabajar('Leyendo',async()=>{const r=await pedir('claude',{texto:t});R.apps=await pedir('apps');guardarR();aviso('Listo',r.n?r.n+' apps nuevas quedaron en verde. Están en Limpiar → Apps.':'No encontré renglones nuevos con VERDE.')})}
+// ------------------------------------------------ Menú
+function menu(){const z=A.zoomAhora();hoja('<h3>ChpChequeo v'+esc(A.version())+'</h3><div class="c">'+fila('<b>Tamaño de la letra</b>','<div style="display:flex;gap:10px;align-items:center">'+bt('−','letra(-10)')+'<b>'+z+' %</b>'+bt('+','letra(10)')+'</div>')
+ +fila('<b>Permisos</b><div class="g">Archivos '+(P.archivos?'✔':'✘')+' · Uso '+(P.uso?'✔':'✘')+' · Shizuku '+(P.shizuku==3?'✔':'✘')+'</div>','<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+bt('Archivos',"A.ir('archivos','')")+bt('Uso',"A.ir('uso','')")+'</div>')
+ +fila('<b>Shizuku paso a paso</b>',bt('Ver','guiaShizuku()'))+fila('<b>Pegar respuesta de Claude</b>',bt('Abrir','respuesta()'))+fila('<b>Ayuda</b>',bt('Ver','ayuda()'))+'</div><button class="G" onclick="cerrarHoja()">Cerrar</button>')}
+function letra(d){A.zoom(Math.max(70,Math.min(160,A.zoomAhora()+d)));menu()}
+function ayuda(){aviso('Cómo se usa','<b>Chequear</b>: mira todo y no cambia nada.<br><br><b>Limpiar</b>: repetidos y pesados se van a la papelera; las apps que sobran se congelan.<br><br><b>Proteger</b>: virus, avisos, publicidad y permisos.<br><br><b>Deshacer</b>: devuelve cualquier cambio, uno o todos.<br><br><b>Informe</b>: un archivo para que Claude le diga qué hacer.<hr><b>Reglas para no dañar el celular</b><ol><li>Máximo 5 apps por tanda.</li><li>Reinicie y mire que todo funcione antes de seguir.</li><li>Lo vital no se puede tocar.</li><li>Tenga copia de sus fotos y archivos.</li></ol>Un virus muy nuevo se puede escapar: deje siempre prendido Play Protect.')}
+$('ver').textContent='v'+A.version();P=JSON.parse(A.permisos());pintar();
+</script></body></html>
