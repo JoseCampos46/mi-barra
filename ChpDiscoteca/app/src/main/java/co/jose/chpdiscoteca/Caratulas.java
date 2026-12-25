@@ -61,9 +61,12 @@ public class Caratulas {
 
     /** Color parejo de la carátula, oscurecido para que las letras blancas se lean. */
     public static int fondo(Bitmap m) {
-        int c = Bitmap.createScaledBitmap(m, 1, 1, true).getPixel(0, 0);
+        // manda el color de los bordes, que es lo que toca con el fondo
+        long r = 0, g = 0, b = 0, n = 0;
+        int l = m.getWidth(), paso = Math.max(1, l / 40);
+        for (int i = 0; i < l; i += paso) for (int j : new int[]{l / 50, l - 1 - l / 50}) for (int c : new int[]{m.getPixel(i, j), m.getPixel(j, i)}) { r += Color.red(c); g += Color.green(c); b += Color.blue(c); n++; }
         float[] h = new float[3];
-        Color.colorToHSV(c, h);
+        Color.RGBToHSV((int) (r / n), (int) (g / n), (int) (b / n), h);
         h[1] = Math.min(1, h[1] * 1.1f);
         h[2] = Math.min(0.34f, Math.max(0.16f, h[2] * 0.55f));
         return Color.HSVToColor(h);
