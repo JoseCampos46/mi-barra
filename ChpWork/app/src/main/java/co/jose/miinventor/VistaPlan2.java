@@ -180,7 +180,7 @@ final class VistaPlan2 extends View {
 
     @Override
     protected void onDraw(Canvas c) {
-        super.onDraw(c); iconos.clear(); dib.borde = (float) Math.max(0.7 * d, Math.min(1.9 * d, 0.45 * esc)); dib.fino = (float) Math.max(0.5 * d, Math.min(d, 0.25 * esc)); dib.raya = (float) Math.max(0.35 * d, Math.min(0.6 * d, 0.12 * esc)); dib.conFondo = conFondo;
+        super.onDraw(c); setContentDescription("H|" + esc + "|" + ox + "|" + oyy); iconos.clear(); dib.borde = (float) Math.max(0.7 * d, Math.min(1.9 * d, 0.45 * esc)); dib.fino = (float) Math.max(0.5 * d, Math.min(d, 0.25 * esc)); dib.raya = (float) Math.max(0.35 * d, Math.min(0.6 * d, 0.12 * esc)); dib.conFondo = conFondo;
         origen(c); dib.pintar(c, mon, esc, ox, oyy);
         for (Plan2.Ent e : p.ents.values()) if (!e.oculta && (e.tipo != Plan2.BLO || e.rect())) ent(c, e, rojas.contains(e.id) ? 0xFFD32F2F : e.id == elegida ? 0xFF1565C0 : Color.BLACK, rojas.contains(e.id) || e.id == elegida ? 3.2f * d : 1.9f * d, 0, 0);
         for (Plan2.Ent e : p.ents.values()) if (!e.oculta && e.tipo == Plan2.BLO && (rojas.contains(e.id) || e.id == elegida)) borde(c, new Plan2.Ref(e.id, -1), rojas.contains(e.id) ? 0xFFD32F2F : 0xFF1565C0, 2.6f * d, 0, 0);
