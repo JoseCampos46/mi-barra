@@ -138,6 +138,8 @@ public class Ritmos {
     static void deLasDemas(List<Cancion> l, List<Cancion> todas) {
         for (int v = 0; v < 2; v++) {
             Map<String, Map<String, Integer>> m = new java.util.HashMap<>();
+            Map<String, Integer> total = new java.util.HashMap<>();
+            for (Cancion c : todas) { String k = grupo(c, v); if (k != null) total.merge(k, 1, Integer::sum); }
             for (Cancion c : todas) if (!c.duda && !c.ritmo.isEmpty() && !c.ritmo.equals("Navidad")) { String k = grupo(c, v); if (k != null) m.computeIfAbsent(k, z -> new java.util.HashMap<>()).merge(c.ritmo, 1, Integer::sum); }
             for (Cancion c : l) {
                 if (!c.duda) continue;
@@ -145,7 +147,7 @@ public class Ritmos {
                 if (g == null) continue;
                 int t = 0, x = 0; String r = "";
                 for (Map.Entry<String, Integer> e : g.entrySet()) { t += e.getValue(); if (e.getValue() > x) { x = e.getValue(); r = e.getKey(); } }
-                if (x >= 2 && x * 10 >= t * 7) { c.ritmo = r; c.duda = false; }
+                if (x >= 2 && x * 10 >= t * 7 && (v == 0 || t * 3 >= total.get(grupo(c, v)))) { c.ritmo = r; c.duda = false; }
             }
         }
     }

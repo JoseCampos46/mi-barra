@@ -559,7 +559,7 @@ public class MainActivity extends Activity {
         TextView i = texto(n.substring(0, 1).toUpperCase(), 30, col, true); i.setGravity(Gravity.CENTER); i.setBackground(fondo(Color.WHITE, 40, 0));
         h.addView(i, new LinearLayout.LayoutParams(dp(58), dp(58)));
         TextView t = texto(n, 22, Color.WHITE, true); t.setGravity(Gravity.CENTER); h.addView(t);
-        h.addView(texto((rit.isEmpty() ? "" : rit + " · ") + MusicaService.cuantas(cs.size()), 15, Color.WHITE, false));
+        TextView su = texto((rit.isEmpty() ? "" : rit + " · ") + MusicaService.cuantas(cs.size()), 15, Color.WHITE, false); su.setGravity(Gravity.CENTER); h.addView(su, new LinearLayout.LayoutParams(-1, -2));
         LinearLayout b = fila();
         uno(b, conNombre(R.drawable.ic_play, "Play", Color.WHITE, v -> ponerLista(cs, 0, n)));
         uno(b, conNombre(R.drawable.ic_azar, "Al azar", Color.WHITE, v -> ponerLista(Biblioteca.alAzar(cs), 0, n + ", al azar")));

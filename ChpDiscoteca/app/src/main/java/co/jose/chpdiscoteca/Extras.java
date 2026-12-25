@@ -208,9 +208,9 @@ class Extras {
             Cancion x = MusicaService.actual(); Medidas.Una u = x == null ? null : Medidas.TODAS.get(x.ruta);
             nota.setText(!p ? "Cada disco suena como viene" : u == null ? "Mide cada disco una sola vez, sin tocarlo" : "A esta canción " + Medidas.decir(Medidas.ganancia(a, x)));
         };
-        for (int i = 0; i < 3; i++) { final int k = i; bs[i] = a.texto(n[i], 15, NEGRO, false); bs[i].setGravity(Gravity.CENTER); bs[i].setPadding(0, a.dp(8), 0, a.dp(8)); bs[i].setOnClickListener(v -> { Datos.ponerNum(a, "duro", k); if (MusicaService.yo != null) MusicaService.yo.reajustar(); ver.run(); }); h.addView(bs[i], a.lp(0, -2, i == 0 ? 0 : 6, 6, 0, 0, 1)); }
+        for (int i = 0; i < 3; i++) { final int k = i; bs[i] = a.texto(n[i], 15, NEGRO, false); bs[i].setGravity(Gravity.CENTER); bs[i].setPadding(0, a.dp(8), 0, a.dp(8)); bs[i].setOnClickListener(v -> { Datos.ponerNum(a, "duro", k); if (MusicaService.yo != null) MusicaService.yo.reajustar(); ver.run(); }); h.addView(bs[i], a.lp(0, -2, i == 0 ? 0 : 6, 0, 0, 0, 1)); }
         si.setOnClickListener(v -> { Datos.poner(a, "parejo", !Medidas.parejo(a)); if (MusicaService.yo != null) MusicaService.yo.reajustar(); ver.run(); });
-        t.addView(h);
+        t.addView(h, a.lp(-1, -2, 0, 8, 0, 0));
         TextView todo = a.botonBorde("Medir todo"); t.addView(todo, a.lp(-1, -2, 0, 8, 0, 8));
         todo.setOnClickListener(v -> medirTodo());
         verVolumen = ver; ver.run();
@@ -269,7 +269,7 @@ class Extras {
             TextView o = a.botonBorde("Oír"), s = a.botonBorde("Saltar");
             o.setOnClickListener(w -> { if (MusicaService.actual() == x && MusicaService.sonando) a.play(); else a.ponerLista(new ArrayList<>(java.util.Collections.singletonList(x)), 0, x.titulo); a.ui.postDelayed(() -> o.setText(MusicaService.actual() == x && MusicaService.sonando ? "Parar" : "Oír"), 400); });
             s.setOnClickListener(w -> { k[0]++; ir[0].run(); });
-            f.addView(o, a.lp(0, -2, 0, 14, 8, 0, 1)); f.addView(s, a.lp(0, -2, 0, 14, 0, 0, 1)); c.addView(f);
+            f.addView(o, a.lp(0, -2, 0, 0, 8, 0, 1)); f.addView(s, a.lp(0, -2, 0, 0, 0, 0, 1)); c.addView(f, a.lp(-1, -2, 0, 14, 0, 0));
             new Thread(() -> {
                 Medidas.Una u = Medidas.medir(a.getApplicationContext(), x, va);
                 float[] g = u == null ? null : u.golpe;
@@ -349,15 +349,25 @@ class Extras {
     void juntar() {
         List<List<String>> g = Biblioteca.repetidos();
         if (g.isEmpty()) { a.aviso("No hay nombres repetidos"); a.pintar(); return; }
-        final List<String> l = g.get(0);
-        LinearLayout v = a.col(); v.setPadding(a.dp(20), a.dp(4), a.dp(20), 0);
+        final List<String> l = g.get(0).size() > 8 ? g.get(0).subList(0, 8) : g.get(0);
+        LinearLayout v = a.col(); v.setPadding(a.dp(20), a.dp(4), a.dp(20), a.dp(12));
         final List<CheckBox> cs = new ArrayList<>();
         for (String s : l) { int n = 0; for (Cancion c : Biblioteca.todas) if (c.artista.equals(s)) n++; CheckBox c = new CheckBox(a); c.setText(s + "\n" + MusicaService.cuantas(n)); c.setTextSize(16 * a.escala()); c.setTextColor(NEGRO); c.setChecked(true); cs.add(c); v.addView(c); }
-        new AlertDialog.Builder(a).setTitle(l.size() + " nombres, ¿un cantante?").setView(v).setPositiveButton("Juntar en " + l.get(0), (d, w) -> {
-            List<String> o = new ArrayList<>(); for (int i = 1; i < l.size(); i++) if (cs.get(i).isChecked()) o.add(l.get(i)); else Datos.noEs(a, l.get(0));
-            if (o.isEmpty()) { Datos.noEs(a, l.get(0)); a.pintar(); return; }
-            trabajo("Juntando…", () -> { Biblioteca.juntar(a, o, l.get(0)); Biblioteca.reorganizar(a); }, () -> { a.pintar(); if (!Biblioteca.repetidos().isEmpty()) juntar(); });
-        }).setNegativeButton("No son el mismo", (d, w) -> { Datos.noEs(a, l.get(0)); if (!Biblioteca.repetidos().isEmpty()) juntar(); else a.pintar(); }).setNeutralButton("Después", null).show();
+        TextView si = a.boton("Juntar en " + l.get(0)), no = a.botonBorde("No son el mismo"), de = a.botonBorde("Después");
+        v.addView(si, a.lp(-1, -2, 0, 12, 0, 0)); v.addView(no, a.lp(-1, -2, 0, 8, 0, 0)); v.addView(de, a.lp(-1, -2, 0, 8, 0, 0));
+        ScrollView sv = new ScrollView(a); sv.addView(v);
+        AlertDialog d = new AlertDialog.Builder(a).setTitle(l.size() + " nombres, ¿un cantante?").setView(sv).create();
+        Runnable otro = () -> { if (!Biblioteca.repetidos().isEmpty()) juntar(); else a.pintar(); };
+        si.setOnClickListener(w -> {
+            d.dismiss();
+            List<String> o = new ArrayList<>(); for (int i = 1; i < l.size(); i++) if (cs.get(i).isChecked()) o.add(l.get(i));
+            if (o.isEmpty() || !cs.get(0).isChecked()) { Datos.noEs(a, l.get(0)); otro.run(); return; }
+            if (o.size() < l.size() - 1) Datos.noEs(a, l.get(0));
+            trabajo("Juntando…", () -> { Biblioteca.juntar(a, o, l.get(0)); Biblioteca.reorganizar(a); }, () -> { a.pintar(); otro.run(); });
+        });
+        no.setOnClickListener(w -> { d.dismiss(); Datos.noEs(a, l.get(0)); otro.run(); });
+        de.setOnClickListener(w -> { d.dismiss(); a.pintar(); });
+        d.show();
     }
 
     // ================================================================ fijar arriba

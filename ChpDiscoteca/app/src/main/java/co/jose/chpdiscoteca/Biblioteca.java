@@ -58,6 +58,7 @@ public class Biblioteca {
                 x.titulo0 = nn(q.getString(2));
                 x.artista0 = nn(q.getString(3));
                 x.album = nn(q.getString(4));
+                if (x.album.equals(x.carpeta.substring(x.carpeta.lastIndexOf('/') + 1))) x.album = "";     // Android pone la carpeta cuando el disco no trae álbum
                 x.anio0 = q.getInt(5);
                 x.agregada = q.getLong(7);
                 x.peso = q.getLong(8);
@@ -403,7 +404,7 @@ public class Biblioteca {
             boolean sabe = Nombres.EXACTOS.containsKey(Ritmos.limpio(s));
             if (porCorto.containsKey(k)) cual = k;
             else if (k.length() >= 8) for (String o : porCorto.keySet())
-                if (Math.abs(o.length() - k.length()) <= 1 && o.charAt(0) == k.charAt(0) && !(sabe && Nombres.EXACTOS.containsKey(Ritmos.limpio(porCorto.get(o).get(0)))) && Nombres.palabras(o) == Nombres.palabras(k) && Nombres.distancia(o, k, 1) <= 1) { cual = o; break; }
+                if (Math.abs(o.length() - k.length()) <= 1 && o.charAt(0) == k.charAt(0) && !(sabe && Nombres.EXACTOS.containsKey(Ritmos.limpio(porCorto.get(o).get(0)))) && Nombres.palabras(o) == Nombres.palabras(k) && o.replaceAll("[^0-9]", "").equals(k.replaceAll("[^0-9]", "")) && Nombres.distancia(o, k, 1) <= 1) { cual = o; break; }
             porCorto.computeIfAbsent(cual == null ? k : cual, z -> new ArrayList<>()).add(s);
         }
         List<List<String>> r = new ArrayList<>();
