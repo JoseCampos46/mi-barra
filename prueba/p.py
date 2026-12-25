@@ -58,6 +58,12 @@ try:
     lib=os.path.dirname(sh('pm','path','moe.shizuku.privileged.api').splitlines()[0].replace('package:',''))
     print('SHIZUKU',sh(lib+'/lib/x86_64/libshizuku.so')[-400:]); time.sleep(4)
     sh('pm','grant',P,'moe.shizuku.manager.permission.API_V23'); sh('am','force-stop',P); abrir(); time.sleep(2); print(js('A.permisos()'))
+    js("A.ir('shizuku','')"); time.sleep(4); foto('sz')
+    import re
+    x=sh('uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'); m=re.search(r'text="(Allow all the time|Allow)[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x); print('boton',m and m.groups())
+    if m: sh('input','tap',str((int(m[2])+int(m[4]))//2),str((int(m[3])+int(m[5]))//2)); time.sleep(3)
+    for i in range(9): sh('cmd notification post -t Oferta%d tag%d hola'%(i,i)); time.sleep(1)
+    print('avisos',pedir('proteger')['ok']['avisos'])
     ok('shizuku listo',json.loads(js('A.permisos()'))['shizuku']==3)
     en=lambda x:[l for l in sh('dumpsys','package',x).splitlines() if 'User 0:' in l]
     for x in ('com.android.systemui','com.android.phone','com.android.settings',P): 

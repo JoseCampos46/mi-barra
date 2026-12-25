@@ -96,7 +96,7 @@ final class Partes {
         int nucleos = 0; TreeMap<Integer, Integer> vel = new TreeMap<>();
         while (new File("/sys/devices/system/cpu/cpu" + nucleos).isDirectory()) {
             String f = linea("/sys/devices/system/cpu/cpu" + nucleos + "/cpufreq/cpuinfo_max_freq");
-            if (f != null) try { vel.merge(Integer.parseInt(f.trim()) / 1000, 1, Integer::sum); } catch (Exception ignored) { }
+            if (f != null) try { int mhz = Integer.parseInt(f.trim()) / 1000; if (mhz >= 300) vel.merge(mhz, 1, Integer::sum); } catch (Exception ignored) { }
             nucleos++;
         }
         if (nucleos == 0) nucleos = Runtime.getRuntime().availableProcessors();
