@@ -24,7 +24,7 @@ public class Datos {
     public static String leer(Context c, String k) { return prefs(c).getString(k, "").trim(); }
     public static void guardar(Context c, String k, String v) { prefs(c).edit().putString(k, v == null ? "" : v.trim()).apply(); }
     public static int num(Context c, String k, int d) { return prefs(c).getInt(k, d); }
-    public static void num(Context c, String k, Integer v) { prefs(c).edit().putInt(k, v).apply(); }
+    public static void ponerNum(Context c, String k, int v) { prefs(c).edit().putInt(k, v).apply(); }
     public static boolean si(Context c, String k, boolean d) { return prefs(c).getBoolean(k, d); }
     public static void poner(Context c, String k, boolean v) { prefs(c).edit().putBoolean(k, v).apply(); }
 

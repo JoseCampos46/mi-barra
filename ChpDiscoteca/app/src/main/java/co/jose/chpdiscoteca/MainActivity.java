@@ -317,7 +317,7 @@ public class MainActivity extends Activity {
         gPlay = (ImageView) pl.getChildAt(0); gtPlay = (TextView) pl.getChildAt(1);
         uno(c, pl);
         uno(c, conNombre(R.drawable.ic_siguiente, "Siguiente", Color.WHITE, v -> sigue(), 40));
-        LinearLayout rp = conNombre(R.drawable.ic_repetir, "Repetir", Color.WHITE, v -> { Datos.num(this, "repetir", (Datos.num(this, "repetir", 0) + 1) % 3); alCambiar(); }, 28);
+        LinearLayout rp = conNombre(R.drawable.ic_repetir, "Repetir", Color.WHITE, v -> { Datos.ponerNum(this, "repetir", (Datos.num(this, "repetir", 0) + 1) % 3); alCambiar(); }, 28);
         gRep = (ImageView) rp.getChildAt(0); gtRep = (TextView) rp.getChildAt(1);
         uno(c, rp);
         l.addView(c, lp(-1, -2, 4, 0, 4, 10));
@@ -1138,13 +1138,13 @@ public class MainActivity extends Activity {
         final int[] s = {0, 2, 4, 6, 8, 12};
         String[] t = {"Sin mezcla", "2 segundos", "4 segundos", "6 segundos", "8 segundos", "12 segundos"};
         int ya = 0; for (int i = 0; i < s.length; i++) if (s[i] == Datos.num(this, "cruce", 0)) ya = i;
-        new AlertDialog.Builder(this).setTitle("Una canción entra mientras la otra se va").setSingleChoiceItems(t, ya, (d, i) -> { Datos.num(this, "cruce", s[i]); d.dismiss(); aviso(t[i]); }).show();
+        new AlertDialog.Builder(this).setTitle("Una canción entra mientras la otra se va").setSingleChoiceItems(t, ya, (d, i) -> { Datos.ponerNum(this, "cruce", s[i]); d.dismiss(); aviso(t[i]); }).show();
     }
     void letra() {
         final int[] p = {85, 100, 115, 130, 150};
         String[] t = {"85 %", "100 %", "115 %", "130 %", "150 %"};
         int ya = 1; for (int i = 0; i < p.length; i++) if (p[i] == Datos.num(this, "letra", 100)) ya = i;
-        new AlertDialog.Builder(this).setTitle("Tamaño de la letra").setSingleChoiceItems(t, ya, (d, i) -> { Datos.num(this, "letra", p[i]); d.dismiss(); botonesTab.clear(); pintada = null; armar(); if (Biblioteca.cargada) pintar(); else entrar(); alCambiar(); }).show();
+        new AlertDialog.Builder(this).setTitle("Tamaño de la letra").setSingleChoiceItems(t, ya, (d, i) -> { Datos.ponerNum(this, "letra", p[i]); d.dismiss(); botonesTab.clear(); pintada = null; armar(); if (Biblioteca.cargada) pintar(); else entrar(); alCambiar(); }).show();
     }
     void informar() {
         int d = dudosas().size();
