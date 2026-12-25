@@ -1180,7 +1180,7 @@ public class MainActivity extends Activity {
         l.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
         ImageView i = new ImageView(this); i.setImageResource(r); i.setColorFilter(c);
         l.addView(i, new LinearLayout.LayoutParams(dp(t), dp(t)));
-        TextView x = texto(n, 12, c, false); x.setSingleLine(); x.setGravity(Gravity.CENTER);
+        TextView x = texto(n, 12, c, false); x.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12 * Math.min(escala(), 1.05f)); x.setSingleLine(); x.setGravity(Gravity.CENTER);
         l.addView(x);
         l.setPadding(0, dp(3), 0, dp(3));
         l.setOnClickListener(k);

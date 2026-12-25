@@ -35,7 +35,7 @@ public class Datos {
     public static File carpeta(Context c) {
         File d = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "MiBarra/ChpDiscoteca");
         if (!d.exists()) d.mkdirs();
-        if (d.exists() && d.canWrite()) return d;
+        if (d.isDirectory()) return d;
         File r = new File(c.getExternalFilesDir(null), "ChpDiscoteca");
         if (!r.exists()) r.mkdirs();
         return r;

@@ -234,14 +234,16 @@ public class Biblioteca {
         for (Cancion x : l) { a.put(x.ruta); s.append("#EXTINF:").append(x.duracion / 1000).append(',').append(x.artista.isEmpty() ? "" : x.artista + " - ").append(x.titulo).append('\n').append(x.ruta).append('\n'); }
         try { listas.put(nombre, a); } catch (Exception ignored) { }
         Datos.json(c, "listas.json", listas);
-        Datos.texto(archivo(c, nombre), s.toString());
+        // Algunos Android no dejan guardar .m3u en Descargas: ahí queda como texto
+        if (!Datos.texto(archivo(c, nombre, ".m3u"), s.toString())) Datos.texto(archivo(c, nombre, ".txt"), s.toString());
     }
     public static synchronized void borrarLista(Context c, String nombre) {
         listas.remove(nombre);
         Datos.json(c, "listas.json", listas);
-        archivo(c, nombre).delete();
+        archivo(c, nombre, ".m3u").delete();
+        archivo(c, nombre, ".txt").delete();
     }
-    static File archivo(Context c, String nombre) { return new File(Datos.carpeta(c), "Listas/" + nombre.replaceAll("[\\\\/:*?\"<>|]", "_") + ".m3u"); }
+    static File archivo(Context c, String nombre, String fin) { return new File(Datos.carpeta(c), "Listas/" + nombre.replaceAll("[\\\\/:*?\"<>|]", "_") + fin); }
 
     /** Al azar, pero sin dos seguidas del mismo cantante cuando se puede. */
     public static List<Cancion> alAzar(List<Cancion> l) {
