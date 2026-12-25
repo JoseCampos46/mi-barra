@@ -39,6 +39,8 @@ for tv,nv in (("chppdf-v1.0","ChpPdf-v1.0.apk"),("chpescan-v82","ChpEscan_v82.ap
     subprocess.run(["curl","-sfLo",nv,"https://github.com/JoseCampos46/mi-barra/releases/download/%s/%s"%(tv,nv)]); di("la vieja",nv,sh("install",nv,t=180))
 for a in ("chppdf/app/build/outputs/apk/release/app-release.apk","barra/app/build/outputs/apk/release/app-release.apk"): di(a,sh("install","-r",a,t=180))
 sh("install","-r","falsa/app/build/outputs/apk/debug/app-debug.apk")
+time.sleep(25); sh("shell","settings","put","global","hide_error_dialogs","1")
+if "responding" in arbol(): tocar("Close app")
 sh("shell","am","start","-n",P+"/.MainActivity"); time.sleep(4); abrir("cotizacion.pdf"); tocar("Hojas"); time.sleep(6)
 sh("shell","input","tap","280","700"); time.sleep(1); dedo(850,260,200,260); foto("cinta"); tocar("Girar"); time.sleep(3); foto("girada"); tocar("Duplicar"); time.sleep(1); foto("duplicada")
 dedo(200,260,900,260); tocar("✓ Listo") or tocar("Listo",exacto=False); time.sleep(5); foto("vuelve"); hay("de 4")
