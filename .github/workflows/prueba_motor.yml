@@ -1,0 +1,19 @@
+name: Prueba motor DWG
+on:
+  push:
+    branches: [claude/motor-dwg]
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          bash prueba_motor/compilar.sh salida 2>&1 | tail -60
+      - run: |
+          sudo apt-get install -y -q qemu-user-static >/dev/null
+          T=$RUNNER_TEMP/motor/libredwg/test/test-data; mkdir d; ok=0; mal=0
+          for f in $(find $T -name '*.dwg' -size -3M | head -150); do
+            for q in "aarch64 arm64-v8a" "arm armeabi-v7a"; do set -- $q
+              if timeout 60 qemu-$1-static salida/$2/libdwgdxf.so "$f" d/x.dxf >/tmp/o 2>/tmp/e; then ok=$((ok+1)); else mal=$((mal+1)); echo "MAL $1 $? ${f#$T/} $(tail -c 100 /tmp/e)"; fi
+            done; done; echo "ok $ok mal $mal"
