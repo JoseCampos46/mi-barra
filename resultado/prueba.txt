@@ -5,20 +5,19 @@ Success
 
 
 
-NO ESTA: Allow
 bien  se ve: Tropical
 bien  se ve: Baladas
 bien  se ve: Rock
 bien  se ve: Música vieja
 bien  se ve: Salsa
-estado (('3', '0'), 'Cancion Uno, Grupo Niche, Salsa vieja')
-estado 3s después (('3', '0'), 'Cancion Uno, Grupo Niche, Salsa vieja')
-siguiente (('3', '0'), 'Cancion Tres, Joe Arroyo, Salsa vieja')
+estado (('PLAYING(3)', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+estado 3s después (('PLAYING(3)', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
+siguiente (('PLAYING(3)', '0'), 'Cancion Uno, Grupo Niche, Salsa vieja')
 efectos activos: [('', 'Dynamics Processing'), ('Dynamics Processing', '')]
 bien  se ve: Mejorar
 bien  se ve: Toda la lista
-da la vuelta (('3', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
-sigue sola (('3', '0'), 'Cancion Uno, Grupo Niche, Salsa vieja')
+da la vuelta (('PLAYING(3)', '0'), 'Cancion Tres, Joe Arroyo, Salsa vieja')
+sigue sola (('PLAYING(3)', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
 bien  se ve: Años 80
 bien  se ve: Grupo Niche
 bien  se ve: Camilo Sesto
@@ -26,17 +25,15 @@ bien  se ve: Moto
 bien  se ve: Grupo Niche
 bien  se ve: 2 canciones
 parada (None, None)
-play (('3', '0'), 'Cancion Siete, Queen, Rock')
-pantalla apagada (('3', '0'), 'Cancion Siete, Queen, Rock')
-boton de pausa del timon (('2', '13966'), 'Cancion Siete, Queen, Rock')
-boton play del timon (('3', '14039'), 'Cancion Siete, Queen, Rock')
-pedido de Alex (('3', '0'), 'Cancion Siete, Queen, Rock')
-DOS canciones sonando a la vez en el segundo 37
-mezcla suave: Cancion Dos, Fruko y sus Tesos, Salsa vieja -> Cancion Tres, Joe Arroyo, Salsa vieja
-en el carro: (('3', '0'), 'Cancion Cuatro, Camilo Sesto, Baladas')
+play (('PLAYING(3)', '0'), 'Cancion Siete, Queen, Rock')
+pantalla apagada (('PLAYING(3)', '0'), 'Cancion Siete, Queen, Rock')
+boton de pausa del timon (('PAUSED(2)', '12952'), 'Cancion Siete, Queen, Rock')
+boton play del timon (('PLAYING(3)', '13057'), 'Cancion Siete, Queen, Rock')
+pedido de Alex (('PLAYING(3)', '0'), 'Cancion Siete, Queen, Rock')
+DOS canciones sonando a la vez en el segundo 35
+mezcla suave: Cancion Uno, Grupo Niche, Salsa vieja -> Cancion Dos, Fruko y sus Tesos, Salsa vieja
+en el carro: (('PLAYING(3)', '0'), 'Cancion Cuatro, Camilo Sesto, Baladas')
 n
-m
-l
 CARROPRUEBA: conectado
 CARROPRUEBA: raiz => Ármeme una lista[abre], Ritmo[abre], Cantante[abre], Mis listas[abre], 
 CARROPRUEBA: ver_familia => Música vieja[suena], Tropical[suena], Rock[suena], Baladas[suena], De todo un poco[suena], 
@@ -44,6 +41,9 @@ CARROPRUEBA: ver_ritmo => Balada[abre], Salsa[abre], Rock[abre], Rock en españo
 CARROPRUEBA: ver_cantante => Banda X[abre], Camilo Sesto[abre], Fruko y sus Tesos[abre], Grupo Niche[abre], Joe Arroyo[abre], Queen[abre], Roberto Carlos[abre], Sin cantante[abre], Soda Stereo[abre], 
 CARROPRUEBA: ver_lista => Mis favoritas[suena], Moto[abre], 
 cerrada; servicio: False
-NO ESTA: Allow
-lista m3u: 
+lista m3u: /sdcard/Download/MiBarra/ChpDiscoteca/Listas/Moto.m3u
+#EXTM3U
+#EXTINF:39,Camilo Sesto - Cancion Cuatro
+/storage/emulated/0/Music/Baladas/Camilo Sesto - Cancion Cuatro.mp3
+
 sin reventones
