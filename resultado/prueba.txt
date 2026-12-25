@@ -12,60 +12,33 @@ bien  se ve: Música vieja
 bien  se ve: Salsa
 estado (('3', '0'), 'Cancion Tres, Joe Arroyo, Salsa vieja')
 estado 3s después (('3', '0'), 'Cancion Tres, Joe Arroyo, Salsa vieja')
-siguiente (('3', '0'), 'Cancion Uno, Grupo Niche, Salsa vieja')
+siguiente (('3', '0'), 'Cancion Dos, Fruko y sus Tesos, Salsa vieja')
 efectos activos: [('', 'Dynamics Processing'), ('Dynamics Processing', '')]
 bien  se ve: Mejorar
-NO ESTA: Parlante
-NO ESTA el mini
 barra grande
-NO ESTA: Repetir
-NO ESTA: Favorita
 NO ESTA: Bajar
-NO ESTA: Época
-MAL   se ve: Años 80
-NO ESTA: Cantante
-MAL   se ve: Grupo Niche
-MAL   se ve: Camilo Sesto
-NO ESTA: Mis listas
-NO ESTA: + Hacer una lista nueva
-NO ESTA: Guardar
-NO ESTA: Cancion Cuatro
-NO ESTA: Guardar 1 canción
+bien  se ve: Años 80
+bien  se ve: Grupo Niche
+bien  se ve: Camilo Sesto
 MAL   se ve: Moto
-NO ESTA: Buscar
-NO ESTA: Salsa vieja, rock de los 80, un cantante…
-MAL   se ve: Grupo Niche
-NO ESTA: Ritmo
-NO ESTA: Menú
-NO ESTA: Repetidas
-MAL   se ve: 2 canciones
-NO ESTA: Menú
-NO ESTA: Modo carro
-NO ESTA: Cerrar
-NO ESTA: Más opciones
-NO ESTA: Corregir ritmo o cantante
+bien  se ve: Grupo Niche
+bien  se ve: 2 canciones
 NO ESTA: Parar
 parada (None, None)
-NO ESTA: Play
-play (None, None)
-pantalla apagada (None, None)
-boton de pausa del timon (None, None)
-boton play del timon (None, None)
+play (('3', '0'), 'Cancion Siete, Queen, Rock')
+pantalla apagada (('3', '0'), 'Cancion Siete, Queen, Rock')
+boton de pausa del timon (('2', '11408'), 'Cancion Siete, Queen, Rock')
+boton play del timon (('3', '11409'), 'Cancion Siete, Queen, Rock')
 pedido de Alex (('3', '0'), 'Cancion Siete, Queen, Rock')
-NO ESTA: Ritmo
-NO ESTA: Tropical
-NO ESTA: Menú
-NO ESTA: Mezcla suave entre canciones
-NO ESTA: 4 segundos
-mezcla suave: Cancion Siete, Queen, Rock -> None
-en el carro: (('3', '0'), 'Cancion Cuatro, Camilo Sesto, Baladas')
+mezcla suave: Cancion Dos, Fruko y sus Tesos, Salsa vieja -> Cancion Dos, Fruko y sus Tesos, Salsa vieja
+en el carro: (('3', '0'), 'Cancion Cinco, Roberto Carlos, Baladas')
 n
 CARROPRUEBA: conectado
 CARROPRUEBA: raiz => Ármeme una lista[abre], Ritmo[abre], Cantante[abre], Mis listas[abre], 
 CARROPRUEBA: ver_familia => Música vieja[suena], Tropical[suena], Rock[suena], Baladas[suena], De todo un poco[suena], 
 CARROPRUEBA: ver_ritmo => Balada[abre], Salsa[abre], Rock[abre], Rock en español[abre], Sin ritmo todavía[abre], 
 CARROPRUEBA: ver_cantante => Banda X[abre], Camilo Sesto[abre], Fruko y sus Tesos[abre], Grupo Niche[abre], Joe Arroyo[abre], Queen[abre], Roberto Carlos[abre], Sin cantante[abre], Soda Stereo[abre], 
-CARROPRUEBA: ver_lista => Mis favoritas[suena], 
-cerrada; servicio: True
+CARROPRUEBA: ver_lista => Mis favoritas[suena], Mtoo[abre], 
+cerrada; servicio: False
 lista m3u: 
 sin reventones
