@@ -1,0 +1,2 @@
+/v1beta/models/gemini-flash-latest:generateContent foto=True llave=AIzaFALSA_0123456789_0123456789_0123456 temp={'temperature': 0, 'thinkingConfig': {'thinkingLevel': 'low'}}
+/v1beta/models/gemini-flash-latest:generateContent foto=True llave=AIzaFALSA_0123456789_0123456789_0123456 temp={'temperature': 0, 'thinkingConfig': {'thinkingLevel': 'low'}}
