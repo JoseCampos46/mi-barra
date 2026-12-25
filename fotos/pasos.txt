@@ -1,0 +1,13 @@
+TOQUE Musica -> 368 282
+TOQUE Organizar* -> 360 1480
+TOQUE Menú -> 158 104
+TOQUE Mezcla suave* -> 360 572
+TOQUE 4 segundos -> 360 811
+TOQUE Cantante -> 359 221
+TOQUE Vicente Fernández -> 
+TOQUE Play -> 360 1483
+TOQUE DURO -> 
+TOQUE Duro -> 
+TOQUE Menú -> 158 104
+TOQUE Botones en la pantalla* -> 360 860
+TOQUE ADD TO HOME SCREEN -> 508 1480

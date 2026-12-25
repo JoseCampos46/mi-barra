@@ -1,0 +1,124 @@
+12-25 22:28:16.924   502  2303 V SplashScreenExceptionList: SplashScreen checking exception for package co.jose.chpdiscoteca (target sdk:34) -> false
+12-25 22:28:16.924   502  2303 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=co.jose.chpdiscoteca/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-25 22:28:16.930   790   821 V WindowManagerShell: Transition requested: android.os.BinderProxy@7be97da TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=co.jose.chpdiscoteca/.MainActivity } baseActivity=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity} topActivity=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity} origActivity=null realActivity=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity} numActivities=1 lastActiveTime=35997 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b07440b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{45582e8 co.jose.chpdiscoteca.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 22:28:16.941   502  2303 D CoreBackPreview: Window{cdae931 u0 Splash Screen co.jose.chpdiscoteca}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2fc63ee, mPriority=0, mIsAnimationCallback=false}
+12-25 22:28:17.026  2404  2404 D nativeloader: Configuring clns-6 for other apk /data/app/~~X_fxKW2358bq9bUjoTVlpQ==/co.jose.chpdiscoteca-toRc7bFP4ca0KtkrEd_z1Q==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~X_fxKW2358bq9bUjoTVlpQ==/co.jose.chpdiscoteca-toRc7bFP4ca0KtkrEd_z1Q==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/co.jose.chpdiscoteca
+12-25 22:28:17.027   502   520 V WindowManager: Sent Transition #9 createdAt=12-25 22:28:16.922 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=co.jose.chpdiscoteca/.MainActivity } baseActivity=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity} topActivity=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity} origActivity=null realActivity=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity} numActivities=1 lastActiveTime=35997 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{c4780a1 Task{9540dc1 #8 type=standard A=10141:co.jose.chpdiscoteca}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{12902c6 co.jose.chpdiscoteca.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 22:28:17.027   502   520 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c4780a1 Task{9540dc1 #8 type=standard A=10141:co.jose.chpdiscoteca}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x29756ab sb=Rect(0, 0 - 720, 1640) eb=Rect(0, 0 - 720, 1640) d=0},{WCT{RemoteToken{6570dbf Task{c973b17 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x3285652 sb=Rect(0, 0 - 720, 1640) eb=Rect(0, 0 - 720, 1640) d=0}]}
+12-25 22:28:17.029  2404  2404 V GraphicsEnvironment: ANGLE GameManagerService for co.jose.chpdiscoteca: false
+12-25 22:28:17.029  2404  2404 V GraphicsEnvironment: co.jose.chpdiscoteca is not listed in per-application setting
+12-25 22:28:17.171   502  2303 D CoreBackPreview: Window{a80d411 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7074b77, mPriority=0, mIsAnimationCallback=false}
+12-25 22:28:17.451   502   520 I ActivityTaskManager: Displayed co.jose.chpdiscoteca/.MainActivity for user 0: +529ms
+12-25 22:28:17.457   502   516 D CoreBackPreview: Window{cdae931 u0 Splash Screen co.jose.chpdiscoteca EXITING}: Setting back callback null
+12-25 22:28:17.457   502   516 W InputManager-JNI: Input channel object 'cdae931 Splash Screen co.jose.chpdiscoteca (client)' was disposed without first being removed with the input manager!
+12-25 22:28:17.462   502  2303 I ImeTracker: co.jose.chpdiscoteca:f2e0c32c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_STATE_HIDDEN_FORWARD_NAV
+12-25 22:28:17.462   502  2303 I ImeTracker: co.jose.chpdiscoteca:f2e0c32c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 22:28:21.987  2451  2451 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:28:21.990  2451  2451 I AndroidRuntime: Using default boot image
+12-25 22:28:21.990  2451  2451 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:28:22.048  2451  2451 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:28:23.066  2451  2451 D AndroidRuntime: Shutting down VM
+12-25 22:28:23.996  2476  2476 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:28:24.000  2476  2476 I AndroidRuntime: Using default boot image
+12-25 22:28:24.000  2476  2476 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:28:24.088  2476  2476 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:28:25.134  2476  2476 D AndroidRuntime: Shutting down VM
+12-25 22:28:31.184  2514  2514 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:28:31.187  2514  2514 I AndroidRuntime: Using default boot image
+12-25 22:28:31.187  2514  2514 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:28:31.246  2514  2514 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:28:32.275  2514  2514 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3a6b4; boundsInParent: Rect(0, 0 - 564, 36); boundsInScreen: Rect(120, 1353 - 684, 1318); boundsInWindow: Rect(120, 1353 - 684, 1318); packageName: co.jose.chpdiscoteca; className: android.widget.TextView; text: 5 canciones; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 22:28:32.275  2514  2514 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3aa75; boundsInParent: Rect(0, 0 - 32, 62); boundsInScreen: Rect(684, 1318 - 716, 1318); boundsInWindow: Rect(684, 1318 - 716, 1318); packageName: co.jose.chpdiscoteca; className: android.widget.TextView; text: ›; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 22:28:32.280  2514  2514 D AndroidRuntime: Shutting down VM
+12-25 22:28:33.167   502  1647 D CoreBackPreview: Window{3a1cb83 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@43b93f5, mPriority=0, mIsAnimationCallback=false}
+12-25 22:28:35.584  2544  2544 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:28:35.588  2544  2544 I AndroidRuntime: Using default boot image
+12-25 22:28:35.588  2544  2544 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:28:35.644  2544  2544 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:28:36.668  2544  2544 D AndroidRuntime: Shutting down VM
+12-25 22:28:37.633   502  1528 D CoreBackPreview: Window{3a1cb83 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback null
+12-25 22:28:37.637   502  1528 W InputManager-JNI: Input channel object '3a1cb83 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 22:28:37.639   502  1528 D CoreBackPreview: Window{ac60551 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ea30daf, mPriority=0, mIsAnimationCallback=false}
+12-25 22:28:38.584  2570  2570 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:28:38.586  2570  2570 I AndroidRuntime: Using default boot image
+12-25 22:28:38.586  2570  2570 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:28:38.646  2570  2570 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:28:39.691  2570  2570 D AndroidRuntime: Shutting down VM
+12-25 22:28:40.688   502  1716 D CoreBackPreview: Window{ac60551 u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback null
+12-25 22:28:40.689   502  1716 W InputManager-JNI: Input channel object 'ac60551 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 22:28:40.715   502  1716 I ImeTracker: co.jose.chpdiscoteca:423f40f9: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-25 22:28:40.715   502  1716 I ImeTracker: co.jose.chpdiscoteca:423f40f9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 22:28:41.672  2598  2598 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:28:41.674  2598  2598 I AndroidRuntime: Using default boot image
+12-25 22:28:41.674  2598  2598 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:28:41.734  2598  2598 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:28:42.754  2598  2598 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3a6ca; boundsInParent: Rect(0, 0 - 564, 36); boundsInScreen: Rect(120, 1353 - 684, 1318); boundsInWindow: Rect(120, 1353 - 684, 1318); packageName: co.jose.chpdiscoteca; className: android.widget.TextView; text: 5 canciones; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 22:28:42.754  2598  2598 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3aa8b; boundsInParent: Rect(0, 0 - 32, 62); boundsInScreen: Rect(684, 1318 - 716, 1318); boundsInWindow: Rect(684, 1318 - 716, 1318); packageName: co.jose.chpdiscoteca; className: android.widget.TextView; text: ›; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 22:28:42.764  2598  2598 D AndroidRuntime: Shutting down VM
+12-25 22:28:44.684  2621  2621 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:28:44.686  2621  2621 I AndroidRuntime: Using default boot image
+12-25 22:28:44.686  2621  2621 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:28:44.749  2621  2621 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:28:45.793  2621  2621 D AndroidRuntime: Shutting down VM
+12-25 22:28:47.698  2643  2643 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:28:47.701  2643  2643 I AndroidRuntime: Using default boot image
+12-25 22:28:47.701  2643  2643 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:28:47.757  2643  2643 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:28:48.787  2643  2643 D AndroidRuntime: Shutting down VM
+12-25 22:28:49.654   502  1647 I ActivityManager: Background started FGS: Allowed [callingPackage: co.jose.chpdiscoteca; callingUid: 10141; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=co.jose.chpdiscoteca.EMPEZAR cmp=co.jose.chpdiscoteca/.MusicaService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-25 22:28:49.667   502  1807 I MediaSessionStack: addSession to bottom of stack | record: co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 22:28:49.672   502   774 I MediaFocusControl: requestAudioFocus() from uid/pid 10141/2404 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@981503aco.jose.chpdiscoteca.MusicaService$$ExternalSyntheticLambda3@95d04eb callingPack=co.jose.chpdiscoteca req=1 flags=0x0 sdk=34
+12-25 22:28:49.682   502   774 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 22:28:49.686   970   970 D MediaPlayerList: onActiveSessionsChanged: controller: co.jose.chpdiscoteca
+12-25 22:28:49.688   970   970 I MediaPlayerList: Adding wrapped media player: co.jose.chpdiscoteca at key: 1
+12-25 22:28:49.688   970   970 D MediaPlayerList: onActiveSessionsChanged: controller: co.jose.chpdiscoteca
+12-25 22:28:49.688   970   970 I MediaPlayerList: Adding wrapped media player: co.jose.chpdiscoteca at key: 1
+12-25 22:28:49.689   502   502 D MediaSessionService: Media button session is changed to co.jose.chpdiscoteca/ChpDiscoteca (userId=0)
+12-25 22:28:49.690   970   970 D MediaPlayerList: onActiveSessionsChanged: controller: co.jose.chpdiscoteca
+12-25 22:28:49.691   970   970 I MediaPlayerList: onMediaKeyEventSessionChanged: token=co.jose.chpdiscoteca
+12-25 22:28:49.692   970   970 D MediaPlayerList: setActivePlayer(): setting player to co.jose.chpdiscoteca
+12-25 22:28:49.700   970   970 I MediaPlayerList: onMediaKeyEventSessionChanged: token=co.jose.chpdiscoteca
+12-25 22:28:49.701   970   970 D MediaPlayerList: setActivePlayer(): setting player to co.jose.chpdiscoteca
+12-25 22:28:49.701   502  1528 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.bluetooth targetPackage:co.jose.chpdiscoteca reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+12-25 22:28:49.704   970   970 D MediaPlayerList: onActiveSessionsChanged: controller: co.jose.chpdiscoteca
+12-25 22:28:49.894   790   790 D MediaResumeListener: Checking for service component for co.jose.chpdiscoteca
+12-25 22:28:49.897   790   872 D MediaResumeListener: Testing if we can connect to ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 22:28:49.911   790   872 D ResumeMediaBrowser: Service connected for ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 22:28:49.912   790   872 D MediaResumeListener: Connected to ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 22:28:49.913   790   872 D ResumeMediaBrowser: Child found but not playable for ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 22:28:49.913   790   872 E MediaResumeListener: Cannot resume with ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.MusicaService}
+12-25 22:29:56.124   502  1528 I MediaFocusControl: requestAudioFocus() from uid/pid 10141/2404 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@981503aco.jose.chpdiscoteca.MusicaService$$ExternalSyntheticLambda3@95d04eb callingPack=co.jose.chpdiscoteca req=1 flags=0x0 sdk=34
+12-25 22:30:00.256  2759  2759 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:30:00.259  2759  2759 I AndroidRuntime: Using default boot image
+12-25 22:30:00.259  2759  2759 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:30:00.315  2759  2759 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:30:11.092  2759  2759 D AndroidRuntime: Shutting down VM
+12-25 22:30:11.985  2778  2778 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:30:11.987  2778  2778 I AndroidRuntime: Using default boot image
+12-25 22:30:11.987  2778  2778 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:30:12.046  2778  2778 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:30:22.103  2778  2778 D AndroidRuntime: Shutting down VM
+12-25 22:30:26.153  2808  2808 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:30:26.157  2808  2808 I AndroidRuntime: Using default boot image
+12-25 22:30:26.157  2808  2808 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:30:26.212  2808  2808 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:30:28.226  2808  2808 D AndroidRuntime: Shutting down VM
+12-25 22:30:29.439   502   774 D CoreBackPreview: Window{250a11a u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9a3a4d4, mPriority=0, mIsAnimationCallback=false}
+12-25 22:30:31.877  2839  2839 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:30:31.880  2839  2839 I AndroidRuntime: Using default boot image
+12-25 22:30:31.880  2839  2839 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:30:31.935  2839  2839 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:30:32.946  2839  2839 D AndroidRuntime: Shutting down VM
+12-25 22:30:33.897   502  1807 D CoreBackPreview: Window{250a11a u0 co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity}: Setting back callback null
+12-25 22:30:33.900   502  1036 W InputManager-JNI: Input channel object '250a11a co.jose.chpdiscoteca/co.jose.chpdiscoteca.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 22:30:33.913  1039  1039 D b/267448330: provider: ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.Widget}, paddedSizes: [262.0x247.0, 262.0x245.0, 508.0x113.0, 508.0x113.0], getMinMaxSizes: Rect(262, 113 - 508, 247)
+12-25 22:30:36.982  2868  2868 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:30:36.985  2868  2868 I AndroidRuntime: Using default boot image
+12-25 22:30:36.985  2868  2868 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:30:37.041  2868  2868 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:30:38.054  2868  2868 D AndroidRuntime: Shutting down VM
+12-25 22:30:38.921   502  1807 I AppWidgetServiceImpl: Bound widget 3 to provider ProviderId{user:0, app:10141, cmp:ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.Widget}}
+12-25 22:30:38.923  1039  1090 D ItemInstallQueue: Adding PendingInstallShortcutInfo to queue. Attached info: LauncherAppWidgetInfo(id=-1 type=WIDGET container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@7bc6f targetComponent=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.Widget} screen=-1 cell(-1,-1) span(4,2) minSpan(4,2) rank=0 user=UserHandle{0} title=null providerName=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.Widget} appWidgetId=3)
+12-25 22:30:41.033   502   520 V WindowManager:     info={id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6570dbf Task{c973b17 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x3285652 sb=Rect(0, 0 - 720, 1640) eb=Rect(0, 0 - 720, 1640) d=0},{WCT{RemoteToken{c4780a1 Task{9540dc1 #8 type=standard A=10141:co.jose.chpdiscoteca}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x29756ab sb=Rect(0, 0 - 720, 1640) eb=Rect(0, 0 - 720, 1640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{5b8732f token=android.os.Binder@6aded1})/@0x36b430e sb=Rect(0, 0 - 720, 1640) eb=Rect(0, 0 - 720, 1640) d=0}]}
+12-25 22:30:41.070  1039  1090 D AddWorkspaceItemsTask: } targetComponent=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.Widget} screen=1 cell(0,0) span(4,2) minSpan(4,2) rank=0 user=UserHandle{0} title=null providerName=ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.Widget} appWidgetId=3)
+12-25 22:30:41.097  1039  1039 D b/267448330: provider: ComponentInfo{co.jose.chpdiscoteca/co.jose.chpdiscoteca.Widget}, paddedSizes: [262.0x247.0, 262.0x245.0, 508.0x113.0, 508.0x113.0], getMinMaxSizes: Rect(262, 113 - 508, 247)
