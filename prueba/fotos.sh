@@ -14,24 +14,12 @@ i=int(sys.argv[2])
 if l: print(*l[i])
 P
 echo "TOQUE $1 -> $(cat xy)" | tee -a fotos/pasos.txt; [ -s xy ] && adb shell input tap $(cat xy); }
-gh release download chpdiscoteca-v1.0 -R JoseCampos46/mi-barra -p '*.apk' -O v10.apk
-adb install -r v10.apk; adb push m/Musica /sdcard/Music/ >/dev/null; adb push "m/Salsa vieja" /sdcard/Music/ >/dev/null; adb push m/base.mp3 /data/local/tmp/ >/dev/null
+adb install -r a.apk; adb push m/Musica /sdcard/Music/ >/dev/null; adb shell 'rm /sdcard/Music/Musica/Dario*'
 adb shell content call --uri content://media --method scan_volume --arg external_primary; sleep 6
 adb shell pm grant $A android.permission.READ_MEDIA_AUDIO; adb shell pm grant $A android.permission.POST_NOTIFICATIONS
-adb logcat -c; adb shell am start -n $A/.MainActivity; sleep 5; toque Musica; toque "Salsa vieja"; toque "Organizar*"; sleep 5
-toque Cantante; sleep 1; toque "Cantor Nuevo"; sleep 1; toque "1. Prueba cinco"; sleep 2; toque Favorita; foto 01 1; toque Parar; sleep 1
-adb install -r a.apk; adb shell am start -n $A/.MainActivity; foto 02 5
-toque "Mis listas"; sleep 1; toque "Mis favoritas"; foto 03 2; toque Atrás; toque Atrás; sleep 1
-adb shell 'cp /data/local/tmp/base.mp3 "/sdcard/Music/Musica/77--NUEVECITA.----LOS TUPAMAROS.mp3"'; adb shell content call --uri content://media --method scan_volume --arg external_primary; sleep 5
-toque Actualizar; foto 04 2; toque Buscar; sleep 1; toque Hablar; foto 05 3
+adb logcat -c; adb shell am start -n $A/.MainActivity; sleep 5; toque Musica; toque "Organizar*"; foto 01 5
 toque Menú; sleep 1; adb shell input swipe 350 1200 350 500; sleep 1; toque "Mezcla suave*"; sleep 1; toque "4 segundos"; sleep 1
-toque Cantante; sleep 1; toque "Darío Gómez"; sleep 1; foto 06 1; toque Play 0; sleep 12; tap 200 1250 2; foto 07 1
-tap 220 1344 2; foto 08 1; adb shell input keyevent 4; sleep 47; foto 09 0; foto 10 1; sleep 6; tap 220 1344 2; foto 11 1; adb shell input keyevent 4; sleep 1
-tap 78 1453 6; tap 100 700; adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 1
-toque Menú; sleep 1; adb shell input swipe 350 1300 350 300; sleep 1; toque "Tamaño de la letra"; sleep 1; toque "150 %"; foto 12 3; toque Cantante; foto 13 2; tap 200 1250 2; foto 14 1; adb shell input keyevent 4
-toque Menú; sleep 1; adb shell input swipe 350 1300 350 300; sleep 1; toque "Tamaño de la letra"; sleep 1; toque "100 %"; sleep 2
-toque Menú; sleep 1; adb shell input swipe 350 1300 350 300; sleep 1; toque "Botones en la pantalla*"; foto 15 3; toque "ADD TO HOME SCREEN"; sleep 2; adb shell input keyevent 3; foto 16 3; toque Siguiente; foto 17 4; toque Parar; sleep 2
-adb shell am start -n $A/.MainActivity; sleep 2; toque Cerrar; sleep 2; adb shell am kill $A; adb shell pidof $A; foto 18 1; toque Play; foto 19 6; toque Siguiente; foto 20 4
-adb shell cmd statusbar expand-notifications; foto 21 2; adb shell cmd statusbar collapse
+toque Cantante; sleep 1; toque "Vicente Fernández"; sleep 1; toque Play 0; sleep 60; foto 02 0; foto 03 1; foto 04 1; sleep 5; tap 220 1344 2; foto 05 1; toque DURO; toque Duro; foto 06 2; adb shell input keyevent 4; sleep 1
+toque Menú; sleep 1; adb shell input swipe 350 1300 350 300; sleep 1; toque "Botones en la pantalla*"; foto 07 3; toque "ADD TO HOME SCREEN"; sleep 2; adb shell input keyevent 3; foto 08 3
 adb logcat -d | grep -E "FATAL|AndroidRuntime|ANR in|$A" | grep -v "ActivityManager: Start proc\|artd\|dex2oat\|AudioMediaPlayer\|Toast" | tail -150 > fotos/log.txt; grep -A25 FATAL fotos/log.txt | head -60
 true

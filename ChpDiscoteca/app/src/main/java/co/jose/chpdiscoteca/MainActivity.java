@@ -606,7 +606,8 @@ public class MainActivity extends Activity {
         LinearLayout f = fila();
         f.setBackground(fondo(AMARILLO, 8, 0));
         f.setPadding(dp(10), dp(6), dp(6), dp(6));
-        f.addView(texto(MusicaService.cuantas(n) + (ep ? " sin fecha" : " con el ritmo en duda"), 15, 0xFF412402, false), new LinearLayout.LayoutParams(0, -2, 1));
+        TextView que = texto(MusicaService.cuantas(n) + (ep ? " sin fecha" : " con el ritmo en duda"), 15, 0xFF412402, false); que.setPadding(0, 0, dp(10), 0);
+        f.addView(que, new LinearLayout.LayoutParams(0, -2, 1));
         if (!ep) {
             TextView o = texto("Oír", 15, 0xFF412402, true); o.setPadding(dp(12), dp(8), dp(12), dp(8)); o.setBackground(fondo(0xFFFAC775, 8, 0));
             o.setOnClickListener(v -> ex.queRitmo()); f.addView(o, lp(-2, -2, 0, 0, 8, 0));
