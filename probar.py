@@ -35,8 +35,8 @@ def murio():
     if "FATAL" in x: di("REVENTÓ:",x[-3000:]); sh("logcat","-b","crash","-c")
 G=subprocess.Popen(["python3","gemini_falso.py"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL)
 sh("root"); time.sleep(4); sh("wait-for-device"); sh("logcat","-c")
-for t,n in (("chppdf-v1.0","ChpPdf-v1.0.apk"),("chpescan-v82","ChpEscan_v82.apk")):
-    subprocess.run(["curl","-sfLo",n,"https://github.com/JoseCampos46/mi-barra/releases/download/%s/%s"%(t,n)]); di("la vieja",n,sh("install",n,t=180))
+for tv,nv in (("chppdf-v1.0","ChpPdf-v1.0.apk"),("chpescan-v82","ChpEscan_v82.apk")):
+    subprocess.run(["curl","-sfLo",nv,"https://github.com/JoseCampos46/mi-barra/releases/download/%s/%s"%(tv,nv)]); di("la vieja",nv,sh("install",nv,t=180))
 for a in ("chppdf/app/build/outputs/apk/release/app-release.apk","barra/app/build/outputs/apk/release/app-release.apk"): di(a,sh("install","-r",a,t=180))
 try:
     sh("shell","am","start","-n",P+"/.MainActivity"); time.sleep(4); foto("inicio"); hay("Abrir PDF"); hay("v2.0")
