@@ -1,0 +1,117 @@
+Performing Streamed Install
+Success
+ Performing Streamed Install
+Success
+
+permisos {"archivos":true,"uso":true,"shizuku":1}
+PARTES {"marca": "unknown", "modelo": "Android SDK built for x86_64", "aparato": "generic_x86_64", "tarjeta": "goldfish_x86_64 / ranchu", "android": "11", "nivel": 30, "parche": "2021-08-05", "kernel": "5.4.86-android11-2-00006-gae78026f427c-ab7595864", "diasParche": 1968, "cerebro": "ranchu", "nucleos": 2, "velocidad": "", "bits": 64, "fuerza": 449, "ram": 2077286400, "ramLibre": 1240494080, "ramGB": 2, "disco": 16000000000, "discoDatos": 8320901120, "discoLibre": 7867498496, "bateria": 100, "batTemp": 25, "batSalud": "Buena", "batFabrica": 1000, "pantalla": "1080 × 2280", "camaras": ["Atrás 2.6 MP"], "sinSensores": [], "sim": "SIM lista, señal de Android", "clave": false, "raro": ["El sistema no está firmado por la fábrica (test-keys)", "Tiene la llave maestra abierta (root)"]}
+OK    partes 
+GRUPOS [{"queda": {"ruta": "/storage/emulated/0/Movies/a.mp4", "nombre": "a.mp4", "carpeta": "Movies", "peso": 62914560, "fecha": 1798239238000, "tipo": 1, "whats": false, "mio": false}, "copias": [{"ruta": "/storage/emulated/0/Download/b.mp4", "nombre": "b.mp4", "carpeta": "Download", "peso": 62914560, "fecha": 1798239240000, "tipo": 1, "whats": false, "mio": false}]}, {"queda": {"ruta": "/storage/emulated/0/DCIM/foto.png", "nombre": "foto.png", "carpeta": "DCIM", "peso": 587063, "fecha": 1798239234000, "tipo": 0, "whats": false, "mio": false}, "copias": [{"ruta": "/storage/emulated/0/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/Sent/otra.png", "nombre": "otra.png", "carpeta": "Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/Sent", "peso": 587063, "fecha": 1798239236000, "tipo": 0, "whats": true, "mio": false}, {"ruta": "/storage/emulated/0/Download/MiBarra/x/foto.png", "nombre": "foto.png", "carpeta": "Download/MiBarra/x", "peso": 587063, "fecha": 1798239236000, "tipo": 0, "whats": false, "mio": true}]}]
+OK    copias=2 (sin contar MiBarra) 2
+OK    casi igual no es copia 
+OK    chats no se miran 
+OK    queda la antigua 
+Counter({'amarillo': 113, 'rojo': 48, 'verde': 4})
+verdes ['com.android.egg', 'com.android.dreams.basic', 'com.android.dreams.phototable', 'com.android.traceur']
+rojas ['com.android.providers.telephony', 'com.android.dynsystem', 'com.android.providers.media', 'com.android.documentsui', 'com.android.externalstorage', 'com.android.mms.service', 'com.android.providers.downloads', 'com.android.messaging', 'com.android.systemui.auto_generated_rro_product__', 'moe.shizuku.privileged.api', 'com.android.networkstack', 'com.android.certinstaller', 'android', 'com.android.nfc', 'com.android.ons', 'com.android.stk', 'com.android.launcher3', 'co.jose.chpchequeo', 'com.android.providers.settings', 'com.android.providers.settings.auto_generated_rro_product__', 'com.android.webview', 'com.android.se', 'com.android.inputdevices', 'com.android.server.telecom', 'com.android.cellbroadcastservice', 'com.android.keychain', 'com.android.service.ims', 'com.android.dialer', 'com.android.localtransport', 'com.android.packageinstaller', 'com.android.inputmethod.latin', 'com.android.networkstack.tethering', 'com.android.carrierconfig.auto_generated_rro_product__', 'com.android.emulator.multidisplay', 'com.android.service.ims.presence', 'com.android.settings', 'com.android.networkstack.permissionconfig', 'com.android.phone', 'com.android.shell', 'com.android.wallpaperbackup', 'com.android.providers.media.module', 'com.android.emergency', 'com.android.location.fused', 'com.android.systemui', 'com.android.permissioncontroller', 'android.auto_generated_rro_product__', 'com.android.bluetooth', 'com.android.providers.contacts']
+OK    pesos de apps 
+PROTEGER {"playProtect": "nose", "dns": "", "filtro": false, "usb": true, "encima": [], "sospechosas": [], "permisos": [{"nombre": "Micrófono", "apps": []}, {"nombre": "Cámara", "apps": []}, {"nombre": "Ubicación", "apps": []}, {"nombre": "Contactos", "apps": []}, {"nombre": "Mensajes de texto", "apps": []}], "avisos": [], "uso": true, "virus": [], "revisadas": 1, "sinRespuesta": 0, "listaContesta": true}
+OK    lista de virus contesta y conoce la prueba 
+OK    a la papelera {'ok': {'bien': 2, 'peso': 63501623, 'mal': []}}
+OK    ya no está 
+OK    original sigue 
+OK    original no se deja botar como copia {'ok': {'bien': 0, 'peso': 0, 'mal': ['a.mp4: el original ya no está igual', 'x: no salió en la revisión']}}
+OK    devolver archivos {'ok': {'bien': 2, 'mal': []}}
+OK    mismo contenido 
+OK    prueba de disco {'ok': {'mb': 256, 'malos': 0, 'parada': False, 'escribe': 132}}
+OK    limpia la prueba 
+OK    sin shizuku no congela {'mal': 'Falta prender Shizuku'}
+SHIZUKU info: starter begin
+info: killing old process...
+info: apk path is /data/app/~~45jTrkIL5hxgluQyoc6f5w==/moe.shizuku.privileged.api-kchBMHJN9izmo6E4n2l_hA==/base.apk
+info: starting server...
+info: shizuku_server pid is 2647
+info: shizuku_starter exit with 0
+{"archivos":true,"uso":true,"shizuku":2}
+boton ('Allow all the time', '160', '1112', '920', '1266')
+avisos [{'paquete': 'com.android.shell', 'nombre': 'Shell', 'cuantos': 9}]
+OK    shizuku listo 
+OK    bloqueada com.android.systemui {'mal': 'Esta es vital para el celular: está bloqueada y no se toca'}
+OK    bloqueada com.android.phone {'mal': 'Esta es vital para el celular: está bloqueada y no se toca'}
+OK    bloqueada com.android.settings {'mal': 'Esta es vital para el celular: está bloqueada y no se toca'}
+OK    bloqueada co.jose.chpchequeo {'mal': 'Esta es vital para el celular: está bloqueada y no se toca'}
+OK    desconocida no se toca {'mal': 'Esta no la conocemos todavía. Guarde el informe y pregúntele a Claude'}
+OK    respuesta de Claude: solo la amarilla {'ok': {'n': 1}}
+uso com.android.egg ['    User 0: ceDataInode=114837 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false', '    User 0:', '  User 0:']
+OK    congelar {'ok': 'Android R Easter Egg quedó congelada'}
+OK    antes de 7 días no quita {'mal': 'Todavía no cumple 7 días congelada'}
+OK    filtro {'ok': 'Filtro de publicidad prendido'}
+OK    quitar {'ok': 'Android R Easter Egg quedó quitada'}
+OK    devolver todo {'ok': {'bien': 2, 'mal': []}}
+OK    app volvió ['    User 0: ceDataInode=114837 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false', '    User 0:', '  User 0:']
+OK    dns como antes null
+OK    informe ChpChequeo_Informe_25_12_26_22.55.txt
+PARA: Claude
+DE: Chepe Gallego · ChpChequeo v1.0
+ASUNTO: Informe de chequeo
+FECHA: 25 12 26 22:55
+
+Diga qué quitar, qué mejorar y qué reforzar. Para aprobar apps de fábrica, conteste un renglón por cada una: VERDE nombre.del.paquete
+
+== PARTES ==
+marca: unknown
+modelo: Android SDK built for x86_64
+aparato: generic_x86_64
+tarjeta: goldfish_x86_64 / ranchu
+android: 11
+nivel: 30
+parche: 2021-08-05
+kernel: 5.4.86-android11-2-00006-gae78026f427c-ab7595864
+cerebro: ranchu
+nucleos: 2
+velocidad: 
+bits: 64
+fuerza: 206
+ramGB: 2
+sim: SIM lista, señal de Android
+pantalla: 1080 × 2280
+bateria: 100
+batSalud: Buena
+batTemp: 25
+batFabrica: 1000
+clave: false
+ram: 1,9 GB (libre 1,1 GB)
+espacio: 14,9 GB (datos 7,7 GB, libre 7,3 GB)
+camaras: Atrás 2.6 MP
+sin sensores: ninguno
+caja dice: ? GB de memoria, ? GB de espacio
+prueba del espacio: sin hacer
+no cuadra: El sistema no está firmado por la fábrica (test-keys) | Tiene la llave maestra abierta (root)
+
+== ARCHIVOS ==
+8 archivos
+Fotos: 3 · 2 MB
+Videos: 3 · 180 MB
+Audios: 0 · 1 KB
+Documentos: 0 · 1 KB
+Instaladores: 0 · 1 KB
+Otros: 2 · 5 KB
+WhatsApp: 573 KB
+Repetidos: 2 copias · 61 MB (de WhatsApp 573 KB)
+Instaladores: 0 · 1 KB
+WhatsApp gemelo: no se ve
+Carpetas con archivos de más de 50 MB:
+  Download: 2 · 120 MB
+  Movies: 1 · 60 MB
+
+== SEGURIDAD ==
+Play Protect: nose
+Filtro de publicidad: prendido
+Virus: 0 (revisadas 1)
+Avisos en 7 días: Shell 9
+Tapan la pantalla: ninguna
+Micrófono: ninguna
+OK    no vacía lo nuevo {'ok': {'bien': 0, 'peso': 0}}
+OK    vaciar todo {'ok': {'bien': 2, 'peso': 63501623}}
+CRASH 
+RESULTADO bien 33 mal 0
