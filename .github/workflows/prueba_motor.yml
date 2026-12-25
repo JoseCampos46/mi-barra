@@ -2,6 +2,8 @@ name: Prueba motor DWG
 on:
   push:
     branches: [claude/motor-dwg]
+permissions:
+  contents: write
 jobs:
   motor:
     runs-on: ubuntu-latest
@@ -9,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         id: c
-        with: { path: "jni\ndwg", key: motor-3 }
+        with: { path: "jni\ndwg", key: motor-4 }
       - if: steps.c.outputs.cache-hit != 'true'
         run: |
           set -o pipefail
@@ -19,6 +21,7 @@ jobs:
           mkdir -p dwg; cp $(find $RUNNER_TEMP/motor/libredwg/test/test-data -name '*.dwg' -size -3M | head -160) $RUNNER_TEMP/motor/libredwg/test/test-data/*.dwg dwg/ || true
       - run: |
           sudo apt-get update -q >/dev/null; sudo apt-get install -y -q qemu-user >/dev/null || true
+          if [ '${{ steps.c.outputs.cache-hit }}' = true ]; then echo ya probado; exit 0; fi
           mkdir -p d; ok=0; mal=0
           for f in dwg/*.dwg; do
             for q in "aarch64 arm64-v8a" "arm armeabi-v7a"; do set -- $q; Q=$(command -v qemu-$1-static || command -v qemu-$1)
@@ -48,5 +51,9 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with: { api-level: 34, arch: x86_64, target: default, profile: pixel_4, disable-animations: true, script: bash prueba_motor/fotos.sh }
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: fotos, path: fotos }
+        run: |
+          git config user.name prueba
+          git config user.email actions@github.com
+          git add -f fotos
+          git commit -qm fotos
+          git push -f origin HEAD:refs/heads/claude/fotos-prueba
