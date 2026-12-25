@@ -52,13 +52,13 @@ final class VistaPlan2 extends View {
     private List<Iman> lista = new ArrayList<>(); private final List<double[]> rastro = new ArrayList<>(); private double[] guiaX, guiaY;
     private Set<Integer> agarrado; private Iman desde; private double agX, agY; private int punta = -1; private Plan2.Amarre cotaMano;
     private final List<Object[]> iconos = new ArrayList<>();   // {RectF, Amarre}
-    private boolean late; private final Runnable latido = new Runnable() { @Override public void run() { late = !late; if (p.vacio() || modo == PUNTO) { invalidate(); } postDelayed(this, 600); } };
+    private boolean late; private final Runnable latido = new Runnable() { @Override public void run() { late = !late; if (p.vacio() || modo == PUNTO) { invalidate(); } postDelayed(this, 600000); } };
 
     VistaPlan2(Context c) {
         super(c); d = getResources().getDisplayMetrics().density; setBackgroundColor(Color.WHITE); dib.minimo = 13 * d; dib.sinApagar = true;
         z = new ScaleGestureDetector(c, new ScaleGestureDetector.SimpleOnScaleGestureListener() { @Override public boolean onScale(ScaleGestureDetector e) { acercar(e.getScaleFactor(), e.getFocusX(), e.getFocusY()); return true; } });
     }
-    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); postDelayed(latido, 600); }
+    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); postDelayed(latido, 600000); }
     @Override protected void onDetachedFromWindow() { removeCallbacks(latido); super.onDetachedFromWindow(); }
 
     /** El dibujo cambió: se rehace lo que se pinta y la lista de imanes. */
