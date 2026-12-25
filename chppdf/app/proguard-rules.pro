@@ -1,0 +1,7 @@
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+-keep class com.tom_roush.** { *; }
+-dontwarn com.tom_roush.**
+-dontwarn com.gemalto.jpeg2000.**
+-keep class org.bouncycastle.jcajce.provider.** { *; }
+-dontwarn org.bouncycastle.**
+-dontwarn javax.naming.**

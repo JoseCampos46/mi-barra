@@ -1,0 +1,4 @@
+plugins { id 'com.android.application' }
+android { namespace 'com.acapelagroup.android.tts'; compileSdk 34
+ defaultConfig { applicationId "com.acapelagroup.android.tts"; minSdk 24; targetSdk 34; versionCode 1; versionName "1" }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 } }

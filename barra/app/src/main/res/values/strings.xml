@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChpBar</string>
+    <string name="desc">ChpBotón: el botón flotante con pantallazo, grabar pantalla, volumen, brillo, silenciar, luz azul, ✨ Organizar y el Ojo de puerta. No envía nada a internet. Deje apagada la «Combinación de accesibilidad».</string>
+    <string name="desc_tel">ChpTeléfono: solo sirve para que Android deje grabar las llamadas con el micrófono. No lee la pantalla, no toca nada y no envía nada a internet.</string>
+</resources>

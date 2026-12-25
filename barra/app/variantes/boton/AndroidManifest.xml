@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Versión 67: ChpBotón con SOLO lo suyo. Lo genera app/taller/separar.py; no editar a mano. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission android:name="co.jose.mibarra.PUERTA" android:protectionLevel="signature" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="co.jose.mibarra.PUERTA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <queries>
+        <package android:name="co.jose.mibarra" />
+        <package android:name="co.jose.chpinicio" />
+        <package android:name="co.jose.chprecordatorios" />
+        <package android:name="co.jose.micontrol" />
+        <package android:name="co.jose.chpsaludos" />
+        <package android:name="com.chepegallego.chpbusca" />
+        <package android:name="com.chepegallego.chppagos" />
+        <package android:name="co.jose.chpcalcu" />
+        <package android:name="co.jose.chpnivel" />
+        <package android:name="co.jose.chpradio" />
+        <package android:name="co.jose.chpgrabar" />
+        <package android:name="co.jose.chpescan" />
+        <package android:name="co.jose.chpgps" />
+        <package android:name="co.jose.chptelefono" />
+        <package android:name="co.jose.chpcorreo" />
+        <package android:name="co.jose.chpcobro" />
+        <package android:name="co.jose.chpnotas" />
+        <package android:name="co.jose.chpmedir" />
+        <package android:name="co.jose.chpcamara" />
+        <package android:name="co.jose.chpred" />
+        <package android:name="co.jose.chpenciclo" />
+        <package android:name="co.jose.chpboton" />
+        <package android:name="co.jose.chpteclado" />
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_CALCULATOR" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="uber" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.VIDEO_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SET_ALARM" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_boton"
+        android:label="ChpBotón"
+        android:largeHeap="true"
+        android:theme="@android:style/Theme.DeviceDefault.Light">
+        <service android:name=".BarraService" android:exported="true"
+            android:foregroundServiceType="specialUse"
+            android:label="ChpBotón"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice"
+                android:resource="@xml/barra_config" />
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Barra lateral de atajos siempre disponible" />
+        </service>
+        <activity android:name=".ClaudeActivity" android:process=":ui" android:exported="false"
+            android:label="Claude" android:windowSoftInputMode="adjustResize" />
+        <provider android:name=".DatosProvider" android:authorities="co.jose.chpboton.datos"
+            android:process=":ui" android:exported="true"
+            android:readPermission="co.jose.mibarra.PUERTA" android:writePermission="co.jose.mibarra.PUERTA" />
+        <activity android:name=".FrenoActivity" android:exported="false" android:label="ChpFreno"
+            android:launchMode="singleTask" android:taskAffinity="co.jose.mibarra.freno"
+            android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize|stateHidden"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+        <service android:name=".GrabadoraService" android:process=":ui" android:exported="false"
+            android:foregroundServiceType="microphone" />
+        <activity android:name=".GrabarActivity" android:process=":ui" android:exported="false"
+            android:excludeFromRecents="true" android:taskAffinity="" android:noHistory="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service android:name=".GrabarService" android:exported="false"
+            android:foregroundServiceType="mediaProjection|microphone" />
+        <activity android:name=".GrupoActivity" android:exported="true" android:label="ChpBotón"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" android:launchMode="singleTop">
+        </activity>
+        <activity android:name=".LlaveActivity" android:process=":ui" android:exported="false"
+            android:label="Llave de Gemini" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MainActivity" android:process=":ui" android:exported="false">
+        </activity>
+        <activity android:name=".OrganizarActivity" android:exported="false"
+            android:excludeFromRecents="true" android:taskAffinity="co.jose.mibarra.organizar"
+            android:windowSoftInputMode="stateHidden"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name=".PantallazoActivity" android:process=":ui" android:exported="false"
+            android:label="Pantallazo" android:screenOrientation="portrait" />
+        <activity android:name=".PermisoMicActivity" android:process=":ui" android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true"
+            android:taskAffinity="co.jose.mibarra.permisomic" />
+        <activity android:name=".PrintActivity" android:process=":ui" android:exported="false" android:label="Imprimir" />
+        <activity android:name=".PuertaActivity" android:process=":ui" android:exported="true"
+            android:permission="co.jose.mibarra.PUERTA"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true"
+            android:noHistory="true" android:taskAffinity="co.jose.mibarra.puerta" />
+        <activity android:name=".RecortarActivity" android:process=":ui" android:exported="false"
+            android:label="Recortar grabación" android:screenOrientation="portrait" />
+        <service android:name=".Teselas$Grabar" android:exported="true" android:label="Grabar pantalla"
+            android:icon="@android:drawable/presence_video_online" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service android:name=".Teselas$Luz" android:exported="true" android:label="Luz azul"
+            android:icon="@android:drawable/ic_menu_view" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service android:name=".Teselas$Menu" android:exported="true" android:label="Menú ChpBotón"
+            android:icon="@android:drawable/ic_menu_sort_by_size" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service android:name=".Teselas$Pantallazo" android:exported="true" android:label="Pantallazo"
+            android:icon="@android:drawable/ic_menu_camera" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service android:name=".Teselas$Word" android:exported="true" android:label="Copiar a Word"
+            android:icon="@android:drawable/ic_menu_save" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <activity android:name=".VerActivity" android:process=":ui" android:exported="false"
+            android:theme="@android:style/Theme.Black.NoTitleBar" />
+        <!-- Versión 82: cada cosa con su propio ícono -->
+        <activity-alias android:name=".BotonAlias" android:targetActivity=".MainActivity" android:exported="true"
+            android:label="ChpBotón" android:icon="@drawable/ic_boton2">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".PantallazoAlias" android:targetActivity=".PantallazoActivity" android:exported="true"
+            android:label="ChpPantallazo" android:icon="@drawable/ic_pantallazo">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".GrabarAlias" android:targetActivity=".GrabarActivity" android:exported="true"
+            android:label="ChpGrabarPantalla" android:icon="@drawable/ic_grabarpantalla">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Versión 90: ChpFreno con su propio ícono (cerrar todo y pausar apps) -->
+        <activity-alias android:name=".FrenoAlias" android:targetActivity=".FrenoActivity" android:exported="true"
+            android:label="ChpFreno" android:icon="@drawable/ic_freno">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

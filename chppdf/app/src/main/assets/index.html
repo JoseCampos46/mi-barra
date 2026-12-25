@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ChpPdf v2.0</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:#000;font-family:Roboto,"Segoe UI",Arial,sans-serif}
+button{font-family:inherit;cursor:pointer}
+#app{display:flex;flex-direction:column;height:100%}
+#top{background:#202124;color:#fff;display:flex;align-items:center;height:50px;padding:0 2px;flex:none}
+.tb{background:none;border:0;color:#fff;font-size:21px;min-width:36px;height:46px;padding:0 4px}
+#title{flex:1;min-width:0;font-size:18px;font-weight:bold;white-space:nowrap;overflow:hidden;padding-left:4px}
+#sub{display:block;font-size:12px;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#title small{font-size:12px;color:#000;background:var(--vc,#7fe0b0);font-weight:bold;padding:0 5px;border-radius:4px;margin-right:5px}
+#docName{color:#ddd}
+#listoBtn{background:#2e7d32;color:#fff;border:0;border-radius:16px;height:32px;padding:0 9px;font-size:14px;font-weight:bold;margin:0 4px}
+#closeBtn{font-size:24px;min-width:40px}
+#ribbon{display:flex;overflow-x:auto;background:#f1f1f1;border-bottom:1px solid #c9c9c9;flex:none;padding:3px 2px;gap:1px;scrollbar-width:none}
+#ribbon::-webkit-scrollbar{display:none}
+.rb{flex:none;min-width:50px;height:52px;border:1px solid transparent;background:none;color:#000;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4px}
+.rb .i{font-size:20px;line-height:22px;height:24px;display:flex;align-items:center}
+.rb small{font-size:10.5px;color:#222;white-space:nowrap}
+.rb.on{background:var(--on,#cdebd9);border-color:var(--ac,#107c41)}
+.rb:active{background:#ddd}
+.sepv{flex:none;width:1px;background:#c9c9c9;margin:6px 3px}
+#menuBg,#dlgBg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none}
+#menu{position:fixed;left:0;top:0;bottom:0;width:80%;max-width:330px;background:#2b2b2b;color:#fff;z-index:51;transform:translateX(-105%);transition:transform .18s;overflow-y:auto}
+#menu.open{transform:none}
+#menu .mh{padding:18px 16px;background:var(--ac,#107c41);font-size:20px;font-weight:bold}
+#menu .mh small{display:block;font-size:13px;font-weight:normal;margin-top:4px}
+#menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font-size:17px;padding:14px 18px;border-bottom:1px solid #3a3a3a}
+#dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:92%;max-width:440px;max-height:86%;overflow-y:auto;background:#fff;color:#000;border-radius:12px;z-index:52;display:none;padding:16px}
+#dlg h3{margin:0 0 10px;font-size:19px}
+#dlg p,#dlg li{font-size:16px;line-height:1.45}
+#dlg input[type=text],#dlg input[type=number],#dlg textarea{width:100%;font-size:17px;padding:9px;border:1px solid #888;border-radius:8px;color:#000;font-family:inherit}
+#dlg textarea{height:120px}
+#dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+#dlg .bt{font-size:16px;padding:10px 16px;border-radius:8px;border:1px solid var(--ac,#107c41);background:#fff;color:var(--ac,#107c41);font-weight:bold}
+#dlg .bt.p{background:var(--ac,#107c41);color:#fff}
+#dlg .bt.d{border-color:#c00;color:#c00}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sw button{height:42px;border-radius:8px;border:1px solid #999}
+.att{font-size:14px;color:#000;margin:6px 0;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);background:#202124;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:60;display:none;max-width:90%;text-align:center}
+
+:root{--ac:#c62828;--on:#fbd9d9;--vc:#ffb4b4}
+#grid{flex:1;overflow:auto;background:#e4e4e4;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start}
+.pg{position:relative;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);padding:6px;border:3px solid transparent}
+.pg.sel{border-color:#c62828;background:#fff4f4}
+.pg img{width:100%;display:block;pointer-events:none}
+.pg .n{position:absolute;left:6px;bottom:6px;background:#202124;color:#fff;font-size:14px;font-weight:bold;padding:2px 8px;border-radius:10px}
+.pg .ck{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:2px solid #555;background:#fff;font-size:20px;line-height:26px;text-align:center;color:#fff}
+.pg.sel .ck{background:#c62828;border-color:#c62828}
+#empty{grid-column:1/-1;text-align:center;color:#333;font-size:17px;padding:40px 10px;line-height:1.6}
+#bar{flex:none;background:#202124;color:#fff;font-size:14px;padding:8px 12px;display:flex;justify-content:space-between}
+#ed{position:fixed;inset:0;background:#333;z-index:40;display:none;flex-direction:column}
+#edTop{display:flex;gap:6px;padding:6px;background:#202124;flex-wrap:wrap}
+#edTop button{font-size:15px;padding:10px 12px;border-radius:8px;border:0;font-weight:bold}
+#edScroll{flex:1;overflow:auto;position:relative}
+#edPage{position:relative;margin:10px auto;background:#fff}
+#edPage>img{width:100%;display:block}
+.fo{position:absolute;touch-action:none}
+.fo img{width:100%;display:block;pointer-events:none}
+.fo.sel{outline:2px dashed #185abd;outline-offset:2px}
+.fo .hd{display:none;position:absolute;width:44px;height:44px;border-radius:50%;color:#fff;font-size:24px;align-items:center;justify-content:center;font-weight:bold}
+.fo.sel .hd{display:flex}
+.fo .hx{right:-26px;top:-26px;background:#c00}.fo .hr{right:-26px;bottom:-26px;background:#185abd}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;display:none;align-items:center;justify-content:center;color:#fff;font-size:20px;text-align:center;padding:20px}
+</style></head>
+<body>
+<div id="app">
+ <div id="top">
+  <button class="tb" id="menuBtn" aria-label="Menú">&#9776;</button>
+  <div id="title">ChpPdf<span id="sub"><small>v2.0</small><span id="docName">Documento</span></span></div>
+  <button class="tb" id="undoBtn" aria-label="Deshacer">&#8630;</button>
+  <button class="tb" id="saveBtn" aria-label="Guardar PDF">&#128190;</button>
+  <button id="listoBtn">&#10003; Listo</button>
+  <button class="tb" id="closeBtn" aria-label="Cerrar">&#10005;</button>
+ </div>
+ <div id="ribbon">
+  <button class="rb" data-a="addPdf"><span class="i">&#128194;</span><small>Agregar PDF</small></button>
+  <button class="rb" data-a="addImg"><span class="i">&#128444;</span><small>Agregar fotos</small></button>
+  <button class="rb" data-a="scan"><span class="i">&#128247;</span><small>Escanear</small></button>
+  <span class="sepv"></span>
+  <button class="rb" data-a="all"><span class="i">&#9745;</span><small>Todas / ninguna</small></button>
+  <button class="rb" data-a="left"><span class="i">&#9664;</span><small>Mover antes</small></button>
+  <button class="rb" data-a="right"><span class="i">&#9654;</span><small>Mover después</small></button>
+  <button class="rb" data-a="moveTo"><span class="i">#</span><small>Mover a…</small></button>
+  <button class="rb" data-a="rot"><span class="i">&#8635;</span><small>Girar</small></button>
+  <button class="rb" data-a="dup"><span class="i">&#10697;</span><small>Duplicar</small></button>
+  <button class="rb" data-a="del"><span class="i">&#128465;</span><small>Eliminar</small></button>
+  <span class="sepv"></span>
+  <button class="rb" data-a="sign"><span class="i" style="font-family:cursive;color:#185abd">&#9997;</span><small>Firmar / escribir</small></button>
+  <button class="rb" data-a="split"><span class="i">&#9986;</span><small>Soltar selección</small></button>
+  <button class="rb" data-a="each"><span class="i">&#128196;&#128196;</span><small>Una por una</small></button>
+  <button class="rb" data-a="jpg"><span class="i">&#128247;</span><small>A fotos WhatsApp</small></button>
+  <button class="rb" data-a="print"><span class="i">&#128424;</span><small>Imprimir</small></button>
+  <button class="rb" data-a="save"><span class="i">&#128190;</span><small>Guardar PDF</small></button>
+ </div>
+ <div id="grid"></div>
+ <div id="bar"><span id="cnt">0 hojas</span><span id="selc"></span></div>
+</div>
+<div id="ed">
+ <div id="edTop">
+  <button id="edSig" style="background:#185abd;color:#fff">&#9997; Firma</button>
+  <button id="edTxt" style="background:#fff;color:#000">T Texto</button>
+  <button id="edImg" style="background:#fff;color:#000">&#128444; Sello/foto</button>
+  <span style="flex:1"></span>
+  <button id="edCancel" style="background:#666;color:#fff">Cancelar</button>
+  <button id="edOk" style="background:#2e7d32;color:#fff">&#10003; Listo</button>
+ </div>
+ <div id="edScroll"><div id="edPage"><img id="edImgBg"><div id="edFl"></div></div></div>
+</div>
+<div id="menuBg"></div>
+<div id="menu">
+ <div class="mh">ChpPdf <small>Versión 2.0 · Hojas PDF</small></div>
+ <button data-m="new">&#10133; Empezar de nuevo</button>
+ <button data-m="addPdf">&#128194; Agregar PDF</button>
+ <button data-m="addImg">&#128444; Agregar fotos</button>
+ <button data-m="save">&#128190; Guardar PDF</button>
+ <button data-m="rename">&#128221; Cambiar nombre</button>
+ <button data-m="sig">&#9997; Hacer o cambiar mi firma</button>
+ <button data-m="help">&#10067; Ayuda</button>
+ <button data-m="about">&#8505;&#65039; Acerca de ChpPdf</button>
+</div>
+<div id="dlgBg"></div><div id="dlg"></div>
+<div id="toast"></div><div id="busy"></div>
+<input type="file" id="pdfIn" accept="application/pdf,.pdf" multiple style="display:none">
+<input type="file" id="imgIn" accept="image/*" multiple style="display:none">
+<input type="file" id="stampIn" accept="image/*" style="display:none">
+<input type="file" id="attIn" multiple style="display:none">
+<input type="file" id="camIn" accept="image/*" capture="environment" style="display:none">
+<script>
+// ---------- ZIP ----------
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+const enc=new TextEncoder();
+function zipStore(files){ // files: [{name, data:Uint8Array|string}]
+  const parts=[],cent=[];let off=0;
+  const d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  for(const f of files){
+    const data=typeof f.data==='string'?enc.encode(f.data):f.data;const nm=enc.encode(f.name);const crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);
+    h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);
+    c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);
+    c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cent.push(new Uint8Array(c.buffer),nm);
+    off+=30+nm.length+data.length;
+  }
+  let clen=0;cent.forEach(p=>clen+=p.length);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,clen,true);e.setUint32(16,off,true);
+  const all=[...parts,...cent,new Uint8Array(e.buffer)];let len=0;all.forEach(p=>len+=p.length);
+  const out=new Uint8Array(len);let p=0;all.forEach(a=>{out.set(a,p);p+=a.length;});return out;
+}
+async function inflateRaw(u){
+  const ds=new DecompressionStream('deflate-raw');
+  const buf=await new Response(new Blob([u]).stream().pipeThrough(ds)).arrayBuffer();return new Uint8Array(buf);
+}
+async function unzip(u){
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break;}}
+  if(e<0)throw new Error('No es un archivo zip/xlsx válido');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};const dec=new TextDecoder();
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=dec.decode(u.subarray(p+46,p+46+nl));
+    const lnl=dv.getUint16(lo+26,true),lxl=dv.getUint16(lo+28,true),st=lo+30+lnl+lxl;
+    const raw=u.subarray(st,st+csz);
+    if(!name.endsWith('/'))out[name]=meth===0?raw.slice():meth===8?await inflateRaw(raw):null;
+    p+=46+nl+xl+cl;
+  }
+  return out;
+}
+
+
+// ---------- utilidades comunes Chp ----------
+const $=id=>document.getElementById(id);
+const AND=window.ChpAndroid||null;
+function toast(m,ms){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms||2600);}
+function b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);}
+function unb64(s){const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());}
+function fileOut(sub,name,data,mime){
+  const u8=typeof data==='string'?new TextEncoder().encode(data):data;
+  if(AND){const r=AND.saveFile(sub,name,b64(u8),mime);if(String(r).startsWith('ERROR'))toast('No se pudo guardar: '+r,5000);else toast('Guardado en '+r,4000);return r;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u8],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+  toast('Descargado: '+name);return name;
+}
+let dlgRes=null;
+function dlg(html,buttons){
+  return new Promise(res=>{
+    const d=$('dlg');d.innerHTML=html+'<div class="row">'+buttons.map((b,i)=>'<button class="bt '+(b.c||'')+'" data-i="'+i+'">'+b.t+'</button>').join('')+'</div>';
+    d.style.display='block';$('dlgBg').style.display='block';dlgRes=res;
+    d.querySelectorAll('.row .bt').forEach(el=>el.onclick=()=>{const b=buttons[+el.dataset.i];const v=b.v===undefined?+el.dataset.i:(typeof b.v==='function'?b.v():b.v);closeDlg(v);});
+    const inp=d.querySelector('input[type=text]');if(inp)setTimeout(()=>{inp.focus();inp.select();},60);
+  });
+}
+function closeDlg(v){$('dlg').style.display='none';$('dlgBg').style.display='none';const r=dlgRes;dlgRes=null;if(r)r(v);}
+const ask=(t,def)=>dlg('<h3>'+esc(t)+'</h3><input type="text" id="askIn" value="'+esc(def||'')+'">',[{t:'Cancelar',v:null},{t:'Aceptar',c:'p',v:()=>$('askIn').value}]);
+const confirmD=(t,ok)=>dlg('<p>'+t+'</p>',[{t:'No',v:false},{t:ok||'Sí',c:'p',v:true}]);
+async function shrinkImg(file,max,type){
+  try{const url=URL.createObjectURL(file);const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url;});
+    const m=max||1600,k=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+    const bl=await new Promise(r=>cv.toBlob(r,type||'image/jpeg',0.8));return new Uint8Array(await bl.arrayBuffer());
+  }catch(e){return new Uint8Array(await file.arrayBuffer());}
+}
+// Cuaderno para Claude: app = nombre, sub = carpeta, extra() devuelve archivos del trabajo actual
+let atts=[];
+function renderAtts(){const el=$('attList');if(!el)return;el.innerHTML=atts.length?atts.map((a,i)=>'• '+esc(a.name)+' ('+Math.ceil(a.data.length/1024)+' KB) <a href="#" data-x="'+i+'" style="color:#c00">quitar</a>').join('<br>'):'Sin adjuntos';
+  el.querySelectorAll('[data-x]').forEach(a=>a.onclick=ev=>{ev.preventDefault();atts.splice(+a.dataset.x,1);renderAtts();});}
+async function addFiles(list,prefix){for(const f of list){const img=/^image\//.test(f.type);const data=img?await shrinkImg(f):new Uint8Array(await f.arrayBuffer());
+  atts.push({name:(prefix||'')+(img?f.name.replace(/\.[^.]+$/,'')+'.jpg':f.name),data});}renderAtts();}
+function openClaude(app,ver,sub,workLabel,extra,scan){
+  atts=[];
+  const p=dlg('<h3>Mensaje para Claude</h3><p style="margin:0 0 6px;font-size:14px">Para: <b>Claude</b> · desde '+app+' v'+ver+'</p><input type="text" id="cAs" placeholder="Asunto"><div style="height:8px"></div><textarea id="cMsg" placeholder="Escriba aquí lo que necesita"></textarea>'+
+   (workLabel?'<label style="display:block;margin:8px 0;font-size:16px"><input type="checkbox" id="cWork" checked style="width:20px;height:20px;vertical-align:middle"> Adjuntar '+esc(workLabel)+'</label>':'')+
+   '<div class="row" style="justify-content:flex-start;margin-top:4px"><button class="bt" id="cAtt">&#128206; Adjuntar</button><button class="bt" id="cCam">&#128247; Escanear</button></div><div class="att" id="attList"></div>',
+   [{t:'Cancelar',v:null},{t:'Crear archivo',c:'p',v:()=>({as:$('cAs').value,msg:$('cMsg').value,work:$('cWork')?$('cWork').checked:false})}]);
+  renderAtts();$('cAtt').onclick=()=>$('attIn').click();$('cCam').onclick=()=>$('camIn').click();
+  if(scan)$('camIn').click();
+  p.then(async v=>{if(!v)return;
+    const files=[{name:'mensaje.txt',data:'Para: Claude\r\nApp: '+app+' v'+ver+'\r\nFecha: '+new Date().toLocaleString('es-CO')+'\r\nAsunto: '+v.as+'\r\n\r\n'+v.msg+'\r\n'}];
+    if(v.work&&extra){(await extra()).forEach(f=>files.push(f));}
+    atts.forEach(a=>files.push({name:'adjuntos/'+a.name,data:a.data}));
+    const nm='Claude_'+app+'_'+stamp()+'.zip';const r=fileOut(sub+'/Claude/Enviados',nm,zipStore(files),'application/zip');
+    if(!String(r).startsWith('ERROR'))dlg('<h3>Listo</h3><p>Se creó <b>'+esc(nm)+'</b> en <b>Descargas/'+sub+'/Claude/Enviados</b>.</p><ol><li>Abra el chat del proyecto '+app+' en Claude.</li><li>Toque el clip o el +.</li><li>Suba ese archivo.</li></ol>',[{t:'Entendido',c:'p'}]);
+  });
+}
+function wireAttInputs(){
+  $('attIn').onchange=async e=>{await addFiles(e.target.files);e.target.value='';};
+  $('camIn').onchange=async e=>{await addFiles(e.target.files,'escaneo_');e.target.value='';};
+}
+
+// ---------- firma común: dibujar con el dedo o desde foto ----------
+const LSF_KEY='chp.firma';
+function cropAlpha(cv){
+  const g=cv.getContext('2d');const d=g.getImageData(0,0,cv.width,cv.height).data;let x0=cv.width,y0=cv.height,x1=0,y1=0;
+  for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++){if(d[(y*cv.width+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}
+  if(x1<x0)return cv.toDataURL('image/png');
+  const pad=6;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(cv.width-1,x1+pad);y1=Math.min(cv.height-1,y1+pad);
+  const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(cv,x0,y0,o.width,o.height,0,0,o.width,o.height);return o.toDataURL('image/png');
+}
+async function sigFromPhoto(f){
+  const url=URL.createObjectURL(f);const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=url;});
+  const m=900,s=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);
+  const g=cv.getContext('2d');g.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+  const id=g.getImageData(0,0,cv.width,cv.height),d=id.data;
+  let sum=0;for(let i=0;i<d.length;i+=4)sum+=0.3*d[i]+0.59*d[i+1]+0.11*d[i+2];const avg=sum/(d.length/4);const hi=Math.min(215,avg-25),lo=hi-70;
+  for(let i=0;i<d.length;i+=4){const l=0.3*d[i]+0.59*d[i+1]+0.11*d[i+2];const a=l>=hi?0:l<=lo?255:Math.round((hi-l)/(hi-lo)*255);d[i]=Math.min(d[i],60);d[i+1]=Math.min(d[i+1],60);d[i+2]=Math.min(d[i+2],90);d[i+3]=a;}
+  g.putImageData(id,0,0);const src=cropAlpha(cv);try{localStorage.setItem(LSF_KEY,src);}catch(e){}return src;
+}
+// devuelve una promesa con la firma (dataURL) o null
+function getFirma(){
+  return new Promise(async res=>{
+    const s=localStorage.getItem(LSF_KEY);
+    if(s){const v=await dlg('<h3>Firma</h3><div style="text-align:center;border:1px solid #ccc;border-radius:8px;padding:8px"><img src="'+s+'" style="max-width:100%;max-height:120px"></div>',[{t:'Hacer otra',v:'new'},{t:'Cancelar',v:null},{t:'Poner firma',c:'p',v:'put'}]);
+      if(v==='put')return res(s);if(v!=='new')return res(null);}
+    res(await sigPad());
+  });
+}
+function sigPad(){
+  return new Promise(res=>{
+    const p=dlg('<h3>Su firma</h3><p style="margin:0 0 6px;font-size:14px">Firme con el dedo dentro del recuadro.</p><canvas id="sigPad" style="width:100%;height:170px;border:2px solid var(--ac);border-radius:8px;touch-action:none;background:#fff;display:block"></canvas>',
+     [{t:'Borrar',c:'d',v:'clr'},{t:'Desde foto',v:'foto'},{t:'Cancelar',v:null},{t:'Guardar firma',c:'p',v:'ok'}]);
+    const cv=$('sigPad');const dpr=window.devicePixelRatio||1;cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;
+    const g=cv.getContext('2d');g.scale(dpr,dpr);g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#0a0a40';
+    let down=false,last=null,dirty=false;
+    cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);const r=cv.getBoundingClientRect();last=[e.clientX-r.left,e.clientY-r.top];};
+    cv.onpointermove=e=>{if(!down)return;const r=cv.getBoundingClientRect();const q=[e.clientX-r.left,e.clientY-r.top];g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(q[0],q[1]);g.stroke();last=q;dirty=true;};
+    cv.onpointerup=()=>{down=false;};
+    p.then(v=>{
+      if(v==='clr')return sigPad().then(res);
+      if(v==='foto'){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=async()=>{const f=inp.files[0];res(f?await sigFromPhoto(f):null);};inp.click();return;}
+      if(v==='ok'){if(!dirty){toast('No firmó nada');return res(null);}const src=cropAlpha(cv);try{localStorage.setItem(LSF_KEY,src);}catch(e){}return res(src);}
+      res(null);
+    });
+  });
+}
+// ---------- PDF sencillo a partir de imágenes JPEG (hoja carta) ----------
+function dataUrlBytes(u){const b=atob(u.split(',')[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function toJpegData(src,q){ // convierte cualquier imagen a JPEG (fondo blanco)
+  if(/^data:image\/jpe?g/.test(src)){const im=await loadImg(src);return {u:dataUrlBytes(src),w:im.naturalWidth,h:im.naturalHeight};}
+  const im=await loadImg(src);const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0);
+  const d=c.toDataURL('image/jpeg',q||0.88);return {u:dataUrlBytes(d),w:c.width,h:c.height};
+}
+function loadImg(src){return new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error('imagen dañada'));i.src=src;});}
+async function imagesToPdf(srcs,opts){
+  opts=opts||{};const enc=new TextEncoder();const chunks=[];let len=0;const offs=[];
+  const put=x=>{const u=typeof x==='string'?enc.encode(x):x;chunks.push(u);len+=u.length;};
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const n=srcs.length;const kids=[];for(let i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+  offs[1]=len;put('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offs[2]=len;put('2 0 obj\n<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>\nendobj\n');
+  for(let i=0;i<n;i++){
+    const j=await toJpegData(srcs[i]);const land=opts.fit==='image'?false:j.w>j.h;
+    let PW=land?792:612,PH=land?612:792;if(opts.fit==='image'){PW=Math.round(j.w*0.75);PH=Math.round(j.h*0.75);}
+    const sc=Math.min(PW/j.w,PH/j.h),dw=+(j.w*sc).toFixed(2),dh=+(j.h*sc).toFixed(2),x=+((PW-dw)/2).toFixed(2),y=+((PH-dh)/2).toFixed(2);
+    const po=3+i*3,co=po+1,io=po+2;const cs='q '+dw+' 0 0 '+dh+' '+x+' '+y+' cm /Im0 Do Q';
+    offs[po]=len;put(po+' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 '+io+' 0 R >> >> /Contents '+co+' 0 R >>\nendobj\n');
+    offs[co]=len;put(co+' 0 obj\n<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream\nendobj\n');
+    offs[io]=len;put(io+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+j.w+' /Height '+j.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+j.u.length+' >>\nstream\n');put(j.u);put('\nendstream\nendobj\n');
+  }
+  const total=3+n*3;const xref=len;let x='xref\n0 '+total+'\n0000000000 65535 f \n';
+  for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  put(x+'trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  const out=new Uint8Array(len);let p=0;chunks.forEach(c=>{out.set(c,p);p+=c.length;});return out;
+}
+
+'use strict';
+const VER='2.0';
+let pages=[],sel=new Set(),docName='Documento',undoSt=[];
+const grid=$('grid');
+function busy(t){const b=$('busy');if(t){b.textContent=t;b.style.display='flex';}else b.style.display='none';}
+function push(){cambiado=true;undoSt.push(pages.slice());if(undoSt.length>30)undoSt.shift();}
+function render(){
+  if(!pages.length){grid.innerHTML='<div id="empty"><b>Sin hojas todavía</b><br>Toque <b>Agregar PDF</b>, <b>Agregar fotos</b> o <b>Escanear</b>.<br>Después toque las hojas para escogerlas.</div>';}
+  else grid.innerHTML=pages.map((p,i)=>'<div class="pg'+(sel.has(i)?' sel':'')+'" data-i="'+i+'"><img src="'+p.src+'"><span class="n">'+(i+1)+'</span><span class="ck">&#10003;</span></div>').join('');
+  $('cnt').textContent=pages.length+(pages.length===1?' hoja':' hojas');$('selc').textContent=sel.size?sel.size+' escogida'+(sel.size>1?'s':''):'Toque una hoja para escogerla';
+}
+grid.addEventListener('click',e=>{const d=e.target.closest('.pg');if(!d)return;const i=+d.dataset.i;if(sel.has(i))sel.delete(i);else sel.add(i);render();});
+const sorted=()=>[...sel].sort((a,b)=>a-b);
+// v2.0: cada hoja recuerda de qué PDF salió (o); si no se dibuja encima, se guarda con su texto y sin volverse foto
+const lista=l=>JSON.stringify(l.map(p=>p.o?p.o:{img:p.src.split(',')[1]}));
+async function aJpg(l){const r=[];for(const p of l)r.push(p.o||/^data:image\/jpe?g/.test(p.src)?p:{src:'data:image/jpeg;base64,'+b64((await toJpegData(p.src)).u)});return r;}
+let cambiado=false;
+async function addPdfId(id,n,name,primero){
+  push();
+  for(let i=0;i<n;i++){busy('Leyendo hoja '+(i+1)+' de '+n+'…');await new Promise(r=>setTimeout(r,10));
+    const s=AND.pdfPage(id,i,1275);if(String(s).startsWith('ERROR'))continue;pages.push({src:'data:image/jpeg;base64,'+s,o:{f:id,i:i,r:0}});}
+  AND.pdfClose(id);busy();if(docName==='Documento')setName(name.replace(/\.pdf$/i,''));render();if(primero){cambiado=false;undoSt=[];}else toast(n+(n===1?' hoja agregada':' hojas agregadas'));
+}
+function abrirCamara(){scanMode=true;$('camIn').click();}
+async function salir(){if(cambiado&&pages.length&&!await confirmD('¿Salir sin usar estos cambios? Para usarlos toque <b>Listo</b>.','Salir sin usarlos'))return;if(AND)AND.close();else window.close();}
+async function addPdfBytes(u8,name){
+  if(!AND){dlg('<h3>Abrir PDF</h3><p>Abrir un PDF funciona en la app instalada en el celular. Aquí en la prueba solo puede agregar fotos.</p>',[{t:'Entendido',c:'p'}]);return;}
+  busy('Abriendo '+name+'…');await new Promise(r=>setTimeout(r,30));
+  const r=AND.pdfOpen(b64(u8));if(String(r).startsWith('ERROR')){busy();return toast('No se pudo abrir: '+r,5000);}
+  const [id,n]=r.split('|').map(Number);await addPdfId(id,n,name,false);
+}
+async function addImages(files){
+  push();busy('Agregando fotos…');
+  for(const f of files){const u=await shrinkImg(f,1700,'image/jpeg');pages.push({src:'data:image/jpeg;base64,'+b64(u)});}
+  busy();render();
+}
+$('pdfIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)await addPdfBytes(new Uint8Array(await f.arrayBuffer()),f.name);};
+$('imgIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)addImages(fs);};
+let scanMode=false;
+$('camIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(scanMode){scanMode=false;if(fs.length){await addImages(fs);if(await confirmD('¿Escanear otra hoja?','Otra hoja')){scanMode=true;$('camIn').click();}}}else addFiles(fs,'escaneo_');};
+window.openFromAndroid=(n,b)=>{if(/\.pdf$/i.test(n))addPdfBytes(unb64(b),n);};
+function setName(n){docName=n;$('docName').textContent=n;}
+function rotate(src){return loadImg(src).then(im=>{const c=document.createElement('canvas');c.width=im.naturalHeight;c.height=im.naturalWidth;const g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(im,0,0);return c.toDataURL('image/jpeg',0.88);});}
+function need(n){if(sel.size<(n||1)){toast('Primero toque la hoja o las hojas que quiere');return false;}return true;}
+async function savePdf(list,name){
+  if(!list.length)return toast('No hay hojas');busy('Armando el PDF…');
+  try{if(AND){await new Promise(r=>setTimeout(r,40));const r=AND.armar(lista(await aJpg(list)),'ChpPdf',name+'.pdf');busy();toast(String(r).startsWith('ERROR')?'No se pudo guardar: '+r:'Guardado en '+r,5000);return r;}
+    const u=await imagesToPdf(list.map(p=>p.src));busy();return fileOut('ChpPdf',name+'.pdf',u,'application/pdf');}catch(e){busy();toast('Error: '+e.message,5000);}
+}
+$('ribbon').addEventListener('click',async e=>{
+  const b=e.target.closest('.rb');if(!b)return;
+  switch(b.dataset.a){
+    case 'addPdf':$('pdfIn').click();break;
+    case 'addImg':$('imgIn').click();break;
+    case 'scan':if(AND&&AND.hayEscaner()){AND.escanear();break;}scanMode=true;$('camIn').click();break;
+    case 'all':if(sel.size===pages.length)sel.clear();else pages.forEach((_,i)=>sel.add(i));render();break;
+    case 'left':case 'right':{if(!need())return;push();const s=sorted();const d=b.dataset.a==='left'?-1:1;
+      if(d<0&&s[0]===0||d>0&&s[s.length-1]===pages.length-1)return;
+      const order=d<0?s:s.slice().reverse();order.forEach(i=>{const t=pages[i];pages[i]=pages[i+d];pages[i+d]=t;});sel=new Set(s.map(i=>i+d));render();break;}
+    case 'moveTo':{if(!need())return;const v=await ask('¿A qué número de hoja la paso? (1 a '+pages.length+')','1');const n=parseInt(v);if(!n)return;push();
+      const s=sorted();const moving=s.map(i=>pages[i]);pages=pages.filter((_,i)=>!sel.has(i));const at=Math.max(0,Math.min(pages.length,n-1));pages.splice(at,0,...moving);sel=new Set(moving.map((_,k)=>at+k));render();break;}
+    case 'rot':{if(!need())return;push();busy('Girando…');for(const i of sorted()){const o=pages[i].o;pages[i]={src:await rotate(pages[i].src)};if(o)pages[i].o={f:o.f,i:o.i,r:o.r+90};};busy();render();break;}
+    case 'dup':{if(!need())return;push();const s=sorted();let add=0;s.forEach(i=>{pages.splice(i+1+add,0,{...pages[i+add]});add++;});sel.clear();render();break;}
+    case 'del':{if(!need())return;if(!await confirmD('¿Eliminar '+sel.size+' hoja(s)?','Eliminar'))return;push();pages=pages.filter((_,i)=>!sel.has(i));sel.clear();render();break;}
+    case 'sign':{if(!need())return;openEditor(sorted()[0]);break;}
+    case 'split':{if(!need())return;const n=await ask('Nombre del PDF nuevo con las hojas escogidas',docName+'_parte');if(n)savePdf(sorted().map(i=>pages[i]),n.trim());break;}
+    case 'each':{const list=sel.size?sorted():pages.map((_,i)=>i);if(!list.length)return;busy('Soltando hojas…');for(const i of list){if(AND){AND.armar(lista(await aJpg([pages[i]])),'ChpPdf/'+docName,docName+'_hoja'+String(i+1).padStart(2,'0')+'.pdf');continue;}const u=await imagesToPdf([pages[i].src]);fileOut('ChpPdf',docName+'_hoja'+(i+1)+'.pdf',u,'application/pdf');}busy();toast('Listo: '+list.length+' PDF en Descargas/ChpPdf/'+docName,5000);break;}
+    case 'jpg':{const list=sel.size?sorted():pages.map((_,i)=>i);if(!list.length)return;busy('Guardando fotos…');for(const i of list){const j=await toJpegData(pages[i].src);const nm=docName+'_hoja'+String(i+1).padStart(2,'0')+'.jpg';AND?AND.saveFile('ChpPdf/'+docName,nm,b64(j.u),'image/jpeg'):fileOut('ChpPdf',nm,j.u,'image/jpeg');}busy();toast(list.length+' fotos en Descargas/ChpPdf/'+docName+' (listas para WhatsApp)',5000);break;}
+    case 'print':printPages();break;
+    case 'save':save();break;
+  }
+});
+async function save(){if(!pages.length)return toast('No hay hojas');const n=await ask('Nombre del PDF',docName);if(!n)return;setName(n.trim().replace(/[\\/:*?"<>|]/g,'-'));savePdf(pages,docName);}
+$('saveBtn').onclick=save;
+$('undoBtn').onclick=()=>{if(!undoSt.length)return toast('Nada para deshacer');pages=undoSt.pop();sel.clear();render();};
+function printPages(){
+  const list=sel.size?sorted().map(i=>pages[i]):pages;if(!list.length)return toast('No hay hojas');
+  const h='<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:letter;margin:0}body{margin:0}div{width:8.5in;height:11in;display:flex;align-items:center;justify-content:center;page-break-after:always;overflow:hidden}img{max-width:100%;max-height:100%}</style></head><body>'+list.map(p=>'<div><img src="'+p.src+'"></div>').join('')+'</body></html>';
+  if(AND)return AND.print(h,'ChpPdf '+docName,false);
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);f.contentDocument.open();f.contentDocument.write(h);f.contentDocument.close();setTimeout(()=>{f.contentWindow.print();setTimeout(()=>f.remove(),3000);},500);
+}
+// ---------- editor de hoja: firma, texto, sello ----------
+let edIdx=-1,edFl=[],edSel=null,edK=1,edW=0,edH=0,edDrag=null;
+async function openEditor(i){
+  edIdx=i;edFl=[];edSel=null;const im=await loadImg(pages[i].src);edW=im.naturalWidth;edH=im.naturalHeight;
+  $('edImgBg').src=pages[i].src;$('ed').style.display='flex';
+  const avail=$('edScroll').clientWidth-20;edK=avail/edW;$('edPage').style.width=avail+'px';renderEd();
+  toast('Ponga la firma o el texto y arrástrelo. Al terminar toque Listo.',4000);
+}
+function renderEd(){
+  const fl=$('edFl');fl.innerHTML='';
+  edFl.forEach(f=>{const d=document.createElement('div');d.className='fo'+(f===edSel?' sel':'');d.style.left=f.x*edK+'px';d.style.top=f.y*edK+'px';d.style.width=f.w*edK+'px';d.innerHTML='<img src="'+f.src+'"><span class="hd hx">&times;</span><span class="hd hr">&#8690;</span>';d._f=f;fl.appendChild(d);});
+}
+function addEd(src,wFrac){loadImg(src).then(im=>{const w=edW*(wFrac||0.3),r=im.naturalHeight/im.naturalWidth;const sc=$('edScroll');
+  const f={src,w,r,x:edW*0.55-w/2,y:Math.min(edH-w*r,(sc.scrollTop+sc.clientHeight*0.45)/edK)};edFl.push(f);edSel=f;renderEd();});}
+$('edFl').addEventListener('pointerdown',e=>{const d=e.target.closest('.fo');if(!d)return;e.preventDefault();const f=d._f;
+  if(e.target.closest('.hx')){edFl=edFl.filter(x=>x!==f);edSel=null;renderEd();return;}
+  edSel=f;$('edFl').querySelectorAll('.fo').forEach(x=>x.classList.toggle('sel',x===d));
+  edDrag={f,d,mode:e.target.closest('.hr')?'rs':'mv',sx:e.clientX,sy:e.clientY,ox:f.x,oy:f.y,ow:f.w};d.setPointerCapture(e.pointerId);});
+$('edFl').addEventListener('pointermove',e=>{if(!edDrag)return;const f=edDrag.f,dx=(e.clientX-edDrag.sx)/edK,dy=(e.clientY-edDrag.sy)/edK;
+  if(edDrag.mode==='mv'){f.x=edDrag.ox+dx;f.y=edDrag.oy+dy;edDrag.d.style.left=f.x*edK+'px';edDrag.d.style.top=f.y*edK+'px';}
+  else{f.w=Math.max(20,edDrag.ow+dx);edDrag.d.style.width=f.w*edK+'px';}});
+$('edFl').addEventListener('pointerup',()=>edDrag=null);
+$('edSig').onclick=async()=>{const s=await getFirma();if(s)addEd(s,0.3);};
+$('edImg').onclick=()=>$('stampIn').click();
+$('stampIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=await shrinkImg(f,1000,'image/png');addEd('data:image/png;base64,'+b64(u),0.3);};
+$('edTxt').onclick=async()=>{
+  const v=await dlg('<h3>Escribir en la hoja</h3><textarea id="tTx" placeholder="Escriba el texto"></textarea><p>Tamaño</p><div class="sw" style="grid-template-columns:repeat(4,1fr)">'+[10,12,16,24].map(s=>'<button class="bt" data-ts="'+s+'">'+s+'</button>').join('')+'</div>',[{t:'Cancelar',v:null},{t:'Poner',c:'p',v:()=>$('tTx').value}]);
+  if(!v||!v.trim())return;const pt=tSize||12;tSize=0;
+  const lines=v.split('\n');const px=Math.round(pt*edW/612);const c=document.createElement('canvas');const g=c.getContext('2d');g.font=px+'px Arial';
+  const w=Math.ceil(Math.max(...lines.map(l=>g.measureText(l).width)))+8,h=Math.ceil(lines.length*px*1.25)+6;c.width=w;c.height=h;
+  const g2=c.getContext('2d');g2.font=px+'px Arial';g2.fillStyle='#000';g2.textBaseline='top';lines.forEach((l,i)=>g2.fillText(l,4,3+i*px*1.25));
+  addEd(c.toDataURL('image/png'),w/edW);
+};
+let tSize=0;$('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(b){tSize=+b.dataset.ts;$('dlg').querySelectorAll('[data-ts]').forEach(x=>x.classList.toggle('p',x===b));}});
+$('edCancel').onclick=()=>{$('ed').style.display='none';};
+$('edOk').onclick=async()=>{
+  if(edFl.length){busy('Pegando en la hoja…');const c=document.createElement('canvas');c.width=edW;c.height=edH;const g=c.getContext('2d');g.drawImage(await loadImg(pages[edIdx].src),0,0);
+    for(const f of edFl){const im=await loadImg(f.src);g.drawImage(im,f.x,f.y,f.w,f.w*f.r);}
+    push();pages[edIdx]={src:c.toDataURL('image/jpeg',0.9)};busy();render();}
+  $('ed').style.display='none';
+};
+// ---------- menú ----------
+function menu(o){$('menu').classList.toggle('open',o);$('menuBg').style.display=o?'block':'none';}
+$('menuBtn').onclick=()=>menu(true);$('menuBg').onclick=()=>menu(false);
+$('menu').addEventListener('click',async e=>{const b=e.target.closest('[data-m]');if(!b)return;menu(false);
+  switch(b.dataset.m){
+    case 'new':if(await confirmD('¿Quitar todas las hojas y empezar de nuevo?','Empezar')){push();pages=[];sel.clear();setName('Documento');render();}break;
+    case 'addPdf':$('pdfIn').click();break;case 'addImg':$('imgIn').click();break;case 'save':save();break;
+    case 'rename':{const n=await ask('Nombre',docName);if(n)setName(n.trim());break;}
+    case 'sig':{const s=await sigPad();if(s)toast('Firma guardada');break;}
+    case 'help':dlg('<h3>Ayuda rápida</h3><ol style="padding-left:20px"><li><b>Agregar:</b> PDF, fotos o escanear con la cámara. Puede juntar varios PDF.</li><li><b>Escoger hojas:</b> tóquelas (salen con chulo rojo).</li><li><b>Ordenar:</b> Mover antes, Mover después o Mover a… un número.</li><li><b>Soltar selección:</b> guarda solo las hojas escogidas en un PDF nuevo.</li><li><b>Una por una:</b> guarda cada hoja en su propio PDF.</li><li><b>A fotos WhatsApp:</b> guarda cada hoja como foto (mucha gente no abre PDF).</li><li><b>Firmar / escribir:</b> pone su firma, un texto o un sello encima de la hoja.</li><li><b>Guardar PDF:</b> junta todo en un solo PDF en Descargas/ChpPdf.</li></ol><p><b>&#10003; Listo:</b> vuelve al lector con las hojas como quedaron.</p><p style="font-size:14px">Las hojas quedan con su letra original. Solo se vuelven foto las que firme o escriba desde aquí; para que no, firme desde el lector.</p>',[{t:'Cerrar',c:'p'}]);break;
+    case 'about':dlg('<h3>ChpPdf v'+VER+'</h3><p>Hojas PDF de Chepe Gallego: soltar, juntar, ordenar, firmar y pasar a fotos.<br>Todo queda en Descargas/ChpPdf.</p>',[{t:'Cerrar',c:'p'}]);break;
+  }});
+wireAttInputs();
+$('listoBtn').onclick=async()=>{if(!pages.length)return toast('No hay hojas');if(!AND)return save();busy('Armando…');await new Promise(r=>setTimeout(r,40));const r=AND.listo(lista(pages),docName);if(String(r).startsWith('ERROR')){busy();toast(r,5000);}};
+window.chpBack=()=>{if($('dlg').style.display==='block'){closeDlg(null);return true;}if($('ed').style.display==='flex'){$('ed').style.display='none';return true;}if($('menu').classList.contains('open')){menu(false);return true;}if(sel.size){sel.clear();render();return true;}return false;};
+$('closeBtn').onclick=salir;
+if(AND){try{const f=AND.firma(localStorage.getItem(LSF_KEY)||'');if(f)localStorage.setItem(LSF_KEY,f);}catch(e){}}
+render();
+
+</script>
+</body></html>
