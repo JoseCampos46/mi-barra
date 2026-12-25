@@ -24,6 +24,7 @@ on:
       - "Construir ChpWom"
       - "Construir ChpVoz"
       - "Construir ChpChat"
+      - "Construir ChpChequeo"
       - "Construir ChpCine"
       - "Construir ChpDj"
       - "Construir ChpEstudio"
