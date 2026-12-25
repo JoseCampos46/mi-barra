@@ -19,8 +19,9 @@ jobs:
         id: motor
         with:
           path: ChpDwgDxf/app/src/main/jniLibs
-          key: motor-dwg-${{ hashFiles('ChpDwgDxf/motor/**') }}
+          key: motor-x86-${{ hashFiles('ChpDwgDxf/motor/**') }}
       - if: env.DWG == '1' && steps.motor.outputs.cache-hit != 'true'
+        env: { ABIS: 'x86_64:x86_64-linux-android26' }
         run: bash ChpDwgDxf/motor/compilar.sh ChpDwgDxf/app/src/main/jniLibs
       - if: env.DWG == '1'
         run: |

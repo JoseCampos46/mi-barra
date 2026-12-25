@@ -8,5 +8,5 @@ toque Atrás; foto d12 1; toque Buscar; adb shell input text "ventan"; foto d13 
 adb push lib/nuevo.dwg "/sdcard/Download/Librería/Vitrinas/PX-999.dwg" >/dev/null; toque Actualizar; foto d15 2
 toque Menú; foto d16 1; toque "☑  Marcar*"; foto d17 2; adb shell input keyevent 4; sleep 1; toque Menú; toque "📁  Convertidos"; foto d18 1
 adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity | grep Total | tee -a fotos/pasos.txt; foto d19 1
-adb logcat -d | grep -E "FATAL|AndroidRuntime|ANR in" | tail -100 > fotos/logd.txt; adb logcat -d | grep -A25 "FATAL EXC" | head -60 >> fotos/logd.txt
+adb logcat -d | grep -E "FATAL|ANR in" | tail -100 > fotos/logd.txt; adb logcat -d | grep -A25 "FATAL EXC" | head -60 >> fotos/logd.txt
 true
