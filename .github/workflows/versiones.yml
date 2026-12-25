@@ -15,6 +15,7 @@ on:
       - "Construir ChpChange"
       - "Construir ChpCuerdas"
       - "Construir ChpDiscoteca"
+      - "Construir ChpDwgDxf"
       - "Construir ChpPercusión"
       - "Construir ChpRemix"
       - "Construir ChpCorMus"

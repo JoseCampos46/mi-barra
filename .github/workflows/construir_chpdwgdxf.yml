@@ -1,0 +1,63 @@
+name: Construir ChpDwgDxf
+on:
+  push:
+    paths:
+      - 'ChpDwgDxf_v*.zip'
+      - '.github/workflows/construir_chpdwgdxf.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpDwgDxf_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -o "$Z" -d .
+          V=$(grep versionName ChpDwgDxf/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Guardado del motor DWG (para no compilarlo cada vez)
+        uses: actions/cache@v4
+        id: motor
+        with:
+          path: ChpDwgDxf/app/src/main/jniLibs
+          key: motor-dwg-${{ hashFiles('ChpDwgDxf/motor/**') }}
+      - name: Compilar el motor DWG (LibreDWG)
+        if: steps.motor.outputs.cache-hit != 'true'
+        run: bash ChpDwgDxf/motor/compilar.sh ChpDwgDxf/app/src/main/jniLibs
+      - name: Armar la app
+        working-directory: ChpDwgDxf
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee ../armado.log
+      - name: Si falla, dejar el informe para Claude
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpdwgdxf-informe
+          name: ChpDwgDxf informe de armado
+          files: armado.log
+          make_latest: false
+          prerelease: true
+      - name: Copiar el instalador con su número
+        run: |
+          cp ChpDwgDxf/app/build/outputs/apk/release/app-release.apk ChpDwgDxf_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpdwgdxf-v${{ env.V }}
+          name: ChpDwg→Dxf v${{ env.V }}
+          body: Convierte sus planos DWG a DXF por carpetas, sin internet; separa los perfiles y accesorios de los montajes.
+          files: |
+            ChpDwgDxf_v${{ env.V }}.apk
+          make_latest: false
