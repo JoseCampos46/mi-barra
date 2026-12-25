@@ -1,0 +1,43 @@
+name: Prueba Plano
+on:
+  push:
+    branches: [claude/prueba-plano]
+permissions:
+  contents: write
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat CUAL >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.11.1 }
+      - uses: actions/cache@v4
+        if: env.DWG == '1'
+        id: motor
+        with:
+          path: ChpDwgDxf/app/src/main/jniLibs
+          key: motor-dwg-${{ hashFiles('ChpDwgDxf/motor/**') }}
+      - if: env.DWG == '1' && steps.motor.outputs.cache-hit != 'true'
+        run: bash ChpDwgDxf/motor/compilar.sh ChpDwgDxf/app/src/main/jniLibs
+      - if: env.DWG == '1'
+        run: |
+          (cd ChpDwgDxf; gradle assembleRelease --no-daemon -q 2>&1 | grep -v "^warning\|^Note" | tail -80; test ${PIPESTATUS[0]} = 0)
+          cp ChpDwgDxf/app/build/outputs/apk/release/app-release.apk dwg.apk; ls -la dwg.apk
+          pip install -q pillow; python3 prueba/dwgs.py; cp lib/Librería/Puertas/PX-*0.dwg lib/ ; mv $(ls lib/*.dwg | head -1) lib/nuevo.dwg
+      - if: env.WORK == '1'
+        run: |
+          (cd ChpWork; gradle assembleRelease --no-daemon -q 2>&1 | grep -v "^warning\|^Note" | tail -80; test ${PIPESTATUS[0]} = 0)
+          cp ChpWork/app/build/outputs/apk/release/app-release.apk work.apk; ls -la work.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - if: env.FOTOS == '1'
+        uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, arch: x86_64, target: default, profile: pixel_4, disable-animations: true, script: bash prueba/todo.sh }
+      - if: always()
+        run: |
+          git config user.name prueba; git config user.email actions@github.com
+          mkdir -p fotos; date > fotos/fecha.txt; git add -f fotos; git commit -qm fotos; git push -f origin HEAD:refs/heads/claude/fotos-plano

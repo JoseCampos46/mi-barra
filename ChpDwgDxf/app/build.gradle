@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'co.jose.chpdwgdxf'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'co.jose.chpdwgdxf'
+        minSdk 26
+        targetSdk 34
+        versionCode 11
+        versionName '1.1'
+    }
+    signingConfigs {
+        fija {
+            storeFile file('chpdwgdxf.jks')
+            storePassword 'chpdwgdxf2026'
+            keyAlias 'chpdwgdxf'
+            keyPassword 'chpdwgdxf2026'
+        }
+    }
+    packagingOptions { jniLibs { useLegacyPackaging true } }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.fija
+        }
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
