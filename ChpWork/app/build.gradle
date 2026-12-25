@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'co.jose.miinventor'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'co.jose.miinventor'
+        minSdk 29
+        targetSdk 34
+        versionCode 55
+        versionName '10.0'
+    }
+    signingConfigs {
+        fija {
+            storeFile file('miinventor.jks')
+            storePassword 'inventor2026'
+            keyAlias 'miinventor'
+            keyPassword 'inventor2026'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.fija
+        }
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

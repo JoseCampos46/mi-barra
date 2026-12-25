@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icono_fondo">#263238</color>
+    <color name="bg_work">#185FA5</color>
+    <color name="bg_profile">#0F6E56</color>
+    <color name="bg_sheet">#854F0B</color>
+    <color name="bg_alucobond">#534AB7</color>
+    <color name="bg_wood">#633806</color>
+    <color name="bg_cabinet">#993C1D</color>
+    <color name="bg_house">#D85A30</color>
+    <color name="bg_roof">#3B6D11</color>
+    <color name="bg_pipe">#0C447C</color>
+    <color name="bg_assembly">#A32D2D</color>
+    <color name="bg_cut">#5E5E5E</color>
+    <color name="bg_plano">#0D47A1</color>
+</resources>
