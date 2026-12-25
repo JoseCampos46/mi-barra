@@ -33,7 +33,7 @@ def escribe(t): sh("shell","input","text",t.replace(" ","%s")); time.sleep(1)
 def murio(): 
     x=sh("logcat","-d","-b","crash"); 
     if "FATAL" in x: di("REVENTÓ:",x[-3000:]); sh("logcat","-b","crash","-c")
-subprocess.Popen(["python3","gemini_falso.py"])
+G=subprocess.Popen(["python3","gemini_falso.py"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL)
 sh("root"); time.sleep(4); sh("wait-for-device"); sh("logcat","-c")
 for a in ("chppdf/app/build/outputs/apk/release/app-release.apk","barra/app/build/outputs/apk/release/app-release.apk"): di(a,sh("install","-r",a,t=180))
 try:
@@ -59,7 +59,7 @@ try:
     tocar("Pausa"); time.sleep(1); hay("Seguir"); tocar("Seguir"); tocar("Voz"); foto("voz"); back(); tocar("Parar"); time.sleep(1)
     di("LEYO:\n"+"\n".join(l[l.find("VOZFALSA"):] for l in sh("logcat","-d","-s","VOZFALSA").splitlines()))
     tocar("Hojas"); time.sleep(6); foto("hojas"); 
-    sh("shell","input","tap","280","700"); time.sleep(1); foto("hojas_escogida"); tocar("Girar",exacto=False); time.sleep(3); foto("hojas_girada"); tocar("✓ Listo") or tocar("Listo",exacto=False); time.sleep(5); foto("hojas_vuelve"); hay("Hoja 1 de 3")
+    sh("shell","input","tap","280","700"); time.sleep(1); foto("hojas_escogida"); dedo(1000,350,150,350); tocar("Girar"); time.sleep(3); foto("hojas_girada"); tocar("✓ Listo") or tocar("Listo",exacto=False); time.sleep(5); foto("hojas_vuelve"); hay("Hoja 1 de 3")
     tocar("Menú"); foto("menu"); tocar("Modo noche",exacto=False); time.sleep(1); foto("noche"); tocar("Menú"); tocar("Quitar modo noche",exacto=False)
     tocar("Imprimir"); time.sleep(6); foto("imprimir"); back(); time.sleep(1)
     tocar("WhatsApp"); foto("whatsapp"); tocar("Mandar esta hoja como foto",exacto=False); time.sleep(4); foto("whatsapp_no_esta"); murio()
@@ -82,8 +82,9 @@ try:
     sh("shell","echo AIzaFALSA_0123456789_0123456789_01234567 > /data/data/"+S+"/files/gemini_llave.txt; chown "+u+":"+u+" /data/data/"+S+"/files/gemini_llave.txt; restorecon -R /data/data/"+S+"/files")
     tocar("Letras"); time.sleep(4); foto("limpio_letras"); tocar("Para Claude"); time.sleep(2); foto("limpio_claude"); tocar("Entendido"); tocar("DXF"); time.sleep(1); tocar("Texto",exacto=False); time.sleep(4); foto("limpio_texto"); hay("Bisagras"); tocar("Dibujo",exacto=False); tocar("PDF carta"); time.sleep(5); foto("limpio_pdf"); murio()
     # ChpPdf pide escanear
-    sh("shell","am","start","-n",P+"/.MainActivity"); time.sleep(2); tocar("Menú"); tocar("Escanear papel",exacto=False); time.sleep(6); foto("pdf_pide_escaner"); tocar("●"); time.sleep(8); foto("recorte"); tocar("Listo",exacto=False); time.sleep(6); foto("paginas"); tocar("Pasar a ChpPdf",exacto=False); time.sleep(5); foto("escaneo_en_pdf"); hay("Hoja 1 de 1")
+    sh("shell","am","start","-n",P+"/.MainActivity"); time.sleep(2); tocar("Menú"); tocar("Escanear papel",exacto=False); time.sleep(6); foto("pdf_pide_escaner"); tocar("●"); time.sleep(8); foto("recorte"); tocar("✔ Listo"); time.sleep(6); foto("paginas"); tocar("Pasar a ChpPdf",exacto=False); time.sleep(5); foto("escaneo_en_pdf"); hay("Hoja 1 de 1")
 except Exception as e: di("SE CAYÓ LA PRUEBA",e)
 murio(); sh("pull","/sdcard/Download/MiBarra","resultado/archivos/")
 x=sh("logcat","-d"); open(R+"logcat.txt","w").write("\n".join(l for l in x.splitlines() if "ChpPdf" in l or "AndroidRuntime" in l or "chpescan" in l or "chppdf" in l)[-300000:])
 di("REVENTÓ" if "FATAL EXCEPTION" in x else "sin reventones")
+G.kill()

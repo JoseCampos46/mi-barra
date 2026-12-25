@@ -49,6 +49,7 @@ public class HojasActivity extends Activity {
         super.onCreate(b);
         Pdf.preparar(this);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
+        getWindow().setStatusBarColor(0xFF202124); getWindow().setNavigationBarColor(0xFF202124);
         web = new WebView(this);
         setContentView(web);
         WebSettings s = web.getSettings();

@@ -169,8 +169,8 @@ public class LimpioActivity extends Base {
         abajo.removeAllViews();
         nota.setVisibility(View.VISIBLE);
         if (p == 0) {
-            chico(barra, "➖\nDetalle", 0xFF455A64, () -> detalle(-10));
-            chico(barra, "➕\nDetalle", 0xFF455A64, () -> detalle(10));
+            chico(barra, "−\nDetalle", 0xFF455A64, () -> detalle(-10));
+            chico(barra, "+\nDetalle", 0xFF455A64, () -> detalle(10));
             chico(barra, (enderezar ? "☑" : "☐") + "\nEscuadra", 0xFF00695C, () -> conPermiso(() -> { enderezar = !enderezar; calcular(); ver(0); }));
             chico(barra, borrar ? "✋\nBorrando" : "🧽\nBorrar", borrar ? 0xFFC62828 : 0xFF6D4C41, () -> { borrar = !borrar; ver(0); });
             chico(barra, "↶\nDeshacer", 0xFF455A64, this::deshacer);
@@ -196,7 +196,7 @@ public class LimpioActivity extends Base {
         b.setPadding(0, 0, 0, 0);
         b.setMinWidth(0); b.setMinimumWidth(0); b.setMinHeight(0); b.setMinimumHeight(0);
         b.setIncludeFontPadding(false);
-        b.setContentDescription(t.substring(t.indexOf('\n') + 1) + (t.startsWith("➖") ? " menos" : t.startsWith("➕") ? " más" : ""));
+        b.setContentDescription(t.substring(t.indexOf('\n') + 1) + (t.startsWith("−") ? " menos" : t.startsWith("+") ? " más" : ""));
         b.setOnClickListener(v -> r.run());
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(46), 1);
         p.setMargins(dp(3), dp(2), dp(3), dp(2));
@@ -234,7 +234,7 @@ public class LimpioActivity extends Base {
     private void contar() {
         int l = 0, r = 0, t = 0, d = 0;
         for (Lineas.Cosa c : cosas) { if (c.tipo == Lineas.LINEA) l++; else if (c.tipo == Lineas.TEXTO) { t++; if (c.duda) d++; } else if (c.tipo != Lineas.TRAZO) r++; }
-        if (cosas.isEmpty()) nota.setText("No encontré rayas. Toque «➕ Detalle».");
+        if (cosas.isEmpty()) nota.setText("No encontré rayas. Toque «+ Detalle».");
         else if (borrar) nota.setText("🧽 Toque la línea que sobra y se borra.");
         else nota.setText("✔ " + l + " líneas" + (r > 0 ? ", " + r + " curvas" : "") + (t > 0 ? ", " + t + " letreros" : "") + (d > 0 ? ". Revise lo amarillo: tóquelo para corregirlo" : ". Detalle " + fuerza + " %"));
     }
@@ -276,12 +276,14 @@ public class LimpioActivity extends Base {
             double y0 = q.optDouble(0) * h / 1000, x0 = q.optDouble(1) * w / 1000, y1 = q.optDouble(2) * h / 1000, x1 = q.optDouble(3) * w / 1000;
             double cx = (x0 + x1) / 2 - w / 2.0, cy = (y0 + y1) / 2 - h / 2.0, mx = w / 2.0 + cx * co - cy * se, my = h / 2.0 + cx * se + cy * co, an = Math.abs(x1 - x0), al = Math.abs(y1 - y0);
             if (an < 2 || al < 2) continue;
-            double pad = al * 0.25;
+            double pad = al * 0.25, izq = mx - an / 2, der = mx + an / 2;
+            // el sitio que da Gemini a veces queda corto: se estira hasta coger la palabra completa
+            for (boolean mas = true; mas; ) { mas = false; for (Lineas.Cosa c : n) { if (!c.letra) continue; double[] j = c.caja(); double py = (j[1] + j[3]) / 2; if (py < my - al / 2 || py > my + al / 2 || j[3] - j[1] > al * 1.5) continue; if (j[0] < izq && j[2] > izq - al * 0.4) { izq = j[0]; mas = true; } if (j[2] > der && j[0] < der + al * 0.4) { der = j[2]; mas = true; } } }
             for (int k = n.size() - 1; k >= 0; k--) {
                 Lineas.Cosa c = n.get(k);
                 if (!c.letra) continue;
                 double[] j = c.caja(); double px = (j[0] + j[2]) / 2, py = (j[1] + j[3]) / 2;
-                if (px > mx - an / 2 - pad && px < mx + an / 2 + pad && py > my - al / 2 - pad && py < my + al / 2 + pad) n.remove(k);
+                if (px > izq - pad && px < der + pad && py > my - al / 2 - pad && py < my + al / 2 + pad) n.remove(k);
             }
             Lineas.Cosa t = new Lineas.Cosa(Lineas.TEXTO);
             t.texto = o.optString("t").replace('\n', ' ').trim(); t.duda = o.optBoolean("d");

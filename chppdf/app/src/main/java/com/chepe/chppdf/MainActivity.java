@@ -224,7 +224,7 @@ public class MainActivity extends Activity implements Visor.Avisos {
     private LinearLayout botonIcono(String icono, String n, int color, View.OnClickListener l) {
         LinearLayout b = new LinearLayout(this); b.setOrientation(LinearLayout.VERTICAL); b.setGravity(Gravity.CENTER); b.setContentDescription(n); b.setClickable(true); b.setOnClickListener(l);
         ImageView i = new ImageView(this); i.setImageDrawable(new Icono(icono, color, dp(22))); b.addView(i, new LinearLayout.LayoutParams(dp(23), dp(23)));
-        TextView t = letra(n, 11, color, false); t.setSingleLine(true); t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO); b.addView(t);
+        TextView t = letra(n, 11, color, false); t.setSingleLine(true); t.setGravity(Gravity.CENTER); t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO); b.addView(t, new LinearLayout.LayoutParams(-2, -2));
         TypedValue tv = new TypedValue(); getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tv, true); b.setBackgroundResource(tv.resourceId);
         return b;
     }
@@ -330,7 +330,13 @@ public class MainActivity extends Activity implements Visor.Avisos {
         modo(Visor.VER); cerrarBuscar();
         inicio.setVisibility(View.GONE); pie.setVisibility(View.VISIBLE); chapas.setVisibility(View.VISIBLE); bBuscar.setVisibility(View.VISIBLE); tNombre.setText(nombre);
         float q = (float) o.optDouble("pos", 0); if (q > 0) visor.ponerPosicion(q);
-        final int hojas = visor.hojas();
+        eBuscar.setText("");
+        final int hojas = visor.hojas(); final File ver = new File(d, "ver.pdf");
+        if (ver.exists()) visor.cambiarImagen(ver);
+        else hilo.execute(() -> {
+            try (PDDocument p = Pdf.abrir(doc, "")) { if (Pdf.aplanar(p) > 0) { File t = new File(d, "ver.tmp"); p.save(t); t.renameTo(ver); runOnUiThread(() -> { if (d.equals(carpeta)) visor.cambiarImagen(ver); }); } }
+            catch (Throwable e) { android.util.Log.w("ChpPdf", "aplanar", e); }
+        });
         hilo.execute(() -> { try { File m = new File(d, "mini.jpg"); if (!m.exists()) { Bitmap b = visor.pintar(0, 132); try (FileOutputStream f = new FileOutputStream(m)) { b.compress(Bitmap.CompressFormat.JPEG, 80, f); } } } catch (Throwable ignored) {} });
         try { o.put("hojas", hojas); } catch (Exception ignored) {} escribirTexto(new File(d, "info.json"), o.toString());
         File[] r = recientes(); for (int i = 12; i < r.length; i++) if (!info(r[i]).optBoolean("sinGuardar")) borrar(r[i]);
@@ -439,13 +445,14 @@ public class MainActivity extends Activity implements Visor.Avisos {
         if (m == Visor.VER) quitarTira(); else if (m == Visor.COPIAR) tiraCopiar(); else tiraPincel();
     }
     private void quitarTira() { if (Lector.de(this).prendido) { tiraLeer(); return; } estadoTira = ""; tiraS.setVisibility(View.GONE); tira.removeAllViews(); }
-    private void nuevaTira(String que) { estadoTira = que; tira.removeAllViews(); tiraS.setVisibility(View.VISIBLE); }
-    private void enTira(String ic, String n, int color, Runnable r) { tira.addView(botonIcono(ic, n, color, v -> r.run()), new LinearLayout.LayoutParams(dp(62), dp(46))); }
+    private float anchoTira = 60;
+    private void nuevaTira(String que) { estadoTira = que; float w = getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density - 8; anchoTira = que.equals("escogido") ? Math.max(48, Math.min(62, w / 7)) : que.equals("pincel") ? Math.max(49, Math.min(62, (w - 152) / 4)) : que.equals("leer") ? Math.max(46, Math.min(62, (w - 120) / 5)) : 60; tira.removeAllViews(); tiraS.setVisibility(View.VISIBLE); }
+    private void enTira(String ic, String n, int color, Runnable r) { tira.addView(botonIcono(ic, n, color, v -> r.run()), new LinearLayout.LayoutParams(dp(anchoTira), dp(46))); }
     private void colores(int[] cs, int actual, java.util.function.IntConsumer f) {
         String[] ns = {"Color 1", "Color 2", "Color 3", "Color 4"}; int k = 0;
         for (int c : cs) {
             View v = new View(this); GradientDrawable g = new GradientDrawable(); g.setShape(GradientDrawable.OVAL); g.setColor(c); g.setStroke(dp(c == actual ? 4 : 1), c == actual ? Color.BLACK : 0xFF777777); v.setBackground(g); v.setContentDescription(ns[k++]); v.setOnClickListener(x -> f.accept(c));
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(34), dp(34)); p.setMargins(dp(7), 0, dp(7), 0); tira.addView(v, p);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(30), dp(30)); p.setMargins(dp(4), 0, dp(4), 0); tira.addView(v, p);
         }
     }
     private void tiraPincel() {
@@ -453,7 +460,7 @@ public class MainActivity extends Activity implements Visor.Avisos {
         if (res) colores(new int[]{0xFFFFEB3B, 0xFFA5F3A9, 0xFFFFB3C7, 0xFF9BE0FF}, visor.colorResalte, c -> { visor.colorResalte = c; tiraPincel(); });
         else {
             colores(new int[]{0xFF000000, 0xFF1A237E, 0xFFD50000, 0xFF1B8E3E}, visor.modo == Visor.BORRAR ? 0 : visor.colorTrazo, c -> { visor.colorTrazo = c; visor.modo = Visor.DIBUJAR; tiraPincel(); });
-            tira.addView(botonIcono(Icono.DIBUJAR, visor.grueso < 2 ? "Fino" : visor.grueso < 4 ? "Medio" : "Grueso", Color.BLACK, v -> { visor.grueso = visor.grueso < 2 ? 2.2f : visor.grueso < 4 ? 5 : 1.2f; tiraPincel(); }), new LinearLayout.LayoutParams(dp(62), dp(46)));
+            tira.addView(botonIcono(Icono.DIBUJAR, visor.grueso < 2 ? "Fino" : visor.grueso < 4 ? "Medio" : "Grueso", Color.BLACK, v -> { visor.grueso = visor.grueso < 2 ? 2.2f : visor.grueso < 4 ? 5 : 1.2f; tiraPincel(); }), new LinearLayout.LayoutParams(dp(anchoTira), dp(46)));
         }
         tira.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
         if (!res) enTira(Icono.BORRAR, visor.modo == Visor.BORRAR ? "Borrando" : "Borrar", ROJO, () -> { visor.modo = visor.modo == Visor.BORRAR ? Visor.DIBUJAR : Visor.BORRAR; if (visor.modo == Visor.BORRAR) aviso("Toque lo que quiera borrar"); tiraPincel(); });
@@ -492,9 +499,9 @@ public class MainActivity extends Activity implements Visor.Avisos {
     private void cambiarTexto() {
         TextoHoja t = visor.textos.get(visor.selHoja); if (t == null) return; List<RectF> r = t.cuadros(visor.selA, visor.selB); if (r.isEmpty()) return;
         Marca m = new Marca(Marca.TEXTO, visor.selHoja); RectF c = new RectF(r.get(0)); for (RectF x : r) c.union(x);
-        m.tapa = true; m.texto = escogido(); m.letra = Math.max(5, r.get(0).height() * (t.reconocido ? 0.8f : 0.82f)); m.medirTexto();
-        if (r.size() == 1 && m.w > c.width() + 6) { m.letra *= (c.width() + 6) / m.w; m.medirTexto(); }
-        m.x = c.left - 3; m.y = c.top; m.w = Math.max(m.w, c.width() + 6); m.h = Math.max(m.h, c.height());
+        m.tapa = true; m.texto = escogido(); m.letra = 12; m.medirTexto();
+        m.letra = Math.max(4, Math.min(90, 12 * c.width() / Math.max(1, m.w - 6))); m.medirTexto(); // del mismo ancho que lo de abajo
+        RectF u = r.get(0); m.x = c.left - 3; m.y = Math.min(c.top, u.top + u.height() * 0.79f - 2 - m.letra); m.w = Math.max(m.w, c.width() + 6); m.h = Math.max(m.h, c.bottom - m.y);
         visor.soltarSeleccion(); modo(Visor.VER); editor(m, true);
     }
 
@@ -629,6 +636,10 @@ public class MainActivity extends Activity implements Visor.Avisos {
 
     // ---------- guardar, imprimir, mandar ----------
     /** El PDF con todo lo que se le puso. Se arma en «hilo». */
+    private File hornear(boolean plano) throws Exception {
+        File f = hornear(), ver = new File(carpeta, "ver.pdf"); if (!plano || !ver.exists()) return f;
+        File t = new File(getCacheDir(), "plano.pdf"); try (PDDocument d = Pdf.abrir(f, "")) { Pdf.aplanar(d); d.save(t); } return t;
+    }
     private File hornear() throws Exception {
         List<Marca> ms = new ArrayList<>(visor.marcas); File doc = new File(carpeta, "doc.pdf"); if (ms.isEmpty()) return doc;
         File dir = new File(getCacheDir(), "sale"); dir.mkdirs(); File f = new File(dir, nombre + ".pdf");
@@ -636,7 +647,8 @@ public class MainActivity extends Activity implements Visor.Avisos {
         return f;
     }
     private interface ConArchivo { void con(File f) throws Exception; }
-    private void conHorneado(String mensaje, ConArchivo c) { visor.marcada = null; visor.invalidate(); espera(mensaje); hilo.execute(() -> { try { c.con(hornear()); } catch (Throwable e) { android.util.Log.w("ChpPdf", "sale", e); aviso("No se pudo: " + e.getMessage()); } finally { espera(null); } }); }
+    private void conHorneado(String mensaje, ConArchivo c) { conHorneado(mensaje, false, c); }
+    private void conHorneado(String mensaje, boolean plano, ConArchivo c) { visor.marcada = null; visor.invalidate(); espera(mensaje); hilo.execute(() -> { try { c.con(hornear(plano)); } catch (Throwable e) { android.util.Log.w("ChpPdf", "sale", e); aviso("No se pudo: " + e.getMessage()); } finally { espera(null); } }); }
     private void guardar(Runnable despues) {
         EditText e = campo("Nombre del PDF", nombre);
         cuadro("💾  Guardar PDF", e, "Guardar", () -> {
@@ -647,7 +659,7 @@ public class MainActivity extends Activity implements Visor.Avisos {
         });
     }
     private void imprimir() {
-        conHorneado("Preparando la impresión…", f -> {
+        conHorneado("Preparando la impresión…", true, f -> {
             File c = new File(getCacheDir(), "imprime.pdf"); Guardados.copiar(f, c); final int n = visor.hojas();
             runOnUiThread(() -> ((PrintManager) getSystemService(PRINT_SERVICE)).print("ChpPdf " + nombre, new PrintDocumentAdapter() {
                 @Override public void onLayout(PrintAttributes a, PrintAttributes b, CancellationSignal s, LayoutResultCallback r, Bundle x) { if (s.isCanceled()) { r.onLayoutCancelled(); return; } r.onLayoutFinished(new PrintDocumentInfo.Builder(nombre + ".pdf").setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).setPageCount(n).build(), !b.equals(a)); }
@@ -677,7 +689,7 @@ public class MainActivity extends Activity implements Visor.Avisos {
     // ---------- hojas ----------
     private void hojas() {
         Lector.de(this).parar();
-        conHorneado("Abriendo las hojas…", f -> { File c = new File(getCacheDir(), "hojas_entra.pdf"); Guardados.copiar(f, c); runOnUiThread(() -> startActivityForResult(new Intent(this, HojasActivity.class).putExtra("ruta", c.getPath()).putExtra("nombre", nombre), HOJAS)); });
+        conHorneado("Abriendo las hojas…", true, f -> { File c = new File(getCacheDir(), "hojas_entra.pdf"); Guardados.copiar(f, c); runOnUiThread(() -> startActivityForResult(new Intent(this, HojasActivity.class).putExtra("ruta", c.getPath()).putExtra("nombre", nombre), HOJAS)); });
     }
     /** Cambia el PDF abierto por uno nuevo (lo que se le había puesto ya viene pegado). */
     private void reemplazar(File f, String n, boolean pendiente) {

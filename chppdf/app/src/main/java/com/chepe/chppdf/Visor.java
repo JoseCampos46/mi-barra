@@ -142,6 +142,15 @@ public class Visor extends View {
         medir(); invalidate(); movido();
     }
 
+    /** Cambia solo la imagen de las hojas (mismo PDF con las casillas pegadas), sin mover nada. */
+    void cambiarImagen(File f) {
+        try {
+            PdfRenderer n = new PdfRenderer(ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY));
+            synchronized (llave) { if (pdf != null) try { pdf.close(); } catch (Exception ignored) {} pdf = n; turno++; }
+            fotos.clear(); pedidas.clear(); nitida = null; invalidate(); movido();
+        } catch (Exception e) { android.util.Log.w("ChpPdf", "imagen", e); }
+    }
+
     void cerrar() {
         turno++;
         hilo.execute(() -> { synchronized (llave) { if (pdf != null) try { pdf.close(); } catch (Exception ignored) {} pdf = null; } });
@@ -285,11 +294,13 @@ public class Visor extends View {
         if (marcada != null && marcada.hoja < tope.length) {
             RectF r = aPantalla(marcada.hoja, marcada.caja());
             pp.setStyle(Paint.Style.STROKE); pp.setStrokeWidth(2 * d); pp.setColor(0xFF1565C0); c.drawRect(r, pp);
-            manija(c, r.right, r.top, 0xFFC62828, true); manija(c, r.right, r.bottom, 0xFF1565C0, false);
+            float q = aparte(r); manija(c, r.right + q, r.top - q, 0xFFC62828, true); manija(c, r.right + q, r.bottom + q, 0xFF1565C0, false);
         }
     }
     private static final ColorMatrixColorFilter NOCHE = new ColorMatrixColorFilter(new ColorMatrix(new float[]{-0.93f, 0, 0, 0, 250, 0, -0.93f, 0, 0, 250, 0, 0, -0.93f, 0, 250, 0, 0, 0, 1, 0}));
     private void cuadros(Canvas c, List<RectF> l, int color) { pp.setStyle(Paint.Style.FILL); pp.setColor(color); for (RectF r : l) c.drawRect(r, pp); }
+    /** En lo pequeño las dos bolitas se separan para no tocar una por otra. */
+    private float aparte(RectF r) { return Math.max(4 * d, (46 * d - r.height()) / 2); }
     private void manija(Canvas c, float x, float y, int color, boolean equis) {
         pp.setStyle(Paint.Style.FILL); pp.setColor(color); c.drawCircle(x, y, 15 * d, pp);
         pp.setColor(Color.WHITE); pp.setStyle(Paint.Style.STROKE); pp.setStrokeWidth(2.4f * d); float k = 5 * d;
@@ -385,9 +396,9 @@ public class Visor extends View {
         if (marcada != null) {
             RectF r = aPantalla(marcada.hoja, marcada.caja());
             if (a == MotionEvent.ACTION_DOWN) {
-                float lim = 26 * d;
-                if (Math.hypot(ux - r.right, uy - r.top) < lim) { marcas.remove(marcada); marcada = null; invalidate(); if (avisos != null) avisos.cambio(); arrastra = 9; return true; }
-                if (Math.hypot(ux - r.right, uy - r.bottom) < lim) arrastra = 2;
+                float lim = 24 * d, q = aparte(r);
+                if (Math.hypot(ux - r.right - q, uy - r.top + q) < lim) { marcas.remove(marcada); marcada = null; invalidate(); if (avisos != null) avisos.cambio(); arrastra = 9; return true; }
+                if (Math.hypot(ux - r.right - q, uy - r.bottom - q) < lim) arrastra = 2;
                 else { RectF g = new RectF(r); g.inset(-12 * d, -12 * d); arrastra = g.contains(ux, uy) ? 1 : 0; }
             }
             if (arrastra == 9) return true;

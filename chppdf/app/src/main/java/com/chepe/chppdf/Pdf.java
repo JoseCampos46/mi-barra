@@ -21,6 +21,8 @@ import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory;
 import com.tom_roush.pdfbox.pdmodel.graphics.image.LosslessFactory;
 import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject;
 import com.tom_roush.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState;
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotation;
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAppearanceStream;
 import com.tom_roush.pdfbox.text.PDFTextStripper;
 import com.tom_roush.pdfbox.text.TextPosition;
 import com.tom_roush.pdfbox.util.Matrix;
@@ -144,6 +146,43 @@ final class Pdf {
                 }
             }
         }
+    }
+
+    /** Las casillas llenas, sellos y notas de otros programas no se ven en el lector del celular: aquí se pegan a la hoja. Devuelve cuántas. */
+    static int aplanar(PDDocument d) throws IOException {
+        int k = 0;
+        for (int n = 0; n < d.getNumberOfPages(); n++) {
+            PDPage pg = d.getPage(n);
+            List<PDAnnotation> as;
+            try { as = pg.getAnnotations(); } catch (Exception e) { continue; }
+            if (as.isEmpty()) continue;
+            java.util.List<PDAnnotation> quedan = new java.util.ArrayList<>();
+            PDPageContentStream cs = null;
+            try {
+                for (PDAnnotation a : as) {
+                    String t = String.valueOf(a.getSubtype());
+                    PDAppearanceStream ap = null;
+                    try { ap = a.getNormalAppearanceStream(); } catch (Exception ignored) {}
+                    PDRectangle r = a.getRectangle();
+                    if (t.equals("Link") || t.equals("Popup") || a.isHidden() || a.isNoView() || ap == null || r == null || ap.getBBox() == null) { quedan.add(a); continue; }
+                    PDRectangle q = ap.getBBox();
+                    float[] v = {q.getLowerLeftX(), q.getLowerLeftY(), q.getUpperRightX(), q.getLowerLeftY(), q.getUpperRightX(), q.getUpperRightY(), q.getLowerLeftX(), q.getUpperRightY()};
+                    Matrix m = ap.getMatrix(); float x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f;
+                    for (int i = 0; i < 8; i += 2) { float x = v[i] * m.getScaleX() + v[i + 1] * m.getShearX() + m.getTranslateX(), y = v[i] * m.getShearY() + v[i + 1] * m.getScaleY() + m.getTranslateY(); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+                    if (x1 - x0 < 0.01f || y1 - y0 < 0.01f) { quedan.add(a); continue; }
+                    float ex = r.getWidth() / (x1 - x0), ey = r.getHeight() / (y1 - y0);
+                    if (cs == null) cs = new PDPageContentStream(d, pg, PDPageContentStream.AppendMode.APPEND, true, true);
+                    cs.saveGraphicsState();
+                    cs.transform(new Matrix(ex, 0, 0, ey, r.getLowerLeftX() - x0 * ex, r.getLowerLeftY() - y0 * ey));
+                    cs.drawForm(ap);
+                    cs.restoreGraphicsState();
+                    k++;
+                }
+            } finally { if (cs != null) cs.close(); }
+            pg.setAnnotations(quedan);
+        }
+        if (k > 0) d.getDocumentCatalog().setAcroForm(null);
+        return k;
     }
 
     private static String soloLatin(PDFont f, String s) {
