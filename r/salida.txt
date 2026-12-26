@@ -1,0 +1,7 @@
+w11.apk Success
+w12.apk Success
+c43.apk Success
+c44.apk Success
+versionName=1.2 versionName=44
+vivo 2471 CRASH[  ]
+catalogo 72
