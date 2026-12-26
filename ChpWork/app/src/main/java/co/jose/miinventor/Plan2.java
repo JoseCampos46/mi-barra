@@ -412,7 +412,12 @@ final class Plan2 {
     }
 
     /** Cambia la medida de una cota que ya está. */
-    boolean cambiar(Amarre a, double v) {
+    boolean cambiar(Amarre a, double v) { return cambiar(a, v, -1); }
+    /** mueve = la pieza que se corre (la que él tocó), o -1: manda la primera del amarre. */
+    boolean cambiar(Amarre a, double v, int mueve) {
+        if (mueve >= 0 && a.r.length == 2 && a.r[0].e == mueve && a.r[1].e != mueve && !fija(mueve) && !a.apagado && (v > 0 || (a.tipo == GAP && v == 0)) && !(a.tipo == ANG && v >= Math.PI)) {
+            Plan2 antes = copia(); double viejo = a.val; Set<Integer> ini = new LinkedHashSet<>(), jefe = new HashSet<>(); ini.add(a.r[0].e); ini.add(a.r[1].e); jefe.add(a.r[1].e); error = ""; a.val = v; if (resolver(ini, jefe, null)) return true; volver(antes); a.val = viejo;
+        }
         error = ""; if (a.tipo == LAR && ents.get(a.r[0].e).tipo == BLO) return v > 0 && medida(ents.get(a.r[0].e), a.r[0].s % 2, v); if (!(v > 0 || (a.tipo == GAP && v == 0)) || (a.tipo == ANG && v >= Math.PI)) { error = "Esa medida no sirve"; return false; } double viejo = a.val; Plan2 antes = copia();
         Set<Integer> ini = new LinkedHashSet<>(), jefe = new HashSet<>(); for (Ref q : a.r) ini.add(q.e); if (a.r.length > 1) jefe.add(a.r[0].e);
         for (int i = 0; i < 2; i++) {
