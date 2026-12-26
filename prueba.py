@@ -40,7 +40,7 @@ toca('▦  Imágenes'); sh('input keyevent 4'); espera('06_atras_del_celular','m
 toca('Imágenes'); espera('08_imagenes','Todas las imágenes','Foto casa.jpg','Foto finca.jpg',no=('Disco uno.m4a',))
 toca('Foto casa.jpg'); time.sleep(3); foto('09_abre_foto_afuera'); di('abrió con:',re.findall(r'mResumedActivity.*',sh('dumpsys activity activities'))[:1]); sh('input keyevent 4'); time.sleep(2); espera('10_vuelve_a_imagenes','Todas las imágenes')
 toca('Atrás'); toca('Videos'); espera('11_videos','Todos los videos','Video casa.mp4','0:0')
-toca('Atrás'); toca('Audio'); espera('12_musica_solo_lista','Toda la música','Disco uno.m4a','0:',no=('▦  Imágenes',))
+toca('Atrás'); toca('Audio'); espera('12_musica_solo_lista','Toda la música','Disco uno.m4a','1:05',no=('▦  Imágenes',))
 toca('Atrás'); toca('Dibujos'); espera('13_dibujos','Todos los dibujos','ALH-173.dwg','De WhatsApp.dwg')
 toca('Atrás'); toca('Nombre de carpeta o archivo'); sh('input text casa'); espera('14_busca_casa','CARPETAS (1)','casa 250726','ARCHIVOS','casa.dwg','Foto casa.jpg','Abrir')
 toca('casa 250726'); espera('15_entra_desde_resultado','fachada.jpg'); toca('Atrás'); espera('16_vuelve_a_resultados','CARPETAS (1)')
