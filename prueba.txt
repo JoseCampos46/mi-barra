@@ -1,0 +1,33 @@
+BIEN 01_entrada
+BIEN 02_lugares
+teclado abierto: False
+BIEN 03_todas_las_carpetas
+BIEN 04_carpeta_mixta
+BIEN 05_en_lista
+BIEN 06_atras_del_celular
+BIEN 07_atras_a_lugares
+BIEN 08_imagenes
+abrió con: ['mResumedActivity: ActivityRecord{be7ba62 u0 com.google.android.apps.photos/.pager.HostPhotoPagerActivity t9}']
+BIEN 10_vuelve_a_imagenes
+BIEN 11_videos
+BIEN 12_musica_solo_lista
+BIEN 13_dibujos
+BIEN 14_busca_casa
+BIEN 15_entra_desde_resultado
+BIEN 16_vuelve_a_resultados
+BIEN 17_borra
+BIEN 18_convertidos_vacio
+BIEN 19_perfiles
+BIEN 20_marcado
+BIEN 21_pregunta
+BIEN 22_termino
+BIEN 23_convertidos
+BIEN 24_dxf
+BIEN 25_abre_dxf
+BIEN 26_vuelve_a_la_carpeta
+BIEN 27_actualizar
+nube: ['mResumedActivity: ActivityRecord{daf16ad u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t9}']
+BIEN 29_carpeta
+BIEN 30_menu
+caídas: 0
+MALOS: 0
