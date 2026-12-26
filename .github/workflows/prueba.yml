@@ -1,0 +1,50 @@
+name: Prueba ChpDwgDxf
+on: { push: { branches: ['claude/prueba-dwg12'] } }
+permissions: { contents: write }
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -qo fuente.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.11.1 }
+      - uses: actions/cache@v4
+        id: motor
+        with: { path: ChpDwgDxf/app/src/main/jniLibs, key: "motor-x86-${{ hashFiles('ChpDwgDxf/motor/**') }}" }
+      - if: steps.motor.outputs.cache-hit != 'true'
+        run: ABIS="x86_64:x86_64-linux-android26" bash ChpDwgDxf/motor/compilar.sh ChpDwgDxf/app/src/main/jniLibs 2>&1 | tail -20
+      - name: Armar
+        run: |
+          set -o pipefail
+          (cd ChpDwgDxf && gradle assembleRelease --no-daemon) 2>&1 | tee armado.log
+          curl -sfL -o a.dwg https://raw.githubusercontent.com/LibreDWG/libredwg/925cdfca87eaa7c3479029c4b491874878f64558/test/test-data/example_2000.dwg; ls -la a.dwg
+          sudo apt-get install -y -q ffmpeg > /dev/null
+          ffmpeg -v error -f lavfi -i "gradients=s=1200x900:c0=orange:c1=green:n=2" -frames:v 1 f1.jpg
+          ffmpeg -v error -f lavfi -i testsrc=s=900x1400 -frames:v 1 f2.jpg
+          ffmpeg -v error -f lavfi -i testsrc=s=640x360:r=15:d=7 -pix_fmt yuv420p v.mp4
+          ffmpeg -v error -f lavfi -i sine=d=65 m.m4a
+          echo hola > t.txt
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 20
+            adb install -r ChpDwgDxf/app/build/outputs/apk/release/app-release.apk
+            python3 prueba.py
+      - if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r armado.log prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          git config user.name "Prueba"; git config user.email "prueba@users.noreply.github.com"
+          git checkout -qf --orphan claude/registros-dwg12 && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && git add -f . && git commit -qm "Registro" && git push -qf origin claude/registros-dwg12
