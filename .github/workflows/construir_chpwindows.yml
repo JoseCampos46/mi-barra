@@ -19,20 +19,6 @@ jobs:
           unzip -o "$Z" -d .
           V=$(grep versionName ChpWindows/app/build.gradle | grep -o "[0-9.]\+")
           echo "V=$V" >> $GITHUB_ENV
-      - name: Meter las herramientas que se abren en ventanas (lo último de cada una)
-        run: |
-          for a in chphoja chptexto chppdf chpdraw chpshow chpproyecto chpobra; do
-            if [ -f "$a.zip" ]; then
-              rm -rf "tmp_$a"; unzip -oq "$a.zip" -d "tmp_$a"
-              F=$(find "tmp_$a" -path "*app/src/main/assets/index.html" | head -1)
-              if [ -n "$F" ]; then
-                mkdir -p "ChpWindows/app/src/main/assets/apps/$a"
-                cp "$F" "ChpWindows/app/src/main/assets/apps/$a/index.html"
-                echo "OK $a"
-              fi
-            fi
-          done
-          ls -R ChpWindows/app/src/main/assets | head -40
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
