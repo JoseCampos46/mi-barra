@@ -1,0 +1,400 @@
+12-26 12:45:58.503   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f68d78f com.google.android.onetimeinitializer/10126} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{8eb8a1c com.google.android.ext.shared/10100} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{e068625 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{b4493fa com.android.virtualmachine.res/10181} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{ea55dab com.google.android.federatedcompute/10173} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c352c08 com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c3e5fa1 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f37f5c6 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{4da2987 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{ef500b4 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3c054dd com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{2ada852 com.android.htmlviewer/10114} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{ea5d723 com.google.android.health.connect.backuprestore/10180} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c3b7420 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{37261d9 com.google.android.apps.messaging/10130} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{859f79e com.google.android.soundpicker/10136} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{9f4c27f com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-26 12:45:58.504   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{db3b24c com.google.android.configupdater/10129} BLOCKED
+12-26 12:45:58.505   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{89e4295 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-26 12:45:58.505   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{7e9efaa com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-26 12:45:58.505   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{d1d079b com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-26 12:45:58.505   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{a8fa738 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{16d7311 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{4cf5c76 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3ba8277 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{933fee4 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{b252f4d com.google.android.overlay.googlewebview/10049} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{5ccca02 com.google.android.hotspot2.osulogin/10191} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{d4acf13 com.android.simappdialog/10112} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{fa42550 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{8227349 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{941844e com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{989496f com.android.camera2/10145} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{eae467c com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{995fb05 com.google.android.deskclock/10152} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{235975a com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{e8b0d8b com.google.android.gm/10140} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3d74e68 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{9004281 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{a25cf26 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{49af767 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{e06e914 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{d6d85bd com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{38fb7b2 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3d5a303 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f38280 com.android.printspooler/10107} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{871c0b9 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{93d9cfe com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-26 12:45:58.506   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f856c5f com.android.dreams.basic/10103} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{34e46ac com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{6e4af75 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{6528b0a com.google.android.as.oss/10122} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{b3e6f7b com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3af2198 com.google.android.devicelockcontroller/10185} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{15dcdf1 com.google.android.dialer/10128} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3164dd6 com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{5ba8857 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{40bf44 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{870582d com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{2817162 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{57552f3 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{d2c8bb0 com.google.android.captiveportallogin/10113} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{8a74a29 com.android.musicfx/10088} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c8941ae com.google.android.apps.docs/10153} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{dadc007 com.google.android.apps.maps/10154} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3082b4f com.google.android.modulemetadata/10147} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{5c6b2dc com.google.android.markup/10135} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{2415fe5 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{d462d6b com.google.android.rkpdapp/10186} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{47a20c8 com.google.android.contacts/10155} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{ad1561 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3bd886 com.google.android.overlay.googleconfig/10055} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3183547 com.android.chrome/10150} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{d748174 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{dc4a69d com.google.android.apps.customization.pixel/10144} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{1ecf712 com.google.android.tag/10082} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f18dee3 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{81240e0 com.google.android.partnersetup/10124} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{cca0f99 com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c1f725e com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f0863f com.google.android.nearby.halfsheet/10176} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{30a8b0c com.android.theme.font.notoserifsource/10066} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{9230c55 com.google.android.safetycenter.resources/10187} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{6c566a com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{71475b com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f5b4bf8 com.google.android.connectivity.resources/10175} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{4d518d1 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{ef16f36 com.google.android.feedback/10162} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{672fe37 com.google.android.printservice.recommendation/10110} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{df52fa4 com.google.android.apps.photos/10141} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{b748c2b com.google.android.calendar/10143} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{2c1710d com.google.android.documentsui/10098} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{9dd48c2 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{76f46d3 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c27a210 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{8a11109 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{5bb2f0e com.google.mainline.telemetry/10151} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{bdd7d2f com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{acccf3c com.android.providers.partnerbookmarks/10101} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{4c0b4c5 com.android.wallpaper.livepicker/10090} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{27f2e1a com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-26 12:45:58.507   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{24ebd4b com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c35a328 com.google.mainline.adservices/10137} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{37cd841 com.android.imsserviceentitlement/10117} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{95211e6 com.google.android.healthconnect.controller/10179} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{749e327 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{4d5c9d4 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{7db77d com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{b1d6672 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{ee78ac3 com.android.bookmarkprovider/10115} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{aafaf40 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{fb34e79 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{bd777be com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c2e101f com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f807f6c com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{a115935 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{68f51ca com.google.android.settings.intelligence/10118} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{878afda com.google.android.projection.gearhead/10123} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{22d8f3b com.google.android.uwb.resources/10184} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{d937c0b com.android.cts.ctsshim/10171} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{1ac2658 com.google.android.wifi.resources/10189} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{a0b53b1 com.google.android.wifi.dialog/10190} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{638c096 com.google.android.apps.wallpaper/10161} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{adbe417 com.google.android.odad/10121} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{fe95004 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3d079ed com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f385022 com.google.android.apps.youtube.music/10156} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{fb0aab3 com.android.bluetoothmidiservice/10108} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{bad6870 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{547c7e9 com.google.android.cellbroadcastreceiver/10172} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{5af4c6e com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{13f0f android.auto_generated_rro_product__/10069} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{6589b9c com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{9cbf9a5 com.google.android.inputmethod.latin/10146} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c87c17a android.auto_generated_rro_vendor__/10075} BLOCKED
+12-26 12:45:58.508   520  1690 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{11cbd2b com.google.android.apps.restore/10120} BLOCKED
+12-26 12:45:58.655  4643  4643 W .jose.chpselfie: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-26 12:45:58.655  4643  4643 W .jose.chpselfie: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-26 12:45:58.655  4643  4643 W .jose.chpselfie: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-26 12:45:58.655  4643  4643 W .jose.chpselfie: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-26 12:45:58.655  4643  4643 W .jose.chpselfie: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-26 12:45:58.708  4643  4704 I cr_VariationsUtils: Failed reading seed file "/data/user/0/co.jose.chpselfie/app_webview/variations_seed_new"
+12-26 12:45:58.708  4643  4704 I cr_VariationsUtils: Failed reading seed file "/data/user/0/co.jose.chpselfie/app_webview/variations_seed"
+12-26 12:45:58.712   459   514 I CameraService: CameraService::connect call (PID 4643 "co.jose.chpselfie", camera ID 0) and Camera API version 2
+12-26 12:45:58.720   459   514 I Camera2ClientBase: Camera 0: Opened. Client: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:45:58.861   520   551 I ActivityManager: Start proc 4715:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {co.jose.chpselfie/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 12:45:58.937  4715  4715 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-26 12:45:58.979  4643  4672 I SELFIE  : abrió la cámara en 506 ms
+12-26 12:45:59.576   520   551 I ActivityManager: Start proc 4759:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-26 12:45:59.579   520   592 D ConnectivityService: requestNetwork for uid/pid:10192/4643 activeRequest: null callbackRequest: 115 [NetworkRequest [ REQUEST id=116, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-26 12:45:59.610   520   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=116, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:45:59.612   520   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=116, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:45:59.612   520   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=116, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:45:59.612   520   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=116, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:00.637  4759  4797 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-26 12:46:00.732  4643  4672 I SELFIE  : enlazó por Wi-Fi en 100 ms
+12-26 12:46:00.802  4715  4818 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-26 12:46:01.099   520   755 D WifiP2pService: Requestor WorkSource: WorkSource{10192 co.jose.chpselfie}
+12-26 12:46:01.100   520   755 D WifiP2pService: Requestor WorkSource: WorkSource{10192 co.jose.chpselfie}
+12-26 12:46:01.390   520  2148 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{38f62f9 com.google.android.settings.intelligence/10118} BLOCKED
+12-26 12:46:01.390   520  2148 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{38f62f9 com.google.android.settings.intelligence/10118} BLOCKED
+12-26 12:46:01.788  4643  4857 I SELFIE  : nube A: listo en internet
+12-26 12:46:01.855  4643  4672 I SELFIE  : llegó imagen en 1123 ms
+12-26 12:46:04.855  4643  4672 I SELFIE  : cuadros por segundo: 7
+12-26 12:46:04.946  4643  4672 I SELFIE  : cuenta regresiva en 51 ms
+12-26 12:46:06.520   829   829 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: co.jose.chpselfie, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-26 12:46:06.737  1424  3977 I FontLog : Package co.jose.chpselfie has no metadata [CONTEXT service_id=132 ]
+12-26 12:46:06.763  1478  4387 I BlockstoreStorage: Clearing Blockstore Data for package co.jose.chpselfie [CONTEXT service_id=258 ]
+12-26 12:46:06.982  4106  5003 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@a04d74
+12-26 12:46:07.130  1478  5028 I BlockstoreStorage: Clearing Blockstore Data for package co.jose.chpselfie.test [CONTEXT service_id=258 ]
+12-26 12:46:07.157   829   829 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: co.jose.chpselfie.test, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-26 12:46:07.203  1424  4821 I FontLog : Package co.jose.chpselfie.test has no metadata [CONTEXT service_id=132 ]
+12-26 12:46:07.749   520  2506 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{59d62f2 com.google.android.gm/10140} BLOCKED
+12-26 12:46:07.749   520  2506 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{59d62f2 com.google.android.gm/10140} BLOCKED
+12-26 12:46:07.942  1630  1675 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpselfie
+12-26 12:46:08.005  4643  4672 I SELFIE  : foto guardada en el control en 3059 ms
+12-26 12:46:08.025  4643  4672 I SELFIE  : foto 1280x720
+12-26 12:46:08.039  4643  4672 I SELFIE  : foto borrada de la cámara en 0 ms
+12-26 12:46:08.089  4643  4672 I SELFIE  : zoom en 50 ms
+12-26 12:46:08.123   472  2980 D MediaRecorderService: OMX service is not available
+12-26 12:46:08.767  4643  4672 I SELFIE  : graba en 677 ms
+12-26 12:46:10.954   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{703a3dd com.google.android.apps.messaging/10130} BLOCKED
+12-26 12:46:10.954   520   574 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{703a3dd com.google.android.apps.messaging/10130} BLOCKED
+12-26 12:46:10.954   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{2684b52 com.google.android.as/10125} BLOCKED
+12-26 12:46:10.954   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{c73e23 com.google.android.gm/10140} BLOCKED
+12-26 12:46:10.954   520   574 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{c73e23 com.google.android.gm/10140} BLOCKED
+12-26 12:46:10.954   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{bd64f20 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:10.954   520   574 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{bd64f20 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:13.227  4643  4692 W MediaRecorder: mediarecorder went away with unhandled events
+12-26 12:46:13.292  1630  1675 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpselfie
+12-26 12:46:13.298  4643  4692 W MediaRecorder: mediarecorder went away with unhandled events
+12-26 12:46:13.470  4643  4672 I SELFIE  : video guardado en el control en 702 ms
+12-26 12:46:13.537  4643  4672 I SELFIE  : video 4016 ms, sonido yes, giro 90
+12-26 12:46:13.828  4643  4672 I SELFIE  : video borrado de la cámara en 0 ms
+12-26 12:46:14.588  4643  4672 I SELFIE  : hay foto en la cámara en 757 ms
+12-26 12:46:15.332  1630  1675 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpselfie
+12-26 12:46:16.089  4643  4672 I SELFIE  : después del corte, la foto llegó en 0 ms
+12-26 12:46:16.456  4643  4663 W .jose.chpselfie: Long monitor contention with owner camara (4692) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 299ms
+12-26 12:46:16.821   520  1754 I ActivityManager: Killing 4715:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-26 12:46:18.593  4643  4672 I TestRunner: finished: a_wifi(co.jose.chpselfie.Prueba)
+12-26 12:46:18.599  4643  4672 I TestRunner: started: b_codigoMalo(co.jose.chpselfie.Prueba)
+12-26 12:46:18.691   520  2509 D ConnectivityService: requestNetwork for uid/pid:10192/4643 activeRequest: null callbackRequest: 146 [NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-26 12:46:18.699   520   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:18.699   520   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:18.699   520   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:18.700   520   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:18.712   459   514 I CameraService: CameraService::connect call (PID 4643 "co.jose.chpselfie", camera ID 0) and Camera API version 2
+12-26 12:46:18.713   459   514 I Camera2ClientBase: Camera 0: Opened. Client: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:46:18.812   520   551 I ActivityManager: Start proc 5753:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i1 for  {co.jose.chpselfie/org.chromium.content.app.SandboxedProcessService0:1}
+12-26 12:46:18.928  5753  5753 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1
+12-26 12:46:19.308  5753  5777 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-26 12:46:19.787  4643  4857 I SELFIE  : nube A: listo en internet
+12-26 12:46:23.733   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{166dbf9 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:23.734   520   574 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{166dbf9 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:24.430   520   926 W ActivityManager: Exception when unbinding service co.jose.chpselfie/org.chromium.content.app.SandboxedProcessService0:1
+12-26 12:46:24.430   520   926 I ActivityManager: Killing 5753:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a192i1 (adj 905): isolated not needed
+12-26 12:46:25.213  4643  4672 I TestRunner: finished: b_codigoMalo(co.jose.chpselfie.Prueba)
+12-26 12:46:25.218  4643  4672 I TestRunner: started: c_codigoQr(co.jose.chpselfie.Prueba)
+12-26 12:46:25.440  4643  4651 I .jose.chpselfie: Background young concurrent copying GC freed 64462(2462KB) AllocSpace objects, 28(1432KB) LOS objects, 13% free, 8981KB/10MB, paused 18us,24us total 103.274ms
+12-26 12:46:25.440   459   514 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 0 completed. Client was: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:46:25.477  4643  4672 I TestRunner: finished: c_codigoQr(co.jose.chpselfie.Prueba)
+12-26 12:46:25.479  4643  4672 I TestRunner: started: d_alexEntiende(co.jose.chpselfie.Prueba)
+12-26 12:46:25.484  4643  4672 I TestRunner: finished: d_alexEntiende(co.jose.chpselfie.Prueba)
+12-26 12:46:25.485  4643  4672 I TestRunner: started: e_pantallas(co.jose.chpselfie.Prueba)
+12-26 12:46:25.521   520  1196 V SplashScreenExceptionList: SplashScreen checking exception for package co.jose.chpselfie (target sdk:34) -> false
+12-26 12:46:25.526   520  1196 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=co.jose.chpselfie/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_PERMISSION) result code=0
+12-26 12:46:25.548   828   859 V WindowManagerShell: Transition requested: android.os.BinderProxy@e2bedbf TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x14000000 cmp=co.jose.chpselfie/.MainActivity } baseActivity=ComponentInfo{co.jose.chpselfie/co.jose.chpselfie.MainActivity} topActivity=ComponentInfo{co.jose.chpselfie/co.jose.chpselfie.MainActivity} origActivity=null realActivity=ComponentInfo{co.jose.chpselfie/co.jose.chpselfie.MainActivity} numActivities=1 lastActiveTime=85194 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@bde9c8c} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{1c37fd5 co.jose.chpselfie.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 12:46:25.661   520  1924 D CoreBackPreview: Window{70c4006 u0 Splash Screen co.jose.chpselfie}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7d2b79d, mPriority=0, mIsAnimationCallback=false}
+12-26 12:46:25.683  4643  4643 D LifecycleMonitor: Lifecycle status change: co.jose.chpselfie.MainActivity@7772c8e in: PRE_ON_CREATE
+12-26 12:46:25.716  4643  4643 D LifecycleMonitor: Lifecycle status change: co.jose.chpselfie.MainActivity@7772c8e in: CREATED
+12-26 12:46:25.721  4643  4643 D LifecycleMonitor: Lifecycle status change: co.jose.chpselfie.MainActivity@7772c8e in: STARTED
+12-26 12:46:25.729  4643  4643 D LifecycleMonitor: Lifecycle status change: co.jose.chpselfie.MainActivity@7772c8e in: RESUMED
+12-26 12:46:25.857   520   539 V WindowManager: Sent Transition #7 createdAt=12-26 12:46:25.508 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x14000000 cmp=co.jose.chpselfie/.MainActivity } baseActivity=ComponentInfo{co.jose.chpselfie/co.jose.chpselfie.MainActivity} topActivity=ComponentInfo{co.jose.chpselfie/co.jose.chpselfie.MainActivity} origActivity=null realActivity=ComponentInfo{co.jose.chpselfie/co.jose.chpselfie.MainActivity} numActivities=1 lastActiveTime=85194 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{7fa7c0e Task{ce09a8a #8 type=standard A=10192:co.jose.chpselfie}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{847462f co.jose.chpselfie.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 12:46:25.911   520   539 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7fa7c0e Task{ce09a8a #8 type=standard A=10192:co.jose.chpselfie}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x7a0e710 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{515643c Task{2e50c #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x540a38 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
+12-26 12:46:26.055   520  2497 D CoreBackPreview: Window{a81c36 u0 co.jose.chpselfie/co.jose.chpselfie.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f99196e, mPriority=0, mIsAnimationCallback=false}
+12-26 12:46:26.555   520   539 W ziparchive: Unable to open '/data/app/~~UqIuKfd44lqFHE8CZVz6Rw==/co.jose.chpselfie-sX0-TosoTTx9mCCBWy25RA==/base.dm': No such file or directory
+12-26 12:46:26.571   520   539 I ActivityTaskManager: Displayed co.jose.chpselfie/.MainActivity for user 0: +1s54ms
+12-26 12:46:26.604   520  1196 D CoreBackPreview: Window{70c4006 u0 Splash Screen co.jose.chpselfie}: Setting back callback null
+12-26 12:46:26.623   520   944 W InputManager-JNI: Input channel object '70c4006 Splash Screen co.jose.chpselfie (client)' was disposed without first being removed with the input manager!
+12-26 12:46:26.650   520   926 I ImeTracker: co.jose.chpselfie:5edb81ce: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 12:46:26.650   520   926 I ImeTracker: co.jose.chpselfie:5edb81ce: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 12:46:26.684  1568  1568 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpselfie fieldId=0 fieldName=null extras=null}, false)
+12-26 12:46:27.202   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{53c42b1 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:27.202   520   574 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{53c42b1 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:27.790   459   513 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 0 completed. Client was: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:46:27.877   459   513 I CameraService: CameraService::connect call (PID 4643 "co.jose.chpselfie", camera ID 0) and Camera API version 2
+12-26 12:46:27.879   459   513 I Camera2ClientBase: Camera 0: Opened. Client: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:46:28.062   520   536 D ConnectivityService: requestNetwork for uid/pid:10192/4643 activeRequest: null callbackRequest: 155 [NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-26 12:46:28.076   520   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:28.076   520   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:28.076   520   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:28.076   520   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:28.108   520   551 I ActivityManager: Start proc 6054:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0i2 for  {co.jose.chpselfie/org.chromium.content.app.SandboxedProcessService0:2}
+12-26 12:46:28.181  6054  6054 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2
+12-26 12:46:28.764  6054  6078 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-26 12:46:29.803  4643  4857 I SELFIE  : nube A: listo en internet
+12-26 12:46:33.681   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{e94bc53 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:33.681   520   574 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{e94bc53 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:34.103   459   513 I CameraService: CameraService::connect call (PID 4643 "co.jose.chpselfie", camera ID 0) and Camera API version 2
+12-26 12:46:34.260   459   513 I Camera2ClientBase: Camera 0: Opened. Client: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:46:34.263  4643  4846 W .jose.chpselfie: Long monitor contention with owner camara (6039) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 304ms
+12-26 12:46:34.780   520  2497 I ActivityManager: Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2 (pid 6054) has died: cch CACC
+12-26 12:46:34.780   520  2497 W ActivityManager: Scheduling restart of crashed service co.jose.chpselfie/org.chromium.content.app.SandboxedProcessService0:2 in 1000ms for connection
+12-26 12:46:34.941  4643  4651 I .jose.chpselfie: Background young concurrent copying GC freed 34901(1271KB) AllocSpace objects, 2(104KB) LOS objects, 6% free, 12MB/13MB, paused 71us,27us total 225.211ms
+12-26 12:46:34.945   459   513 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 0 completed. Client was: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:46:39.523  4643  6013 W .jose.chpselfie: Long monitor contention with owner camara (6149) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 352ms
+12-26 12:46:39.800   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{3f335a4 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:39.801   520   574 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{3f335a4 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:40.747   520   892 D ConnectivityService: requestNetwork for uid/pid:10192/4643 activeRequest: null callbackRequest: 163 [NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-26 12:46:40.747   520   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:40.747   520   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:40.747   520   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:40.747   520   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:40.765   459  2904 I CameraService: CameraService::connect call (PID 4643 "co.jose.chpselfie", camera ID 0) and Camera API version 2
+12-26 12:46:40.766   459  2904 I Camera2ClientBase: Camera 0: Opened. Client: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:46:40.777   520   551 I ActivityManager: Start proc 6192:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0i3 for  {co.jose.chpselfie/org.chromium.content.app.SandboxedProcessService0:3}
+12-26 12:46:40.800  6192  6192 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3
+12-26 12:46:40.839  4643  4672 I SELFIE  : abrió en 101 ms
+12-26 12:46:40.851   520   900 I ActivityManager: Background started FGS: Allowed [callingPackage: co.jose.chpselfie; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=co.jose.chpselfie/.EnlaceService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-26 12:46:41.118  4643  4672 I SELFIE  : la pantalla enlazó en 279 ms
+12-26 12:46:41.276  6192  6233 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-26 12:46:41.936  4643  4857 I SELFIE  : nube A: listo en internet
+12-26 12:46:42.943  4643  4651 W .jose.chpselfie: Cleared Reference was only reachable from finalizer (only reported once)
+12-26 12:46:42.948   459  2817 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 0 completed. Client was: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:46:45.561   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{e15dd4e com.google.android.contacts/10155} BLOCKED
+12-26 12:46:45.561   520   574 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{e15dd4e com.google.android.contacts/10155} BLOCKED
+12-26 12:46:46.098  4643  4651 W .jose.chpselfie: Suspending all threads took: 10.588ms
+12-26 12:46:46.100  4643  4651 I .jose.chpselfie: NativeAlloc concurrent copying GC freed 14467(1099KB) AllocSpace objects, 26(1040KB) LOS objects, 49% free, 8224KB/16MB, paused 35us,10.774ms total 45.699ms
+12-26 12:46:46.167   472  2980 D MediaRecorderService: OMX service is not available
+12-26 12:46:46.215  4643  4672 I SELFIE  : graba desde el botón en 50 ms
+12-26 12:46:50.108  4643  6188 W MediaRecorder: mediarecorder went away with unhandled events
+12-26 12:46:50.115  4643  6188 W MediaRecorder: mediarecorder went away with unhandled events
+12-26 12:46:50.137  1630  1675 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpselfie
+12-26 12:46:50.252  4643  4672 I SELFIE  : paró en 502 ms
+12-26 12:46:50.297   520  2524 D CoreBackPreview: Window{d40419d u0 co.jose.chpselfie/co.jose.chpselfie.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ab5920c, mPriority=0, mIsAnimationCallback=false}
+12-26 12:46:50.376   520  2148 I ImeTracker: co.jose.chpselfie:e80ca4ff: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 12:46:50.376   520  2148 I ImeTracker: co.jose.chpselfie:e80ca4ff: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 12:46:50.385  1568  1568 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpselfie fieldId=0 fieldName=null extras=null}, false)
+12-26 12:46:52.839   520  1754 D CoreBackPreview: Window{d40419d u0 co.jose.chpselfie/co.jose.chpselfie.MainActivity}: Setting back callback null
+12-26 12:46:52.847   520  1754 W InputManager-JNI: Input channel object 'd40419d co.jose.chpselfie/co.jose.chpselfie.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 12:46:52.912   520  2524 D CoreBackPreview: Window{45d27b8 u0 co.jose.chpselfie/co.jose.chpselfie.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@977d193, mPriority=0, mIsAnimationCallback=false}
+12-26 12:46:53.939   520  2524 D CoreBackPreview: Window{45d27b8 u0 co.jose.chpselfie/co.jose.chpselfie.MainActivity}: Setting back callback null
+12-26 12:46:53.942   520  2524 W InputManager-JNI: Input channel object '45d27b8 co.jose.chpselfie/co.jose.chpselfie.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 12:46:53.948   520  2524 W ForegroundServiceTypeLoggerModule: Logger should be tracking FGS types correctly for UID 10192 in package co.jose.chpselfie
+12-26 12:46:53.948   520  2524 W ForegroundServiceTypeLoggerModule: Logger should be tracking FGS types correctly for UID 10192 in package co.jose.chpselfie
+12-26 12:46:53.948   520  2524 W ForegroundServiceTypeLoggerModule: Logger should be tracking FGS types correctly for UID 10192 in package co.jose.chpselfie
+12-26 12:46:54.051   520  2490 I ImeTracker: co.jose.chpselfie:c8c01684: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 12:46:54.051   520  2490 I ImeTracker: co.jose.chpselfie:c8c01684: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 12:46:54.055  1568  1568 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpselfie fieldId=0 fieldName=null extras=null}, false)
+12-26 12:46:54.368  4643  4747 W .jose.chpselfie: Long monitor contention with owner camara (6188) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onResultReceived(android.hardware.camera2.impl.CameraMetadataNative, android.hardware.camera2.impl.CaptureResultExtras, android.hardware.camera2.impl.PhysicalCaptureResultInfo[]) for 387ms
+12-26 12:46:54.713   520  2465 W ActivityManager: Exception when unbinding service co.jose.chpselfie/org.chromium.content.app.SandboxedProcessService0:3
+12-26 12:46:54.715   520  2465 I ActivityManager: Killing 6192:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0a192i3 (adj 905): isolated not needed
+12-26 12:46:55.492  4643  4672 I TestRunner: finished: e_pantallas(co.jose.chpselfie.Prueba)
+12-26 12:46:55.493  4643  4643 I MonitoringInstr: Finishing activity: co.jose.chpselfie.MainActivity@7772c8e
+12-26 12:46:55.495   828   859 V WindowManagerShell: Transition requested: android.os.BinderProxy@ed33a86 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x14000000 cmp=co.jose.chpselfie/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{co.jose.chpselfie/co.jose.chpselfie.MainActivity} numActivities=0 lastActiveTime=85211 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@568ef47} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 12:46:55.496  4643  4643 D LifecycleMonitor: Lifecycle status change: co.jose.chpselfie.MainActivity@7772c8e in: PAUSED
+12-26 12:46:55.612   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{f8aec1 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:55.612   520   574 I AppsFilter: interaction: PackageSetting{c6752a2 co.jose.chpselfie/10192} -> PackageSetting{f8aec1 com.google.android.contacts/10155} BLOCKED
+12-26 12:46:55.720   520   539 V WindowManager: Sent Transition #8 createdAt=12-26 12:46:55.495 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x14000000 cmp=co.jose.chpselfie/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{co.jose.chpselfie/co.jose.chpselfie.MainActivity} numActivities=0 lastActiveTime=85211 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{7fa7c0e Task{ce09a8a #8 type=standard A=10192:co.jose.chpselfie}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 12:46:55.720   520   539 V WindowManager:     info={id=8 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{515643c Task{2e50c #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x540a38 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{7fa7c0e Task{ce09a8a #8 type=standard A=10192:co.jose.chpselfie}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x7a0e710 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{5a5d0c6 token=android.os.Binder@9ec6a1})/@0x5ae2421 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
+12-26 12:46:55.920  4643  4643 D LifecycleMonitor: Lifecycle status change: co.jose.chpselfie.MainActivity@7772c8e in: STOPPED
+12-26 12:46:55.922  4643  4643 D LifecycleMonitor: Lifecycle status change: co.jose.chpselfie.MainActivity@7772c8e in: DESTROYED
+12-26 12:46:55.923   520  2465 D CoreBackPreview: Window{a81c36 u0 co.jose.chpselfie/co.jose.chpselfie.MainActivity}: Setting back callback null
+12-26 12:46:55.970  4643  4672 I TestRunner: started: z_internet(co.jose.chpselfie.Prueba)
+12-26 12:46:56.016   520  2465 W InputManager-JNI: Input channel object 'a81c36 co.jose.chpselfie/co.jose.chpselfie.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 12:46:56.449   520  2490 D ConnectivityService: requestNetwork for uid/pid:10192/4643 activeRequest: null callbackRequest: 167 [NetworkRequest [ REQUEST id=168, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-26 12:46:56.450   520   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=168, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:56.450   520   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=168, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:56.450   520   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=168, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:56.450   520   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=168, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chpselfie UnderlyingNetworks: Null] ]
+12-26 12:46:56.531   459   514 I CameraService: CameraService::connect call (PID 4643 "co.jose.chpselfie", camera ID 0) and Camera API version 2
+12-26 12:46:56.532   459   514 I Camera2ClientBase: Camera 0: Opened. Client: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:46:56.536   520   551 I ActivityManager: Start proc 6386:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0i4 for  {co.jose.chpselfie/org.chromium.content.app.SandboxedProcessService0:4}
+12-26 12:46:56.575   520  2490 E CameraService_proxy: Recent tasks don't include camera client package name: co.jose.chpselfie
+12-26 12:46:56.583  6386  6386 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4
+12-26 12:46:56.640  4643  4672 I SELFIE  : abrió la cámara en 201 ms
+12-26 12:46:56.749  6386  6427 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-26 12:46:56.758  6386  6427 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-26 12:46:56.771  4643  4857 I SELFIE  : nube C: entrando a internet
+12-26 12:46:57.191  4643  4857 I SELFIE  : nube A: listo en internet
+12-26 12:46:57.348   520   574 I AppsFilter: interaction: PackageSetting{f0de04d co.jose.chpselfie.test/10193} -> PackageSetting{36cde7b com.google.android.googlequicksearchbox/10132} BLOCKED
+12-26 12:46:57.568  4643  4857 I SELFIE  : nube C: listo, llamando a la cámara
+12-26 12:46:57.569  6386  6427 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-26 12:46:57.576  6386  6427 W chromium: [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+12-26 12:46:57.585  4643  4857 I SELFIE  : nube C: camino host udp
+12-26 12:46:57.589  4643  4857 I SELFIE  : nube C: camino host udp
+12-26 12:46:57.636  4643  4857 I SELFIE  : nube C: camino srflx udp
+12-26 12:46:57.755  6386  6427 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-26 12:46:57.790  4643  4857 I SELFIE  : nube A: llega un control
+12-26 12:46:57.794  6386  6428 W chromium: [WARNING:peer_connection.cc(2722)] 0 is not ready to use the remote candidate because the local or remote description is not set.
+12-26 12:46:57.795  6386  6428 W chromium: [WARNING:peer_connection.cc(2722)] 0 is not ready to use the remote candidate because the local or remote description is not set.
+12-26 12:46:57.811  6386  6428 W chromium: [WARNING:basic_port_allocator.cc(1056)] Discarding candidate because port is already done gathering.
+12-26 12:46:57.811  6386  6428 W chromium: [WARNING:dtls_transport.cc(606)] DtlsTransport[0|1|__]: Packet received before we know if we are doing DTLS or not.
+12-26 12:46:57.813  4643  4857 I SELFIE  : nube A: estado checking
+12-26 12:46:57.817  4643  4857 I SELFIE  : nube A: camino host udp
+12-26 12:46:57.819  4643  4857 I SELFIE  : nube C: estado checking
+12-26 12:46:57.821  4643  4857 I SELFIE  : nube A: estado connected
+12-26 12:46:57.867  6386  6428 W chromium: [WARNING:basic_port_allocator.cc(1056)] Discarding candidate because port is already done gathering.
+12-26 12:46:57.981  4643  4857 I SELFIE  : nube C: estado connected
+12-26 12:46:58.057  4643  4672 I SELFIE  : enlazó por Internet en 1416 ms
+12-26 12:46:58.811  4643  4672 I SELFIE  : llegó imagen en 754 ms
+12-26 12:47:01.812  4643  4672 I SELFIE  : cuadros por segundo: 8
+12-26 12:47:01.873  4643  4672 I SELFIE  : cuenta regresiva en 51 ms
+12-26 12:47:04.764  1630  1704 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpselfie
+12-26 12:47:04.779  4643  4672 I SELFIE  : foto guardada en el control en 2906 ms
+12-26 12:47:04.784  4643  4672 I SELFIE  : foto 1280x720
+12-26 12:47:04.784  4643  4672 I SELFIE  : foto borrada de la cámara en 0 ms
+12-26 12:47:04.835  4643  4672 I SELFIE  : zoom en 51 ms
+12-26 12:47:04.838   472  3856 D MediaRecorderService: OMX service is not available
+12-26 12:47:04.885  4643  4672 I SELFIE  : graba en 50 ms
+12-26 12:47:09.212  4643  6380 W MediaRecorder: mediarecorder went away with unhandled events
+12-26 12:47:09.217  4643  6380 W MediaRecorder: mediarecorder went away with unhandled events
+12-26 12:47:09.260  1630  1704 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpselfie
+12-26 12:47:09.286  4643  4672 I SELFIE  : video guardado en el control en 401 ms
+12-26 12:47:09.295  4643  4672 I SELFIE  : video 4032 ms, sonido yes, giro 90
+12-26 12:47:09.338  4643  4672 I SELFIE  : video borrado de la cámara en 0 ms
+12-26 12:47:09.498  6386  6428 E chromium: [ERROR:dcsctp_transport.cc(486)] DcSctpTransport1->OnAborted(error=PEER_REPORTED, message=User-Initiated Abort, reason=Close called).
+12-26 12:47:09.499  6386  6412 E chromium: [ERROR:rtc_data_channel.cc(633)] DataChannel error: "User-Initiated Abort, reason=Close called", code: 12
+12-26 12:47:09.797  4643  4846 W .jose.chpselfie: Long monitor contention with owner camara (6380) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 340ms
+12-26 12:47:10.058   520  1690 I ActivityManager: Killing 6386:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0a192i4 (adj 0): isolated not needed
+12-26 12:47:11.851  4643  4672 I TestRunner: finished: z_internet(co.jose.chpselfie.Prueba)
+12-26 12:47:11.853  4643  4672 I TestRunner: run finished: 6 tests, 0 failed, 0 ignored
+12-26 12:47:11.862   520  1196 I ActivityManager: Force stopping co.jose.chpselfie appid=10192 user=0: finished inst
+12-26 12:47:11.864  4621  4621 I AndroidRuntime: VM exiting with result code 0.
+12-26 12:47:11.868   520  1196 I ActivityManager: Killing 4643:co.jose.chpselfie/u0a192 (adj 0): stop co.jose.chpselfie due to finished inst
+12-26 12:47:11.962   459  2904 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 0 completed. Client was: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:47:11.963   459  2904 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 0 completed. Client was: co.jose.chpselfie (PID 4643, UID 10192)
+12-26 12:47:11.963   520  1690 V ActivityManager: Got obituary of 4643:co.jose.chpselfie
+12-26 12:47:11.966   520   755 D WifiP2pService: Client:co.jose.chpselfie is removed
+12-26 12:47:11.966   520   755 D WifiP2pService: Requestor WorkSource: WorkSource{10192 co.jose.chpselfie}
+12-26 12:47:11.997   520   755 D WifiP2pService: Client:co.jose.chpselfie is removed
+12-26 12:47:11.997   520   755 D WifiP2pService: Requestor WorkSource: WorkSource{10192 co.jose.chpselfie}
+12-26 12:47:12.007   520   755 D WifiP2pService: Client:co.jose.chpselfie is removed
+12-26 12:47:12.008   520   755 D WifiP2pService: Requestor WorkSource: WorkSource{10192 co.jose.chpselfie}
+12-26 12:47:12.014   520   755 D WifiP2pService: Client:co.jose.chpselfie is removed
+12-26 12:47:12.015   520   755 D WifiP2pService: Requestor WorkSource: WorkSource{10192 co.jose.chpselfie}
+12-26 12:47:12.018   520   755 D WifiP2pService: Client:co.jose.chpselfie is removed
+12-26 12:47:12.018   520   755 D WifiP2pService: Requestor WorkSource: WorkSource{10192 co.jose.chpselfie}
+12-26 12:47:12.022   520   755 D WifiP2pService: Client:co.jose.chpselfie is removed
+12-26 12:47:12.024   520   755 D WifiP2pService: Requestor WorkSource: WorkSource{10192 co.jose.chpselfie}

@@ -1,0 +1,12 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chpselfie.Prueba:......
+
+Time: 73.457
+
+OK (6 tests)
+
+
