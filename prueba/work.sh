@@ -15,9 +15,9 @@ toque Amarres; toque Separar; mm 117 60; mm 70 100; foto w10 1; tec ENTER; foto 
 mm 73 130; foto w12 1; toque Espesor; foto w13 1; tec 5 ENTER; foto w14 1
 toque "Vidrio"; toque Laminado; toque "4+4"; foto w15 1; toque Cambiar; foto w16 1; toque "Quitar Separada*"; foto w17 1; toque "2   *"; toque "Cerrar el cuadro"
 # rectángulos, línea y Centrar
-toque Dibujar; toque RECTANG; mm 100 -100; tec 4 0 ENTER 6 0 ENTER; mm 220 -100; tec 5 0 ENTER 8 0 ENTER; foto w18 1; toque LINE; mm 160 -110; mm 163 -10; toque FINALIZAR; toque Amarres; toque Centrar; mm 161.5 -60; mm 120 -100; mm 245 -100; foto w19 1; toque FINALIZAR
+toque Dibujar; toque RECTANG; mm -130 -100; tec 4 0 ENTER 6 0 ENTER; mm -10 -100; tec 5 0 ENTER 8 0 ENTER; foto w18 1; toque LINE; mm -70 -110; mm -67 -10; toque FINALIZAR; toque Amarres; toque Centrar; mm -68.5 -60; mm -110 -100; mm 15 -100; foto w19 1; toque FINALIZAR
 # círculo amarrado y acotar
-toque Dibujar; toque CIRCLE; mm 120 -70; tec 1 2 . 7 ENTER; toque FINALIZAR; foto w20 1; toque Cotas; toque Acotar; mm 140 -60; mm 220 -60; foto w21 1; tec 1 0 0 ENTER; foto w22 1; toque FINALIZAR
+toque Dibujar; toque CIRCLE; mm -110 -70; tec 1 2 . 7 ENTER; toque FINALIZAR; foto w20 1; toque Cotas; toque Acotar; mm -90 -60; mm -10 -60; foto w21 1; tec 1 0 0 ENTER; foto w22 1; toque FINALIZAR
 toque Operac.; foto w23 1; toque "Círculo 1"; foto w24 1; toque "Centro en X"; tec 2 5 ENTER; foto w25 1; toque "Cerrar el cuadro"
 # Modificar un perfil
 mm 35 6; foto w26 1; toque Modificar; foto w27 1; toque CREATE; toque "CREAR"; foto w28 2; toque Cotas; toque Acotar; mm 70 60; tec ENTER; tec 1 5 0 ENTER; foto w29 1; toque FINALIZAR; toque "GUARDAR*"; toque GUARDAR; foto w30 1; toque FINALIZAR; foto w31 2; toque "1   *"; foto w32 1

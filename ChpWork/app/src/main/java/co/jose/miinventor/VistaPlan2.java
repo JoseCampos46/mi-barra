@@ -80,6 +80,8 @@ final class VistaPlan2 extends View {
     float px(double x) { return (float) (x * esc + ox); } float py(double y) { return (float) (oyy - y * esc); }
     void acercar(double f, float x, float y) { double e = Math.max(0.01, Math.min(400, esc * f)); f = e / esc; ox = x - (x - ox) * f; oyy = y - (y - oyy) * f; esc = e; invalidate(); }
     void todo() { double[] c = p.caja(); if (getWidth() == 0) return; if (c == null) c = new double[]{-20, -20, 180, 180}; double w = Math.max(5, c[2] - c[0]), h = Math.max(5, c[3] - c[1]); esc = Math.min((getWidth() - 56 * d) / w, (getHeight() - 56 * d) / h); ox = getWidth() / 2.0 - (c[0] + c[2]) / 2 * esc; oyy = getHeight() / 2.0 + (c[1] + c[3]) / 2 * esc; invalidate(); }
+    /** Todo, pero dejando campo alrededor para seguir poniendo piezas. */
+    void todoConSitio() { todo(); acercar(0.5, getWidth() / 2f, getHeight() / 2f); }
     @Override protected void onSizeChanged(int w, int h, int a, int b) { if (!puesto && w > 0) { puesto = true; todo(); } else if (b > 0) { oyy += (h - b) / 2.0; ox += (w - a) / 2.0; } }
 
     // ---------------- buscar con el cuadrito ----------------
