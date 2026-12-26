@@ -478,7 +478,7 @@ final class Plan2 {
     private static Anillo marco(double x, double w, double h) { Anillo a = new Anillo(); a.cerrado = true; a.tramos.add(Curva.recta(x, 0, x + w, 0)); a.tramos.add(Curva.recta(x + w, 0, x + w, h)); a.tramos.add(Curva.recta(x + w, h, x, h)); a.tramos.add(Curva.recta(x, h, x, 0)); return a; }
     static double[] deVidrio(double t1, double t2, double sep, double largo) { return new double[]{1, t1 + (t2 > 0 ? sep + t2 : 0), largo, t1, t2, sep}; }
     /** Con la esquina de abajo a la izquierda en el 0,0. */
-    Ent medible(double[] par) { Ent e = nueva(BLO, 0, 0, 0); e.par = par; e.b = forma(par); e.cx = e.v[0] = par[1] / 2; e.cy = e.v[1] = par[2] / 2; return e; }
+    Ent medible(double[] par) { Ent e = nueva(BLO, 0, 0, 0); e.par = par; e.b = forma(par); if (par[0] == 1) { e.color = 2; e.solido = true; } e.cx = e.v[0] = par[1] / 2; e.cy = e.v[1] = par[2] / 2; return e; }
     Ent rect(double x, double y, double w, double h) { Ent e = medible(new double[]{0, Math.abs(w), Math.abs(h), 0, 0, 0}); mover(e, Math.min(x, x + w), Math.min(y, y + h)); return e; }
 
     /** eje 0 = ancho (o espesor), 1 = alto (o largo). */
