@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ChpWindows</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,"SF Pro Text",Roboto,"Segoe UI",sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+body{background:var(--fondo,linear-gradient(160deg,#0b2a55 0%,#1c5fae 55%,#5aa0e6 100%))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:inherit;user-select:text;-webkit-user-select:text}
+.vidrio{background:rgba(20,28,45,.62);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+
+/* barra de arriba */
+#arriba{position:fixed;top:0;left:0;right:0;height:34px;display:flex;align-items:center;gap:6px;padding:0 4px;z-index:50;font-size:14px}
+#arriba .b{height:34px;min-width:40px;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:8px}
+#arriba .b:active{background:rgba(255,255,255,.18)}
+#titulo{font-weight:600}
+#ver{font-size:12px;background:#ffd54f;color:#3a2a00;border-radius:6px;padding:1px 6px;font-weight:700}
+#estadoTp{font-size:12px;opacity:.95;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#reloj{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+#xCerrar{color:#fff;background:#e5484d}
+
+/* escritorio */
+#escritorio{position:fixed;top:34px;left:0;right:0;bottom:58px}
+#iconos{position:absolute;inset:0;padding:10px 6px;display:grid;grid-template-columns:repeat(auto-fill,var(--ic,78px));grid-auto-rows:calc(var(--ic,78px) + 18px);gap:4px 6px;align-content:start;overflow-y:auto}
+.icono{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 2px;border-radius:12px}
+.icono:active,.icono.sel{background:rgba(255,255,255,.22)}
+.cara{width:calc(var(--ic,78px) - 22px);height:calc(var(--ic,78px) - 22px);border-radius:24%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--ic,78px) * .42);box-shadow:0 2px 6px rgba(0,0,0,.35);overflow:hidden}
+.cara img{width:100%;height:100%}
+.nombre{font-size:12px;line-height:1.15;text-align:center;text-shadow:0 1px 3px #000;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+
+/* ventanas */
+.ventana{position:absolute;display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.45);min-width:220px;min-height:160px;animation:abrir .18s ease-out}
+.ventana.max{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0}
+.ventana.min{display:none}
+@keyframes abrir{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.cabeza{height:36px;flex:none;display:flex;align-items:center;gap:6px;padding:0 4px 0 10px;background:#eef1f6;color:#1b2333;font-size:14px;font-weight:600;touch-action:none}
+.ventana.activa .cabeza{background:#dce6f7}
+.cabeza .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cabeza button{width:40px;height:30px;border-radius:8px;font-size:17px;color:#1b2333}
+.cabeza button:active{background:rgba(0,0,0,.12)}
+.cabeza .cx:active{background:#e5484d;color:#fff}
+.ventana iframe{flex:1;border:0;width:100%;background:#fff}
+.agarre{position:absolute;right:0;bottom:0;width:28px;height:28px;touch-action:none;background:linear-gradient(135deg,transparent 55%,rgba(0,0,0,.28) 56%,transparent 62%,transparent 70%,rgba(0,0,0,.28) 71%,transparent 77%)}
+.ventana.max .agarre{display:none}
+.arrastrando iframe{pointer-events:none}
+
+/* barra de tareas */
+#barra{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:4px;padding:0 6px;z-index:40}
+.tb{height:50px;min-width:56px;padding:2px 6px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;gap:1px;flex:none}
+.tb .e{font-size:22px;line-height:1}
+.tb:active{background:rgba(255,255,255,.2)}
+#tareas{flex:1;display:flex;gap:4px;overflow-x:auto;height:100%;align-items:center}
+.tarea{height:46px;max-width:150px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);font-size:13px;white-space:nowrap;flex:none;border-bottom:3px solid transparent}
+.tarea.activa{background:rgba(255,255,255,.25);border-bottom-color:#7fc0ff}
+.tarea.min{opacity:.65}
+
+/* paneles */
+.panel{position:fixed;z-index:60;border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);animation:abrir .16s ease-out}
+.panel.ver{display:flex}
+#inicio{left:6px;bottom:64px;width:min(560px,calc(100% - 12px));height:min(620px,calc(100% - 110px))}
+#buscar{margin:12px;padding:12px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:16px;outline:none}
+#buscar::placeholder{color:rgba(255,255,255,.7)}
+#todas{flex:1;overflow-y:auto;padding:0 8px 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));grid-auto-rows:98px;gap:2px}
+.sub{grid-column:1/-1;font-size:13px;font-weight:700;opacity:.8;padding:8px 6px 2px;height:auto}
+#pieInicio{display:flex;gap:6px;padding:8px;border-top:1px solid rgba(255,255,255,.12)}
+#pieInicio .tb{flex:1}
+#menu{left:6px;top:40px;width:min(430px,calc(100% - 12px));max-height:calc(100% - 110px);overflow-y:auto;padding:6px}
+.fila{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;font-size:15px}
+.fila:active{background:rgba(255,255,255,.12)}
+.fila .e{font-size:22px;width:28px;text-align:center}
+.fila .tx{flex:1}
+.fila small{display:block;opacity:.75;font-size:12px;margin-top:2px}
+.titulo2{font-size:12px;font-weight:700;opacity:.7;padding:10px 12px 2px;text-transform:uppercase;letter-spacing:.04em}
+.sw{width:50px;height:30px;border-radius:15px;background:rgba(255,255,255,.25);position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:#34c759}.sw.on::after{left:23px}
+.colores{display:flex;gap:10px;padding:4px 12px 10px}
+.colores button{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.6)}
+#aviso{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:90;padding:10px 16px;border-radius:12px;font-size:14px;display:none;max-width:90%;text-align:center}
+
+/* touchpad */
+#tp{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:#10151f;color:#fff}
+#tp.ver{display:flex}
+#tpArriba{display:flex;align-items:center;gap:6px;padding:4px;flex:none;background:#1a2130}
+#tpArriba .b{height:40px;padding:0 10px;border-radius:10px;font-size:14px;background:rgba(255,255,255,.1);flex:none}
+#tpArriba .b:active{background:rgba(255,255,255,.25)}
+#pantallas{display:flex;gap:6px;overflow-x:auto;flex:1}
+.chip{height:40px;padding:0 12px;border-radius:20px;background:rgba(255,255,255,.12);font-size:13px;white-space:nowrap;flex:none}
+.chip.activa{background:#2f7cf6}
+#tpX{width:40px;height:40px;border-radius:10px;background:#e5484d;font-size:18px;flex:none}
+#zona{flex:1;display:flex;gap:6px;padding:6px;min-height:0}
+#pad{flex:1;border-radius:18px;background:radial-gradient(circle at 50% 40%,#243049,#161d2b);position:relative;touch-action:none;overflow:hidden}
+#pad .ayuda{position:absolute;inset:auto 0 10px 0;text-align:center;font-size:12px;opacity:.45;pointer-events:none;line-height:1.5}
+#pad .punto{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(120,180,255,.25);pointer-events:none;display:none}
+#rueda{width:58px;border-radius:18px;background:#1d2638;touch-action:none;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:12px;opacity:.85;letter-spacing:.1em}
+#clics{display:flex;gap:6px;padding:0 6px 6px;flex:none}
+#clics button{flex:1;height:58px;border-radius:14px;background:#263046;font-size:14px}
+#clics button:active,#clics button.apretado{background:#2f7cf6}
+#teclado{flex:none;display:none;flex-direction:column;gap:6px;padding:0 6px 6px}
+#teclado.ver{display:flex}
+#escribe{width:100%;padding:12px;border-radius:12px;border:0;background:#fff;color:#000;font-size:17px;outline:none}
+.teclas{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.teclas button{height:46px;border-radius:10px;background:#2a344c;font-size:13px;line-height:1.1}
+.teclas button:active{background:#2f7cf6}
+#fkeys{display:none}#fkeys.ver{display:grid}
+#tpAjustes{display:none;padding:8px 10px;gap:10px;align-items:center;font-size:13px;background:#1a2130;flex-wrap:wrap}
+#tpAjustes.ver{display:flex}
+#tpAjustes input[type=range]{flex:1;min-width:140px}
+#buscando{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(16,21,31,.94);z-index:5;padding:16px;text-align:center}
+#buscando.ver{display:flex}
+#hallados{display:flex;flex-direction:column;gap:8px;width:min(420px,100%)}
+#hallados button{padding:14px;border-radius:12px;background:#2f7cf6;font-size:16px}
+#ipMano{display:flex;gap:6px;width:min(420px,100%)}
+#ipMano input{flex:1;padding:12px;border-radius:12px;border:0;font-size:16px}
+#ipMano button{padding:0 14px;border-radius:12px;background:#34c759}
+@media (max-height:520px){#clics button{height:46px}.teclas button{height:40px}}
+</style>
+</head>
+<body>
+
+<div id="arriba" class="vidrio">
+  <button class="b" id="bMenu" aria-label="Menú">☰</button>
+  <span id="titulo">ChpWindows</span><span id="ver">v1.1</span>
+  <span id="estadoTp"></span>
+  <span id="reloj"></span>
+  <button class="b" id="bPuntos" aria-label="Mouse en pantalla y mini teclados">⋮</button>
+  <button class="b" id="bMin" aria-label="Minimizar">–</button>
+  <button class="b" id="xCerrar" aria-label="Cerrar">✕</button>
+</div>
+
+<div id="escritorio"><div id="iconos"></div></div>
+
+<div id="barra" class="vidrio">
+  <button class="tb" id="bInicio"><span class="e">🪟</span>Inicio</button>
+  <button class="tb" id="bTouch"><span class="e">🖱️</span>Touchpad</button>
+  <div id="tareas"></div>
+  <button class="tb" id="bClaude"><span class="e">✉️</span>Claude</button>
+</div>
+
+<div id="inicio" class="panel vidrio">
+  <input id="buscar" placeholder="Buscar una app o herramienta" autocomplete="off">
+  <div id="todas"></div>
+  <div id="pieInicio">
+    <button class="tb" data-ir="menu"><span class="e">⚙️</span>Ajustes</button>
+    <button class="tb" data-ir="escaner"><span class="e">📷</span>Escáner</button>
+    <button class="tb" data-ir="ayuda"><span class="e">❓</span>Ayuda</button>
+    <button class="tb" data-ir="apagar"><span class="e">⏻</span>Cerrar</button>
+  </div>
+</div>
+
+<div id="menu" class="panel vidrio"></div>
+
+<div id="aviso" class="vidrio"></div>
+
+<!-- ========== TOUCHPAD ========== -->
+<div id="tp">
+  <div id="tpArriba">
+    <button class="b" id="tpVolver">◀ Escritorio</button>
+    <div id="pantallas"></div>
+    <button class="b" id="tpBuscar">🔍 Buscar</button>
+    <button class="b" id="tpTec">⌨️</button>
+    <button class="b" id="tpAj">⚙️</button>
+    <button id="tpX" aria-label="Cerrar touchpad">✕</button>
+  </div>
+  <div id="tpAjustes">
+    <span>Velocidad</span><input type="range" id="vel" min="5" max="40" step="1"><b id="velN"></b>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="reves"> Desplazar al revés</label>
+  </div>
+  <div id="zona" style="position:relative">
+    <div id="pad"><div class="punto" id="punto"></div>
+      <div class="ayuda">1 dedo: mover · toque: clic · 2 dedos toque: clic derecho<br>2 dedos arriba/abajo: desplazar · dedo quieto y arrastrar: mover cosas</div>
+    </div>
+    <div id="rueda">▲ DESPLAZAR ▼</div>
+    <div id="buscando">
+      <div id="buscaTxt" style="font-size:17px">Buscando pantallas en el Wi‑Fi…</div>
+      <div id="hallados"></div>
+      <div id="ipMano"><input id="ipTxt" inputmode="decimal" placeholder="o escriba la IP: 192.168.1.20"><button id="ipBtn">Conectar</button></div>
+      <button class="chip" id="cerrarBusca">Cerrar</button>
+    </div>
+  </div>
+  <div id="clics">
+    <button id="cIzq">Clic izquierdo</button>
+    <button id="cDer">Clic derecho</button>
+  </div>
+  <div id="teclado">
+    <input id="escribe" placeholder="Escriba aquí: las letras salen en la pantalla" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="teclas">
+      <button data-k="esc">Esc</button><button data-k="tab">Tab ⇥</button><button data-k="back">⌫ Borrar</button>
+      <button data-k="del">Supr</button><button data-k="enter">Enter ⏎</button><button data-k="win">🪟 Inicio</button>
+      <button data-k="copiar">Copiar</button><button data-k="pegar">Pegar</button><button data-k="cortar">Cortar</button>
+      <button data-k="deshacer">Deshacer</button><button data-k="todo">Todo</button><button data-k="guardar">Guardar</button>
+      <button data-k="left">◀</button><button data-k="up">▲</button><button data-k="down">▼</button>
+      <button data-k="right">▶</button><button data-k="alttab">Alt+Tab</button><button id="bF">F1–F12</button>
+    </div>
+    <div class="teclas" id="fkeys"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const H = window.Chp || {   // para probar en un navegador sin Android
+  version:()=>"1.0",apps:()=>setTimeout(()=>recibirApps("[]"),50),abrirApp:()=>false,instalada:()=>false,claude(){},escaner(){},minimizar(){},cerrar(){},vibrar(){},
+  pantallaCompleta(){},esInicio:()=>false,usarComoInicio(){},permisoFlecha:()=>false,abrirPermisoFlecha(){},recibiendo:()=>false,recibir(){},
+  quienManeja:()=>"",miIp:()=>"192.168.1.20",nombreAparato:()=>"Motorola",ponerNombre(){},buscar(){setTimeout(()=>aparatosHallados("[]"),800)},
+  conectar(){},desconectar(){},estado(){},usar(){},orden(){},texto(){},numeroPantalla:()=>1,ponerNumeroPantalla(){},android:()=>34,ajustesApp(){},menuFlotante:()=>false,puntico:()=>true,ponerPuntico(){}
+};
+const $ = s => document.querySelector(s);
+const guardado = (k, d) => { try { const v = localStorage.getItem("chpw_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const guardar = (k, v) => { try { localStorage.setItem("chpw_" + k, JSON.stringify(v)); } catch (e) {} };
+function aviso(t, ms) { const a = $("#aviso"); a.textContent = t; a.style.display = "block"; clearTimeout(aviso.t); aviso.t = setTimeout(() => a.style.display = "none", ms || 2600); }
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+/* ---------- versión, reloj (solo cuando se ve, para no gastar batería) ---------- */
+const VERSION = "v" + (H.version() || "1.0");
+$("#ver").textContent = VERSION;
+function reloj() { const d = new Date(); $("#reloj").textContent = d.toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" }); }
+reloj(); let tReloj = setInterval(reloj, 20000);
+document.addEventListener("visibilitychange", () => { clearInterval(tReloj); if (!document.hidden) { reloj(); tReloj = setInterval(reloj, 20000); } });
+
+/* ---------- apariencia ---------- */
+const FONDOS = {
+  azul: "linear-gradient(160deg,#0b2a55 0%,#1c5fae 55%,#5aa0e6 100%)",
+  noche: "linear-gradient(160deg,#0d0f1a 0%,#1f2547 60%,#3b3f7a 100%)",
+  verde: "linear-gradient(160deg,#08332b 0%,#0f6e56 60%,#5dcaa5 100%)",
+  atardecer: "linear-gradient(160deg,#3a1030 0%,#993c1d 55%,#f0997b 100%)",
+  grafito: "linear-gradient(160deg,#1b1b1b 0%,#3a3a3a 60%,#6b6b6b 100%)"
+};
+function aplicarApariencia() {
+  document.body.style.setProperty("--fondo", FONDOS[guardado("fondo", "azul")] || FONDOS.azul);
+  document.documentElement.style.setProperty("--ic", guardado("grande", false) ? "96px" : "78px");
+}
+aplicarApariencia();
+
+/* ---------- herramientas que se abren DENTRO (ventanas) ---------- */
+const INTERNAS = [
+  { id: "chphoja", n: "ChpHoja", e: "📊", c: "#1e8e3e" },
+  { id: "chptexto", n: "ChpTexto", e: "📝", c: "#1a73e8" },
+  { id: "chppdf", n: "ChpPdf", e: "📕", c: "#d93025" },
+  { id: "chpdraw", n: "ChpDraw", e: "✏️", c: "#f29900" },
+  { id: "chpshow", n: "ChpShow", e: "📽️", c: "#e8710a" },
+  { id: "chpproyecto", n: "ChpProyecto", e: "📅", c: "#9334e6" },
+  { id: "chpobra", n: "ChpObra", e: "🧱", c: "#8d6e63" }
+];
+const ESPECIALES = [
+  { id: "touchpad", n: "Touchpad", e: "🖱️", c: "#2f7cf6", f: () => abrirTouchpad() },
+  { id: "pantalla2", n: "Ser pantalla 2", e: "🖥️", c: "#0f6e56", f: () => serPantalla(2) },
+  { id: "claude", n: "Claude", e: "✉️", c: "#c96442", f: () => H.claude("", "") },
+  { id: "escaner", n: "Escáner", e: "📷", c: "#455a64", f: () => H.escaner() },
+  { id: "ajustes", n: "Ajustes", e: "⚙️", c: "#5e5e5e", f: () => abrirMenu() }
+];
+let APPS = [];   // las apps del aparato: {n,p,i}
+const esMia = n => /^(chp|chepe|mi |mis |play doly|scanner chepe)/i.test(n);
+
+function hacerIcono(item, alTocar) {
+  const b = el("button", "icono");
+  const cara = el("div", "cara");
+  if (item.i) { const im = new Image(); im.src = item.i; im.alt = ""; cara.appendChild(im); cara.style.background = "transparent"; cara.style.boxShadow = "none"; }
+  else { cara.textContent = item.e || "📦"; cara.style.background = item.c || "#455a64"; }
+  b.appendChild(cara);
+  b.appendChild(el("div", "nombre", item.n));
+  b.onclick = () => { H.vibrar(); alTocar(); };
+  return b;
+}
+
+function pintarEscritorio() {
+  const c = $("#iconos"); c.innerHTML = "";
+  ESPECIALES.forEach(s => c.appendChild(hacerIcono(s, s.f)));
+  INTERNAS.forEach(a => c.appendChild(hacerIcono(a, () => abrirVentana(a))));
+  APPS.filter(a => esMia(a.n)).sort((x, y) => x.n.localeCompare(y.n)).forEach(a => c.appendChild(hacerIcono(a, () => abrirApp(a))));
+}
+
+function abrirApp(a) {
+  if (!H.abrirApp(a.p)) aviso("No se pudo abrir " + a.n + ". ¿Está instalada?");
+}
+
+window.recibirApps = function (json) {
+  try { APPS = JSON.parse(json); } catch (e) { APPS = []; }
+  pintarEscritorio(); pintarInicio();
+};
+
+/* ---------- menú Inicio (todas las apps + buscador) ---------- */
+function pintarInicio() {
+  const q = $("#buscar").value.trim().toLowerCase();
+  const c = $("#todas"); c.innerHTML = "";
+  const pasa = n => !q || n.toLowerCase().includes(q);
+  const mias = [...INTERNAS.map(a => ({ ...a, f: () => abrirVentana(a) })),
+                ...APPS.filter(a => esMia(a.n)).map(a => ({ ...a, f: () => abrirApp(a) }))].filter(a => pasa(a.n));
+  const otras = APPS.filter(a => !esMia(a.n) && pasa(a.n)).sort((x, y) => x.n.localeCompare(y.n));
+  if (mias.length) { c.appendChild(el("div", "sub", "Mis apps Chp")); mias.forEach(a => c.appendChild(hacerIcono(a, () => { cerrarPaneles(); a.f(); }))); }
+  if (otras.length) { c.appendChild(el("div", "sub", "Todas las apps del celular")); otras.forEach(a => c.appendChild(hacerIcono(a, () => { cerrarPaneles(); abrirApp(a); }))); }
+  if (!mias.length && !otras.length) c.appendChild(el("div", "sub", "No hay nada con ese nombre"));
+}
+$("#buscar").addEventListener("input", pintarInicio);
+$("#buscar").addEventListener("keydown", e => { if (e.key === "Enter") { const b = $("#todas .icono"); if (b) b.click(); } });
+
+function cerrarPaneles() { document.querySelectorAll(".panel").forEach(p => p.classList.remove("ver")); }
+function alternar(id) { const p = $(id), ya = p.classList.contains("ver"); cerrarPaneles(); if (!ya) p.classList.add("ver"); return !ya; }
+$("#bInicio").onclick = () => { if (alternar("#inicio")) { $("#buscar").value = ""; pintarInicio(); } };
+$("#escritorio").addEventListener("pointerdown", e => { if (e.target.id === "iconos") cerrarPaneles(); });
+document.querySelectorAll("#pieInicio [data-ir]").forEach(b => b.onclick = () => {
+  const ir = b.dataset.ir; cerrarPaneles();
+  if (ir === "menu") abrirMenu(); else if (ir === "escaner") H.escaner(); else if (ir === "ayuda") abrirMenu("ayuda"); else H.cerrar();
+});
+
+/* ---------- ventanas ---------- */
+let ventanas = [], zTop = 10, nVent = 0;
+const esTablet = () => Math.min(innerWidth, innerHeight) >= 600;
+
+function abrirVentana(app) {
+  cerrarPaneles();
+  const ya = ventanas.find(v => v.app.id === app.id);
+  if (ya) { mostrar(ya); return; }
+  const w = el("div", "ventana");
+  const cab = el("div", "cabeza");
+  const t = el("span", "t", (app.e || "") + "  " + app.n);
+  const bMin = el("button", "", "–"), bMax = el("button", "", "▢"), bX = el("button", "cx", "✕");
+  bMin.setAttribute("aria-label", "Minimizar"); bMax.setAttribute("aria-label", "Agrandar"); bX.setAttribute("aria-label", "Cerrar");
+  cab.append(t, bMin, bMax, bX);
+  const fr = document.createElement("iframe");
+  fr.src = "apps/" + app.id + "/index.html";
+  fr.onerror = () => aviso(app.n + " no viene en esta versión");
+  const ag = el("div", "agarre");
+  w.append(cab, fr, ag);
+  const E = $("#escritorio").getBoundingClientRect();
+  if (esTablet()) {
+    const ww = Math.round(E.width * .72), hh = Math.round(E.height * .8), d = (nVent++ % 5) * 26;
+    Object.assign(w.style, { left: (E.width - ww) / 2 + d - 52 + "px", top: 14 + d + "px", width: ww + "px", height: hh + "px" });
+  } else { w.classList.add("max"); Object.assign(w.style, { left: "0px", top: "0px", width: E.width + "px", height: E.height + "px" }); }
+  $("#escritorio").appendChild(w);
+  const v = { app, w, fr, tarea: null };
+  ventanas.push(v);
+  const ta = el("button", "tarea"); ta.append(el("span", "", app.e || "🪟"), el("span", "", app.n));
+  ta.onclick = () => { if (v.w.classList.contains("activa") && !v.w.classList.contains("min")) minimizar(v); else mostrar(v); };
+  v.tarea = ta; $("#tareas").appendChild(ta);
+  bMin.onclick = () => minimizar(v);
+  bMax.onclick = () => w.classList.toggle("max");
+  bX.onclick = () => cerrarVentana(v);
+  w.addEventListener("pointerdown", () => enfocar(v), true);
+  let ultimo = 0;
+  cab.addEventListener("pointerdown", e => {
+    if (e.target.tagName === "BUTTON") return;
+    const ahora = Date.now(); if (ahora - ultimo < 320) { w.classList.toggle("max"); ultimo = 0; return; } ultimo = ahora;
+    if (w.classList.contains("max")) return;
+    mover(e, (dx, dy, o) => { w.style.left = o.l + dx + "px"; w.style.top = Math.max(0, o.t + dy) + "px"; }, { l: w.offsetLeft, t: w.offsetTop }, cab);
+  });
+  ag.addEventListener("pointerdown", e => mover(e, (dx, dy, o) => { w.style.width = Math.max(220, o.w + dx) + "px"; w.style.height = Math.max(160, o.h + dy) + "px"; }, { w: w.offsetWidth, h: w.offsetHeight }, ag));
+  enfocar(v);
+}
+function mover(e, f, o, quien) {
+  e.preventDefault(); const x0 = e.clientX, y0 = e.clientY;
+  document.body.classList.add("arrastrando"); try { quien.setPointerCapture(e.pointerId); } catch (_) {}
+  const mv = ev => f(ev.clientX - x0, ev.clientY - y0, o);
+  const up = () => { document.body.classList.remove("arrastrando"); quien.removeEventListener("pointermove", mv); quien.removeEventListener("pointerup", up); quien.removeEventListener("pointercancel", up); };
+  quien.addEventListener("pointermove", mv); quien.addEventListener("pointerup", up); quien.addEventListener("pointercancel", up);
+}
+function enfocar(v) {
+  ventanas.forEach(x => { x.w.classList.remove("activa"); x.tarea.classList.remove("activa"); });
+  v.w.classList.add("activa"); v.tarea.classList.add("activa"); v.w.style.zIndex = ++zTop;
+}
+function mostrar(v) { v.w.classList.remove("min"); v.tarea.classList.remove("min"); enfocar(v); }
+function minimizar(v) { v.w.classList.add("min"); v.w.classList.remove("activa"); v.tarea.classList.add("min"); v.tarea.classList.remove("activa"); }
+function cerrarVentana(v) { v.w.remove(); v.tarea.remove(); ventanas = ventanas.filter(x => x !== v); const r = activa(); if (r) enfocar(r); }
+function activa() { const vis = ventanas.filter(v => !v.w.classList.contains("min")); return vis.sort((a, b) => b.w.style.zIndex - a.w.style.zIndex)[0]; }
+window.cerrarActiva = () => { const v = activa(); if (v) cerrarVentana(v); };
+function siguienteVentana() { if (!ventanas.length) return; const a = activa(); const i = (ventanas.indexOf(a) + 1) % ventanas.length; mostrar(ventanas[i]); }
+
+/* ---------- teclado y mouse Bluetooth ---------- */
+document.addEventListener("keydown", e => {
+  if ((e.altKey || e.ctrlKey) && e.key === "Tab") { e.preventDefault(); siguienteVentana(); }
+  else if (e.ctrlKey && (e.key === "w" || e.key === "W")) { e.preventDefault(); cerrarActiva(); }
+  else if (e.key === "Meta" || e.key === "OS") { e.preventDefault(); $("#bInicio").click(); }
+  else if (e.key === "Escape") cerrarPaneles();
+});
+
+/* ---------- botón atrás de Android ---------- */
+window.atras = function () {
+  if ($("#buscando").classList.contains("ver")) { $("#buscando").classList.remove("ver"); return true; }
+  if ($("#tp").classList.contains("ver")) { cerrarTouchpad(); return true; }
+  if (document.querySelector(".panel.ver")) { cerrarPaneles(); return true; }
+  const v = activa();
+  if (v) {
+    try { if (v.fr.contentWindow.chpBack && v.fr.contentWindow.chpBack()) return true; } catch (e) {}
+    minimizar(v); return true;
+  }
+  return false;
+};
+
+/* ---------- arriba ---------- */
+$("#bMenu").onclick = () => abrirMenu();
+$("#bMin").onclick = () => H.minimizar();
+$("#bPuntos").onclick = () => { if (!H.menuFlotante()) { pasosPermiso(); aviso("El ⋮ necesita el permiso de la flecha (una sola vez)", 4000); } };
+$("#xCerrar").onclick = () => H.cerrar();
+$("#bTouch").onclick = () => abrirTouchpad();
+$("#bClaude").onclick = () => H.claude("", "");
+
+/* ---------- menú ☰: ajustes y ayuda ---------- */
+function filaSw(e, t, sub, on, cambio) {
+  const f = el("div", "fila"); f.append(el("span", "e", e));
+  const tx = el("div", "tx", t); if (sub) tx.appendChild(el("small", "", sub)); f.appendChild(tx);
+  const s = el("div", "sw" + (on ? " on" : "")); f.appendChild(s);
+  f.onclick = () => { const v = !s.classList.contains("on"); s.classList.toggle("on", v); cambio(v, s); };
+  return f;
+}
+function filaBtn(e, t, sub, f) {
+  const r = el("button", "fila"); r.style.width = "100%"; r.style.textAlign = "left";
+  r.append(el("span", "e", e)); const tx = el("div", "tx", t); if (sub) tx.appendChild(el("small", "", sub)); r.appendChild(tx);
+  r.onclick = f; return r;
+}
+function abrirMenu(seccion) {
+  const m = $("#menu"); m.innerHTML = "";
+  cerrarPaneles(); m.classList.add("ver");
+  if (seccion === "ayuda") { pintarAyuda(m); return; }
+
+  m.appendChild(el("div", "titulo2", "Este aparato es una pantalla"));
+  const num = H.numeroPantalla();
+  const permiso = H.permisoFlecha();
+  m.appendChild(filaSw("🖥️", "Recibir touchpad", permiso
+      ? "Pantalla " + num + " · " + H.nombreAparato() + " · IP " + H.miIp()
+      : "Falta el permiso de la flecha (tóquelo y le digo cómo)", H.recibiendo(), (v, s) => {
+    if (v && !H.permisoFlecha()) { s.classList.remove("on"); pasosPermiso(); return; }
+    H.recibir(v); aviso(v ? "Listo: esta pantalla espera el touchpad" : "Ya no recibe el touchpad"); estadoArriba();
+  }));
+  const fn = el("div", "fila"); fn.append(el("span", "e", "🔢"));
+  const tx = el("div", "tx", "Número de pantalla"); tx.appendChild(el("small", "", "1 = la principal (izquierda) · 2 = monitor 2 (derecha)")); fn.appendChild(tx);
+  [1, 2, 3].forEach(n => { const b = el("button", "chip" + (n === num ? " activa" : ""), String(n)); b.onclick = ev => { ev.stopPropagation(); serPantalla(n, true); }; fn.appendChild(b); });
+  m.appendChild(fn);
+  m.appendChild(filaBtn("🏷️", "Nombre de esta pantalla", H.nombreAparato(), () => {
+    const n = prompt("Nombre para esta pantalla (ej. Motorola 2):", H.nombreAparato()); if (n) { H.ponerNombre(n.trim()); abrirMenu(); }
+  }));
+
+  m.appendChild(el("div", "titulo2", "Este aparato es el touchpad"));
+  m.appendChild(filaBtn("🖱️", "Abrir touchpad y teclado", "Para manejar las pantallas o el portátil", () => { cerrarPaneles(); abrirTouchpad(); }));
+
+  m.appendChild(el("div", "titulo2", "Mouse en pantalla y mini teclados"));
+  m.appendChild(filaBtn("⋮", "Abrir el menú ⋮", "Mouse en pantalla · teclado números · teclado letras", () => { cerrarPaneles(); $("#bPuntos").click(); }));
+  m.appendChild(filaSw("🔵", "Puntico ⋮ flotante", "Queda encima de todas las apps (también en ChpWork). Se arrastra a donde quiera.", H.puntico(), v => {
+    if (v && !H.permisoFlecha()) { pasosPermiso(); return; }
+    H.ponerPuntico(v);
+  }));
+
+  m.appendChild(el("div", "titulo2", "Pantalla"));
+  m.appendChild(filaSw("⛶", "Pantalla completa", "Aprovecha toda la pantalla (las barras salen deslizando del borde)", guardado("completa", true), v => { guardar("completa", v); H.pantallaCompleta(v); }));
+  m.appendChild(filaSw("🔍", "Íconos grandes", null, guardado("grande", false), v => { guardar("grande", v); aplicarApariencia(); }));
+  m.appendChild(filaSw("🏠", "Usar ChpWindows como pantalla de inicio", "Al tocar el botón de inicio de Android sale ChpWindows", H.esInicio(), v => {
+    H.usarComoInicio(v); aviso(v ? "En la lista que sale, escoja ChpWindows" : "Listo: vuelve la pantalla de inicio de antes", 4000);
+  }));
+  const fondos = el("div", "colores");
+  Object.keys(FONDOS).forEach(k => { const b = el("button"); b.style.background = FONDOS[k]; b.setAttribute("aria-label", k); b.onclick = () => { guardar("fondo", k); aplicarApariencia(); }; fondos.appendChild(b); });
+  m.appendChild(el("div", "titulo2", "Fondo de pantalla")); m.appendChild(fondos);
+
+  m.appendChild(el("div", "titulo2", "Ayuda"));
+  m.appendChild(filaBtn("❓", "Cómo se usa", "Paso a paso", () => abrirMenu("ayuda")));
+  m.appendChild(filaBtn("💻", "Portátil", "Cómo poner el portátil como pantalla", () => abrirMenu("ayuda")));
+  m.appendChild(filaBtn("✉️", "Escribirle a Claude", "Si algo falla o quiere algo nuevo", () => H.claude("", "")));
+  m.appendChild(filaBtn("📷", "Escáner", "Escanear y mandar a Claude", () => H.escaner()));
+  m.appendChild(el("div", "titulo2", "ChpWindows " + VERSION + " · Android " + H.android()));
+}
+function pasosPermiso() {
+  const m = $("#menu"); m.innerHTML = ""; m.classList.add("ver");
+  m.appendChild(el("div", "titulo2", "Permiso de la flecha (una sola vez)"));
+  ["1. Toque el botón azul de abajo: se abre «Accesibilidad».",
+   "2. Busque «ChpWindows» (a veces está dentro de «Apps instaladas» o «Servicios descargados»).",
+   "3. Toque ChpWindows y prenda el interruptor.",
+   "4. Toque «Permitir» o «Aceptar».",
+   "5. Vuelva aquí y prenda «Recibir touchpad»."].forEach(t => m.appendChild(el("div", "fila", t)));
+  const b = filaBtn("➡️", "Abrir Accesibilidad", null, () => H.abrirPermisoFlecha()); b.style.background = "#2f7cf6"; m.appendChild(b);
+  m.appendChild(filaBtn("◀", "Volver", null, () => abrirMenu()));
+}
+function pintarAyuda(m) {
+  m.appendChild(el("div", "titulo2", "Cómo se usa ChpWindows " + VERSION));
+  [["🪟", "Inicio", "Abajo a la izquierda: todas sus apps y el buscador."],
+   ["📊", "Herramientas", "ChpHoja, ChpTexto, ChpPdf, ChpDraw, ChpShow, ChpProyecto y ChpObra se abren en ventanas aquí mismo."],
+   ["🪟", "Ventanas", "Arrástrelas por la barra de arriba; toque dos veces para agrandar; esquina de abajo para cambiar tamaño."],
+   ["📐", "ChpWork y las grandes", "Se abren aparte, a pantalla completa."],
+   ["🖥️", "Pantalla 1 y 2", "En cada Motorola: ☰ → Recibir touchpad. En el segundo toque «Ser pantalla 2»."],
+   ["🖱️", "Touchpad", "En el celular del touchpad toque «Touchpad» → Buscar. Se conecta a todas las pantallas."],
+   ["↔️", "Pasar de pantalla", "Lleve la flecha al borde derecho y empuje: salta a la pantalla 2."],
+   ["📶", "Sin Wi‑Fi", "El celular del touchpad comparte su zona Wi‑Fi y los demás se conectan a ella."],
+   ["⋮", "Mouse en pantalla", "Toque ⋮ → Mouse en pantalla: la misma pantalla es el touchpad. Un dedo mueve la flecha, toque = clic, dos toques = doble clic, dos dedos = desplazar."],
+   ["🔢", "Mini teclados", "⋮ → Teclado números o Teclado letras. Se arrastran por ✥, el 🔒 los deja fijos y la ✕ los cierra. Escriben donde está el cursor."],
+   ["📏", "Pulgadas", "Para 1 3/8\": toque 1, espacio, 3, /, 8 y \"."],
+   ["⌨️", "Teclado Bluetooth", "Si conecta uno: Alt+Tab cambia de ventana, Ctrl+W la cierra, la tecla Windows abre Inicio."],
+   ["💻", "Portátil", "Descargue «ChpWindows_Portatil.bat» de la página de descargas, ábralo en el portátil y toque «Permitir acceso». Queda como la última pantalla de la derecha."]
+  ].forEach(([e, t, s]) => { const f = el("div", "fila"); f.append(el("span", "e", e)); const tx = el("div", "tx", t); tx.appendChild(el("small", "", s)); f.appendChild(tx); m.appendChild(f); });
+  m.appendChild(filaBtn("◀", "Volver", null, () => abrirMenu()));
+}
+function serPantalla(n, quieto) {
+  H.ponerNumeroPantalla(n);
+  if (!H.permisoFlecha()) { pasosPermiso(); aviso("Primero el permiso de la flecha (una sola vez)", 4000); return; }
+  H.recibir(true); estadoArriba();
+  aviso("Listo: esta es la pantalla " + n + ". Ya puede usar el touchpad.", 3500);
+  if (quieto) abrirMenu();
+}
+function estadoArriba() {
+  const r = H.recibiendo();
+  $("#estadoTp").textContent = r ? "🖥️ Pantalla " + H.numeroPantalla() + (H.quienManeja() ? " · conectada" : " · esperando") : "";
+}
+window.alVolver = () => { estadoArriba(); if ($("#tp").classList.contains("ver")) H.estado(); };
+
+/* ================== TOUCHPAD ================== */
+let vel = guardado("vel", 16), reves = guardado("reves", false), pantallasTp = [];
+$("#vel").value = vel; $("#velN").textContent = vel; $("#reves").checked = reves;
+$("#vel").oninput = e => { vel = +e.target.value; $("#velN").textContent = vel; guardar("vel", vel); };
+$("#reves").onchange = e => { reves = e.target.checked; guardar("reves", reves); };
+$("#tpAj").onclick = () => $("#tpAjustes").classList.toggle("ver");
+$("#tpTec").onclick = () => { const v = $("#teclado").classList.toggle("ver"); if (v) setTimeout(() => $("#escribe").focus(), 50); };
+$("#tpVolver").onclick = () => cerrarTouchpad();
+$("#tpX").onclick = () => { H.desconectar(); cerrarTouchpad(); };
+$("#tpBuscar").onclick = () => buscar();
+$("#cerrarBusca").onclick = () => $("#buscando").classList.remove("ver");
+$("#ipBtn").onclick = () => { const ip = $("#ipTxt").value.trim(); if (ip) { guardar("ultimaIp", ip); H.conectar(ip, ip, 9); $("#buscando").classList.remove("ver"); } };
+$("#ipTxt").value = guardado("ultimaIp", "");
+
+function abrirTouchpad() { cerrarPaneles(); $("#tp").classList.add("ver"); H.estado(); if (!pantallasTp.length) buscar(); }
+function cerrarTouchpad() { $("#tp").classList.remove("ver"); }
+function buscar() {
+  $("#buscando").classList.add("ver"); $("#buscaTxt").textContent = "Buscando pantallas en el Wi‑Fi…"; $("#hallados").innerHTML = ""; H.buscar();
+}
+window.aparatosHallados = function (json) {
+  let l = []; try { l = JSON.parse(json); } catch (e) {}
+  const h = $("#hallados"); h.innerHTML = "";
+  if (!l.length) { $("#buscaTxt").textContent = "No encontré pantallas. Revise que estén en el mismo Wi‑Fi y con «Recibir touchpad» prendido."; return; }
+  l.sort((a, b) => a.num - b.num);
+  $("#buscaTxt").textContent = "Encontré " + l.length + (l.length > 1 ? " pantallas. Me conecto a todas." : " pantalla. Me conecto.");
+  l.forEach(a => { H.conectar(a.ip, a.n, a.num || 1); const b = el("button", "", "✅ " + a.n + " · " + nombreNum(a)); h.appendChild(b); });
+  setTimeout(() => $("#buscando").classList.remove("ver"), 1600);
+};
+function nombreNum(a) { return a.t === "pc" ? "Portátil" : "Pantalla " + a.num; }
+window.estadoPantallas = function (json) {
+  try { pantallasTp = JSON.parse(json); } catch (e) { pantallasTp = []; }
+  const c = $("#pantallas"); c.innerHTML = "";
+  if (!pantallasTp.length) c.appendChild(el("span", "chip", "Sin conectar"));
+  pantallasTp.forEach(p => { const b = el("button", "chip" + (p.activa ? " activa" : ""), (p.num >= 9 ? "💻 " : "🖥️ ") + p.n); b.onclick = () => H.usar(p.ip); c.appendChild(b); });
+};
+window.noConecto = n => aviso("No pude conectar con " + n);
+
+/* --- el pad: un dedo mueve, toque = clic, dos dedos = desplazar / clic derecho, dedo quieto + arrastre = mover cosas --- */
+const pad = $("#pad"), punto = $("#punto");
+let toques = {}, inicio = 0, movido = 0, maxDedos = 0, acX = 0, acY = 0, acS = 0, arrastre = false, tLargo = 0, pendiente = false;
+function enviarMov() {
+  pendiente = false;
+  if (Math.abs(acX) >= .5 || Math.abs(acY) >= .5) { H.orden("M " + acX.toFixed(1) + " " + acY.toFixed(1)); acX = acY = 0; }
+  if (Math.abs(acS) >= 4) { H.orden("S " + Math.round(reves ? -acS : acS)); acS = 0; }
+}
+function programar() { if (!pendiente) { pendiente = true; requestAnimationFrame(enviarMov); } }
+pad.addEventListener("touchstart", e => {
+  e.preventDefault();
+  for (const t of e.changedTouches) toques[t.identifier] = { x: t.clientX, y: t.clientY };
+  const n = Object.keys(toques).length; maxDedos = Math.max(maxDedos, n);
+  if (n === 1) {
+    inicio = Date.now(); movido = 0; maxDedos = 1;
+    const t = e.changedTouches[0]; punto.style.display = "block"; punto.style.left = t.clientX - pad.getBoundingClientRect().left + "px"; punto.style.top = t.clientY - pad.getBoundingClientRect().top + "px";
+    clearTimeout(tLargo);
+    tLargo = setTimeout(() => { if (movido < 10 && Object.keys(toques).length === 1) { arrastre = true; H.orden("D"); H.vibrar(); punto.style.background = "rgba(255,200,80,.45)"; } }, 450);
+  } else clearTimeout(tLargo);
+}, { passive: false });
+pad.addEventListener("touchmove", e => {
+  e.preventDefault();
+  const n = Object.keys(toques).length;
+  let dx = 0, dy = 0;
+  for (const t of e.changedTouches) { const o = toques[t.identifier]; if (!o) continue; dx += t.clientX - o.x; dy += t.clientY - o.y; o.x = t.clientX; o.y = t.clientY; }
+  movido += Math.abs(dx) + Math.abs(dy);
+  if (n === 1) {
+    const r = pad.getBoundingClientRect(), t = e.changedTouches[0];
+    punto.style.left = t.clientX - r.left + "px"; punto.style.top = t.clientY - r.top + "px";
+    const rapidez = Math.hypot(dx, dy), f = (vel / 10) * (1 + Math.min(rapidez, 40) / 14);   // más rápido = llega más lejos
+    acX += dx * f; acY += dy * f;
+  } else if (n === 2) acS += dy / 2;
+  programar();
+}, { passive: false });
+function finToque(e) {
+  e.preventDefault();
+  for (const t of e.changedTouches) delete toques[t.identifier];
+  if (Object.keys(toques).length) return;
+  clearTimeout(tLargo); punto.style.display = "none"; punto.style.background = "";
+  const corto = Date.now() - inicio < 260 && movido < 14;
+  if (arrastre) { arrastre = false; enviarMov(); H.orden("U"); }
+  else if (corto && maxDedos === 2) { H.orden("R"); H.vibrar(); }
+  else if (corto && maxDedos === 1) { H.orden("C"); }
+  maxDedos = 0;
+}
+pad.addEventListener("touchend", finToque, { passive: false });
+pad.addEventListener("touchcancel", finToque, { passive: false });
+
+/* rueda de desplazar al lado */
+const rueda = $("#rueda"); let ry = null;
+rueda.addEventListener("touchstart", e => { e.preventDefault(); ry = e.touches[0].clientY; }, { passive: false });
+rueda.addEventListener("touchmove", e => { e.preventDefault(); const y = e.touches[0].clientY; acS += (y - ry); ry = y; programar(); }, { passive: false });
+rueda.addEventListener("touchend", () => ry = null);
+
+/* botones de clic: apretar = bajar el botón, soltar = subirlo (sirve para arrastrar con el pad) */
+const cIzq = $("#cIzq");
+cIzq.addEventListener("touchstart", e => { e.preventDefault(); cIzq.classList.add("apretado"); H.orden("D"); H.vibrar(); }, { passive: false });
+cIzq.addEventListener("touchend", e => { e.preventDefault(); cIzq.classList.remove("apretado"); enviarMov(); H.orden("U"); }, { passive: false });
+$("#cDer").addEventListener("touchstart", e => { e.preventDefault(); H.orden("R"); H.vibrar(); }, { passive: false });
+
+/* teclado: lo que escribe sale en la pantalla (sirve también corregir con el cursor) */
+const esc = $("#escribe"); let antes = "";
+esc.addEventListener("input", () => {
+  const ahora = esc.value; let i = 0;
+  while (i < antes.length && i < ahora.length && antes[i] === ahora[i]) i++;
+  for (let k = antes.length; k > i; k--) H.orden("K back");
+  const nuevo = ahora.slice(i); if (nuevo) H.texto(nuevo);
+  antes = ahora;
+  if (ahora.length > 60) { esc.value = ""; antes = ""; }
+});
+esc.addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); H.orden("K enter"); esc.value = ""; antes = ""; }
+  else if (e.key === "Backspace" && !esc.value) { H.orden("K back"); }
+});
+document.querySelectorAll(".teclas [data-k]").forEach(b => b.onclick = () => { H.orden("K " + b.dataset.k); H.vibrar(); });
+const fk = $("#fkeys");
+for (let i = 1; i <= 12; i++) { const b = el("button", "", "F" + i); b.onclick = () => { H.orden("K f" + i); H.vibrar(); }; fk.appendChild(b); }
+$("#bF").onclick = () => fk.classList.toggle("ver");
+
+/* ---------- arranque ---------- */
+pintarEscritorio();
+H.apps();
+estadoArriba();
+if (H.android() < 29) setTimeout(abrirTouchpad, 300);   // celular viejito: sirve de mouse y teclado
+</script>
+</body>
+</html>

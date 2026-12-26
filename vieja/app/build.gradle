@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'co.jose.chpwindows'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'co.jose.chpwindows'
+        minSdk 24
+        targetSdk 34
+        versionCode 11
+        versionName '1.1'
+    }
+    signingConfigs {
+        fija {
+            storeFile file('chpwindows.jks')
+            storePassword 'chpwindows2026'
+            keyAlias 'chpwindows'
+            keyPassword 'chpwindows2026'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fija
+        }
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

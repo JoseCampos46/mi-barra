@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ChpWindows</string>
+    <string name="accesibilidad_desc">ChpWindows usa este permiso solo cuando usted prende «Recibir touchpad»: muestra la flecha del mouse en esta pantalla y hace los toques, deslizadas y letras que manda su celular. Cuando lo apaga, deja de hacerlo.</string>
+</resources>

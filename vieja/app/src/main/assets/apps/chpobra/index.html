@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ChpObra v1.0</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:#000;font-family:Roboto,"Segoe UI",Arial,sans-serif}
+button{font-family:inherit;cursor:pointer}
+:root{--ac:#9a4a12;--on:#fde7d2;--vc:#ffd08a}
+#app{display:flex;flex-direction:column;height:100%}
+#top{background:#202124;color:#fff;display:flex;align-items:center;height:50px;padding:0 2px;flex:none}
+.tb{background:none;border:0;color:#fff;font-size:21px;min-width:36px;height:46px;padding:0 4px}
+#title{flex:1;min-width:0;font-size:18px;font-weight:bold;white-space:nowrap;overflow:hidden;padding-left:4px}
+#sub{display:block;font-size:12px;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#title small{font-size:12px;color:#000;background:var(--vc);font-weight:bold;padding:0 5px;border-radius:4px;margin-right:5px}
+#obraName{color:#ddd}
+#claudeBtn{background:#d97757;color:#fff;border:0;border-radius:16px;height:32px;padding:0 9px;font-size:14px;font-weight:bold;margin:0 4px}
+#closeBtn{font-size:24px;min-width:40px}
+#view{flex:1;overflow:auto;background:#f2f2f2;padding-bottom:8px}
+#tabs{display:flex;flex:none;background:#fff;border-top:1px solid #bbb}
+#tabs button{flex:1;min-width:0;height:56px;border:0;background:none;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font-size:11.5px}
+#tabs button .i{font-size:20px;line-height:24px}
+#tabs button.on{background:var(--on);color:var(--ac);font-weight:bold;box-shadow:inset 0 3px 0 var(--ac)}
+#menuBg,#dlgBg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none}
+#menu{position:fixed;left:0;top:0;bottom:0;width:80%;max-width:330px;background:#2b2b2b;color:#fff;z-index:51;transform:translateX(-105%);transition:transform .18s;overflow-y:auto}
+#menu.open{transform:none}
+#menu .mh{padding:18px 16px;background:var(--ac);font-size:20px;font-weight:bold}
+#menu .mh small{display:block;font-size:13px;font-weight:normal;margin-top:4px}
+#menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font-size:17px;padding:14px 18px;border-bottom:1px solid #3a3a3a}
+#dlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:94%;max-width:460px;max-height:88%;overflow-y:auto;background:#fff;color:#000;border-radius:12px;z-index:52;display:none;padding:16px}
+#dlg h3{margin:0 0 10px;font-size:19px}
+#dlg p,#dlg li{font-size:16px;line-height:1.45}
+#dlg input[type=text],#dlg input[type=number],#dlg textarea,#dlg select{width:100%;font-size:17px;padding:9px;border:1px solid #888;border-radius:8px;color:#000;font-family:inherit;background:#fff}
+#dlg textarea{height:120px}
+#dlg label{display:block;font-size:15px;margin:8px 0 2px}
+#dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+#dlg .bt,.bt{font-size:16px;padding:10px 14px;border-radius:8px;border:1px solid var(--ac);background:#fff;color:var(--ac);font-weight:bold}
+#dlg .bt.p,.bt.p{background:var(--ac);color:#fff}
+.bt.d{border-color:#c00;color:#c00}
+.att{font-size:14px;color:#000;margin:6px 0;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#202124;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:60;display:none;max-width:90%;text-align:center}
+.card{background:#fff;margin:6px 6px;border-radius:10px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.h{font-size:18px;font-weight:bold;margin:2px 0 8px;display:flex;align-items:center;gap:6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+.f label{display:block;font-size:13px;color:#000;margin-bottom:1px}
+.f input,.f select{width:100%;font-size:18px;padding:7px 8px;border:1px solid #888;border-radius:8px;color:#000;background:#fff;font-family:inherit}
+.f select{font-size:16px}
+.res{width:100%;border-collapse:collapse;font-size:15px}
+.res td{padding:6px 4px;border-bottom:1px solid #ddd;color:#000}
+.res td.n{text-align:right;font-weight:bold;white-space:nowrap}
+.res tr.tot td{border-top:2px solid #000;font-size:16px;font-weight:bold}
+.res tr.cap td{background:#f3e3d3;font-weight:bold}
+.warn{background:#fff3cd;border:1px solid #b88a00;border-radius:8px;padding:7px 9px;font-size:14px;margin:6px 0;color:#000}
+.err{background:#f1f1f1;border-left:4px solid #555;padding:6px 9px;font-size:14px;margin:6px 0;color:#000}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px;scrollbar-width:none;flex:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--ac);background:#fff;color:#000;border-radius:18px;padding:7px 12px;font-size:15px}
+.chips button.on{background:var(--ac);color:#fff}
+.mx td{font-size:15px}
+.mx tr:active td{background:#fde7d2}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btns .bt{flex:1;min-width:120px;padding:10px 6px}
+.stage{background:#fff;border:1px solid #999;border-radius:10px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+@keyframes tit{0%,100%{opacity:1}50%{opacity:.15}}
+.blink{animation:tit 1s infinite}
+.dim{opacity:.18}
+.stepTxt{font-size:17px;line-height:1.45;margin:8px 0}
+.nav{display:flex;align-items:center;gap:6px;margin-top:6px}
+.nav .bt{min-width:54px}
+.nav .pg{flex:1;text-align:center;font-weight:bold;font-size:16px}
+.dots{display:flex;gap:4px;justify-content:center;margin-top:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#ccc;display:block}
+.dots i.on{background:var(--ac)}
+.ck{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #ddd;font-size:16px}
+.ck input{width:24px;height:24px;flex:none;accent-color:var(--ac)}
+.ck.done span{text-decoration:line-through;color:#555}
+.ck .x{margin-left:auto;border:0;background:none;font-size:18px;color:#c00}
+.gl{padding:8px 4px;border-bottom:1px solid #ddd}
+.gl b{font-size:17px}
+.gl .ar{font-size:13px;color:#000;background:#eee;border-radius:5px;padding:1px 6px;margin-left:6px}
+.gl div{font-size:14.5px;margin-top:3px;line-height:1.4}
+.it{display:flex;gap:6px;align-items:flex-start;padding:8px 2px;border-bottom:1px solid #ddd}
+.it .tx{flex:1;min-width:0;font-size:15px;line-height:1.35}
+.it .tx small{display:block;font-size:13px;color:#000}
+.it .vl{font-weight:bold;font-size:15px;white-space:nowrap;text-align:right}
+.it .ed{border:1px solid #999;background:#fff;border-radius:6px;font-size:16px;min-width:34px;height:34px}
+.pill{display:inline-block;background:#f3e3d3;border-radius:6px;padding:2px 7px;font-size:13px;margin:2px 3px 2px 0}
+</style></head>
+<body>
+<div id="app">
+ <div id="top">
+  <button class="tb" id="menuBtn" aria-label="Menú">&#9776;</button>
+  <div id="title">ChpObra<span id="sub"><small>v1.0</small><span id="obraName">Obra1</span></span></div>
+  <button class="tb" id="scanBtn" aria-label="Escáner">&#128247;</button>
+  <button id="claudeBtn">Claude</button>
+  <button class="tb" id="closeBtn" aria-label="Cerrar">&#10005;</button>
+ </div>
+ <div id="view"></div>
+ <div id="tabs">
+  <button data-t="calc" class="on"><span class="i">&#129521;</span>Calcular</button>
+  <button data-t="mez"><span class="i">&#129379;</span>Mezclas</button>
+  <button data-t="paso"><span class="i">&#9654;&#65039;</span>Paso a paso</button>
+  <button data-t="pre"><span class="i">&#128176;</span>Presupuesto</button>
+  <button data-t="chq"><span class="i">&#9989;</span>Chequeo</button>
+  <button data-t="glo"><span class="i">&#128214;</span>Glosario</button>
+ </div>
+</div>
+<div id="menuBg"></div>
+<div id="menu">
+ <div class="mh">ChpObra <small>Versión 1.0 · Construcción de obra</small></div>
+ <button data-m="precios">&#128181; Precios de mi depósito</button>
+ <button data-m="mano">&#128119; Mano de obra</button>
+ <button data-m="desp">&#9881;&#65039; Desperdicio</button>
+ <button data-m="obras">&#128193; Mis obras (presupuestos)</button>
+ <button data-m="save">&#128190; Guardar obra en archivo</button>
+ <button data-m="open">&#128194; Abrir obra (.chpobra)</button>
+ <button data-m="import">&#128229; Importar respuesta de Claude</button>
+ <button data-m="help">&#10067; Ayuda</button>
+ <button data-m="about">&#8505;&#65039; Acerca de ChpObra</button>
+</div>
+<div id="dlgBg"></div><div id="dlg"></div>
+<div id="toast"></div>
+<input type="file" id="fileIn" accept=".chpobra,.json" style="display:none">
+<input type="file" id="impIn" accept=".zip,.chpobra,.json,.txt" style="display:none">
+<input type="file" id="attIn" multiple style="display:none">
+<input type="file" id="camIn" accept="image/*" capture="environment" style="display:none">
+<script>
+'use strict';
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+const enc=new TextEncoder();
+function zipStore(files){ // files: [{name, data:Uint8Array|string}]
+  const parts=[],cent=[];let off=0;
+  const d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  for(const f of files){
+    const data=typeof f.data==='string'?enc.encode(f.data):f.data;const nm=enc.encode(f.name);const crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);
+    h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);
+    c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);
+    c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cent.push(new Uint8Array(c.buffer),nm);
+    off+=30+nm.length+data.length;
+  }
+  let clen=0;cent.forEach(p=>clen+=p.length);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,clen,true);e.setUint32(16,off,true);
+  const all=[...parts,...cent,new Uint8Array(e.buffer)];let len=0;all.forEach(p=>len+=p.length);
+  const out=new Uint8Array(len);let p=0;all.forEach(a=>{out.set(a,p);p+=a.length;});return out;
+}
+async function inflateRaw(u){
+  const ds=new DecompressionStream('deflate-raw');
+  const buf=await new Response(new Blob([u]).stream().pipeThrough(ds)).arrayBuffer();return new Uint8Array(buf);
+}
+async function unzip(u){
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break;}}
+  if(e<0)throw new Error('No es un archivo zip/xlsx válido');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};const dec=new TextDecoder();
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=dec.decode(u.subarray(p+46,p+46+nl));
+    const lnl=dv.getUint16(lo+26,true),lxl=dv.getUint16(lo+28,true),st=lo+30+lnl+lxl;
+    const raw=u.subarray(st,st+csz);
+    if(!name.endsWith('/'))out[name]=meth===0?raw.slice():meth===8?await inflateRaw(raw):null;
+    p+=46+nl+xl+cl;
+  }
+  return out;
+}
+
+const $=id=>document.getElementById(id);
+const AND=window.ChpAndroid||null;
+function toast(m,ms){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms||2600);}
+function b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);}
+function unb64(s){const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());}
+function fileOut(sub,name,data,mime){
+  const u8=typeof data==='string'?new TextEncoder().encode(data):data;
+  if(AND){const r=AND.saveFile(sub,name,b64(u8),mime);if(String(r).startsWith('ERROR'))toast('No se pudo guardar: '+r,5000);else toast('Guardado en '+r,4000);return r;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u8],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+  toast('Descargado: '+name);return name;
+}
+let dlgRes=null;
+function dlg(html,buttons){
+  return new Promise(res=>{
+    const d=$('dlg');d.innerHTML=html+'<div class="row">'+buttons.map((b,i)=>'<button class="bt '+(b.c||'')+'" data-i="'+i+'">'+b.t+'</button>').join('')+'</div>';
+    d.style.display='block';$('dlgBg').style.display='block';dlgRes=res;
+    d.querySelectorAll('.row .bt').forEach(el=>el.onclick=()=>{const b=buttons[+el.dataset.i];const v=b.v===undefined?+el.dataset.i:(typeof b.v==='function'?b.v():b.v);closeDlg(v);});
+    const inp=d.querySelector('input[type=text]');if(inp)setTimeout(()=>{inp.focus();inp.select();},60);
+  });
+}
+function closeDlg(v){$('dlg').style.display='none';$('dlgBg').style.display='none';const r=dlgRes;dlgRes=null;if(r)r(v);}
+const ask=(t,def)=>dlg('<h3>'+esc(t)+'</h3><input type="text" id="askIn" value="'+esc(def||'')+'">',[{t:'Cancelar',v:null},{t:'Aceptar',c:'p',v:()=>$('askIn').value}]);
+const confirmD=(t,ok)=>dlg('<p>'+t+'</p>',[{t:'No',v:false},{t:ok||'Sí',c:'p',v:true}]);
+async function shrinkImg(file,max,type){
+  try{const url=URL.createObjectURL(file);const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url;});
+    const m=max||1600,k=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+    const bl=await new Promise(r=>cv.toBlob(r,type||'image/jpeg',0.8));return new Uint8Array(await bl.arrayBuffer());
+  }catch(e){return new Uint8Array(await file.arrayBuffer());}
+}
+// Cuaderno para Claude: app = nombre, sub = carpeta, extra() devuelve archivos del trabajo actual
+let atts=[];
+function renderAtts(){const el=$('attList');if(!el)return;el.innerHTML=atts.length?atts.map((a,i)=>'• '+esc(a.name)+' ('+Math.ceil(a.data.length/1024)+' KB) <a href="#" data-x="'+i+'" style="color:#c00">quitar</a>').join('<br>'):'Sin adjuntos';
+  el.querySelectorAll('[data-x]').forEach(a=>a.onclick=ev=>{ev.preventDefault();atts.splice(+a.dataset.x,1);renderAtts();});}
+async function addFiles(list,prefix){for(const f of list){const img=/^image\//.test(f.type);const data=img?await shrinkImg(f):new Uint8Array(await f.arrayBuffer());
+  atts.push({name:(prefix||'')+(img?f.name.replace(/\.[^.]+$/,'')+'.jpg':f.name),data});}renderAtts();}
+function openClaude(app,ver,sub,workLabel,extra,scan){
+  atts=[];
+  const p=dlg('<h3>Mensaje para Claude</h3><p style="margin:0 0 6px;font-size:14px">Para: <b>Claude</b> · desde '+app+' v'+ver+'</p><input type="text" id="cAs" placeholder="Asunto"><div style="height:8px"></div><textarea id="cMsg" placeholder="Escriba aquí lo que necesita"></textarea>'+
+   (workLabel?'<label style="display:block;margin:8px 0;font-size:16px"><input type="checkbox" id="cWork" checked style="width:20px;height:20px;vertical-align:middle"> Adjuntar '+esc(workLabel)+'</label>':'')+
+   '<div class="row" style="justify-content:flex-start;margin-top:4px"><button class="bt" id="cAtt">&#128206; Adjuntar</button><button class="bt" id="cCam">&#128247; Escanear</button></div><div class="att" id="attList"></div>',
+   [{t:'Cancelar',v:null},{t:'Crear archivo',c:'p',v:()=>({as:$('cAs').value,msg:$('cMsg').value,work:$('cWork')?$('cWork').checked:false})}]);
+  renderAtts();$('cAtt').onclick=()=>$('attIn').click();$('cCam').onclick=()=>$('camIn').click();
+  if(scan)$('camIn').click();
+  p.then(async v=>{if(!v)return;
+    const files=[{name:'mensaje.txt',data:'Para: Claude\r\nApp: '+app+' v'+ver+'\r\nFecha: '+new Date().toLocaleString('es-CO')+'\r\nAsunto: '+v.as+'\r\n\r\n'+v.msg+'\r\n'}];
+    if(v.work&&extra){(await extra()).forEach(f=>files.push(f));}
+    atts.forEach(a=>files.push({name:'adjuntos/'+a.name,data:a.data}));
+    const nm='Claude_'+app+'_'+stamp()+'.zip';const r=fileOut(sub+'/Claude/Enviados',nm,zipStore(files),'application/zip');
+    if(!String(r).startsWith('ERROR'))dlg('<h3>Listo</h3><p>Se creó <b>'+esc(nm)+'</b> en <b>Descargas/'+sub+'/Claude/Enviados</b>.</p><ol><li>Abra el chat del proyecto '+app+' en Claude.</li><li>Toque el clip o el +.</li><li>Suba ese archivo.</li></ol>',[{t:'Entendido',c:'p'}]);
+  });
+}
+function wireAttInputs(){
+  $('attIn').onchange=async e=>{await addFiles(e.target.files);e.target.value='';};
+  $('camIn').onchange=async e=>{await addFiles(e.target.files,'escaneo_');e.target.value='';};
+}
+
+
+// ===================== ChpObra v1.0 =====================
+const VER='1.0', SUB='MiBarra/ChpObra', APP='ChpObra';
+const LSK='chpobra.';
+const ld=(k,d)=>{try{const v=localStorage.getItem(LSK+k);return v?JSON.parse(v):d;}catch(e){return d;}};
+const sv=(k,v)=>{try{localStorage.setItem(LSK+k,JSON.stringify(v));}catch(e){}};
+const num=s=>{const n=parseFloat(String(s==null?'':s).replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:0;};
+const f2=(n,d)=>(Math.round(n*10**(d==null?2:d))/10**(d==null?2:d)).toLocaleString('es-CO',{maximumFractionDigits:d==null?2:d});
+const money=n=>'$ '+Math.round(n).toLocaleString('es-CO');
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+// ---------- Materiales y precios ----------
+const MAT={
+ cem:{n:'Cemento gris',u:'bulto 50 kg'}, are:{n:'Arena',u:'m³'}, gra:{n:'Gravilla',u:'m³'},
+ lad:{n:'Ladrillo farol 10-20-30',u:'unidad'}, v38:{n:'Varilla 3/8" corrugada',u:'varilla 6 m'},
+ v12:{n:'Varilla 1/2" corrugada',u:'varilla 6 m'}, v14:{n:'Varilla 1/4" (flejes)',u:'varilla 6 m'},
+ ala:{n:'Alambre negro',u:'kg'}, cer:{n:'Cerámica / porcelanato',u:'m²'}, peg:{n:'Pega cerámica',u:'bulto 25 kg'},
+ boq:{n:'Boquilla',u:'kg'}
+};
+const KGM={v38:0.56,v12:0.994,v14:0.25};
+let PRE=Object.assign(Object.fromEntries(Object.keys(MAT).map(k=>[k,0])),ld('precios',{}));
+const MO_DEF={muro:{n:'Pega de muro',u:'m²'},pan:{n:'Pañete',u:'m²'},ali:{n:'Alistado de piso',u:'m²'},enc:{n:'Enchape',u:'m²'},con:{n:'Concreto fundido (con armado)',u:'m³'},ofi:{n:'Día de oficial',u:'día'},ayu:{n:'Día de ayudante',u:'día'}};
+let MO=Object.assign(Object.fromEntries(Object.keys(MO_DEF).map(k=>[k,0])),ld('mano',{}));
+let DESP=Object.assign({lad:5,cem:10,acero:5,cer:10},ld('desp',{}));
+
+// ---------- Mezclas (valores aproximados por m³) ----------
+const MIX={
+ 'C122':{n:'Concreto 1 : 2 : 2',uso:'Columnas, vigas, placa aérea',psi:'≈ 3.500 psi',cem:420,are:0.67,gra:0.67,agua:190,est:1},
+ 'C123':{n:'Concreto 1 : 2 : 3',uso:'Zapatas, vigas de cimiento',psi:'≈ 3.000 psi',cem:350,are:0.56,gra:0.84,agua:180,est:1},
+ 'C133':{n:'Concreto 1 : 3 : 3',uso:'Placa de contrapiso, andenes',psi:'≈ 2.500 psi',cem:300,are:0.70,gra:0.70,agua:170},
+ 'C134':{n:'Concreto 1 : 3 : 4',uso:'Solado de limpieza, ciclópeo',psi:'≈ 2.000 psi',cem:260,are:0.62,gra:0.83,agua:160},
+ 'M13':{n:'Mortero 1 : 3',uso:'Alistado de piso, pañete de baño y fachada',psi:'mortero fuerte',cem:454,are:1.09,gra:0,agua:250},
+ 'M14':{n:'Mortero 1 : 4',uso:'Pega de ladrillo, pañete interior',psi:'mortero normal',cem:364,are:1.16,gra:0,agua:240},
+ 'M15':{n:'Mortero 1 : 5',uso:'Pañete de relleno interior',psi:'mortero suave',cem:302,are:1.20,gra:0,agua:240}
+};
+const mixMats=(code,vol)=>{const m=MIX[code];return {cem:m.cem*vol,are:m.are*vol,gra:m.gra*vol,agua:m.agua*vol};};
+
+// ---------- Trabajos a calcular ----------
+const DIAM=[['v38','3/8"'],['v12','1/2"']];
+const WORK={
+ muro:{n:'Muro en ladrillo farol',f:[['L','Largo (m)',3],['H','Alto (m)',2.5],['V','Vanos a descontar (m²)',0]],
+  c(v){const A=Math.max(0,v.L*v.H-v.V);const mm=mixMats('M14',A*0.012);return {res:[['Área de muro',f2(A)+' m²']],m:{lad:A*15.4,cem:mm.cem,are:mm.are},mo:['muro',A],d:'Muro farol '+f2(v.L)+' × '+f2(v.H)+' m',mix:'M14'};}},
+ pan:{n:'Pañete (revoque)',f:[['A','Área (m²)',10],['E','Espesor (cm)',1.5]],
+  c(v){const mm=mixMats('M14',v.A*v.E/100);return {res:[['Área',f2(v.A)+' m²'],['Mortero',f2(v.A*v.E/100,3)+' m³']],m:{cem:mm.cem,are:mm.are},mo:['pan',v.A],d:'Pañete '+f2(v.A)+' m² de '+f2(v.E,1)+' cm',mix:'M14'};}},
+ ali:{n:'Alistado de piso',f:[['A','Área (m²)',12],['E','Espesor (cm)',3]],
+  c(v){const mm=mixMats('M13',v.A*v.E/100);return {res:[['Área',f2(v.A)+' m²'],['Mortero',f2(v.A*v.E/100,3)+' m³']],m:{cem:mm.cem,are:mm.are},mo:['ali',v.A],d:'Alistado '+f2(v.A)+' m² de '+f2(v.E,1)+' cm',mix:'M13'};}},
+ pla:{n:'Placa de contrapiso',f:[['A','Área (m²)',12],['E','Espesor (cm)',8]],
+  c(v){const V=v.A*v.E/100;const mm=mixMats('C133',V);return {res:[['Volumen',f2(V,3)+' m³']],m:{cem:mm.cem,are:mm.are,gra:mm.gra},mo:['con',V],d:'Placa contrapiso '+f2(v.A)+' m² de '+f2(v.E,0)+' cm',mix:'C133'};}},
+ zap:{n:'Zapatas',f:[['N','Cantidad',4],['A','Ancho (m)',0.8],['L','Largo (m)',0.8],['H','Alto (m)',0.3],['S','Separación varillas (m)',0.15],['D','Varilla',0]],
+  c(v){const V=v.N*v.A*v.L*v.H, Vs=v.N*v.A*v.L*0.05;const m1=mixMats('C123',V),m2=mixMats('C134',Vs);
+   const nx=Math.floor((v.A-0.14)/v.S)+1, ny=Math.floor((v.L-0.14)/v.S)+1;
+   const ml=v.N*(nx*(v.L-0.14+0.30)+ny*(v.A-0.14+0.30));const dk=DIAM[v.D|0][0];
+   const m={cem:m1.cem+m2.cem,are:m1.are+m2.are,gra:m1.gra+m2.gra};m[dk]=ml;m.ala=ml*KGM[dk]*0.02;
+   return {res:[['Concreto 1:2:3',f2(V,3)+' m³'],['Solado 5 cm',f2(Vs,3)+' m³'],['Parrilla',nx+' + '+ny+' varillas por zapata'],['Acero',f2(ml,1)+' m de '+DIAM[v.D|0][1]]],m,mo:['con',V],d:v.N+' zapatas '+f2(v.A)+' × '+f2(v.L)+' × '+f2(v.H)+' m',mix:'C123'};}},
+ col:{n:'Columnas',f:[['N','Cantidad',4],['A','Lado a (m)',0.2],['B','Lado b (m)',0.2],['H','Alto (m)',2.6],['NV','Varillas por columna',4],['S','Separación flejes (m)',0.15],['D','Varilla',0]],
+  c(v){const V=v.N*v.A*v.B*v.H;const mm=mixMats('C122',V);const dk=DIAM[v.D|0][0];
+   const ml=v.N*v.NV*(v.H+0.6);const nf=v.N*(Math.ceil(v.H/v.S)+1);const lf=2*((v.A-0.06)+(v.B-0.06))+0.16;
+   const m={cem:mm.cem,are:mm.are,gra:mm.gra,v14:nf*lf};m[dk]=ml;m.ala=(ml*KGM[dk]+nf*lf*KGM.v14)*0.02;
+   return {res:[['Concreto 1:2:2',f2(V,3)+' m³'],['Acero principal',f2(ml,1)+' m (incluye 60 cm de anclaje)'],['Flejes',nf+' de '+f2(lf*100,0)+' cm de corte']],m,mo:['con',V],d:v.N+' columnas '+f2(v.A*100,0)+' × '+f2(v.B*100,0)+' cm, alto '+f2(v.H)+' m',mix:'C122'};}},
+ vig:{n:'Vigas (amarre o cimiento)',f:[['L','Largo total (m)',20],['A','Ancho (m)',0.2],['B','Alto (m)',0.2],['NV','Varillas',4],['S','Separación flejes (m)',0.15],['D','Varilla',0]],
+  c(v){const V=v.L*v.A*v.B;const mm=mixMats('C122',V);const dk=DIAM[v.D|0][0];
+   const ml=v.NV*v.L*1.1;const nf=Math.ceil(v.L/v.S)+1;const lf=2*((v.A-0.06)+(v.B-0.06))+0.16;
+   const m={cem:mm.cem,are:mm.are,gra:mm.gra,v14:nf*lf};m[dk]=ml;m.ala=(ml*KGM[dk]+nf*lf*KGM.v14)*0.02;
+   return {res:[['Concreto 1:2:2',f2(V,3)+' m³'],['Acero principal',f2(ml,1)+' m (incluye traslapos)'],['Flejes',nf+' de '+f2(lf*100,0)+' cm de corte']],m,mo:['con',V],d:'Viga '+f2(v.L)+' m de '+f2(v.A*100,0)+' × '+f2(v.B*100,0)+' cm',mix:'C122'};}},
+ enc:{n:'Enchape (piso o pared)',f:[['A','Área (m²)',10]],
+  c(v){return {res:[['Área',f2(v.A)+' m²']],m:{cer:v.A,peg:v.A/4.5,boq:v.A*0.3},mo:['enc',v.A],d:'Enchape '+f2(v.A)+' m²'};}}
+};
+// Pasa cantidades crudas a compra (con desperdicio y redondeo)
+function compra(m){
+ const out=[];const dc=1+DESP.cem/100, dl=1+DESP.lad/100, da=1+DESP.acero/100, dce=1+DESP.cer/100;
+ for(const k of Object.keys(MAT)){const q=m[k];if(!q)continue;let cant,txt;
+  if(k==='cem'){const kg=q*dc;cant=Math.max(0.5,Math.ceil(kg/25)/2);txt=bultos(cant)+' ('+f2(kg,0)+' kg)';}
+  else if(k==='are'||k==='gra'){cant=Math.ceil(q*dc*100)/100;txt=f2(cant)+' m³';}
+  else if(k==='lad'){cant=Math.ceil(q*dl);txt=cant+' und';}
+  else if(k==='v38'||k==='v12'||k==='v14'){cant=Math.ceil(q*da/6);txt=cant+' varillas de 6 m';}
+  else if(k==='ala'){cant=Math.max(0.5,Math.ceil(q*da*2)/2);txt=f2(cant,1)+' kg';}
+  else if(k==='cer'){cant=Math.ceil(q*dce*10)/10;txt=f2(cant,1)+' m²';}
+  else if(k==='peg'){cant=Math.ceil(q*dc);txt=cant+' bultos de 25 kg';}
+  else if(k==='boq'){cant=Math.ceil(q*dc*2)/2;txt=f2(cant,1)+' kg';}
+  out.push({k,n:MAT[k].n,txt,cant,val:cant*(PRE[k]||0),sinp:!PRE[k]});}
+ return out;
+}
+function bultos(b){const e=Math.floor(b),h=b-e>0;return (e?e:'')+(h?'½':'')+(b===1?' bulto':' bultos');}
+
+// ---------- Estado de obras ----------
+let OBRAS=ld('obras',null);let CUR=ld('cur',0);
+if(!OBRAS||!OBRAS.length){OBRAS=[nuevaObra('Obra1')];CUR=0;}
+function nuevaObra(n){return {id:uid(),name:n,cliente:'',fecha:new Date().toISOString().slice(0,10),margen:15,items:[]};}
+const OB=()=>OBRAS[Math.min(CUR,OBRAS.length-1)];
+function saveObras(){sv('obras',OBRAS);sv('cur',CUR);$('obraName').textContent=OB().name;}
+
+// ---------- Vistas ----------
+let TAB='calc';
+function go(t){TAB=t;stopPlay();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();$('view').scrollTop=0;}
+function render(){({calc:vCalc,mez:vMez,paso:vPaso,pre:vPre,chq:vChq,glo:vGlo})[TAB]();}
+
+// ----- 1. Calcular -----
+let WSEL=ld('wsel','muro');let WVAL=ld('wval',{});let LAST=null;
+function vCalc(){
+ const w=WORK[WSEL];const vals=Object.assign(Object.fromEntries(w.f.map(x=>[x[0],x[2]])),WVAL[WSEL]||{});
+ let h='<div class="chips">'+Object.keys(WORK).map(k=>'<button data-w="'+k+'" class="'+(k===WSEL?'on':'')+'">'+WORK[k].n+'</button>').join('')+'</div>';
+ h+='<div class="card"><div class="h">'+w.n+'</div><div class="g2">'+w.f.map(x=>x[0]==='D'?
+   '<div class="f"><label>'+x[1]+'</label><select data-k="D">'+DIAM.map((d,i)=>'<option value="'+i+'"'+((vals.D|0)===i?' selected':'')+'>'+d[1]+'</option>').join('')+'</select></div>':
+   '<div class="f"><label>'+x[1]+'</label><input type="text" inputmode="decimal" data-k="'+x[0]+'" value="'+String(vals[x[0]]).replace('.',',')+'"></div>').join('')+'</div>';
+ h+='<div style="font-size:13px;margin-top:6px">Desperdicio: ladrillo '+DESP.lad+' %, cemento y arena '+DESP.cem+' %, acero '+DESP.acero+' % · <a href="#" id="chDesp" style="color:var(--ac);font-weight:bold">cambiar</a></div></div>';
+ h+='<div class="card" id="calcRes"></div>';
+ $('view').innerHTML=h;
+ $('view').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{WSEL=b.dataset.w;sv('wsel',WSEL);vCalc();});
+ $('view').querySelectorAll('[data-k]').forEach(el=>{el.oninput=el.onchange=()=>{const o=WVAL[WSEL]||(WVAL[WSEL]={});o[el.dataset.k]=el.dataset.k==='D'?+el.value:el.value;sv('wval',WVAL);calcRes();};});
+ $('chDesp').onclick=e=>{e.preventDefault();editDesp();};
+ calcRes();
+}
+function calcRes(){
+ const w=WORK[WSEL];const raw=Object.assign(Object.fromEntries(w.f.map(x=>[x[0],x[2]])),WVAL[WSEL]||{});
+ const v={};w.f.forEach(x=>v[x[0]]=x[0]==='D'?(raw.D|0):num(raw[x[0]]));
+ const r=w.c(v);const c=compra(r.m);const tot=c.reduce((s,x)=>s+x.val,0);const sinp=c.some(x=>x.sinp);
+ const moK=r.mo[0],moQ=r.mo[1],moV=moQ*(MO[moK]||0);
+ LAST={d:r.d,c,tot,moK,moQ,moV};
+ let h='<table class="res">'+r.res.map(x=>'<tr><td>'+x[0]+'</td><td class="n">'+x[1]+'</td></tr>').join('')+'<tr class="cap"><td colspan="2">Material a comprar</td></tr>'+
+  c.map(x=>'<tr><td>'+x.n+'<br><b>'+x.txt+'</b></td><td class="n">'+(x.sinp?'<span style="font-weight:normal">sin precio</span>':money(x.val))+'</td></tr>').join('')+
+  '<tr class="tot"><td>Total materiales</td><td class="n">'+money(tot)+'</td></tr>'+
+  '<tr><td>Mano de obra ('+MO_DEF[moK].n.toLowerCase()+', '+f2(moQ,moK==='con'?3:2)+' '+MO_DEF[moK].u+')</td><td class="n">'+(MO[moK]?money(moV):'<span style="font-weight:normal">sin precio</span>')+'</td></tr></table>';
+ if(sinp)h+='<div class="warn">Faltan precios. Toque ☰ → Precios de mi depósito para ponerlos una sola vez.</div>';
+ if(r.mix&&MIX[r.mix].est)h+='<div class="warn">Concreto estructural: la NSR-10 pide mínimo 3.000 psi. Las proporciones son aproximadas; para la casa, que un ingeniero confirme la mezcla.</div>';
+ h+='<div class="btns"><button class="bt p" id="toPre">&#10133; Al presupuesto</button><button class="bt" id="toPre2">&#128181; Precios</button></div>';
+ $('calcRes').innerHTML=h;
+ $('toPre').onclick=()=>{const o=OB();o.items.push({id:uid(),cap:'Albañilería',desc:LAST.d,mat:LAST.tot,det:LAST.c.map(x=>x.n+': '+x.txt).join(' · '),moModo:MO_DEF[LAST.moK].u,moCant:Math.round(LAST.moQ*1000)/1000,moVal:MO[LAST.moK]||0});saveObras();toast('Agregado a '+o.name);};
+ $('toPre2').onclick=editPrecios;
+}
+
+// ----- 2. Mezclas -----
+let MSEL=null,MVOL='1';
+function vMez(){
+ let h='<div class="card"><div class="h">Mezclas por metro cúbico</div><table class="res mx"><tr class="cap"><td>Mezcla</td><td class="n">Uso</td></tr>'+
+  Object.keys(MIX).map(k=>'<tr data-x="'+k+'"'+(k===MSEL?' style="background:#fde7d2"':'')+'><td style="white-space:nowrap;width:46%"><b>'+MIX[k].n+'</b><br><span style="font-size:13px">'+MIX[k].psi+'</span></td><td style="text-align:right;font-size:14px">'+MIX[k].uso+'</td></tr>').join('')+'</table>'+
+  '<div style="font-size:13px;margin-top:6px">C : A : G = cemento : arena : gravilla, medidos por volumen (con el mismo balde o la misma carretilla).</div></div>';
+ if(MSEL){const m=MIX[MSEL];const V=num(MVOL);
+  h+='<div class="card"><div class="h">'+m.n+'</div><div class="f" style="max-width:200px"><label>¿Cuántos m³ va a preparar?</label><input type="text" inputmode="decimal" id="mVol" value="'+MVOL+'"></div>'+
+   '<table class="res" style="margin-top:6px"><tr><td>Cemento</td><td class="n">'+f2(m.cem*V,0)+' kg = '+f2(m.cem*V/50,1)+' bultos</td></tr><tr><td>Arena</td><td class="n">'+f2(m.are*V)+' m³</td></tr>'+(m.gra?'<tr><td>Gravilla</td><td class="n">'+f2(m.gra*V)+' m³</td></tr>':'')+'<tr><td>Agua (aprox.)</td><td class="n">'+f2(m.agua*V,0)+' litros</td></tr></table>'+
+   (m.est?'<div class="warn">Mezcla para estructura. La NSR-10 pide mínimo 3.000 psi: confirme con un ingeniero. No le eche agua de más: el concreto pierde fuerza.</div>':'<div class="err">Moje primero el ladrillo o la pared para que no le chupe el agua a la mezcla.</div>')+'</div>';}
+ else h+='<div class="card" style="font-size:15px">Toque una mezcla para ver cuántos bultos, arena, gravilla y agua lleva.</div>';
+ h+='<div class="card" style="font-size:13px">Valores aproximados de práctica. Cambian con la arena y la gravilla de cada región.</div>';
+ $('view').innerHTML=h;
+ $('view').querySelectorAll('[data-x]').forEach(r=>r.onclick=()=>{MSEL=r.dataset.x;vMez();setTimeout(()=>{const c=$('mVol');if(c)c.scrollIntoView({block:'center'});},30);});
+ const mv=$('mVol');if(mv)mv.oninput=()=>{MVOL=mv.value;const p=mv.selectionStart;vMez();const n=$('mVol');n.focus();n.setSelectionRange(p,p);};
+}
+
+// ----- 3. Paso a paso (video de señas) -----
+const SVGH='<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">';
+const G=(i,s)=>'<g id="L'+i+'">'+s+'</g>';
+const PASOS={
+ zap:{n:'Zapata',svg:SVGH+'<rect x="0" y="0" width="300" height="170" fill="#e8f1f8"/><rect x="0" y="40" width="300" height="130" fill="#c9a57a"/>'+
+  G(0,'<rect x="80" y="40" width="140" height="110" fill="#e8f1f8" stroke="#000" stroke-dasharray="4 3"/><text x="150" y="34" text-anchor="middle" fill="#000">excavación</text>')+
+  G(1,'<rect x="80" y="140" width="140" height="10" fill="#9e9e9e" stroke="#000"/><text x="226" y="149" fill="#000">solado 5 cm</text>')+
+  G(2,'<rect x="96" y="132" width="10" height="8" fill="#666"/><rect x="145" y="132" width="10" height="8" fill="#666"/><rect x="194" y="132" width="10" height="8" fill="#666"/>')+
+  G(3,'<line x1="88" y1="130" x2="212" y2="130" stroke="#b71c1c" stroke-width="3"/><path d="M88 130 v-12 M212 130 v-12" stroke="#b71c1c" stroke-width="3"/>'+[100,120,140,160,180,200].map(x=>'<circle cx="'+x+'" cy="126" r="2.5" fill="#b71c1c"/>').join(''))+
+  G(4,'<path d="M138 30 V126 h-10 M162 30 V126 h10" stroke="#b71c1c" stroke-width="3" fill="none"/><text x="168" y="44" fill="#000">arranques</text>')+
+  G(5,'<rect x="80" y="100" width="140" height="40" fill="#8a8a8a" fill-opacity=".75" stroke="#000"/><text x="150" y="124" text-anchor="middle" fill="#fff" font-weight="bold">concreto 1:2:3</text>')+'</svg>',
+  s:[['Excavar hasta suelo firme. Fondo parejo y a nivel, 10 cm más por cada lado para trabajar.'],
+     ['Fundir el solado de limpieza de 5 cm con mezcla 1 : 3 : 4. Así el acero nunca toca la tierra.'],
+     ['Poner panelitas (dados de mortero) de 5 a 7 cm para levantar la parrilla.','Cuidado: el acero debe quedar mínimo a 7 cm de la tierra.'],
+     ['Armar la parrilla y amarrar con alambre negro en cada cruce. Ganchos a 90° en las puntas.'],
+     ['Parar los arranques de la columna amarrados a la parrilla, a plomo y centrados con hilo.','Cuidado: revise el plomo en dos caras antes de fundir.'],
+     ['Fundir con concreto 1 : 2 : 3, chuzar con varilla o vibrar, y curar con agua 7 días.',null,'Error común: echar agua de más para que corra la mezcla. Pierde resistencia.']]},
+ col:{n:'Columna',svg:SVGH+'<rect x="0" y="0" width="300" height="170" fill="#e8f1f8"/><rect x="0" y="155" width="300" height="15" fill="#9e9e9e"/>'+
+  G(0,'<path d="M135 158 V12 M165 158 V12" stroke="#b71c1c" stroke-width="3"/><text x="172" y="22" fill="#000">4 varillas</text>')+
+  G(1,[30,50,70,90,110,130,148].map(y=>'<rect x="131" y="'+y+'" width="38" height="4" fill="none" stroke="#e65100" stroke-width="2"/>').join('')+'<text x="176" y="80" fill="#000">flejes</text>')+
+  G(2,'<rect x="118" y="18" width="64" height="138" fill="none" stroke="#6d4c41" stroke-width="5"/><text x="60" y="80" fill="#000">formaleta</text>')+
+  G(3,'<rect x="123" y="20" width="54" height="135" fill="#8a8a8a" fill-opacity=".75"/><text x="150" y="90" text-anchor="middle" fill="#fff" font-weight="bold">1:2:2</text>')+
+  G(4,'<path d="M200 40 q6 10 0 14 q-6 -4 0 -14 M215 70 q6 10 0 14 q-6 -4 0 -14 M200 100 q6 10 0 14 q-6 -4 0 -14" fill="#1e88e5"/><text x="222" y="60" fill="#000">curar</text>')+'</svg>',
+  s:[['Revisar que los arranques estén a plomo y limpios. Empalmar las varillas con traslapo de 40 a 50 cm.'],
+     ['Poner flejes cada 15 cm, y cada 10 cm cerca de arriba y abajo. Ganchos a 135° alternados.','Cuidado: el fleje se corta del largo que dice la calculadora (con ganchos).'],
+     ['Armar la formaleta a plomo, bien asegurada y con panelitas para que el acero no toque la tabla.'],
+     ['Fundir con concreto 1 : 2 : 2 por partes, chuzando cada capa para que no queden hormigueros.',null,'Error común: dejar caer el concreto desde muy alto: se separa la piedra.'],
+     ['Desencofrar a los 2 o 3 días y curar con agua 7 días.']]},
+ muro:{n:'Muro en farol',svg:SVGH+'<rect x="0" y="0" width="300" height="170" fill="#e8f1f8"/><rect x="0" y="152" width="300" height="18" fill="#9e9e9e"/><rect x="10" y="20" width="22" height="132" fill="#8a8a8a"/><rect x="268" y="20" width="22" height="132" fill="#8a8a8a"/>'+
+  G(0,'<line x1="32" y1="126" x2="268" y2="126" stroke="#1565c0" stroke-width="1.5"/><text x="150" y="120" text-anchor="middle" fill="#000">hilo y nivel</text>')+
+  G(1,[0,1,2,3,4,5].map(i=>'<rect x="'+(34+i*39)+'" y="131" width="37" height="20" fill="#c0502b" stroke="#000"/>').join(''))+
+  G(2,'<rect x="32" y="129" width="236" height="2" fill="#555"/><rect x="32" y="107" width="236" height="2" fill="#555"/>')+
+  G(3,'<rect x="34" y="109" width="17" height="20" fill="#c0502b" stroke="#000"/><rect x="249" y="109" width="17" height="20" fill="#c0502b" stroke="#000"/>'+[0,1,2,3,4].map(i=>'<rect x="'+(53+i*39)+'" y="109" width="37" height="20" fill="#c0502b" stroke="#000"/>').join('')+[0,1,2,3,4,5].map(i=>'<rect x="'+(34+i*39)+'" y="87" width="37" height="20" fill="#c0502b" stroke="#000"/>').join(''))+
+  G(4,'<line x1="250" y1="20" x2="250" y2="80" stroke="#000"/><path d="M245 80 h10 l-5 10 z" fill="#000"/><text x="200" y="40" fill="#000">plomo</text>')+'</svg>',
+  s:[['Marcar el eje del muro, mojar el ladrillo y templar el hilo de columna a columna, a nivel.'],
+     ['Asentar la primera hilada bien nivelada: es la que manda todo el muro.'],
+     ['Mortero 1 : 4 con pega de 1 a 1,5 cm, pareja en las juntas horizontales y verticales.'],
+     ['Subir trabando las juntas (medio ladrillo corrido) y subiendo el hilo en cada hilada.','Cuidado: no subir más de 1,5 m por día; deje fraguar.'],
+     ['Revisar plomo y nivel cada 3 hiladas y amarrar al muro con chipas o varilla a la columna.',null,'Error común: no mojar el ladrillo; chupa el agua y la pega se cae.']]},
+ pan:{n:'Pañete',svg:SVGH+'<rect x="0" y="0" width="300" height="170" fill="#e8f1f8"/><rect x="20" y="10" width="260" height="150" fill="#c0502b" stroke="#000"/>'+
+  G(0,'<path d="M60 40 q6 10 0 14 q-6 -4 0 -14 M140 70 q6 10 0 14 q-6 -4 0 -14 M220 40 q6 10 0 14 q-6 -4 0 -14" fill="#1e88e5"/>')+
+  G(1,'<rect x="40" y="12" width="12" height="146" fill="#bdbdbd" stroke="#000"/><rect x="248" y="12" width="12" height="146" fill="#bdbdbd" stroke="#000"/><text x="150" y="20" text-anchor="middle" fill="#fff">maestras</text>')+
+  G(2,[60,100,140,180,220].map(x=>'<ellipse cx="'+x+'" cy="'+(60+(x%3)*20)+'" rx="16" ry="11" fill="#9e9e9e"/>').join('')+[80,120,160,200].map(x=>'<ellipse cx="'+x+'" cy="120" rx="16" ry="11" fill="#9e9e9e"/>').join(''))+
+  G(3,'<rect x="34" y="90" width="232" height="8" fill="#6d4c41" stroke="#000"/><text x="150" y="86" text-anchor="middle" fill="#fff">regla</text>')+
+  G(4,'<rect x="52" y="12" width="196" height="146" fill="#d6d6d6" stroke="#000"/><text x="150" y="88" text-anchor="middle" fill="#000">liso y a plomo</text>')+'</svg>',
+  s:[['Limpiar y mojar la pared para que no le robe el agua a la mezcla.'],
+     ['Hacer maestras (fajas guía) a plomo cada 1,5 m más o menos.'],
+     ['Lanzar el mortero 1 : 4 con fuerza con el palustre, de abajo hacia arriba.'],
+     ['Pasar la regla apoyada en las maestras, de abajo hacia arriba, y rellenar los huecos.'],
+     ['Afinar con llana de madera cuando la mezcla "tire" un poco. Curar con agua 3 días.',null,'Error común: echar capas de más de 2 cm de una vez; se cuartea y se cae.']]},
+ ali:{n:'Alistado de piso',svg:SVGH+'<rect x="0" y="0" width="300" height="170" fill="#e8f1f8"/><rect x="10" y="120" width="280" height="40" fill="#8a8a8a" stroke="#000"/><text x="150" y="146" text-anchor="middle" fill="#fff">placa</text>'+
+  G(0,'<line x1="10" y1="40" x2="290" y2="40" stroke="#1565c0" stroke-dasharray="5 3"/><text x="16" y="34" fill="#000">nivel de piso acabado</text>')+
+  G(1,'<rect x="40" y="106" width="14" height="14" fill="#bdbdbd" stroke="#000"/><rect x="246" y="106" width="14" height="14" fill="#bdbdbd" stroke="#000"/>')+
+  G(2,'<rect x="54" y="108" width="192" height="12" fill="#a1887f"/>')+
+  G(3,'<rect x="30" y="98" width="240" height="7" fill="#6d4c41" stroke="#000"/>')+
+  G(4,'<path d="M100 70 q6 10 0 14 q-6 -4 0 -14 M200 70 q6 10 0 14 q-6 -4 0 -14" fill="#1e88e5"/>')+'</svg>',
+  s:[['Trasladar el nivel de piso acabado con manguera de nivel a todas las paredes.'],
+     ['Hacer maestras o puntos guía de mortero al nivel, cada 1,5 m.'],
+     ['Mojar la placa, echar lechada de cemento y regar mortero 1 : 3 semiseco.'],
+     ['Reglear sobre las maestras y afinar con llana. Dejar la pendiente hacia los sifones.','Cuidado: en baño y patio, pendiente de 1 % hacia el sifón.'],
+     ['Curar con agua 3 a 7 días y no pisar las primeras 24 horas.']]},
+ enc:{n:'Enchape',svg:SVGH+'<rect x="0" y="0" width="300" height="170" fill="#e8f1f8"/><rect x="10" y="10" width="280" height="150" fill="#d6d6d6" stroke="#000"/>'+
+  G(0,'<line x1="10" y1="85" x2="290" y2="85" stroke="#1565c0" stroke-width="1.5"/><line x1="150" y1="10" x2="150" y2="160" stroke="#1565c0" stroke-width="1.5"/><text x="156" y="80" fill="#000">ejes</text>')+
+  G(1,'<path d="M30 100 h100 M30 108 h100 M30 116 h100 M30 124 h100" stroke="#757575" stroke-width="4"/><text x="34" y="140" fill="#000">pega con llana dentada</text>')+
+  G(2,'<rect x="152" y="87" width="60" height="60" fill="#fafafa" stroke="#000"/><rect x="216" y="87" width="60" height="60" fill="#fafafa" stroke="#000"/><rect x="152" y="23" width="60" height="60" fill="#fafafa" stroke="#000"/>')+
+  G(3,'<path d="M212 83 h4 M214 81 v4 M212 147 h4 M214 145 v4" stroke="#e65100" stroke-width="3"/>')+
+  G(4,'<path d="M214 87 v60 M152 85 h60" stroke="#212121" stroke-width="2"/><text x="220" y="76" fill="#000">boquilla</text>')+'</svg>',
+  s:[['Revisar que el alistado esté seco y a nivel. Trazar los ejes desde el centro para repartir los cortes.'],
+     ['Extender la pega con llana dentada en áreas pequeñas (1 m² a la vez).'],
+     ['Asentar cada pieza golpeando con mazo de caucho, verificando nivel.'],
+     ['Poner crucetas separadoras para que las juntas queden parejas.','Cuidado: limpie la pega de la cara de la pieza antes de que seque.'],
+     ['A las 24 horas, emboquillar y limpiar con esponja húmeda.',null,'Error común: pegar sobre polvo; la pieza suena hueca y se suelta.']]}
+};
+let PSEL='zap',PIDX=0,PTIM=null;
+function stopPlay(){if(PTIM){clearInterval(PTIM);PTIM=null;}}
+function vPaso(){
+ const p=PASOS[PSEL],st=p.s[PIDX];
+ let h='<div class="chips">'+Object.keys(PASOS).map(k=>'<button data-p="'+k+'" class="'+(k===PSEL?'on':'')+'">'+PASOS[k].n+'</button>').join('')+'</div>';
+ h+='<div class="card"><div class="stage" id="stage">'+p.svg+'</div><div class="dots">'+p.s.map((x,i)=>'<i class="'+(i===PIDX?'on':'')+'"></i>').join('')+'</div>'+
+  '<div class="nav"><button class="bt" id="pPrev">&#9664;</button><div class="pg">Paso '+(PIDX+1)+' de '+p.s.length+'</div><button class="bt" id="pPlay">'+(PTIM?'&#9208;':'&#9654;')+'</button><button class="bt" id="pNext">&#9654;&#9654;</button></div>'+
+  '<div class="stepTxt"><b>'+(PIDX+1)+'.</b> '+st[0]+'</div>'+(st[1]?'<div class="warn">'+st[1]+'</div>':'')+(st[2]?'<div class="err">'+st[2]+'</div>':'')+
+  '<div style="font-size:13px;margin-top:6px">&#9654; pasa solo cada 10 segundos. Lo que titila es lo que se hace en ese paso.</div></div>';
+ $('view').innerHTML=h;
+ p.s.forEach((x,i)=>{const g=document.getElementById('L'+i);if(g)g.setAttribute('class',i===PIDX?'blink':i>PIDX?'dim':'');});
+ $('view').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{PSEL=b.dataset.p;PIDX=0;stopPlay();vPaso();});
+ $('pPrev').onclick=()=>{PIDX=Math.max(0,PIDX-1);vPaso();};
+ $('pNext').onclick=()=>{PIDX=Math.min(p.s.length-1,PIDX+1);vPaso();};
+ $('pPlay').onclick=()=>{if(PTIM){stopPlay();vPaso();return;}PTIM=setInterval(()=>{const n=PASOS[PSEL].s.length;if(PIDX>=n-1){stopPlay();}else PIDX++;if(TAB==='paso')vPaso();},10000);vPaso();};
+}
+
+// ----- 4. Presupuesto -----
+const CAPS=['Albañilería','Carpintería','Metálica','Pintura','Eléctrico e hidráulico','Otros'];
+function totales(o){let mat=0,mo=0;o.items.forEach(i=>{mat+=num(i.mat);mo+=num(i.moCant)*num(i.moVal);});const sub=mat+mo;const mg=sub*num(o.margen)/100;return {mat,mo,sub,mg,tot:sub+mg};}
+function vPre(){
+ const o=OB(),t=totales(o);
+ let h='<div class="card"><div class="h" style="justify-content:space-between"><span>'+esc(o.name)+'</span><button class="bt" id="eOb" style="padding:6px 10px">&#9998; Datos</button></div>'+
+  '<div style="font-size:14px">Cliente: <b>'+esc(o.cliente||'—')+'</b> · Fecha: '+o.fecha+'</div></div>';
+ h+='<div class="card">';
+ if(!o.items.length)h+='<div style="font-size:15px;padding:6px 0">Todavía no hay renglones. Agréguelos desde Calcular (botón "Al presupuesto") o a mano con "Renglón".</div>';
+ CAPS.forEach(cap=>{const its=o.items.filter(i=>i.cap===cap);if(!its.length)return;
+  h+='<div style="background:#f3e3d3;font-weight:bold;padding:5px 6px;border-radius:6px;margin-top:6px">'+cap+'</div>';
+  its.forEach(i=>{const mo=num(i.moCant)*num(i.moVal);
+   h+='<div class="it"><div class="tx"><b>'+esc(i.desc)+'</b>'+(i.det?'<small>'+esc(i.det)+'</small>':'')+'<small>Materiales '+money(num(i.mat))+(mo?' · Mano de obra '+f2(num(i.moCant))+' '+esc(i.moModo)+' × '+money(num(i.moVal)):'')+'</small></div><div class="vl">'+money(num(i.mat)+mo)+'</div><button class="ed" data-e="'+i.id+'">&#9998;</button></div>';});});
+ h+='<table class="res" style="margin-top:8px"><tr><td>Materiales</td><td class="n">'+money(t.mat)+'</td></tr><tr><td>Mano de obra</td><td class="n">'+money(t.mo)+'</td></tr>'+
+  '<tr><td>Margen <input type="text" inputmode="decimal" id="mg" value="'+String(o.margen).replace('.',',')+'" style="width:54px;font-size:16px;padding:3px;border:1px solid #888;border-radius:6px"> %</td><td class="n" id="mgV">'+money(t.mg)+'</td></tr>'+
+  '<tr class="tot"><td>TOTAL</td><td class="n" id="totV">'+money(t.tot)+'</td></tr></table>';
+ h+='<div class="btns"><button class="bt p" id="addR">&#10133; Renglón</button><button class="bt" id="prn">&#128424; PDF carta</button></div>'+
+  '<div class="btns"><button class="bt" id="obs">&#128193; Mis obras</button><button class="bt" id="svF">&#128190; Guardar</button></div></div>';
+ h+='<div class="card" style="font-size:13px">PDF carta: en la ventana de imprimir escoja "Guardar como PDF". Ese PDF lo envía por WhatsApp.</div>';
+ $('view').innerHTML=h;
+ $('eOb').onclick=editObra;$('addR').onclick=()=>editItem(null);$('prn').onclick=printPre;$('obs').onclick=misObras;$('svF').onclick=guardarArchivo;
+ $('mg').oninput=()=>{o.margen=num($('mg').value);saveObras();const t2=totales(o);$('mgV').textContent=money(t2.mg);$('totV').textContent=money(t2.tot);};
+ $('view').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editItem(b.dataset.e));
+}
+async function editObra(){const o=OB();
+ const r=await dlg('<h3>Datos de la obra</h3><label>Nombre de la obra</label><input type="text" id="oN" value="'+esc(o.name)+'"><label>Cliente</label><input type="text" id="oC" value="'+esc(o.cliente)+'"><label>Fecha</label><input type="text" id="oF" value="'+esc(o.fecha)+'">',
+  [{t:'Cancelar',v:null},{t:'Guardar',c:'p',v:()=>({n:$('oN').value.trim(),c:$('oC').value.trim(),f:$('oF').value.trim()})}]);
+ if(!r)return;o.name=r.n||o.name;o.cliente=r.c;o.fecha=r.f||o.fecha;saveObras();vPre();}
+async function editItem(id){const o=OB();const it=id?o.items.find(i=>i.id===id):{cap:'Albañilería',desc:'',mat:0,det:'',moModo:'m²',moCant:0,moVal:0};
+ const modos=['m²','m³','ml','día','unidad','global'];
+ const r=await dlg('<h3>'+(id?'Editar renglón':'Renglón nuevo')+'</h3><label>Capítulo</label><select id="iC">'+CAPS.map(c=>'<option'+(c===it.cap?' selected':'')+'>'+c+'</option>').join('')+'</select>'+
+  '<label>Descripción</label><input type="text" id="iD" value="'+esc(it.desc)+'"><label>Valor materiales ($)</label><input type="text" inputmode="decimal" id="iM" value="'+(num(it.mat)?Math.round(num(it.mat)):'')+'">'+
+  '<label>Mano de obra: cobra por</label><select id="iMo">'+modos.map(m=>'<option'+(m===it.moModo?' selected':'')+'>'+m+'</option>').join('')+'</select>'+
+  '<div style="display:flex;gap:8px"><div style="flex:1"><label>Cantidad</label><input type="text" inputmode="decimal" id="iQ" value="'+(num(it.moCant)?String(it.moCant).replace('.',','):'')+'"></div><div style="flex:1"><label>Valor unidad ($)</label><input type="text" inputmode="decimal" id="iV" value="'+(num(it.moVal)?Math.round(num(it.moVal)):'')+'"></div></div>',
+  (id?[{t:'Borrar',c:'d',v:'del'}]:[]).concat([{t:'Cancelar',v:null},{t:'Guardar',c:'p',v:()=>({cap:$('iC').value,desc:$('iD').value.trim(),mat:num($('iM').value),moModo:$('iMo').value,moCant:num($('iQ').value),moVal:num($('iV').value)})}]));
+ if(!r)return;
+ if(r==='del'){if(await confirmD('¿Borrar este renglón?','Borrar')){o.items=o.items.filter(i=>i.id!==id);saveObras();vPre();}return;}
+ if(!r.desc){toast('Escriba la descripción');return;}
+ if(id)Object.assign(it,r);else o.items.push(Object.assign({id:uid(),det:''},r));saveObras();vPre();}
+async function misObras(){
+ const h='<h3>Mis obras</h3>'+OBRAS.map((o,i)=>'<div class="it"><div class="tx"><b>'+esc(o.name)+'</b><small>'+esc(o.cliente||'')+' · '+o.items.length+' renglones · '+money(totales(o).tot)+'</small></div><button class="ed" data-o="'+i+'">'+(i===CUR?'&#10004;':'Abrir')+'</button><button class="ed" data-x="'+i+'" style="color:#c00">&#128465;</button></div>').join('');
+ const p=dlg(h,[{t:'Cerrar',v:null},{t:'&#10133; Obra nueva',c:'p',v:'new'}]);
+ $('dlg').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{CUR=+b.dataset.o;saveObras();closeDlg(null);go('pre');});
+ $('dlg').querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.x;closeDlg(null);if(await confirmD('¿Borrar la obra "'+esc(OBRAS[i].name)+'"?','Borrar')){OBRAS.splice(i,1);if(!OBRAS.length)OBRAS.push(nuevaObra('Obra1'));CUR=0;saveObras();go('pre');}});
+ const r=await p;if(r==='new'){const n=await ask('Nombre de la obra nueva','Obra'+(OBRAS.length+1));if(n){OBRAS.push(nuevaObra(n.trim()||'Obra'));CUR=OBRAS.length-1;saveObras();go('pre');}}
+}
+function guardarArchivo(){const o=OB();fileOut(SUB+'/Obras',o.name.replace(/[\\/:*?"<>|]/g,'_')+'.chpobra',JSON.stringify(o,null,1),'application/json');}
+function cargarObra(o,origen){if(!o||!Array.isArray(o.items)){toast('Ese archivo no es una obra de ChpObra');return;}
+ o.id=o.id||uid();o.name=o.name||'Obra';o.margen=o.margen==null?15:o.margen;o.fecha=o.fecha||new Date().toISOString().slice(0,10);o.cliente=o.cliente||'';
+ const j=OBRAS.findIndex(x=>x.id===o.id);if(j>=0){OBRAS[j]=o;CUR=j;}else{OBRAS.push(o);CUR=OBRAS.length-1;}saveObras();go('pre');toast('Obra abierta'+(origen?' desde '+origen:''));}
+window.openFromAndroid=(name,b)=>{try{cargarObra(JSON.parse(new TextDecoder().decode(unb64(b))),name);}catch(e){toast('No se pudo abrir: '+e.message,5000);}};
+function printPre(){const o=OB(),t=totales(o);
+ let rows='';CAPS.forEach(cap=>{const its=o.items.filter(i=>i.cap===cap);if(!its.length)return;
+  rows+='<tr><td colspan="4" style="background:#eee;font-weight:bold">'+cap+'</td></tr>';
+  its.forEach(i=>{const mo=num(i.moCant)*num(i.moVal);rows+='<tr><td><b>'+esc(i.desc)+'</b>'+(i.det?'<br><span style="font-size:9pt">'+esc(i.det)+'</span>':'')+'</td><td class="n">'+money(num(i.mat))+'</td><td class="n">'+(mo?f2(num(i.moCant))+' '+esc(i.moModo)+' × '+money(num(i.moVal))+'<br>'+money(mo):'—')+'</td><td class="n"><b>'+money(num(i.mat)+mo)+'</b></td></tr>';});});
+ const html='<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:letter;margin:16mm}body{font-family:Arial;color:#000;font-size:11pt}h1{font-size:18pt;margin:0}table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border:1px solid #000;padding:5px;vertical-align:top;color:#000}th{background:#ddd}.n{text-align:right;white-space:nowrap}.t td{font-size:12pt;font-weight:bold}</style></head><body>'+
+  '<h1>Presupuesto de obra</h1><div style="margin-top:6px">Obra: <b>'+esc(o.name)+'</b><br>Cliente: <b>'+esc(o.cliente||'')+'</b><br>Fecha: '+esc(o.fecha)+'</div>'+
+  '<table><tr><th>Descripción</th><th>Materiales</th><th>Mano de obra</th><th>Total</th></tr>'+rows+'</table>'+
+  '<table style="width:60%;margin-left:40%"><tr><td>Materiales</td><td class="n">'+money(t.mat)+'</td></tr><tr><td>Mano de obra</td><td class="n">'+money(t.mo)+'</td></tr><tr><td>Administración y utilidad ('+f2(num(o.margen),1)+' %)</td><td class="n">'+money(t.mg)+'</td></tr><tr class="t"><td>TOTAL</td><td class="n">'+money(t.tot)+'</td></tr></table>'+
+  '<p style="font-size:9pt;margin-top:14px">Cantidades calculadas con ChpObra v'+VER+'. Precios sujetos a cambio en el depósito.</p></body></html>';
+ if(AND)AND.print(html,'Presupuesto '+o.name,false);else{const w=window.open('');if(w){w.document.write(html);w.document.close();w.print();}}
+}
+
+// ----- 5. Chequeo -----
+const CHQ_DEF={
+ antes:['Plano y medidas revisadas con el cliente','Permiso o licencia, si la obra lo necesita','Material completo en la obra (lista de Calcular)','Agua y luz para trabajar','Herramienta completa y en buen estado','Ejes y nivel de referencia marcados','Elementos de protección: casco, guantes, gafas, botas','Sitio para guardar el cemento seco y bajo techo'],
+ fin:['Muros a plomo y a nivel','Pañetes sin fisuras ni partes huecas','Pisos con pendiente hacia los sifones','Puertas y ventanas abren y cierran bien','Prueba de agua en tuberías (sin fugas)','Obra limpia y escombros retirados','Fotos del trabajo terminado','Cuenta de cobro entregada al cliente']
+};
+let CHQ=ld('chq',null)||{antes:CHQ_DEF.antes.map(t=>({t,ok:false})),fin:CHQ_DEF.fin.map(t=>({t,ok:false}))};
+let CSEL='antes';
+function vChq(){const L=CHQ[CSEL];const n=L.filter(x=>x.ok).length;
+ let h='<div class="chips"><button data-c="antes" class="'+(CSEL==='antes'?'on':'')+'">Antes de empezar</button><button data-c="fin" class="'+(CSEL==='fin'?'on':'')+'">Al terminar</button></div>';
+ h+='<div class="card"><div class="h" style="justify-content:space-between"><span>'+(CSEL==='antes'?'Antes de empezar':'Al terminar')+'</span><span style="font-size:15px">'+n+' de '+L.length+'</span></div>'+
+  L.map((x,i)=>'<label class="ck'+(x.ok?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(x.ok?' checked':'')+'><span>'+esc(x.t)+'</span><button class="x" data-d="'+i+'" aria-label="Quitar">&#10005;</button></label>').join('')+
+  '<div class="btns"><button class="bt p" id="ckAdd">&#10133; Agregar</button><button class="bt" id="ckClr">&#8634; Desmarcar todo</button></div></div>';
+ $('view').innerHTML=h;
+ $('view').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{CSEL=b.dataset.c;vChq();});
+ $('view').querySelectorAll('input[data-i]').forEach(c=>c.onchange=()=>{L[+c.dataset.i].ok=c.checked;sv('chq',CHQ);vChq();});
+ $('view').querySelectorAll('[data-d]').forEach(b=>b.onclick=async e=>{e.preventDefault();if(await confirmD('¿Quitar "'+esc(L[+b.dataset.d].t)+'" de la lista?','Quitar')){L.splice(+b.dataset.d,1);sv('chq',CHQ);vChq();}});
+ $('ckAdd').onclick=async()=>{const t=await ask('Nuevo punto de la lista','');if(t&&t.trim()){L.push({t:t.trim(),ok:false});sv('chq',CHQ);vChq();}};
+ $('ckClr').onclick=()=>{L.forEach(x=>x.ok=false);sv('chq',CHQ);vChq();};
+}
+
+// ----- 6. Glosario -----
+const GLO=[
+ ['Pañete','Revoque','Capa de mortero que se le echa al muro para dejarlo parejo antes de pintar.'],
+ ['Alistado de piso','Carpeta','Capa de mortero 1 : 3 que nivela la placa antes de enchapar.'],
+ ['Placa de contrapiso','Contrapiso','Losa de concreto apoyada sobre el terreno.'],
+ ['Flejes','Estribos','Anillos de varilla 1/4" que amarran las varillas de columnas y vigas.'],
+ ['Gravilla','Piedra partida','Piedra triturada para el concreto.'],
+ ['Solado','Hormigón de limpieza','Capa delgada de concreto pobre en el fondo de la excavación.'],
+ ['Concreto','Hormigón','Mezcla de cemento, arena, gravilla y agua.'],
+ ['Viga de amarre','Encadenado','Viga que amarra los muros por arriba o por abajo.'],
+ ['Viga de cimiento','Viga de fundación','Viga que va enterrada y une las zapatas.'],
+ ['Ladrillo farol','Ladrillo hueco','Ladrillo de arcilla con huecos, 10 × 20 × 30 cm.'],
+ ['Palustre','Cuchara de albañil','Herramienta para coger y lanzar la mezcla.'],
+ ['Llana','Fratás / llana','Plancha para extender y afinar mortero.'],
+ ['Boquilla','Pastina','Mezcla que rellena las juntas de la cerámica.'],
+ ['Formaleta','Encofrado','Molde de tabla o metal donde se funde el concreto.'],
+ ['Varilla corrugada','Hierro aletado','Barra de acero con estrías para el concreto.'],
+ ['Plomada','Plomada','Pesa con hilo para ver si algo está vertical.'],
+ ['Manguera de nivel','Nivel de manguera','Manguera con agua para pasar el nivel de un punto a otro.'],
+ ['Hilada','Hilada','Cada fila de ladrillos del muro.'],
+ ['Traslapo','Empalme','Lo que se monta una varilla sobre otra para unirlas (40 a 50 cm en 3/8").'],
+ ['Recubrimiento','Recubrimiento','Espesor de concreto que tapa el acero (7 cm contra el suelo).'],
+ ['Fraguado','Fragüe','Cuando la mezcla se endurece.'],
+ ['Curado','Curado','Mantener mojado el concreto o el pañete para que no se cuartee.'],
+ ['Panelita','Separador','Dado de mortero que levanta el acero del suelo o de la formaleta.'],
+ ['Chipa','Pelo / anclaje','Pedazo de varilla que amarra el muro a la columna.'],
+ ['Bulto','Bolsa','Bulto de cemento de 50 kg.'],
+ ['Carretillada','Carretillada','Lo que cabe en una carretilla, unos 60 litros.'],
+ ['Plantilla de enchape','Replanteo','Trazado de ejes para repartir las piezas de cerámica.']
+];
+let GQ='';
+function vGlo(){
+ const q=GQ.toLowerCase();const L=GLO.filter(g=>!q||(g[0]+' '+g[1]+' '+g[2]).toLowerCase().includes(q));
+ $('view').innerHTML='<div class="card"><div class="f"><input type="text" id="gq" placeholder="Buscar palabra" value="'+esc(GQ)+'"></div>'+
+  '<div style="font-size:13px;margin:6px 0">Primero va como se dice aquí; en gris, como lo dice el manual.</div><div id="gl">'+
+  (L.length?L.map(g=>'<div class="gl"><b>'+g[0]+'</b>'+(g[1]!==g[0]?'<span class="ar">'+g[1]+'</span>':'')+'<div>'+g[2]+'</div></div>').join(''):'<div style="padding:8px">No se encontró esa palabra.</div>')+'</div></div>';
+ const gi=$('gq');gi.oninput=()=>{GQ=gi.value;const p=gi.selectionStart;vGlo();const n=$('gq');n.focus();n.setSelectionRange(p,p);};
+}
+
+// ---------- Menú: precios, mano de obra, desperdicio ----------
+async function editPrecios(){
+ const r=await dlg('<h3>Precios de mi depósito</h3><p style="font-size:14px;margin:0">Póngalos una vez; la app los recuerda. Corrija tocando el número.</p>'+
+  Object.keys(MAT).map(k=>'<label>'+MAT[k].n+' ($ por '+MAT[k].u+')</label><input type="text" inputmode="decimal" data-p="'+k+'" value="'+(PRE[k]?Math.round(PRE[k]):'')+'" placeholder="0">').join(''),
+  [{t:'Cancelar',v:null},{t:'Guardar',c:'p',v:()=>{const o={};$('dlg').querySelectorAll('[data-p]').forEach(i=>o[i.dataset.p]=num(i.value));return o;}}]);
+ if(!r)return;PRE=r;sv('precios',PRE);toast('Precios guardados');render();}
+async function editMano(){
+ const r=await dlg('<h3>Mano de obra</h3><p style="font-size:14px;margin:0">Lo que cobra o paga por cada trabajo.</p>'+
+  Object.keys(MO_DEF).map(k=>'<label>'+MO_DEF[k].n+' ($ por '+MO_DEF[k].u+')</label><input type="text" inputmode="decimal" data-p="'+k+'" value="'+(MO[k]?Math.round(MO[k]):'')+'" placeholder="0">').join(''),
+  [{t:'Cancelar',v:null},{t:'Guardar',c:'p',v:()=>{const o={};$('dlg').querySelectorAll('[data-p]').forEach(i=>o[i.dataset.p]=num(i.value));return o;}}]);
+ if(!r)return;MO=r;sv('mano',MO);toast('Mano de obra guardada');render();}
+async function editDesp(){
+ const N={lad:'Ladrillo (%)',cem:'Cemento, arena, gravilla y pegas (%)',acero:'Acero y alambre (%)',cer:'Cerámica (%)'};
+ const r=await dlg('<h3>Desperdicio</h3>'+Object.keys(N).map(k=>'<label>'+N[k]+'</label><input type="text" inputmode="decimal" data-p="'+k+'" value="'+DESP[k]+'">').join(''),
+  [{t:'Cancelar',v:null},{t:'Guardar',c:'p',v:()=>{const o={};$('dlg').querySelectorAll('[data-p]').forEach(i=>o[i.dataset.p]=num(i.value));return o;}}]);
+ if(!r)return;DESP=r;sv('desp',DESP);render();}
+
+// ---------- Importar respuesta de Claude ----------
+async function importar(file){
+ try{const u=new Uint8Array(await file.arrayBuffer());let txt=null,obra=null;
+  if(/\.zip$/i.test(file.name)){const z=await unzip(u);for(const n in z){if(/\.(chpobra|json)$/i.test(n))obra=JSON.parse(new TextDecoder().decode(z[n]));else if(/\.txt$/i.test(n))txt=(txt||'')+new TextDecoder().decode(z[n])+'\n';}}
+  else if(/\.(chpobra|json)$/i.test(file.name))obra=JSON.parse(new TextDecoder().decode(u));else txt=new TextDecoder().decode(u);
+  if(obra)cargarObra(obra,'respuesta de Claude');
+  if(txt)dlg('<h3>Respuesta de Claude</h3><div style="white-space:pre-wrap;font-size:16px;line-height:1.45">'+esc(txt)+'</div>',[{t:'Cerrar',c:'p'}]);
+  if(!obra&&!txt)toast('No encontré nada para importar en ese archivo');
+ }catch(e){toast('No se pudo importar: '+e.message,5000);}
+}
+
+// ---------- Ayuda ----------
+function ayuda(){dlg('<h3>Ayuda de ChpObra</h3><ol>'+
+ '<li><b>Calcular:</b> escoja el trabajo arriba, cambie las medidas y abajo salen los materiales a comprar. Con "Al presupuesto" pasa a la obra abierta.</li>'+
+ '<li><b>Precios:</b> ☰ → Precios de mi depósito. Se ponen una vez.</li>'+
+ '<li><b>Mezclas:</b> toque una mezcla y escriba los m³ para ver bultos, arena, gravilla y agua.</li>'+
+ '<li><b>Paso a paso:</b> toque ▶ y pasa solo cada 10 segundos. Lo que titila es lo de ese paso.</li>'+
+ '<li><b>Presupuesto:</b> "Renglón" para agregar carpintería, metálica o pintura a mano. "PDF carta" para imprimir o guardar el PDF y enviarlo por WhatsApp.</li>'+
+ '<li><b>Guardar:</b> las obras quedan en Descargas/MiBarra/ChpObra/Obras.</li>'+
+ '<li><b>Claude:</b> crea un archivo en Descargas/MiBarra/ChpObra/Claude/Enviados para subirlo al chat del proyecto.</li></ol>',[{t:'Entendido',c:'p'}]);}
+
+// ---------- Arranque ----------
+function openMenu(o){$('menu').classList.toggle('open',o);$('menuBg').style.display=o?'block':'none';}
+$('menuBtn').onclick=()=>openMenu(true);$('menuBg').onclick=()=>openMenu(false);
+$('menu').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{openMenu(false);({
+ precios:editPrecios,mano:editMano,desp:editDesp,obras:misObras,save:guardarArchivo,
+ open:()=>$('fileIn').click(),import:()=>$('impIn').click(),help:ayuda,
+ about:()=>dlg('<h3>ChpObra v'+VER+'</h3><p>Construcción de obra: cálculo de materiales, mezclas, paso a paso, presupuesto y chequeo.</p><p>Hecha para José William Campos Sedano "Chepe Gallego", mejorando el Manual Completo de Albañilería.</p>',[{t:'Cerrar',c:'p'}])
+})[b.dataset.m]();});
+$('fileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{cargarObra(JSON.parse(await f.text()),f.name);}catch(er){toast('No se pudo abrir: '+er.message,5000);}};
+$('impIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importar(f);};
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+const claudeExtra=async()=>[{name:OB().name+'.chpobra',data:JSON.stringify(OB(),null,1)}];
+$('claudeBtn').onclick=()=>openClaude(APP,VER,SUB,'esta obra ('+OB().name+')',claudeExtra,false);
+$('scanBtn').onclick=()=>openClaude(APP,VER,SUB,'esta obra ('+OB().name+')',claudeExtra,true);
+$('closeBtn').onclick=()=>{stopPlay();if(AND)AND.close();else window.close();};
+$('dlgBg').onclick=()=>closeDlg(null);
+window.chpBack=()=>{if($('dlg').style.display==='block'){closeDlg(null);return true;}if($('menu').classList.contains('open')){openMenu(false);return true;}if(TAB!=='calc'){go('calc');return true;}return false;};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlay();});
+wireAttInputs();saveObras();go('calc');
+</script>
+</body></html>
