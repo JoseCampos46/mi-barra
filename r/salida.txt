@@ -1,0 +1,50 @@
+android 30
+Performing Streamed Install
+Success
+copia {"name":"Documento1","html":"<p>Señor Jaime, pago 5</p>","floats":[],"saved":false}
+encima Performing Streamed Install
+Success
+PASA  rescate al actualizar encima 
+PASA  íconos 
+PASA  sin permiso avisa 
+PASA  permiso 
+{"l":[{"n":"Celular (C:)","p":"/storage/emulated/0","libre":6056271872,"total":6240665600}],"papelera":0}
+PASA  listar 
+PASA  copiar igual 
+PASA  no monta encima 
+PASA  mover 
+PASA  devolver 
+PASA  carpeta dentro de ella 
+PASA  renombrar 
+PASA  renombrar ocupado 
+PASA  nombre malo 
+PASA  protege /storage/emulated/0 
+PASA  protege /storage/emulated/0/Android 
+PASA  protege /storage/emulated/0/Download 
+PASA  protege /storage/emulated/0/DCIM 
+PASA  protege /storage/emulated/0/Download/MiBarra 
+PASA  a la papelera 
+PASA  restaurar sin tapar 
+PASA  vaciar una 
+PASA  buscar sin tilde 
+PASA  propiedades 
+PASA  miniatura 
+Performing Streamed Install
+Success
+PASA  abre el txt en ChpTexto 
+lista 72 No pude revisar ahora (sin conexión). Lo que ve es de la última revisión. [["ChpWindows","1.2","1.1",false],["ChpTexto","1.0","1.0",false],["ChpObra","","1.0",false]]
+PASA  lista de apps 
+confirmó INSTALL
+confirmó INSTALL
+{"com.chepegallego.chpmente":{"t":"✓ Lista","c":1},"com.chepe.chpobra":{"t":"✓ Lista","c":1}}
+PASA  instaló ChpObra 
+PASA  instaló ChpMente 
+PASA  giró 
+PASA  acostado sin desborde 
+PASA  volvió a parado con las ventanas adentro 
+PASA  minimiza sin cerrar 
+Performing Streamed Install
+Success
+PASA  ChpApps v44 muestra ChpObra 
+CRASH[  ]
+TOTAL pasa 33 falla 0
