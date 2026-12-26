@@ -6,7 +6,7 @@ esc() { adb shell input text "$1"; sleep 0.4; }
 tec() { for k in "$@"; do ver; python3 prueba/busca.py "$k" 0 > xy; [ -s xy ] && adb shell input tap $(cat xy) || echo "TECLA $k -> " >> fotos/pasos.txt; done; sleep 0.5; }
 adb logcat -c; adb shell am start -W -n $A/.PlanoActivity | grep Total | tee -a fotos/pasos.txt; foto w01 3
 # INSERT por nombre
-tec ABC; esc "insert%spx-101"; foto w02 1; toque "ENTER" 1; foto w03 1; toque "BUSCARLA"; foto w04 3; toque "USE THIS FOLDER"; toque "ALLOW"; foto w05 3
+toque "⌨"; tec ABC; esc "insert%spx-101"; foto w02 1; toque "ENTER" 1; foto w03 1; toque "BUSCARLA"; foto w04 3; toque "USE THIS FOLDER"; toque "ALLOW"; foto w05 3
 mm 0 0; foto w06 1; toque FINALIZAR; foto w07 1
 # Vidrio sencillo de 6 y Separar 0,2
 toque Vidrio; foto w08 1; toque "6"; toque Listo; mm 120 0; toque FINALIZAR; foto w09 1
