@@ -9,9 +9,9 @@ adb logcat -c; adb shell am start -W -n $A/.PlanoActivity | grep Total | tee -a 
 toque "⌨"; tec ABC; esc "insert%spx-101"; foto w02 1; toque ENTER; foto w03 1; toque "BUSCARLA"; foto w04 3; toque "USE THIS FOLDER"; toque "ALLOW"; foto w05 3
 mm 0 0; foto w06 1; toque FINALIZAR
 toque Modificar; toque ROTATE; mm 35 6; foto x01 1; tec 9 0 ENTER; foto x02 1; toque FINALIZAR
-toque Cotas; toque Dibujar; toque LINE; mm -60 -60; tec 5 0 "<" 3 0 ENTER; mm -60 -110; toque FINALIZAR; foto x03 1
-toque Modificar; toque COPY; ar 35 95 35 160; foto x04 1; toque FINALIZAR; toque Modificar
-adb shell input swipe 600 1380 100 1380 200; sleep 1; toque ERASE; mm -60 -100; foto x05 1; toque "1   *"; foto x06 1; toque FINALIZAR; toque Deshacer; foto x07 1
-toque Cotas; toque Ángulo; mm -38 -47.5; mm -40 -85; foto x08 1; tec 6 0 ENTER; foto x09 1; toque FINALIZAR; toque Menú; toque "*Aprender (videos)"; foto x10 1
+toque Cotas; toque Dibujar; toque LINE; mm 0 -10; mm 40 12; toque "⌨"; tec 5 0 "&lt;" 2 7 0 ENTER; foto x03 1; toque FINALIZAR; toque Todo
+toque Modificar; toque COPY; ar 35 95 35 150; foto x04 1; toque FINALIZAR; toque Modificar
+adb shell input swipe 600 1380 100 1380 200; sleep 1; toque ERASE; mm 40 -20; foto x05 1; toque "1   *"; foto x06 1; toque FINALIZAR; toque Deshacer; foto x07 1
+toque Cotas; toque Ángulo; mm 20 1; mm 40 -20; foto x08 1; tec 6 0 ENTER; foto x09 1; toque FINALIZAR; toque Menú; toque "*Aprender (videos)"; foto x10 1
 adb logcat -d | grep -A25 "FATAL EXC\|ANR in" | head -80 > fotos/logw.txt
 true
