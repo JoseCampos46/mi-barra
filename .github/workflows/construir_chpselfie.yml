@@ -1,0 +1,79 @@
+name: Construir ChpSelfie
+on:
+  push:
+    paths:
+      - 'ChpSelfie_v*.zip'
+      - '.github/workflows/construir_chpselfie.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpSelfie_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -o "$Z" -d .
+          V=$(grep versionName ChpSelfie/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - name: Traer PeerJS (la conexión directa por internet, gratis)
+        run: curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o ChpSelfie/app/src/main/assets/peerjs.min.js
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpSelfie
+        run: |
+          set -o pipefail
+          gradle assembleRelease assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee ../armado.log
+      - name: Prender el acelerador del celular de prueba
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Probarla en un celular de mentiras
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 20
+            adb install -r -g ChpSelfie/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
+            adb install -r ChpSelfie/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb logcat -c
+            adb shell am instrument -w co.jose.chpselfie.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
+            adb logcat -d | grep -E "SELFIE|AndroidRuntime|TestRunner|chpselfie|chromium|MediaRecorder" | tail -400 > logcat.txt
+            mkdir -p pantallas && adb exec-out run-as co.jose.chpselfie tar c -C files prueba | tar x -C pantallas || true
+            grep -q "^OK (" prueba.txt
+      - name: Dejar el registro y los pantallazos para Claude
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          [ -f armado.log ] && tail -200 armado.log > /tmp/r/registro.txt || true
+          cp ChpSelfie/app/build/outputs/apk/release/app-release.apk /tmp/selfie.apk || true
+          git config user.name "ChpSelfie"; git config user.email "chpselfie@users.noreply.github.com"
+          git checkout -qf --orphan registros-chpselfie && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && git add -f . && git commit -qm "Registro de ChpSelfie v${{ env.V }}" && git push -qf origin registros-chpselfie
+      - name: Copiar el instalador con su número
+        if: github.ref == 'refs/heads/main'
+        run: cp /tmp/selfie.apk ChpSelfie_v${{ env.V }}.apk
+      - name: Publicar para descargar
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpselfie-v${{ env.V }}
+          name: ChpSelfie v${{ env.V }}
+          files: |
+            ChpSelfie_v${{ env.V }}.apk
+          make_latest: false

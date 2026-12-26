@@ -35,6 +35,7 @@ on:
       - "Construir ChpMente"
       - "Construir ChpRemoto"
       - "Construir ChpSaludos"
+      - "Construir ChpSelfie"
       - "Construir ChpScan"
       - "Construir ChpSplit"
       - "Construir ChpTronic"
