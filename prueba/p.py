@@ -40,7 +40,11 @@ w.j('''localStorage.setItem('chphoja.libro',JSON.stringify({name:'Gastos',cur:0,
 w.j("abrirVentana(INTERNAS.find(x=>x.id==='chptexto'))"); time.sleep(4)
 print('copia',w.j("(()=>{const f=ventanas[0].fr.contentWindow;f.document.getElementById('content')&&(f.document.getElementById('content').innerHTML='<p>Señor Jaime, pago 5</p>');f.eval('saveNow()');return localStorage.getItem('chptexto.doc')})()"))
 time.sleep(1); sh('input keyevent KEYCODE_HOME'); time.sleep(2)
-print('encima',a('install','-r','nueva.apk')); w=abre(); time.sleep(2)
+print('encima',a('install','-r','nueva.apk')); w=abre()
+for _ in range(40):
+    if w.j("typeof guardado==='function'&&guardado('rescatado',false)") is True: break
+    time.sleep(1)
+time.sleep(2)
 l=sh('ls '+R+'/Download/MiBarra/ChpWindows/Rescatado'); ok('rescate al actualizar encima',all(x in l for x in ['Todo_para_Claude.json','Gastos.xlsx','.docx']),l); foto('1_rescate')
 w.j('cerrarCaja()'); ok('íconos',w.j("document.querySelectorAll('#lienzo .icono').length")>=14); foto('2_escritorio')
 ok('sin permiso avisa',w.j("(async()=>{await abrirExplorador('');return document.querySelector('.vacio').textContent.includes('permiso')})()")); foto('3_permiso')
@@ -71,7 +75,7 @@ w.j('ventanas.slice().forEach(cerrarVentana)'); w.j(f"abrirExplorador('{P}')"); 
 print(a('install','texto.apk')); sh('input keyevent KEYCODE_WAKEUP')
 e=w.j(f"Chp.abrirArchivo('{P}/tres/uno/a.txt','com.chepe.chptexto',false)"); time.sleep(5); f=sh('dumpsys activity activities | grep -E "ResumedActivity" | head -2'); ok('abre el txt en ChpTexto','chptexto' in f,e+f); foto('6_texto')
 d=sh('ls '+R+'/Download/MiBarra/ChpWindows/Rescatado/*.docx').split('\n')[0]; w=abre(); w.j(f"Chp.abrirArchivo('{d}','com.chepe.chptexto',false)"); time.sleep(5); foto('7_rescatado_en_ChpTexto')
-w=abre(); sh('appops set --uid %s REQUEST_INSTALL_PACKAGES allow'%PK); w.j('abrirActualizar()'); time.sleep(12)
+sh('appops set --uid %s REQUEST_INSTALL_PACKAGES allow'%PK); time.sleep(2); w=abre(); w.j('abrirActualizar()'); time.sleep(12)
 print('lista',w.j("ACT.l.length+' '+ACT.sin+' '+JSON.stringify(ACT.l.filter(a=>a.cel||a.n==='ChpObra').map(a=>[a.n,a.cel,a.git,a.nueva]))")); foto('8_actualizar')
 ok('lista de apps',w.j('ACT.l.length')==72); w.j("hacerActu(ACT.l.filter(a=>a.n==='ChpObra'||a.n==='ChpMente'))")
 for k in range(2):
@@ -79,8 +83,8 @@ for k in range(2):
     if k==0: foto('9_confirma')
     time.sleep(6)
 time.sleep(4); print(w.j('JSON.stringify(ACT.est)')); ok('instaló ChpObra','com.chepe.chpobra' in sh('pm list packages')); ok('instaló ChpMente','chpmente' in sh('pm list packages')); foto('10_listo')
-sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(3); w=abre(); w.j('cascada()'); time.sleep(1); foto('11_acostado'); ok('acostado sin desborde',w.j('document.documentElement.scrollWidth<=innerWidth'))
-sh('settings put system user_rotation 0'); time.sleep(2)
+sh('settings put system accelerometer_rotation 1'); a('emu','sensor','set','acceleration','9.8:0:0'); time.sleep(5); ok('giró',w.j('innerWidth>innerHeight')); w.j('cascada()'); time.sleep(1); foto('11_acostado'); ok('acostado sin desborde',w.j('document.documentElement.scrollWidth<=innerWidth'))
+a('emu','sensor','set','acceleration','0:9.8:0'); time.sleep(4); ok('volvió a parado con las ventanas adentro',w.j('innerWidth<innerHeight&&ventanas.every(v=>v.w.offsetLeft+v.w.offsetWidth<=innerWidth+4)'))
 w.j('H.minimizar()'); time.sleep(2); ok('minimiza sin cerrar',sh('pidof '+PK)!='')
 print(a('install','apps44.apk')); sh('am start -W -n co.jose.chepeinstalador/.MainActivity'); time.sleep(8); toca('.*Buscar app.*'); sh('input text obra'); time.sleep(2); sh('uiautomator dump /sdcard/u.xml'); ok('ChpApps v44 muestra ChpObra','ChpObra' in sh('cat /sdcard/u.xml')); foto('12_chpapps')
 print('CRASH[',sh('logcat -d -b crash')[-1500:],']'); print('TOTAL pasa',N[0],'falla',N[1])
