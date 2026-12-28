@@ -1,0 +1,56 @@
+name: Ensayo ChpDwgDxf
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  ensayo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q ChpDwgDxf_v1.3.zip -d .
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Motor
+        run: ABIS="arm64-v8a:aarch64-linux-android26 armeabi-v7a:armv7a-linux-androideabi26 x86_64:x86_64-linux-android26" bash ChpDwgDxf/motor/compilar.sh ChpDwgDxf/app/src/main/jniLibs
+      - name: Armar
+        working-directory: ChpDwgDxf
+        run: |
+          set -o pipefail
+          gradle assembleRelease assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee ../armado.log
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 20
+            adb install -r -g ChpDwgDxf/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
+            adb install -r ChpDwgDxf/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb shell appops set co.jose.chpdwgdxf MANAGE_EXTERNAL_STORAGE allow
+            adb logcat -c
+            adb shell am instrument -w co.jose.chpdwgdxf.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
+            adb logcat -d | grep -E "AndroidRuntime|TestRunner|co.jose.chpdwgdxf" | tail -600 > logcat.txt
+            mkdir -p pantallas && adb exec-out run-as co.jose.chpdwgdxf tar c -C files prueba | tar x -C pantallas || true
+            grep -q "^OK (" prueba.txt
+      - name: Registro
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          [ -f armado.log ] && tail -200 armado.log > /tmp/r/registro.txt || true
+          ls -la ChpDwgDxf/app/build/outputs/apk/release >> /tmp/r/registro.txt || true
+          git config user.name "Ensayo"; git config user.email "ensayo@users.noreply.github.com"
+          git checkout -qf --orphan registros-dwg && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && git add -f . && git commit -qm "Registro ChpDwgDxf" && git push -qf origin registros-dwg
