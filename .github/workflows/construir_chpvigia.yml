@@ -51,9 +51,10 @@ jobs:
             sleep 20
             adb install -r -g ChpVigia/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
             adb install -r ChpVigia/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
-            adb logcat -c
+            adb shell sm set-virtual-disk true; sleep 4; D=$(adb shell sm list-disks | head -1 | tr -d '\r'); echo "disco $D"; adb shell sm partition $D public; sleep 12; adb shell sm list-volumes >> prueba.txt; true
+            adb logcat -G 8M; adb logcat -c
             adb shell am instrument -w co.jose.chpvigia.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
-            adb logcat -d | grep -E "VIGIA|AndroidRuntime|TestRunner|chpvigia|chromium|MediaCodec|MPEG4Writer|MediaMuxer" | tail -400 > logcat.txt
+            adb logcat -d | grep -E "VIGIA|AndroidRuntime|TestRunner|chpvigia|chromium|MediaCodec|MPEG4Writer|MediaMuxer" | tail -1500 > logcat.txt
             mkdir -p pantallas && adb exec-out run-as co.jose.chpvigia tar c -C files prueba | tar x -C pantallas || true
             grep -q "^OK (" prueba.txt
       - name: Dejar el registro y los pantallazos para Claude
