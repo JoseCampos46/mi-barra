@@ -34,6 +34,7 @@ on:
       - "Construir ChpMeme"
       - "Construir ChpMusic"
       - "Construir ChpMente"
+      - "Construir ChpFBook"
       - "Construir ChpRemoto"
       - "Construir ChpSaludos"
       - "Construir ChpCalcar"
