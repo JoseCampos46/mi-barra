@@ -26,6 +26,8 @@ jobs:
           mkdir -p muestras; cd ${RUNNER_TEMP}/motor/libredwg/test/test-data; for f in 2004/Leader 2004/HatchG 2004/Polygon 2000/PolyLine2D 2000/Text example_2000 2000/TS1 2004/Donut 2013/Polyline 2000/Line; do cp $f.dwg $GITHUB_WORKSPACE/muestras/$(basename $f).dwg; done
       - working-directory: prueba/ChpDwgDxf
         run: gradle assembleRelease --no-daemon
+      - working-directory: prueba/ChpWork
+        run: gradle assembleRelease --no-daemon
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -35,7 +37,7 @@ jobs:
           arch: x86_64
           profile: pixel_4
           disable-animations: true
-          script: python3 prueba/dwg.py
+          script: python3 prueba/plano.py
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: fotos-dwg, path: fotos}

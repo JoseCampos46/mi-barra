@@ -8,8 +8,6 @@ import android.content.ContentResolver;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.Cursor;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -51,17 +49,15 @@ import java.util.TreeMap;
 import co.jose.chpbuscar.Buscador;
 import co.jose.chpbuscar.Todo;
 import co.jose.chpdxf.Bloque;
-import co.jose.chpdxf.Dibujo;
-import co.jose.chpdxf.Escritor;
-import co.jose.chpdxf.Firma;
-import co.jose.chpdxf.M;
+import co.jose.chpdxf.Completo;
 import co.jose.chpdxf.Montaje;
 import co.jose.chpdxf.Pieza;
+import co.jose.chpdxf.VistaCapas;
 import co.jose.chpdxf.VistaMontaje;
 
 /** ChpDwg→Dxf: los planos DWG pasados a DXF limpio, por carpetas, sin internet. */
 public class MainActivity extends Activity {
-    static final String VERSION = "v1.3";
+    static final String VERSION = "v1.4";
     private static final int AZUL = 0xFF0D47A1, VERDE = 0xFF2E7D32, GRISO = 0xFF555555;
     private float d;
     private LinearLayout raiz, cuerpo, pie;
@@ -74,10 +70,8 @@ public class MainActivity extends Activity {
     private Indice ind = new Indice(); private File aqui; private boolean detalles, desc; private int orden; private final Set<String> sel = new HashSet<>(); private ListView lv; private int fila0, fila0y; private Oido oido; private TextView mic; private EditText campo;
     /** Pantallas: carpeta, inicio (marcar varias), tanda, resultado, archivos, visor. */
     private String donde = "carpeta", volverA = "inicio";
-    private File carpeta, abierto, origen; private Montaje abiertoM;
-    // v1.3: cómo se convierte
-    private final List<File> porHacer = new ArrayList<>(); private final Map<String, Integer> modos = new java.util.HashMap<>(); private String queHago = ""; private int tono;
-    private VistaMontaje visor;
+    private File carpeta, abierto;
+    private VistaMontaje visor; private File origen;   // origen = el DWG del plano abierto
     private Buscador bus; private View rayita;
 
     // ---------------- arranque ----------------
@@ -105,9 +99,7 @@ public class MainActivity extends Activity {
 
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
-        if (donde.equals("modo")) { if (volverA.equals("visor") && abiertoM != null) mostrar(abierto, abiertoM); else if (volverA.equals("buscar")) buscador(); else casa(); return; }
-        if (donde.equals("nombres")) { mostrar(abierto, abiertoM); return; }
-        if (donde.equals("visor")) { if (volverA.equals("buscar")) buscador(); else if (volverA.equals("resultado") && !Tanda.listos.isEmpty()) resultado(); else casa(); }
+        if (donde.equals("visor")) { if (volverA.equals("buscar")) buscador(); else if (volverA.equals("resultado")) resultado(); else casa(); }
         else if (donde.equals("buscar")) { if (!sel.isEmpty()) { sel.clear(); bus.marcas(); pieBuscar(); } else if (!bus.atras()) casa(); }
         else if (donde.equals("carpeta") && !sel.isEmpty()) { sel.clear(); fila0 = 0; casa(); }
         else if (donde.equals("carpeta") && puedeSubir()) subir();
@@ -146,8 +138,7 @@ public class MainActivity extends Activity {
     private void nuevo(Indice n) {
             try { Motor.escribir(new File(getFilesDir(), "lista.txt"), n.texto()); } catch (Exception ignored) { }
             Set<String> a = new HashSet<>(), b = new HashSet<>(); for (Indice.Uno u : ind.todos) a.add(u.f.getPath()); for (Indice.Uno u : n.todos) b.add(u.f.getPath()); int nue = 0, men = 0; for (String x : b) if (!a.contains(x)) nue++; for (String x : a) if (!b.contains(x)) men++; int nn = nue, mm = men; boolean primera = ind.todos.isEmpty();
-            runOnUiThread(() -> { if (isDestroyed()) return; buscando = false; buscado = true; ind = n; planos = n.porCarpeta(); if (donde.equals("inicio")) inicio(); else if (donde.equals("carpeta")) casa(); else if (donde.equals("buscar")) { bus.refrescar(); pieBuscar(); } int lf = Librero.cuantos(this) == 0 ? 0 : Librero.faltan(this, n).size(); if (lf > 0 && !Tanda.corriendo && !donde.equals("modo")) new AlertDialog.Builder(this).setTitle("Su librería").setMessage("Hay " + lf + (lf == 1 ? " perfil nuevo" : " perfiles nuevos") + " sin leer. ¿Los leo para reconocerlos en los planos?").setPositiveButton("Leerlos", (a1, b1) -> { List<Tanda.Tarea> l = new ArrayList<>(); for (File f : Librero.faltan(this, n)) l.add(new Tanda.Tarea(f, Tanda.LEER)); arrancar(l); }).setNegativeButton("Después", null).show();
-                if (!primera) aviso(nn == 0 && mm == 0 ? "No hay archivos nuevos" : (nn > 0 ? (nn == 1 ? "Llegó " : "Llegaron ") + nn + (nn == 1 ? " archivo nuevo" : " archivos nuevos") : "") + (nn > 0 && mm > 0 ? " y " : "") + (mm > 0 ? mm + (mm == 1 ? " ya no está" : " ya no están") : "")); });
+            runOnUiThread(() -> { if (isDestroyed()) return; buscando = false; buscado = true; ind = n; planos = n.porCarpeta(); if (donde.equals("inicio")) inicio(); else if (donde.equals("carpeta")) casa(); else if (donde.equals("buscar")) { bus.refrescar(); pieBuscar(); } if (!primera) aviso(nn == 0 && mm == 0 ? "No hay archivos nuevos" : (nn > 0 ? (nn == 1 ? "Llegó " : "Llegaron ") + nn + (nn == 1 ? " archivo nuevo" : " archivos nuevos") : "") + (nn > 0 && mm > 0 ? " y " : "") + (mm > 0 ? mm + (mm == 1 ? " ya no está" : " ya no están") : "")); });
     }
 
     // ---------------- v1.1: el explorador, como en Windows ----------------
@@ -227,9 +218,9 @@ public class MainActivity extends Activity {
     }
 
     private void pintar(LinearLayout z, Indice.Uno u, java.text.SimpleDateFormat fe, int nc, int na) {
-        File dx = Motor.listo(this, u.f); boolean ya = dx != null, si = sel.contains(u.f.getPath()); String nom = Motor.base(u.f.getName()); android.widget.FrameLayout m = (android.widget.FrameLayout) z.getChildAt(0); TextView no = (TextView) m.getChildAt(1); no.setText("");
+        File des = Archivos.destino(this, u.f.getParentFile()); File yh = Motor.hecho(this, u.f, des, Motor.DECIDE); boolean ya = yh != null, si = sel.contains(u.f.getPath()); String nom = Motor.base(u.f.getName()); android.widget.FrameLayout m = (android.widget.FrameLayout) z.getChildAt(0); TextView no = (TextView) m.getChildAt(1); no.setText("");
         z.setBackground(new android.graphics.drawable.InsetDrawable(caja(si ? 0xFFFFE9A8 : Color.WHITE, si ? Color.BLACK : 0xFF777777, 6), detalles ? 0 : dp(2), dp(detalles ? 1 : 2), detalles ? 0 : dp(2), dp(detalles ? 1 : 2))); if (detalles) z.setPadding(dp(5), dp(5), dp(8), dp(5)); else z.setPadding(dp(9), dp(9), dp(9), dp(7));
-        Mini.poner(this, (ImageView) m.getChildAt(0), u.f, u.peso, u.fecha, ya ? dx : u.f, ya, h -> no.setText(h ? "" : detalles ? "—" : "Sin imagen.\nSale al convertirlo"));
+        Mini.poner(this, (ImageView) m.getChildAt(0), u.f, u.peso, u.fecha, ya ? yh : new File(des, nom + ".dxf"), ya, h -> no.setText(h ? "" : detalles ? "—" : "Sin imagen.\nSale al convertirlo"));
         android.text.SpannableString s = new android.text.SpannableString((si ? "☑ " : "") + nom + (ya ? " ✔" : "")); if (ya) s.setSpan(new android.text.style.ForegroundColorSpan(VERDE), s.length() - 1, s.length(), 0); ((TextView) z.getChildAt(1)).setText(s); z.setContentDescription(nom);
         if (detalles) { ((TextView) z.getChildAt(2)).setText(Indice.peso(u.peso)); ((TextView) z.getChildAt(3)).setText(fe.format(new java.util.Date(u.fecha))); }
         Runnable marcar = () -> { if (!sel.remove(u.f.getPath())) sel.add(u.f.getPath()); rotulo(nc, na); pieCasa(); ((BaseAdapter) lv.getAdapter()).notifyDataSetChanged(); };
@@ -238,75 +229,27 @@ public class MainActivity extends Activity {
 
     /** Los marcados o, si no marcó ninguno, toda la carpeta abierta. */
     private void convertirAqui() {
-        if (Tanda.corriendo) { tanda(); return; } List<File> todos = new ArrayList<>(), nue = new ArrayList<>(); String que;
+        if (Tanda.corriendo) { tanda(); return; } List<File> todos = new ArrayList<>(); String que;
         if (!sel.isEmpty()) { for (String p : sel) todos.add(new File(p)); que = "Los marcados"; } else if (donde.equals("buscar")) { todos.addAll(bus.mios()); que = bus.nombre(); } else { for (Indice.Uno u : ind.bajo(aqui)) todos.add(u.f); que = Archivos.corto(this, aqui).replaceAll(".*/", ""); }
-        todos.removeIf(f -> !f.exists()); if (todos.isEmpty()) { aviso("Primero entre a la carpeta que quiere convertir"); return; } todos.sort((a, b) -> Indice.NATURAL.compare(a.getPath(), b.getPath())); for (File f : todos) if (Motor.listo(this, f) == null) nue.add(f);
-        int n = nue.size(), k = todos.size(); volverA = donde.equals("buscar") ? "buscar" : "inicio"; if (n == 0 || n == k) { modo(todos, que); return; }
-        new AlertDialog.Builder(this).setTitle(que).setMessage("Son " + k + " planos y faltan " + n + " por convertir.").setPositiveButton("Solo los " + n, (x, y) -> modo(nue, que)).setNeutralButton("Todos", (x, y) -> modo(todos, que)).setNegativeButton("Cancelar", null).show();
+        todos.removeIf(f -> !f.exists()); if (todos.isEmpty()) { aviso("Primero entre a la carpeta que quiere convertir"); return; } todos.sort((a, b) -> Indice.NATURAL.compare(a.getPath(), b.getPath())); String tit = que; como(que + " · " + todos.size() + (todos.size() == 1 ? " plano" : " planos"), modo -> convertirComo(todos, tit, modo));
     }
 
-    // ---------------- v1.3: ¿cómo lo convierto? ----------------
-
-    private void modo(List<File> l, String que) { recordar(); porHacer.clear(); porHacer.addAll(l); queHago = que; tono = pr.getInt("tono", 0); if (Librero.carpeta(this) == null) { File g = Librero.adivinar(ind); if (g != null) Librero.carpeta(this, g); } modos.clear(); File lib = Librero.carpeta(this); for (File f : l) modos.put(f.getPath(), lib != null && f.getPath().startsWith(lib.getPath() + "/") ? Motor.PERFIL : Motor.PLANO); modo(); }
-
-    private int cuantos(int m) { int n = 0; for (int x : modos.values()) if (x == m) n++; return n; }
-
-    private void modo() {
-        boolean uno = porHacer.size() == 1; limpiar("modo", uno ? porHacer.get(0).getName() + " · ¿Cómo lo convierto?" : queHago + " · ¿Cómo la convierto?"); cuerpo.setGravity(Gravity.TOP); LinearLayout a = new LinearLayout(this); a.setOrientation(LinearLayout.VERTICAL); a.setPadding(dp(10), dp(6), dp(10), dp(4)); cuerpo.addView(a);
-        int pl = cuantos(Motor.PLANO), pe = cuantos(Motor.PERFIL);
-        a.addView(opcion(Motor.PLANO, uno ? "Plano de taller" : "Todos: Plano de taller", "Con cotas y textos, sin basura", pe == 0)); a.addView(opcion(Motor.PERFIL, uno ? "Perfil" : "Todos: Perfil", "Limpio, en sólido; cotas al tocarlo", pl == 0));
-        if (pe > 0) { a.addView(t("Color del sólido: " + Dibujo.NOMBRES[tono], 15, Color.BLACK, true)); LinearLayout f = new LinearLayout(this); f.setPadding(0, dp(3), 0, dp(3)); for (int i = 0; i < Dibujo.TONOS.length; i++) { int k = i; View v = new View(this); GradientDrawable g = caja(Dibujo.TONOS[i], Color.BLACK, 6); g.setStroke(dp(i == tono ? 3.2f : 1), Color.BLACK); v.setBackground(g); v.setContentDescription(Dibujo.NOMBRES[i]); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(36), 1); p.setMargins(dp(2), 0, dp(2), 0); f.addView(v, p); v.setOnClickListener(q -> { tono = k; pr.edit().putInt("tono", k).apply(); modo(); }); } a.addView(f); }
-        if (uno) { a.addView(boton("➡  Convertir", AZUL, this::listoModo), new LinearLayout.LayoutParams(-1, -2)); ((LinearLayout.LayoutParams) a.getChildAt(a.getChildCount() - 1).getLayoutParams()).topMargin = dp(8); TextView n = t("El DWG original no se toca.", 14, Color.BLACK, false); n.setPadding(0, dp(6), 0, dp(4)); a.addView(n); ImageView im = new ImageView(this); im.setScaleType(ImageView.ScaleType.FIT_CENTER); im.setPadding(dp(10), dp(6), dp(10), dp(10)); cuerpo.addView(im, new LinearLayout.LayoutParams(-1, 0, 1)); File f = porHacer.get(0), dx = f.getPath().startsWith(getCacheDir().getPath()) ? null : Motor.listo(this, f); Mini.poner(this, im, f, f.length(), f.lastModified(), dx == null ? f : dx, dx != null, h -> { }); }
-        else {
-            a.addView(t("O archivo por archivo (tóquelo y cambia):", 15, Color.BLACK, true)); ListView v = new ListView(this); v.setDivider(null); v.setPadding(dp(10), 0, dp(10), 0); v.setFastScrollEnabled(true); cuerpo.addView(v, new LinearLayout.LayoutParams(-1, 0, 1));
-            v.setAdapter(new BaseAdapter() { @Override public int getCount() { return porHacer.size(); } @Override public Object getItem(int i) { return i; } @Override public long getItemId(int i) { return i; }
-                @Override public View getView(int i, View z, ViewGroup g) { LinearLayout f = (LinearLayout) z; if (f == null) { f = new LinearLayout(MainActivity.this); f.setGravity(Gravity.CENTER_VERTICAL); f.setBackground(new android.graphics.drawable.InsetDrawable(caja(Color.WHITE, 0xFF777777, 6), 0, dp(1), 0, dp(1))); f.setPadding(dp(8), dp(4), dp(6), dp(4)); ImageView im = new ImageView(MainActivity.this); im.setScaleType(ImageView.ScaleType.FIT_CENTER); f.addView(im, new LinearLayout.LayoutParams(dp(46), dp(36))); TextView n = t("", 15, Color.BLACK, true); n.setPadding(dp(8), 0, dp(6), 0); n.setMaxLines(2); f.addView(n, new LinearLayout.LayoutParams(0, -2, 1)); TextView m = t("", 15, Color.BLACK, true); m.setGravity(Gravity.CENTER); f.addView(m, new LinearLayout.LayoutParams(dp(80), dp(34))); }
-                    File x = porHacer.get(i), dx = Motor.listo(MainActivity.this, x); boolean per = modos.get(x.getPath()) == Motor.PERFIL; Mini.poner(MainActivity.this, (ImageView) f.getChildAt(0), x, x.length(), x.lastModified(), dx == null ? x : dx, dx != null, h -> { }); ((TextView) f.getChildAt(1)).setText(Motor.base(x.getName())); TextView m = (TextView) f.getChildAt(2); m.setText(per ? "Perfil" : "Plano"); m.setBackground(caja(per ? 0xFFFFE9A8 : 0xFFDFEAFA, Color.BLACK, 7));
-                    f.setOnClickListener(q -> { boolean antes = cuantos(Motor.PERFIL) > 0; modos.put(x.getPath(), per ? Motor.PLANO : Motor.PERFIL); if (antes != cuantos(Motor.PERFIL) > 0 || cuantos(Motor.PLANO) == 0) { int y = v.getFirstVisiblePosition(); modo(); ListView w = listaModo; if (w != null) w.setSelection(y); } else notifyDataSetChanged(); }); return f; } });
-            listaModo = v; TextView b = boton("➡  Convertir " + porHacer.size(), AZUL, this::listoModo); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.setMargins(dp(10), dp(6), dp(10), dp(6)); cuerpo.addView(b, p);
-        }
-        abajo("🏠", "Inicio", this::casa); abajo("📚", "Librería", this::libreria); abajo("↩", "Atrás", this::onBackPressed);
-    }
-    private ListView listaModo;
-
-    private View opcion(int m, String n, String s, boolean on) {
-        LinearLayout f = new LinearLayout(this); f.setGravity(Gravity.CENTER_VERTICAL); f.setPadding(dp(10), dp(8), dp(10), dp(8)); GradientDrawable g = caja(on ? 0xFFFFE9A8 : Color.WHITE, Color.BLACK, 10); if (on) g.setStroke(dp(2.6f), Color.BLACK); f.setBackground(g); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.setMargins(0, dp(3), 0, dp(4)); f.setLayoutParams(p);
-        ImageView im = new ImageView(this); im.setImageBitmap(muestra(m)); f.addView(im, new LinearLayout.LayoutParams(dp(74), dp(54))); LinearLayout x = new LinearLayout(this); x.setOrientation(LinearLayout.VERTICAL); x.setPadding(dp(12), 0, 0, 0); f.addView(x, new LinearLayout.LayoutParams(0, -2, 1)); x.addView(t(n, 18, Color.BLACK, true)); x.addView(t(s, 14, Color.BLACK, false));
-        f.setOnClickListener(v -> { for (File q : porHacer) modos.put(q.getPath(), m); modo(); }); return f;
-    }
-    /** El dibujito de cada opción. */
-    private Bitmap muestra(int m) {
-        Bitmap b = Bitmap.createBitmap(222, 162, Bitmap.Config.ARGB_8888); Canvas c = new Canvas(b); android.graphics.Paint q = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG); android.graphics.Path p = new android.graphics.Path(); float e = m == Motor.PLANO ? 1.05f : 1.7f, x = m == Motor.PLANO ? 58 : 26, y = m == Motor.PLANO ? 50 : 28; float[] v = {0, 0, 100, 0, 100, 60, 78, 60, 78, 53, 92, 53, 92, 8, 8, 8, 8, 53, 22, 53, 22, 60, 0, 60}; for (int i = 0; i < v.length; i += 2) if (i == 0) p.moveTo(x, y); else p.lineTo(x + v[i] * e, y + v[i + 1] * e); p.close();
-        if (m == Motor.PLANO) { q.setColor(Color.WHITE); c.drawRect(3, 3, 219, 159, q); } q.setStyle(android.graphics.Paint.Style.FILL); q.setColor(m == Motor.PLANO ? Color.WHITE : Dibujo.TONOS[tono]); c.drawPath(p, q); q.setStyle(android.graphics.Paint.Style.STROKE); q.setColor(Color.BLACK); q.setStrokeWidth(4); c.drawPath(p, q);
-        if (m == Motor.PLANO) { q.setStrokeWidth(3); c.drawRect(3, 3, 219, 159, q); c.drawRect(120, 128, 219, 159, q); q.setStrokeWidth(2.4f); c.drawLine(58, 30, 163, 30, q); c.drawLine(58, 20, 58, 44, q); c.drawLine(163, 20, 163, 44, q); q.setStyle(android.graphics.Paint.Style.FILL); q.setTextSize(20); q.setTextAlign(android.graphics.Paint.Align.CENTER); q.setTypeface(Typeface.DEFAULT_BOLD); c.drawText("100", 110, 25, q); } return b;
+    /** v1.3 · ¿Plano, matriz, o la app decide? Con un solo toque arranca. */
+    private void como(String que, java.util.function.IntConsumer al) {
+        android.app.Dialog dl = new android.app.Dialog(this); dl.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(dp(14), dp(14), dp(14), dp(12)); l.setBackgroundColor(Color.WHITE);
+        l.addView(t("¿Cómo lo convierto?", 21, Color.BLACK, true)); TextView q = t(que, 15, Color.BLACK, false); q.setPadding(0, dp(2), 0, dp(6)); l.addView(q);
+        String[][] n = {{"1  Plano con detalles", "Sale tal cual: con todas sus capas, colores, cotas, textos y formato."}, {"2  Matriz limpia", "Solo el perfil en la capa 0. Las cotas quedan escondidas en azul y salen al tocarlo."}, {"3  La app decide", "Un solo perfil sale como matriz; lo demás, como plano."}}; int[] co = {0xFF0B6E4F, AZUL, GRISO};
+        for (int i = 0; i < 3; i++) { int k = i + 1; LinearLayout b = new LinearLayout(this); b.setOrientation(LinearLayout.VERTICAL); b.setPadding(dp(14), dp(11), dp(14), dp(11)); b.setBackground(caja(co[i], 0, 9)); b.addView(t(n[i][0], 19, Color.WHITE, true)); b.addView(t(n[i][1], 15, Color.WHITE, false)); b.setContentDescription(n[i][0]); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(8); b.setOnClickListener(v -> { dl.dismiss(); al.accept(k); }); l.addView(b, p); }
+        TextView x = t("Cancelar", 17, Color.BLACK, true); x.setGravity(Gravity.CENTER); x.setPadding(0, dp(14), 0, dp(6)); x.setOnClickListener(v -> dl.dismiss()); l.addView(x); ScrollView s = new ScrollView(this); s.addView(l); dl.setContentView(s); dl.show(); dl.getWindow().setLayout(-1, -2);
     }
 
-    /** Antes de convertir: si la librería no se ha leído, se lee una sola vez. */
-    private void listoModo() {
-        if (Tanda.corriendo) { tanda(); return; } List<File> fa = Librero.faltan(this, ind); boolean hacen = false; File lib = Librero.carpeta(this); for (File f : porHacer) if (lib == null || !f.getPath().startsWith(lib.getPath() + "/")) hacen = true;
-        if (fa.isEmpty() || !hacen) { dale(new ArrayList<>()); return; }
-        boolean primera = Librero.cuantos(this) == 0; new AlertDialog.Builder(this).setTitle("Los nombres de los perfiles").setMessage(primera ? "Para ponerles el nombre, primero leo su librería: «" + Archivos.corto(this, lib).replaceAll(".*/", "") + "», " + fa.size() + " DWG.\n\nSe demora unos minutos, pero es una sola vez. Puede minimizar la app." : "En su librería hay " + fa.size() + (fa.size() == 1 ? " perfil nuevo" : " perfiles nuevos") + " sin leer.")
-                .setPositiveButton(primera ? "Leerla y convertir" : "Leerlos y convertir", (a, b) -> dale(fa)).setNeutralButton("Convertir sin leer", (a, b) -> dale(new ArrayList<>())).setNegativeButton("Cancelar", null).show();
+    private void convertirComo(List<File> todos, String que, int modo) {
+        List<File> nue = new ArrayList<>(); for (File f : todos) if (Motor.hecho(this, f, Archivos.destino(this, f.getParentFile()), modo) == null) nue.add(f);
+        int n = nue.size(), k = todos.size(); if (n == k) { dale(todos, 0, modo); return; } AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(que).setNegativeButton("Cancelar", null);
+        if (n == 0) b.setMessage((k == 1 ? "Ya está convertido." : "Los " + k + " ya están convertidos.") + " ¿Lo repito?").setPositiveButton("Repetir", (x, y) -> dale(todos, 0, modo));
+        else { b.setMessage(n == k ? "¿Convierto " + (k == 1 ? "este plano?" : "estos " + k + " planos?") : "Son " + k + " planos y faltan " + n + " por convertir.").setPositiveButton(n == k ? "Convertir" : "Solo los " + n, (x, y) -> dale(nue, k - n, modo)); if (n < k) b.setNeutralButton("Todos", (x, y) -> dale(todos, 0, modo)); } b.show();
     }
-    private void dale(List<File> leer) {
-        sel.clear(); if (porHacer.size() == 1 && leer.isEmpty()) { File f = porHacer.get(0); convertirUno(f, modos.get(f.getPath())); return; }
-        List<Tanda.Tarea> l = new ArrayList<>(); for (File f : leer) l.add(new Tanda.Tarea(f, Tanda.LEER)); for (File f : porHacer) l.add(new Tanda.Tarea(f, modos.get(f.getPath()))); arrancar(l);
-    }
-    private void arrancar(List<Tanda.Tarea> l) { if (l.isEmpty()) return; if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2); Tanda.empezar(this, l, 0, tono); tanda(); }
-
-    // ---------------- v1.3: la librería de perfiles ----------------
-
-    private void libreria() {
-        if (Tanda.corriendo) { tanda(); return; } File lib = Librero.carpeta(this); if (lib == null) { lib = Librero.adivinar(ind); if (lib != null) Librero.carpeta(this, lib); } File q = lib; int fa = Librero.faltan(this, ind).size(), n = Librero.cuantos(this);
-        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle("Librería de perfiles").setNegativeButton("Cerrar", null).setNeutralButton("Cambiar carpeta", (x, y) -> escogerLibreria());
-        b.setMessage(lib == null ? "Todavía no sé dónde está su librería. Toque «Cambiar carpeta» y escójala." : "Carpeta: " + Archivos.corto(this, lib).replace("/", " › ") + "\n\nPerfiles leídos: " + n + (fa > 0 ? "\nFaltan por leer: " + fa + " DWG" : "\nEstá al día ✔") + "\n\nCon ella la app reconoce cada perfil de sus planos y le pone el nombre.");
-        if (lib != null && fa > 0) b.setPositiveButton("Leerla ahora", (x, y) -> { List<Tanda.Tarea> l = new ArrayList<>(); for (File f : Librero.faltan(this, ind)) l.add(new Tanda.Tarea(f, Tanda.LEER)); arrancar(l); }); b.show();
-    }
-    private void escogerLibreria() {
-        Map<String, Integer> n = new java.util.HashMap<>(); for (Indice.Uno u : ind.todos) for (File d = u.f.getParentFile(); d != null && !esRaiz(d); d = d.getParentFile()) n.merge(d.getPath(), 1, Integer::sum); List<String> l = new ArrayList<>(n.keySet());
-        l.sort((a, b) -> { boolean pa = Indice.llano(new File(a).getName()).startsWith("perfil"), pb = Indice.llano(new File(b).getName()).startsWith("perfil"); return pa != pb ? (pa ? -1 : 1) : Indice.NATURAL.compare(a, b); }); String[] v = new String[l.size()]; for (int i = 0; i < v.length; i++) v[i] = Archivos.corto(this, new File(l.get(i))).replace("/", " › ") + "  (" + n.get(l.get(i)) + ")";
-        new AlertDialog.Builder(this).setTitle("¿Dónde está su librería?").setItems(v, (a, i) -> { Librero.carpeta(this, new File(l.get(i))); libreria(); }).setNegativeButton("Cancelar", null).show();
-    }
+    private void dale(List<File> l, int ya, int modo) { recordar(); sel.clear(); if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2); Tanda.empezar(this, l, ya, modo); tanda(); }
 
     private void inicio() {
         limpiar("inicio", "Marque las carpetas que quiere convertir");
@@ -319,7 +262,7 @@ public class MainActivity extends Activity {
         LinearLayout l = lista(); int nuevos = 0, sel = 0;
         if (planos.isEmpty()) l.addView(parrafo("No encontré archivos DWG en el celular.\n\nPase su librería a la memoria del celular (por cable, por Drive o por WhatsApp) y toque Actualizar."));
         for (Map.Entry<File, List<File>> e : planos.entrySet()) {
-            File k = e.getKey(); int n = 0; for (File f : e.getValue()) if (Motor.listo(this, f) == null) n++;
+            File k = e.getKey(), des = Archivos.destino(this, k); int n = 0; for (File f : e.getValue()) if (!Motor.alDia(this, f, des)) n++;
             boolean on = marcadas.contains(k.getPath()); if (on) { sel++; nuevos += n; }
             LinearLayout f = fila(); CheckBox c = new CheckBox(this); c.setChecked(on); c.setClickable(false); f.addView(c);
             LinearLayout tx = new LinearLayout(this); tx.setOrientation(LinearLayout.VERTICAL); f.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
@@ -338,32 +281,31 @@ public class MainActivity extends Activity {
     private void alli(int y) { if (cuerpo.getChildCount() > 0) { View s = cuerpo.getChildAt(0); s.post(() -> s.scrollTo(0, y)); } }
 
     private void planosDe(File k, List<File> l) {
-        String[] n = new String[l.size()]; for (int i = 0; i < n.length; i++) n[i] = (Motor.listo(this, l.get(i)) != null ? "✔ " : "• ") + l.get(i).getName();
+        String[] n = new String[l.size()]; File des = Archivos.destino(this, k); for (int i = 0; i < n.length; i++) n[i] = (Motor.alDia(this, l.get(i), des) ? "✔ " : "• ") + l.get(i).getName();
         new AlertDialog.Builder(this).setTitle("Toque un plano para verlo").setItems(n, (a, i) -> uno(l.get(i))).setNegativeButton("Cerrar", null).show();
     }
 
-    /** Un solo plano: si ya está convertido se abre; si no, pregunta cómo. */
-    private void uno(File f) { volverA = "inicio"; File x = Motor.listo(this, f); origen = f; if (x != null) { ver(x); return; } modo(java.util.Collections.singletonList(f), f.getName()); }
+    /** Un solo plano: se convierte (si hace falta) y se muestra de una vez. */
+    private void uno(File f) {
+        File des = Archivos.destino(this, f.getParentFile()), x = Motor.hecho(this, f, des, Motor.DECIDE); volverA = "inicio"; origen = f; if (x != null) { ver(x); return; } como(f.getName(), modo -> convertirUno(f, des, modo));
+    }
 
-    private void convertirUno(File f, int modo) {
-        AlertDialog e = espere("Convirtiendo " + f.getName() + "…"); int c = tono;
-        new Thread(() -> { try { Motor.Hecho h = Motor.convertir(this, f, modo, c, false); if (!f.getPath().startsWith(getCacheDir().getPath())) { Motor.anotar(this, f, h.modo); Motor.guardarMemoria(this); } runOnUiThread(() -> { quitar(e); origen = f; if (volverA.equals("visor")) volverA = "inicio"; reciente = h; ver(h.dxf); }); }
-            catch (Motor.SinPerfiles t) { runOnUiThread(() -> { quitar(e); new AlertDialog.Builder(this).setTitle(f.getName()).setMessage("Este plano no trae perfiles cerrados. Parece un plano, un formato o una tabla.\n\n¿Lo paso como Plano de taller, con todo lo suyo?").setPositiveButton("Sí, como Plano", (a, b) -> convertirUno(f, Motor.PLANO)).setNegativeButton("No", null).show(); }); }
+    private void convertirUno(File f, File des, int modo) {
+        AlertDialog e = espere("Convirtiendo " + f.getName() + "…");
+        new Thread(() -> { try { Motor.Hecho h = Motor.convertir(this, f, des, modo); if (!f.getPath().startsWith(getCacheDir().getPath())) { Motor.anotar(this, f, h.modo); Motor.guardarMemoria(this); } runOnUiThread(() -> { quitar(e); origen = f; ver(h.dxf); }); }
             catch (Throwable t) { runOnUiThread(() -> { quitar(e); new AlertDialog.Builder(this).setTitle(f.getName()).setMessage("No se pudo convertir: " + (t.getMessage() == null ? t : t.getMessage())).setPositiveButton("Entendido", null).show(); }); } }).start();
     }
-    private Motor.Hecho reciente;
-    /** «DWG 47 KB → DXF 11 KB (con basura pesaba 117 KB)». */
-    private static String pesos(Motor.Hecho h) { return "DWG " + Indice.peso(h.pesoDwg) + " → DXF " + Indice.peso(h.pesoDxf) + (h.pesoCrudo > h.pesoDxf && h.pesoCrudo != h.pesoDwg ? " (con basura pesaba " + Indice.peso(h.pesoCrudo) + ")" : ""); }
 
     private void convertirMarcadas(boolean repetir) {
-        List<File> l = new ArrayList<>(); for (Map.Entry<File, List<File>> e : planos.entrySet()) if (marcadas.contains(e.getKey().getPath())) for (File f : e.getValue()) if (repetir || Motor.listo(this, f) == null) l.add(f);
-        if (l.isEmpty()) return; volverA = "inicio"; modo(l, "Lo marcado");
+        List<File> l = new ArrayList<>(); int ya = 0;
+        for (Map.Entry<File, List<File>> e : planos.entrySet()) if (marcadas.contains(e.getKey().getPath())) { File des = Archivos.destino(this, e.getKey()); for (File f : e.getValue()) if (repetir || !Motor.alDia(this, f, des)) l.add(f); else ya++; }
+        if (l.isEmpty()) return; if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2); int y = ya; como(l.size() + (l.size() == 1 ? " plano" : " planos"), modo -> { Tanda.empezar(this, l, y, modo); tanda(); });
     }
 
     // ---------------- 2. convirtiendo ----------------
 
     private void tanda() {
-        limpiar("tanda", Tanda.leyendo ? "Leyendo su librería (una sola vez)…" : "Convirtiendo…"); getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        limpiar("tanda", "Convirtiendo…"); getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         cuerpo.setGravity(Gravity.CENTER); TextView n = t(Tanda.van + " de " + Tanda.total, 40, Color.BLACK, true); n.setGravity(Gravity.CENTER); cuerpo.addView(n);
         ProgressBar b = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal); b.setMax(Math.max(1, Tanda.total)); b.setProgress(Tanda.van); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(24)); p.setMargins(dp(30), dp(14), dp(30), dp(14)); cuerpo.addView(b, p);
         TextView a = t(Tanda.actual, 17, Color.BLACK, false); a.setGravity(Gravity.CENTER); cuerpo.addView(a);
@@ -374,19 +316,16 @@ public class MainActivity extends Activity {
     // ---------------- 3. resultado ----------------
 
     private void resultado() {
-        limpiar("resultado", "Terminó"); LinearLayout l = lista(); int mon = 0, pie1 = 0, npl = 0, npe = 0, nd = 0; long pb = 0, pn = 0; for (Motor.Hecho h : Tanda.listos) { if (h.modo == Motor.PLANO) npl++; else npe++; if (h.dudas > 0) nd++; pb += h.pesoCrudo; pn += h.pesoDxf; } for (Motor.Hecho h : Tanda.listos) if (h.montaje && h.modo == Motor.PERFIL) { mon++; pie1 += h.perfiles + h.accesorios; }
-        if (Tanda.leidos > 0) l.addView(parrafo("📚 Leí " + Tanda.leidos + " DWG de su librería: la app ya conoce " + Librero.cuantos(this) + " perfiles."));
-        if (Tanda.listos.isEmpty() && Tanda.revisar.isEmpty()) { abajo("🏠", "Inicio", this::casa); return; }
+        limpiar("resultado", "Terminó"); LinearLayout l = lista(); int mon = 0, pie1 = 0, pla = 0; for (Motor.Hecho h : Tanda.listos) if (h.modo == Motor.PLANO) pla++; else if (h.montaje) { mon++; pie1 += h.perfiles + h.accesorios; }
         l.addView(t("✔ " + Tanda.listos.size() + (Tanda.listos.size() == 1 ? " plano listo" : " planos listos"), 24, VERDE, true));
-        StringBuilder s = new StringBuilder(); s.append(npl).append(npl == 1 ? " plano de taller y " : " planos de taller y ").append(npe).append(npe == 1 ? " perfil.\n" : " perfiles.\n"); if (Tanda.cambiados > 0) s.append(Tanda.cambiados).append(Tanda.cambiados == 1 ? " no traía perfiles y pasó como Plano de taller.\n" : " no traían perfiles y pasaron como Plano de taller.\n"); int no = 0; for (String[] r : Tanda.revisar) if (r[2].isEmpty()) no++; if (no > 0) s.append(no).append(no == 1 ? " no se pudo convertir (está abajo).\n" : " no se pudieron convertir (están abajo).\n"); if (pb > pn && pn > 0) s.append("Con la basura pesaban ").append(Indice.peso(pb)).append("; quedaron en ").append(Indice.peso(pn)).append(".\n"); if (mon > 0) s.append(mon).append(mon == 1 ? " es montaje: sacó " : " son montajes: sacaron ").append(pie1).append(" piezas a Perfiles y Accesorios.\n"); if (Tanda.saltados > 0) s.append(Tanda.saltados).append(" ya estaban convertidos y no se tocaron.\n"); if (Tanda.van < Tanda.total) s.append("Paró en ").append(Tanda.van).append(" de ").append(Tanda.total).append(".\n");
-        s.append("Quedaron en Descargas/MiBarra/ChpDwgDxf, en las carpetas «Planos» y «Perfiles»."); l.addView(parrafo(s.toString()));
-        if (nd > 0) { l.addView(t("🏷 " + nd + (nd == 1 ? " plano con nombres por revisar" : " planos con nombres por revisar"), 20, 0xFFB45309, true)); for (Motor.Hecho h : Tanda.listos) if (h.dudas > 0) { LinearLayout f = fila(); f.setBackground(caja(0xFFFFE9A8, 0xFF999999, 8)); f.addView(t(Motor.base(h.dxf.getName()), 16, Color.BLACK, true), new LinearLayout.LayoutParams(0, -2, 1)); f.addView(t(h.dudas + (h.dudas == 1 ? " perfil ▸" : " perfiles ▸"), 15, Color.BLACK, true)); f.setOnClickListener(q -> { volverA = "resultado"; origen = h.dwg; irNombres = true; ver(h.dxf); }); l.addView(f); } }
+        StringBuilder s = new StringBuilder(); int mat = Tanda.listos.size() - pla; if (pla > 0) s.append(pla).append(pla == 1 ? " plano completo, con sus capas.\n" : " planos completos, con sus capas.\n"); if (mat > 0) s.append(mat).append(mat == 1 ? " matriz limpia.\n" : " matrices limpias.\n"); if (mon > 0) s.append(mon).append(mon == 1 ? " traía varias piezas: sacó " : " traían varias piezas: sacaron ").append(pie1).append(" piezas a Perfiles y Accesorios.\n"); if (Tanda.saltados > 0) s.append(Tanda.saltados).append(" ya estaban convertidos y no se tocaron.\n"); if (Tanda.van < Tanda.total) s.append("Paró en ").append(Tanda.van).append(" de ").append(Tanda.total).append(".\n");
+        s.append("Quedaron en Descargas/MiBarra/ChpDwgDxf."); l.addView(parrafo(s.toString()));
         if (!Tanda.revisar.isEmpty()) {
             l.addView(t("⚠ " + Tanda.revisar.size() + " para revisar", 20, 0xFFB45309, true));
             for (String[] r : Tanda.revisar) { LinearLayout f = fila(); f.setOrientation(LinearLayout.VERTICAL); f.setGravity(Gravity.START); f.addView(t(r[0], 16, Color.BLACK, true)); f.addView(t(r[1], 14, Color.BLACK, false)); if (!r[2].isEmpty()) f.setOnClickListener(q -> { volverA = "resultado"; origen = new File(r[3]); ver(new File(r[2])); }); l.addView(f); }
         }
-        if (!Tanda.listos.isEmpty()) l.addView(t("Los convertidos", 18, Color.BLACK, true)); int i = 0;
-        for (Motor.Hecho h : Tanda.listos) { if (i++ > 300) break; LinearLayout f = fila(); TextView a = t(Motor.base(h.dxf.getName()), 16, Color.BLACK, true); f.addView(a, new LinearLayout.LayoutParams(0, -2, 1)); f.addView(t(h.modo == Motor.PLANO ? "plano, " + Indice.peso(h.pesoDxf) + " ▸" : h.montaje ? "montaje, " + h.piezas + " piezas ▸" : Montaje.num(h.ancho) + " × " + Montaje.num(h.alto) + " mm ▸", 15, Color.BLACK, false)); f.setOnClickListener(q -> { volverA = "resultado"; origen = h.dwg; ver(h.dxf); }); l.addView(f); }
+        l.addView(t("Toque uno para verlo", 18, Color.BLACK, true)); int i = 0;
+        for (Motor.Hecho h : Tanda.listos) { if (i++ > 300) break; LinearLayout f = fila(); TextView a = t(Motor.base(h.dxf.getName()), 16, Color.BLACK, true); f.addView(a, new LinearLayout.LayoutParams(0, -2, 1)); f.addView(t(h.modo == Motor.PLANO ? "plano, " + h.capas + (h.capas == 1 ? " capa ▸" : " capas ▸") : h.montaje ? "montaje, " + h.piezas + " piezas ▸" : Montaje.num(h.ancho) + " × " + Montaje.num(h.alto) + " mm ▸", 15, Color.BLACK, false)); f.setOnClickListener(q -> { volverA = "resultado"; int k = Tanda.listos.indexOf(h); origen = k >= 0 && k < Tanda.deListo.size() ? Tanda.deListo.get(k) : null; ver(h.dxf); }); l.addView(f); }
         abajo("🏠", "Inicio", this::casa); abajo("📁", "Convertidos", () -> archivos(Archivos.salida())); abajo("📐", "ChpWork", () -> chpwork(null));
     }
 
@@ -418,8 +357,8 @@ public class MainActivity extends Activity {
             @Override public File propia() { return Archivos.salida(); }
             @Override public Map<String, Integer> mios(File c) { Map<String, Integer> m = new java.util.HashMap<>(); for (Indice.Carpeta x : ind.hijas(c)) m.put(x.f.getName(), x.cuantos); return m; }
             @Override public String sigla() { return "DWG"; }
-            @Override public void dibujo(ImageView v, File f, long peso, long fecha, Runnable falla) { boolean dxf = f.getName().toLowerCase().endsWith(".dxf"); File dx = dxf ? f : Motor.listo(MainActivity.this, f); Mini.poner(MainActivity.this, v, f, peso, fecha, dx == null ? f : dx, dx != null, h -> { if (!h) falla.run(); }); }
-            @Override public boolean hecho(File f) { return esDwg(f) && Motor.listo(MainActivity.this, f) != null; }
+            @Override public void dibujo(ImageView v, File f, long peso, long fecha, Runnable falla) { boolean dxf = f.getName().toLowerCase().endsWith(".dxf"); File des = Archivos.destino(MainActivity.this, f.getParentFile()), yh = dxf ? null : Motor.hecho(MainActivity.this, f, des, Motor.DECIDE); Mini.poner(MainActivity.this, v, f, peso, fecha, dxf ? f : yh != null ? yh : new File(des, Motor.base(f.getName()) + ".dxf"), dxf || yh != null, h -> { if (!h) falla.run(); }); }
+            @Override public boolean hecho(File f) { return esDwg(f) && Motor.alDia(MainActivity.this, f, Archivos.destino(MainActivity.this, f.getParentFile())); }
             @Override public boolean marcable(File f) { return esDwg(f); }
             @Override public boolean marcado(File f) { return sel.contains(f.getPath()); }
             @Override public boolean hayMarcas() { return !sel.isEmpty(); }
@@ -446,60 +385,44 @@ public class MainActivity extends Activity {
 
     private void ver(File f) {
         AlertDialog e = espere("Abriendo…");
-        new Thread(() -> { try { Montaje m = Motor.leer(f, Motor.base(f.getName())); if (m.piezas.isEmpty() && m.taller == null) throw new Exception("no trae piezas"); runOnUiThread(() -> { quitar(e); int du = 0; for (Bloque b : m.bloques) if (!b.duda.isEmpty()) du++; boolean ya = irNombres || (reciente != null && du > 0); irNombres = false; mostrar(f, m); if (ya) nombres(); }); } catch (Throwable t) { runOnUiThread(() -> { irNombres = false; quitar(e); aviso("No se pudo abrir: " + t.getMessage()); }); } }).start();
+        new Thread(() -> { try { Completo c = Motor.completo(f, Motor.base(f.getName())); Montaje m = c.marcado ? null : c.piezas(); if (m != null && (c.propio || Completo.esMatriz(m)) && !m.piezas.isEmpty()) { runOnUiThread(() -> { quitar(e); mostrar(f, m); }); return; } if (c.modelo.isEmpty()) throw new Exception("no trae dibujo"); runOnUiThread(() -> { quitar(e); completo(f, c); }); } catch (Throwable t) { runOnUiThread(() -> { quitar(e); aviso("No se pudo abrir: " + t.getMessage()); }); } }).start();
+    }
+
+    // ---------------- v1.3: el plano tal cual, con sus capas ----------------
+
+    private void completo(File f, Completo c) {
+        int n = 0; for (Completo.Capa q : c.capas) if (q.cuantos > 0) n++; String tit = c.nombre + " · plano, " + n + (n == 1 ? " capa" : " capas"); limpiar("visor", tit); abierto = f; VistaCapas v = new VistaCapas(this, c); hoja = v; v.fondo(fondo()); cuerpo.setGravity(Gravity.TOP); cuerpo.addView(v, new LinearLayout.LayoutParams(-1, 0, 1)); v.oyente = s -> sub.setText(s == null ? tit : s);
+        abajo("🔍", "Zoom", v::zoom); abajo("⛶", "Todo", () -> { String q = v.cambiar(); if (q != null) aviso(q); }); abajo("☰", "Capas", () -> v.capas(this)); if (v.dib.hayHoja()) abajo("📄", "Hoja", () -> { v.hoja = !v.hoja; v.todo(); aviso(v.hoja ? "La hoja para imprimir" : "El dibujo"); });
+        abajo("✂", "Matriz", () -> matriz(f, c)); abajo("📐", "ChpWork", () -> chpwork(f)); if (!c.faltan.isEmpty()) aviso("En pantalla no se pintan: " + String.join(", ", c.faltan) + ". En el archivo sí van.");
+    }
+
+    /** La carpeta de donde cuelga ese DXF (sin «Planos completos»). */
+    private File madre(File f) { File p = f.getParentFile(); if (p.getName().equals("Planos completos")) return p.getParentFile(); return p.getPath().startsWith(Archivos.salida().getPath()) ? p : p.getPath().startsWith(getCacheDir().getPath()) ? Archivos.salida() : Archivos.destino(this, p); }
+
+    /** Del plano abierto saca la matriz limpia. */
+    private void matriz(File f, Completo c) {
+        File w = origen, x = new File(madre(f), Motor.base(f.getName()) + ".dxf"); AlertDialog e = espere("Sacando la matriz…");
+        new Thread(() -> { try { Montaje m = c.piezas(); if (m.piezas.isEmpty()) throw new Exception("no encontré un perfil cerrado"); Motor.guardar(m, x, new Motor.Hecho()); if (w != null && !w.getPath().startsWith(getCacheDir().getPath())) { Motor.anotar(this, w, Motor.MATRIZ); Motor.guardarMemoria(this); } runOnUiThread(() -> { quitar(e); ver(x); }); } catch (Throwable t) { runOnUiThread(() -> { quitar(e); aviso("No se pudo: " + t.getMessage()); }); } }).start();
     }
 
     private void mostrar(File f, Montaje m) {
-        String tit = m.nombre + (m.solo() ? " · " + medidas(m) : m.taller != null ? " · plano de taller" : " · montaje"); limpiar("visor", tit); abierto = f; abiertoM = m; visor = new VistaMontaje(this); visor.segundos = pr.getInt("seg", 5); visor.dib.conFondo = pr.getBoolean("fondo", false); if (m.solo()) visor.dib.perfilSolido = m.piezas.get(0).solido; visor.poner(m); boolean mio = f.getPath().startsWith(Archivos.salida().getPath() + "/"); if (reciente != null && f.equals(reciente.dxf)) aviso(pesos(reciente)); reciente = null; cuerpo.setGravity(Gravity.TOP);
+        String tit = m.nombre + (m.solo() ? " · " + medidas(m) : " · montaje"); limpiar("visor", tit); abierto = f; visor = new VistaMontaje(this); visor.segundos = pr.getInt("seg", 5); visor.dib.conFondo = pr.getBoolean("fondo", false); if (m.solo()) visor.dib.perfilSolido = false; visor.poner(m); visor.fondo(fondo()); cuerpo.setGravity(Gravity.TOP);
         cuerpo.addView(visor, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout ex = new LinearLayout(this); ex.setGravity(Gravity.CENTER); ex.setVisibility(View.GONE); cuerpo.addView(ex);
-        visor.oyente = p -> { sub.setText(p == null ? tit : p.b.titulo() + (p.b.duda.isEmpty() ? "" : "  (? " + p.b.duda.toLowerCase() + ")")); ex.removeAllViews(); String g = p == null ? "" : m.agarre(p); boolean per = p != null && mio && p.b.tipo == Bloque.PERFIL; ex.setVisibility(g.isEmpty() && !per ? View.GONE : View.VISIBLE); ex.setPadding(dp(8), dp(4), dp(8), dp(4));
-            if (per) { if (!m.solo()) ex.addView(chico("✎  Nombre", AZUL, () -> nombre(p.b, p))); if (m.taller == null) ex.addView(chico("🎨  Color", VERDE, () -> colores(f, m))); }
+        visor.oyente = p -> { sub.setText(p == null ? tit : p.b.titulo()); ex.removeAllViews(); String g = p == null ? "" : m.agarre(p); ex.setVisibility(g.isEmpty() ? View.GONE : View.VISIBLE);
             if (!g.isEmpty()) { TextView t = t(g, 15, Color.BLACK, true); t.setPadding(dp(12), dp(8), dp(8), dp(8)); ex.addView(t, new LinearLayout.LayoutParams(0, -2, 1)); TextView b = boton("Largo", AZUL, () -> largo(p, f, m)); b.setPadding(dp(16), dp(8), dp(16), dp(8)); ex.addView(b); } };
         abajo("🔍", "Zoom", () -> visor.zoom()); abajo("⛶", "Todo", () -> { String q = visor.todo(true); if (!q.isEmpty() && visor.elegida() == null) sub.setText(m.nombre + " · " + q); });
-        if (!m.solo() && mio && conNombre(m) > 0) { int du = 0; for (Bloque b : m.bloques) if (!b.duda.isEmpty()) du++; abajo("🏷", du > 0 ? "Nombres " + du + "?" : "Nombres", this::nombres); if (du > 0) pie.getChildAt(pie.getChildCount() - 1).setBackground(new android.graphics.drawable.InsetDrawable(caja(0xFFFFE9A8, 0, 8), dp(4))); }
-        if (mio && origen != null && origen.exists() && Motor.base(origen.getName()).equals(m.nombre)) { File o = origen; abajo("🔁", "Cambiar", () -> { String v = volverA; modo(java.util.Collections.singletonList(o), o.getName()); volverA = "visor"; }); }
         if (m.solo() && f.getPath().startsWith(Archivos.salida().getPath())) abajo("📏", "Pulgadas", () -> new AlertDialog.Builder(this).setTitle("¿Venía en pulgadas?").setMessage("Ahora mide " + medidas(m) + ".\nSi estaba dibujado en pulgadas, quedaría de " + Montaje.num((m.caja()[2] - m.caja()[0]) * 25.4) + " × " + Montaje.num((m.caja()[3] - m.caja()[1]) * 25.4) + " mm.").setPositiveButton("Pasar a milímetros", (a, b) -> { m.escala(25.4); guardar(f, m); mostrar(f, m); }).setNegativeButton("Así está bien", null).show());
+        File w = origen, pl = new File(madre(f), "Planos completos/" + Motor.base(f.getName()) + ".dxf"); if (w != null && w.exists() && w.getName().toLowerCase().endsWith(".dwg")) abajo("📄", "Plano", () -> { if (Motor.hecho(this, w, madre(f), Motor.PLANO) != null) ver(pl); else convertirUno(w, madre(f), Motor.PLANO); }); else if (pl.exists()) abajo("📄", "Plano", () -> ver(pl));
         abajo("📐", "ChpWork", () -> chpwork(f));
     }
 
-    private TextView chico(String s, int c, Runnable r) { TextView b = boton(s, c, r); b.setTextSize(15); b.setPadding(dp(14), dp(8), dp(14), dp(8)); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2); p.setMargins(dp(5), 0, dp(5), 0); b.setLayoutParams(p); return b; }
+    // ---------------- v1.4: el color de atrás ----------------
 
-    private void colores(File f, Montaje m) { visor.sostener(true); new AlertDialog.Builder(this).setTitle("Color del sólido").setItems(Dibujo.NOMBRES, (a, i) -> { for (Pieza p : m.piezas) if (p.b.tipo == Bloque.PERFIL) { p.color = i; p.solido = m.solo(); } guardar(f, m); mostrar(f, m); }).setOnDismissListener(a -> { if (visor != null) visor.sostener(false); }).setNegativeButton("Dejar así", null).show(); }
-
-    // ---------------- v1.3: los nombres de los perfiles ----------------
-
-    private boolean irNombres;
-    private static int conNombre(Montaje m) { int n = 0; for (Bloque b : m.bloques) if (b.tipo == Bloque.PERFIL && !b.anillos.isEmpty()) n++; return n; }
-
-    private Bitmap dibujito(Bloque b, int w, int h) { Montaje m = new Montaje(); Pieza p = new Pieza(b, M.nada()); p.solido = true; m.piezas.add(p); double[] c = b.caja(); double e = Math.min((w - 12) / Math.max(0.1, c[2] - c[0]), (h - 12) / Math.max(0.1, c[3] - c[1])); Bitmap x = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); Dibujo g = new Dibujo(); g.borde = 2.4f; g.fino = 1.2f; g.raya = 1; g.pintar(new Canvas(x), m, e, w / 2.0 - (c[0] + c[2]) / 2 * e, h / 2.0 + (c[1] + c[3]) / 2 * e); return x; }
-
-    private void nombres() {
-        Montaje m = abiertoM; if (m == null) return; limpiar("nombres", "Perfiles encontrados: " + conNombre(m)); LinearLayout l = lista(); List<Bloque> v = new ArrayList<>(); int du = 0; for (Bloque b : m.bloques) if (b.tipo == Bloque.PERFIL && !b.anillos.isEmpty()) { v.add(b); if (!b.duda.isEmpty()) du++; } v.sort((a, b) -> Boolean.compare(a.duda.isEmpty(), b.duda.isEmpty()));
-        for (Bloque b : v) { LinearLayout f = fila(); boolean si = b.duda.isEmpty(); f.setBackground(caja(si ? Color.WHITE : 0xFFFFE9A8, Color.BLACK, 8)); ImageView im = new ImageView(this); im.setImageBitmap(dibujito(b, dp(84), dp(56))); f.addView(im, new LinearLayout.LayoutParams(dp(84), dp(56))); LinearLayout x = new LinearLayout(this); x.setOrientation(LinearLayout.VERTICAL); x.setPadding(dp(12), 0, dp(6), 0); f.addView(x, new LinearLayout.LayoutParams(0, -2, 1)); x.addView(t(b.nombre, 18, Color.BLACK, true)); double[] c = b.caja(); int n = m.cuantas(b); x.addView(t(si ? Montaje.num(c[2] - c[0]) + " × " + Montaje.num(c[3] - c[1]) + (n > 1 ? " · hay " + n : "") : b.duda, 14, Color.BLACK, false)); f.addView(t(si ? "✔" : "?", 24, si ? VERDE : Color.BLACK, true)); f.setOnClickListener(q -> nombre(b, null)); l.addView(f); }
-        TextView no = t(du > 0 ? "Amarillo = revíselo usted. Toque uno para cambiarle el nombre." : "Toque uno para cambiarle el nombre.", 14, Color.BLACK, true); no.setPadding(0, dp(8), 0, dp(4)); l.addView(no);
-        TextView g = boton("✔  Guardar nombres", AZUL, () -> { boolean hubo = false; for (Bloque b : m.bloques) if (!b.duda.isEmpty()) { b.duda = ""; hubo = true; } if (hubo) guardar(abierto, m); mostrar(abierto, m); }); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.setMargins(dp(12), dp(4), dp(12), dp(8)); cuerpo.addView(g, p);
-        abajo("👁", "Ver plano", () -> mostrar(abierto, m)); abajo("📚", "Librería", this::libreria); abajo("🏠", "Inicio", this::casa);
-    }
-
-    /** ¿Cómo se llama este perfil? p = la pieza que tocó en el plano, o null si vino de la lista. */
-    private void nombre(Bloque b, Pieza p) {
-        Montaje m = abiertoM; if (visor != null) visor.sostener(true); LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); l.setPadding(dp(16), dp(10), dp(16), dp(4)); ScrollView sc = new ScrollView(this); sc.addView(l);
-        ImageView im = new ImageView(this); im.setImageBitmap(dibujito(b, dp(220), dp(120))); l.addView(im, new LinearLayout.LayoutParams(-1, dp(120))); double[] c = b.caja(); TextView me = t(Montaje.num(c[2] - c[0]) + " × " + Montaje.num(c[3] - c[1]) + " mm", 16, Color.BLACK, true); me.setGravity(Gravity.CENTER); l.addView(me);
-        LinearLayout f = new LinearLayout(this); f.setGravity(Gravity.CENTER_VERTICAL); f.setPadding(0, dp(8), 0, dp(6)); EditText et = new EditText(this); et.setText(b.nombre); et.setSelection(b.nombre.length()); et.setTextSize(19); et.setTypeface(Typeface.DEFAULT_BOLD); et.setTextColor(Color.BLACK); et.setSingleLine(true); et.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS); et.setBackground(caja(Color.WHITE, Color.BLACK, 8)); et.setPadding(dp(10), dp(9), dp(10), dp(9)); f.addView(et, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView mi = t("🎤", 21, Color.BLACK, false); mi.setGravity(Gravity.CENTER); mi.setContentDescription("Dictar el nombre"); mi.setBackground(caja(0xFFE3EEFB, Color.BLACK, 8)); LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(dp(48), dp(46)); q.leftMargin = dp(6); f.addView(mi, q); l.addView(f); EditText ca = campo; TextView mc = mic; campo = et; mic = mi; mi.setOnClickListener(v -> dictar());
-        Firma.Hallado h = Librero.buscar(this, m, b); if (!h.parecidos.isEmpty()) { l.addView(t("O escoja otro de la librería:", 15, Color.BLACK, true)); LinearLayout g = null; int k = 0; for (String n : h.parecidos) { if (k % 3 == 0) { g = new LinearLayout(this); l.addView(g); } TextView x = t(n, 14, Color.BLACK, true); x.setGravity(Gravity.CENTER); x.setSingleLine(true); x.setEllipsize(TextUtils.TruncateAt.MIDDLE); x.setPadding(dp(4), dp(10), dp(4), dp(10)); x.setBackground(caja(0xFFDFEAFA, Color.BLACK, 8)); LinearLayout.LayoutParams z = new LinearLayout.LayoutParams(0, -2, 1); z.setMargins(dp(3), dp(4), dp(3), dp(2)); g.addView(x, z); x.setOnClickListener(v -> { et.setText(n); et.setSelection(n.length()); }); k++; } while (k % 3 != 0) { g.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1)); k++; } }
-        int cu = m.cuantas(b); CheckBox ch = new CheckBox(this); ch.setText("Cambiar todos los iguales (" + cu + ")"); ch.setTextSize(16); ch.setTextColor(Color.BLACK); ch.setChecked(true); if (p != null && cu > 1) l.addView(ch);
-        AlertDialog a = new AlertDialog.Builder(this).setTitle("¿Cómo se llama este perfil?").setView(sc).setPositiveButton("✔ Guardar", null).setNegativeButton("Dejar así", null).create();
-        a.setOnDismissListener(z -> { if (oido != null) oido.parar(); campo = ca; mic = mc; if (visor != null) visor.sostener(false); }); a.show();
-        a.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String n = et.getText().toString().replaceAll("[|\\t\\n]+", " ").trim(); if (n.isEmpty()) { aviso("Escriba o dicte el nombre"); return; } boolean todos = p == null || cu < 2 || ch.isChecked(); Bloque x = b; String viejo = b.ref(); String suelta = m.taller == null ? Escritor.pieza(b, colorDe(m)) : "";
-            if (!todos) { x = b.copia(); p.b = x; m.bloques.add(x); if (visor != null) visor.elegir(null); } x.nombre = ""; String u = n; for (int i = 2; m.bloque(u) != null; i++) u = n + " (" + i + ")"; x.nombre = u; x.duda = ""; if (todos) { Librero.aprender(this, x, n); if (m.taller == null) borrarSuelta(viejo, m, suelta); }
-            guardar(abierto, m); boolean lis = donde.equals("nombres"); a.dismiss(); if (lis) nombres(); else mostrar(abierto, m); });
-    }
-    private static int colorDe(Montaje m) { for (Pieza p : m.piezas) if (p.b.tipo == Bloque.PERFIL) return p.color; return 0; }
-    /** La pieza suelta que había quedado con el nombre viejo (solo si es exactamente la que hizo la app). */
-    private void borrarSuelta(String viejo, Montaje m, String t) { try { String n = Motor.limpio((viejo.startsWith("Pieza ") ? m.nombre + " " : "") + viejo); File f = new File(new File(abierto.getParentFile(), "Perfiles"), n + ".dxf"); if (f.exists() && Motor.texto(f).equals(t)) f.delete(); } catch (Exception ignored) { } }
+    private VistaCapas hoja; static final int[] FONDOS = {0xFF000000, 0xFF30343A, 0xFF0A1C3C, 0xFFFFFFFF}; static final String[] NFONDOS = {"Negro", "Gris oscuro", "Azul oscuro", "Blanco"};
+    private boolean enVisor() { return donde.equals("visor") && abierto != null; }
+    private int fondo() { return pr.getInt("fondoColor", Color.BLACK); }
+    private void escogerFondo() { int k = 0; for (int i = 0; i < 4; i++) if (FONDOS[i] == fondo()) k = i; new AlertDialog.Builder(this).setTitle("Color del fondo").setSingleChoiceItems(NFONDOS, k, (a, i) -> { pr.edit().putInt("fondoColor", FONDOS[i]).apply(); if (hoja != null) hoja.fondo(FONDOS[i]); if (visor != null) visor.fondo(FONDOS[i]); a.dismiss(); }).show(); }
 
     private static String medidas(Montaje m) { double[] c = m.caja(); return Montaje.num(c[2] - c[0]) + " × " + Montaje.num(c[3] - c[1]) + " mm"; }
 
@@ -517,7 +440,7 @@ public class MainActivity extends Activity {
     private void chpwork(File f) {
         Intent i = f == null ? getPackageManager().getLaunchIntentForPackage("co.jose.miinventor") : new Intent(Intent.ACTION_VIEW).setPackage("co.jose.miinventor").setDataAndType(Proveedor.prestar(f), "application/dxf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try { if (i == null) throw new Exception(); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); }
-        catch (Exception e) { new AlertDialog.Builder(this).setMessage(f == null ? "ChpWork no está instalada. Instálela desde ChpApps." : "Para abrir el DXF de un toque necesita ChpWork v9.9 o más nueva. Actualícela desde ChpApps.").setPositiveButton("Entendido", null).show(); }
+        catch (Exception e) { new AlertDialog.Builder(this).setMessage(f == null ? "ChpWork no está instalada. Instálela desde ChpApps." : "Para abrir el DXF de un toque necesita ChpWork v10.2 o más nueva. Actualícela desde ChpApps.").setPositiveButton("Entendido", null).show(); }
     }
 
     /** Un DWG o DXF tocado en el gestor de archivos, o enviado desde WhatsApp. */
@@ -529,7 +452,7 @@ public class MainActivity extends Activity {
             String n = null; if (ContentResolver.SCHEME_FILE.equals(u.getScheme())) n = new File(u.getPath()).getName(); else try (Cursor c = getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) { if (c != null && c.moveToFirst()) n = c.getString(0); }
             if (n == null) n = "Plano.dwg"; n = Motor.limpio(n); String ex = n.toLowerCase(); if (!ex.endsWith(".dwg") && !ex.endsWith(".dxf")) { aviso("Ese archivo no es DWG ni DXF"); return true; }
             File d = new File(getCacheDir(), "recibido"); d.mkdirs(); File f = new File(d, n); try (InputStream in = getContentResolver().openInputStream(u); OutputStream o = new FileOutputStream(f)) { byte[] b = new byte[65536]; int k; while ((k = in.read(b)) > 0) o.write(b, 0, k); }
-            volverA = "inicio"; if (ex.endsWith(".dxf")) { origen = null; ver(f); } else modo(java.util.Collections.singletonList(f), n);
+            volverA = "inicio"; origen = null; if (ex.endsWith(".dxf")) ver(f); else como(n, modo -> convertirUno(f, Archivos.salida(), modo));
         } catch (Exception e) { aviso("No se pudo leer el archivo"); }
         return true;
     }
@@ -538,13 +461,13 @@ public class MainActivity extends Activity {
 
     private void menu(View v) {
         PopupMenu p = new PopupMenu(this, v); int s = pr.getInt("seg", 5); boolean f = pr.getBoolean("fondo", false);
-        p.getMenu().add(0, 6, 0, "☑  Marcar varias carpetas"); p.getMenu().add(0, 7, 0, "📁  Convertidos"); p.getMenu().add(0, 9, 0, "📚  Librería de perfiles"); p.getMenu().add(0, 8, 0, "📐  Abrir ChpWork"); p.getMenu().add(0, 1, 0, "⏱  Nombre y medidas: " + s + " segundos"); p.getMenu().add(0, 2, 0, (f ? "☑" : "☐") + "  Ver líneas del fondo (muros)"); p.getMenu().add(0, 3, 0, "🔄  Repetir todo lo marcado"); p.getMenu().add(0, 4, 0, "❓  Ayuda"); p.getMenu().add(0, 5, 0, "ℹ  Acerca de");
+        p.getMenu().add(0, 6, 0, "☑  Marcar varias carpetas"); p.getMenu().add(0, 7, 0, "📁  Convertidos"); p.getMenu().add(0, 8, 0, enVisor() ? "📐  Abrir este plano en ChpWork" : "📐  Abrir ChpWork"); p.getMenu().add(0, 9, 0, "🎨  Color del fondo"); p.getMenu().add(0, 1, 0, "⏱  Nombre y medidas: " + s + " segundos"); p.getMenu().add(0, 2, 0, (f ? "☑" : "☐") + "  Ver líneas del fondo (muros)"); p.getMenu().add(0, 3, 0, "🔄  Repetir todo lo marcado"); p.getMenu().add(0, 4, 0, "❓  Ayuda"); p.getMenu().add(0, 5, 0, "ℹ  Acerca de");
         p.setOnMenuItemClickListener(i -> {
             if (i.getItemId() == 1) { int[] q = {3, 5, 10, 20}; int k = 1; for (int j = 0; j < 4; j++) if (q[j] == s) k = j; new AlertDialog.Builder(this).setTitle("¿Cuánto dejo el nombre y las medidas?").setSingleChoiceItems(new String[]{"3 segundos", "5 segundos", "10 segundos", "20 segundos"}, k, (a, j) -> { pr.edit().putInt("seg", q[j]).apply(); if (visor != null) visor.segundos = q[j]; a.dismiss(); }).show(); }
             else if (i.getItemId() == 2) { pr.edit().putBoolean("fondo", !f).apply(); if (visor != null) { visor.dib.conFondo = !f; visor.invalidate(); } }
-            else if (i.getItemId() == 6) { if (Tanda.corriendo) tanda(); else inicio(); } else if (i.getItemId() == 7) { if (Tanda.corriendo) tanda(); else archivos(Archivos.salida()); } else if (i.getItemId() == 8) chpwork(null); else if (i.getItemId() == 9) { if (permiso()) libreria(); }
+            else if (i.getItemId() == 6) { if (Tanda.corriendo) tanda(); else inicio(); } else if (i.getItemId() == 7) { if (Tanda.corriendo) tanda(); else archivos(Archivos.salida()); } else if (i.getItemId() == 8) chpwork(enVisor() ? abierto : null); else if (i.getItemId() == 9) escogerFondo();
             else if (i.getItemId() == 3) { if (Tanda.corriendo) aviso("Ya está convirtiendo"); else if (marcadas.isEmpty() || planos.isEmpty()) aviso("Primero marque sus carpetas en ☰ «Marcar varias carpetas»"); else convertirMarcadas(true); }
-            else if (i.getItemId() == 4) texto("Ayuda", "1. Entre a la carpeta de sus DWG tocándola. La flecha azul ⬅ lo devuelve.\n\n2. «Imágenes» muestra los dibujos; «Lista» muestra nombre, peso y fecha. En la lista, toque el título para ordenar.\n\n3. Toque un plano y se abre en grande. Déjelo oprimido y queda marcado; después toque otros para marcarlos también.\n\n4. «Convertir» convierte toda la carpeta abierta, o solo los marcados, y le pregunta cómo:\n• Plano de taller: pasa con cotas, textos, achurados y rótulo, sin la basura. Solo pasan los layers prendidos.\n• Perfil: queda limpio, en sólido y con el color que escoja; las medidas salen al tocarlo.\nNo necesita internet y sus DWG no se tocan.\n\n5. «Buscar» muestra todos los lugares y todas las carpetas del celular. Escriba arriba, o dígalo con el micrófono 🎤, y busca en todo el celular: ALH 173, o solo 173.\n\n6. Si pasa archivos nuevos al celular, toque «Actualizar».\n\n7. El ✔ verde quiere decir que ya está convertido. Para ver sus DXF toque «Buscar» y luego «Convertidos» (la carpeta verde). Quedan en Descargas/MiBarra/ChpDwgDxf, en «Planos» y en «Perfiles», con las mismas carpetas y los mismos nombres.\n\n8. Si el plano es un montaje, cada pieza queda también suelta en Perfiles o en Accesorios.\n\n9. En el plano abierto, toque una pieza y le dice el nombre y las medidas. En un tornillo, «Largo» le cambia la medida.\n\n10. La app les pone el nombre a los perfiles comparándolos con su librería (☰ Librería de perfiles). Si no está segura, salen en amarillo en «Nombres». Toque uno para corregirlo; ella se acuerda para la próxima.\n\n11. «Cambiar» lo vuelve a convertir de la otra forma.");
+            else if (i.getItemId() == 4) texto("Ayuda", "1. Entre a la carpeta de sus DWG tocándola. La flecha azul ⬅ lo devuelve.\n\n2. «Imágenes» muestra los dibujos; «Lista» muestra nombre, peso y fecha. En la lista, toque el título para ordenar.\n\n3. Toque un plano y se abre en grande. Déjelo oprimido y queda marcado; después toque otros para marcarlos también.\n\n4. «Convertir» convierte toda la carpeta abierta, o solo los marcados, y pregunta cómo:\n   1 Plano: sale tal cual, con sus capas. Queda en la carpeta Planos completos.\n   2 Matriz: solo el perfil, en la capa 0. Las cotas van escondidas en la capa COTAS, en azul: salen al tocar el perfil y no se imprimen.\n   3 La app decide.\nNo necesita internet y sus DWG no se tocan.\n\n5. «Buscar» muestra todos los lugares y todas las carpetas del celular. Escriba arriba, o dígalo con el micrófono 🎤, y busca en todo el celular: ALH 173, o solo 173.\n\n6. Si pasa archivos nuevos al celular, toque «Actualizar».\n\n7. El ✔ verde quiere decir que ya está convertido. Para ver sus DXF toque «Buscar» y luego «Convertidos» (la carpeta verde). Quedan en Descargas/MiBarra/ChpDwgDxf, con las mismas carpetas y los mismos nombres.\n\n8. Si pide Matriz y el plano trae varias piezas, cada una queda también suelta en Perfiles o en Accesorios.\n\n9. El fondo sale negro, como en AutoCAD; se cambia en ☰ «Color del fondo». Con el plano abierto, ☰ «Abrir este plano en ChpWork» lo lleva para corregirlo. «Capas» prende y apaga capas, y al tocar una línea dice en qué capa está. En una matriz, toque el perfil y salen sus cotas; vuelva a tocar y se esconden. En un tornillo, «Largo» le cambia la medida.");
             else texto("ChpDwg→Dxf " + VERSION, "Hecha para Chepe Gallego.\n\nLee los DWG con LibreDWG, un programa libre (licencia GPL v3). El código de esta app está en github.com/JoseCampos46/mi-barra.");
             return true; }); p.show();
     }

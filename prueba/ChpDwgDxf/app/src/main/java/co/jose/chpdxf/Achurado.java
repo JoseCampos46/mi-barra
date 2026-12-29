@@ -8,6 +8,14 @@ import java.util.List;
 final class Achurado {
     private Achurado() { }
 
+    /** v10.2 · HATCH: 0 rayas a 45°, 1 cruzado, 2 punteado (concreto), 3 sólido. */
+    static Grupo relleno(Bloque b, int como, double paso) {
+        Grupo g = new Grupo(); g.clase = Grupo.ACHURADO; g.nombre = "Achurado"; double[] c = b.caja(); double lado = Math.max(c[2] - c[0], c[3] - c[1]); paso = Math.max(paso, lado / (como == 2 ? 60 : 700));
+        if (como == 3) { int n = 0; for (Anillo a : b.anillos) n += a.puntos().length; double[] p = new double[n]; int[] k = new int[b.anillos.size()]; int i = 0, j = 0; for (Anillo a : b.anillos) { double[] q = a.puntos(); k[j++] = i; System.arraycopy(q, 0, p, i, q.length); i += q.length; } Trazo t = Trazo.relleno(p); t.cortes = k; t.color = 0; g.t.add(t); return g; }
+        List<double[]> l = new ArrayList<>(); if (como == 2) puntos(b, paso, l); else { rayas(b, Math.PI / 4, paso, l); if (como == 1) rayas(b, -Math.PI / 4, paso, l); }
+        for (double[] q : l) { if (q.length == 4 && q[0] == q[2] && q[1] == q[3]) q = new double[]{q[0], q[1], q[0] + paso * 0.06, q[1]}; Trazo t = Trazo.linea(q); t.color = 0; g.t.add(t); } return g;
+    }
+
     static List<double[]> de(Bloque b) {
         List<double[]> o = new ArrayList<>();
         if (!b.cerrado()) return o;
@@ -63,7 +71,7 @@ final class Achurado {
         }
     }
 
-    static double[] cortes(Bloque b, double c, double s, double v) {
+    private static double[] cortes(Bloque b, double c, double s, double v) {
         double[] u = new double[16]; int n = 0;
         for (Anillo a : b.anillos) {
             double[] p = a.puntos(); int k = p.length / 2;

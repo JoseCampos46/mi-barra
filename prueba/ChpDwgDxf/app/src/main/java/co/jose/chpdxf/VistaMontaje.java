@@ -39,10 +39,13 @@ public class VistaMontaje extends View {
             @Override public boolean onScroll(MotionEvent a, MotionEvent b, float dx, float dy) { ox -= dx; oy -= dy; invalidate(); return true; }
             @Override public boolean onSingleTapUp(MotionEvent e) {
                 if (m == null) return true;
-                elegir(m.en((e.getX() - ox) / esc, (oy - e.getY()) / esc, 12 * d / esc)); return true;
+                Pieza q = m.en((e.getX() - ox) / esc, (oy - e.getY()) / esc, 12 * d / esc); if (q != null && q == dib.elegida) q = null; elegir(q); return true;
             }
         });
     }
+
+    /** El color de atrás. */
+    public void fondo(int c) { dib.fondo = c; setBackgroundColor(c); invalidate(); }
 
     public void poner(Montaje n) { m = n; dib.elegida = null; vista = 0; encuadrado = false; invalidate(); }
 
@@ -50,13 +53,13 @@ public class VistaMontaje extends View {
 
     public void elegir(Pieza q) {
         removeCallbacks(quitar); dib.elegida = q;
-        if (q != null) postDelayed(quitar, segundos * 1000L);
+        if (q != null && q.b.cotas.isEmpty()) postDelayed(quitar, segundos * 1000L);   // con cotas del plano se quedan hasta que vuelva a tocar
         if (oyente != null) oyente.toco(q);
         invalidate();
     }
 
     /** Mientras hay un cuadro abierto sobre la pieza, no se quita. */
-    public void sostener(boolean si) { removeCallbacks(quitar); if (!si && dib.elegida != null) postDelayed(quitar, segundos * 1000L); }
+    public void sostener(boolean si) { removeCallbacks(quitar); if (!si && dib.elegida != null && dib.elegida.b.cotas.isEmpty()) postDelayed(quitar, segundos * 1000L); }
 
     @Override protected void onDetachedFromWindow() { removeCallbacks(quitar); super.onDetachedFromWindow(); }
 
@@ -70,11 +73,12 @@ public class VistaMontaje extends View {
     public String todo(boolean seguir) {
         if (m == null || getWidth() == 0) return "";
         java.util.List<double[]> l = m.vistas(); if (seguir && l.size() > 1) vista = (vista + 1) % (l.size() + 1);
-        cuadrar(vista == 0 ? m.caja() : l.get(vista - 1)); return l.size() < 2 ? "" : vista == 0 ? "Todo el plano" : "Vista " + vista + " de " + l.size();
+        double[] k = vista == 0 ? m.caja() : l.get(vista - 1); if (m.solo() && !m.piezas.get(0).b.cotas.isEmpty()) { k = k.clone(); for (Trazo t : m.piezas.get(0).b.cotas) t.mover(m.piezas.get(0).m).caja(k); }
+        cuadrar(k); return l.size() < 2 ? "" : vista == 0 ? "Todo el plano" : "Vista " + vista + " de " + l.size();
     }
 
     private void cuadrar(double[] c) {
-        double w = Math.max(1, c[2] - c[0]), h = Math.max(1, c[3] - c[1]), a = getWidth() - 48 * d, b = getHeight() - 48 * d; if (m.solo()) { a -= 90 * d; b -= 90 * d; }
+        double w = Math.max(1, c[2] - c[0]), h = Math.max(1, c[3] - c[1]), a = getWidth() - 48 * d, b = getHeight() - 48 * d; if (m.solo() && m.piezas.get(0).b.cotas.isEmpty()) { a -= 90 * d; b -= 90 * d; }
         esc = Math.min(a / w, b / h); ox = getWidth() / 2.0 - (c[0] + c[2]) / 2 * esc; oy = getHeight() / 2.0 + (c[1] + c[3]) / 2 * esc; invalidate();
     }
 
@@ -88,13 +92,14 @@ public class VistaMontaje extends View {
         // de lejos las líneas se adelgazan, para que no tapen el gris del perfil
         dib.borde = (float) Math.max(0.7 * d, Math.min(1.9 * d, 0.45 * esc)); dib.fino = (float) Math.max(0.5 * d, Math.min(d, 0.25 * esc)); dib.raya = (float) Math.max(0.35 * d, Math.min(0.6 * d, 0.12 * esc));
         dib.pintar(c, m, esc, ox, oy);
-        if (dib.elegida != null) cotas(c, dib.elegida.caja());
+        if (dib.elegida != null) { if (dib.elegida.b.cotas.isEmpty()) cotas(c, dib.elegida.caja()); else DibujoCapas.cotas(c, dib.elegida.b.cotas, dib.elegida.m, esc, ox, oy, d, Completo.oscuro(dib.fondo)); }
     }
 
+    private static final int AZUL = 0xFF1257D6;
     /** Ancho abajo y alto a la derecha, por fuera de la pieza (o al otro lado si no caben). */
     private void cotas(Canvas c, double[] k) {
         float x0 = (float) (k[0] * esc + ox), x1 = (float) (k[2] * esc + ox), y0 = (float) (oy - k[3] * esc), y1 = (float) (oy - k[1] * esc), s = 14 * d, w = getWidth(), h = getHeight();
-        p.setColor(Color.BLACK); p.setStrokeWidth(1.4f * d); p.setStyle(Paint.Style.STROKE);
+        p.setColor(Completo.oscuro(dib.fondo) ? 0xFF6FB1FF : AZUL); p.setStrokeWidth(1.4f * d); p.setStyle(Paint.Style.STROKE);
         float yy = y1 + s + 30 * d < h ? y1 + s : y0 - s - 30 * d > 0 ? y0 - s : h - 34 * d, xx = x1 + s + 58 * d < w ? x1 + s : x0 - s - 58 * d > 0 ? x0 - s : w - 62 * d;
         c.drawLine(x0, yy, x1, yy, p); c.drawLine(x0, yy - 5 * d, x0, yy + 5 * d, p); c.drawLine(x1, yy - 5 * d, x1, yy + 5 * d, p);
         c.drawLine(xx, y0, xx, y1, p); c.drawLine(xx - 5 * d, y0, xx + 5 * d, y0, p); c.drawLine(xx - 5 * d, y1, xx + 5 * d, y1, p);
@@ -105,7 +110,7 @@ public class VistaMontaje extends View {
     private void letrero(Canvas c, String t, float x, float y) {
         p.setTextSize(16 * d); p.setTypeface(Typeface.DEFAULT_BOLD); p.setTextAlign(Paint.Align.CENTER); float a = p.measureText(t) / 2 + 6 * d; RectF r = new RectF(x - a, y - 12 * d, x + a, y + 12 * d);
         p.setStyle(Paint.Style.FILL); p.setColor(Color.WHITE); c.drawRoundRect(r, 5 * d, 5 * d, p);
-        p.setStyle(Paint.Style.STROKE); p.setColor(Color.BLACK); p.setStrokeWidth(d); c.drawRoundRect(r, 5 * d, 5 * d, p);
+        p.setStyle(Paint.Style.STROKE); p.setColor(AZUL); p.setStrokeWidth(d); c.drawRoundRect(r, 5 * d, 5 * d, p);
         p.setStyle(Paint.Style.FILL); c.drawText(t, x, y + 6 * d, p);
     }
 }

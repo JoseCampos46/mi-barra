@@ -18,7 +18,9 @@ import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
+import co.jose.chpdxf.Completo;
 import co.jose.chpdxf.Dibujo;
+import co.jose.chpdxf.DibujoCapas;
 import co.jose.chpdxf.Montaje;
 
 /** v1.1 · La imagen de cada plano: la que AutoCAD guardó dentro del DWG o, si ya está convertido, el dibujo limpio. */
@@ -46,9 +48,10 @@ final class Mini {
     }
 
     private static Bitmap deDxf(File f) {
-        if (f.length() > 6 << 20) return null;
-        try { Montaje m = Motor.leer(f, "x"); if (m.piezas.isEmpty() && m.taller == null) return null; double[] c = m.caja(); double w = Math.max(0.1, c[2] - c[0]), h = Math.max(0.1, c[3] - c[1]), e = Math.min((W - 24) / w, (H - 24) / h);
-            Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.RGB_565); Canvas k = new Canvas(b); k.drawColor(Color.WHITE); Dibujo d = new Dibujo(); boolean solo = m.solo(); if (solo) d.perfilSolido = m.piezas.get(0).solido; d.borde = solo ? 3 : 1.3f; d.fino = solo ? 2.4f : 1; d.raya = solo ? 1.2f : 0.5f; d.minimo = 26; d.pintar(k, m, e, W / 2.0 - (c[0] + c[2]) / 2 * e, H / 2.0 + (c[1] + c[3]) / 2 * e); return b; }
+        if (f.length() > 12 << 20) return null;
+        try { Completo t = Motor.completo(f, "x"); Montaje m = t.marcado ? null : t.piezas(); if (m == null || !t.propio && !Completo.esMatriz(m)) { double[] c = t.caja(false); double e = Math.min((W - 16) / Math.max(1e-6, c[2] - c[0]), (H - 16) / Math.max(1e-6, c[3] - c[1])); Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.RGB_565); Canvas k = new Canvas(b); k.drawColor(Color.WHITE); DibujoCapas d = new DibujoCapas(t); d.fino = 1; d.pintar(k, false, e, W / 2.0 - (c[0] + c[2]) / 2 * e, H / 2.0 + (c[1] + c[3]) / 2 * e, W, H); return b; }
+            if (m.piezas.isEmpty()) return null; double[] c = m.caja(); double w = Math.max(0.1, c[2] - c[0]), h = Math.max(0.1, c[3] - c[1]), e = Math.min((W - 24) / w, (H - 24) / h);
+            Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.RGB_565); Canvas k = new Canvas(b); k.drawColor(Color.WHITE); Dibujo d = new Dibujo(); boolean solo = m.solo(); d.borde = solo ? 3 : 1.3f; d.fino = solo ? 2.4f : 1; d.raya = solo ? 1.2f : 0.5f; d.minimo = 26; d.pintar(k, m, e, W / 2.0 - (c[0] + c[2]) / 2 * e, H / 2.0 + (c[1] + c[3]) / 2 * e); return b; }
         catch (Throwable t) { return null; }
     }
 

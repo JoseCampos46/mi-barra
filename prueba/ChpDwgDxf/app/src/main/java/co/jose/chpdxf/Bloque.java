@@ -14,25 +14,24 @@ public final class Bloque {
     public final List<Anillo> anillos = new ArrayList<>();
     /** Rayas finas propias: la cruz de la cabeza y la rosca. */
     public final List<Curva> marcas = new ArrayList<>();
+    /** v1.3: sus cotas (azules, solo salen al tocarlo). */
+    public final List<Trazo> cotas = new ArrayList<>();
     public boolean revisar;      // el largo del tornillo lo puso la app
     public double largo, grueso; // tornillos
     public double cabX, cabY, dirX, dirY;   // asiento y rumbo del cuerpo
-    public String capa;          // v1.3: el layer que traía (null = el de su tipo)
-    public String duda = "";     // v1.3: "" = el nombre está seguro; si no, por qué hay que revisarlo
     int cuerpo = -1;             // cuál anillo es el cuerpo
     private double[] caja;
     private List<double[]> achurado;
 
     /** Una copia aparte, para cambiarla sin tocar la otra. */
-    public Bloque copia() { Bloque b = new Bloque(); b.nombre = nombre; b.funcion = funcion; b.tipo = tipo; b.anillos.addAll(anillos); b.marcas.addAll(marcas); b.revisar = revisar; b.largo = largo; b.grueso = grueso; b.cabX = cabX; b.cabY = cabY; b.dirX = dirX; b.dirY = dirY; b.cuerpo = cuerpo; b.capa = capa; b.duda = duda; return b; }
+    public Bloque copia() { Bloque b = new Bloque(); b.nombre = nombre; b.funcion = funcion; b.tipo = tipo; b.anillos.addAll(anillos); b.marcas.addAll(marcas); b.cotas.addAll(cotas); b.revisar = revisar; b.largo = largo; b.grueso = grueso; b.cabX = cabX; b.cabY = cabY; b.dirX = dirX; b.dirY = dirY; b.cuerpo = cuerpo; return b; }
     public int cuerpo() { return cuerpo; }
     public void cuerpo(int i) { cuerpo = i; }
 
     public double[] caja() { if (caja == null) caja = Anillo.caja(anillos); return caja; }
     public void cambio() { caja = null; achurado = null; }
-    /** El área sin los huecos. */
-    public double neta() { double a = 0; for (int i = 0; i < anillos.size(); i++) a += i == 0 ? anillos.get(i).area() : -anillos.get(i).area(); return Math.max(0, a); }
     public boolean cerrado() { for (Anillo a : anillos) if (!a.cerrado) return false; return !anillos.isEmpty(); }
+    public Grupo relleno(int como, double paso) { return Achurado.relleno(this, como, paso); }
     public List<double[]> achurado() { if (achurado == null) achurado = Achurado.de(this); return achurado; }
     /** La referencia sin el número de la copia: «Madera 10 mm (3)» → «Madera 10 mm». */
     public String ref() { return nombre.replaceAll(" \\(\\d+\\)$", ""); }

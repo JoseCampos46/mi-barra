@@ -11,34 +11,32 @@ import java.util.Map;
 final class Plano {
     static final class Ent {
         String tipo, capa = "0", txt = "", nom = "";
-        double x, y, x2, y2, x3, y3, x4, y4, r, a1, a2, sx = 1, sy = 1, giro, ext = 1; boolean con11, invisible; int h72, h73, h74; String lt = "", estilo = ""; List<double[]> crudo; int band, col = 1, fil = 1; double dcol, dfil;
+        double x, y, x2, y2, r, a1, a2, sx = 1, sy = 1, giro, ext = 1; int band, col = 1, fil = 1; double dcol, dfil;
         double[] v = new double[0]; int nv;   // vértices x,y,panza
+        // v1.3: lo que hace falta para verlo tal cual
+        int color = 256, rgb = -1, h72, h73, peso = -1; String tl = ""; double tls = 1, ancho, giroR; boolean dirX, invisible; double[] q = new double[8]; int hayq;   // q = puntos 13 a 16
+        List<Object> crudo;   // achurados, multilíneas y multiguías: todos sus datos en orden
         final List<Double> nudos = new ArrayList<>(0), pesos = new ArrayList<>(0);
         void ver(double q) { if (nv + 3 > v.length) v = java.util.Arrays.copyOf(v, Math.max(24, v.length * 2)); v[nv] = q; v[nv + 1] = 0; v[nv + 2] = 0; nv += 3; }
     }
-    /** v1.3 · Un layer del plano: apagado o congelado no se ve. */
-    static final class Capa { String nom = "0", lt = "CONTINUOUS"; int color = 7; boolean apagada, congelada; }
-    static final class Blo { String nom; double bx, by; final List<Ent> e = new ArrayList<>(); int textos, atributos; boolean achurado; }
+    static final class Blo { String nom; double bx, by; final List<Ent> e = new ArrayList<>(), atr = new ArrayList<>(); int textos, atributos; boolean achurado; }
 
     final Map<String, Blo> bloques = new HashMap<>();
-    final List<Ent> ents = new ArrayList<>();
+    /** Una capa: color negativo = apagada. */
+    static final class Cap { String nom = "0"; int color = 7, rgb = -1, band, peso = -3; boolean imprime = true; String tl = ""; }
+    final Map<String, Cap> capas = new java.util.LinkedHashMap<>(); final Map<String, double[]> lineas = new HashMap<>(); double lts = 1, flecha = 2.5, escCota = 1;
+    final List<Ent> ents = new ArrayList<>(), papel = new ArrayList<>(), atr = new ArrayList<>();
     final List<String> notas = new ArrayList<>();   // comentarios 999 de ChpDwgDxf
     int unidades = 0, metrico = -1;
-    final Map<String, Capa> capas = new HashMap<>(); final Map<String, double[]> tipos = new HashMap<>(); final Map<String, Double> flechas = new HashMap<>(); double escalaTipos = 1;
-    final List<Ent> atributos = new ArrayList<>(); int enPapel;
-    Capa capa(String n) { return capas.get(n.toUpperCase(java.util.Locale.ROOT)); }
-    boolean congelada(String n) { Capa c = capa(n); return c != null && c.congelada; }
-    boolean seVe(String n) { Capa c = capa(n); return c == null || !(c.apagada || c.congelada); }
 
     static Plano leer(BufferedReader in) throws IOException {
-        Plano p = new Plano(); String c, v, sec = "", var = ""; Blo b = null; Ent e = null, poli = null; boolean papel = false, enBloque = false; String tabla = ""; Capa ca = null; List<Double> tl = null; double[] fl = null; String nl = "";
+        Plano p = new Plano(); String c, v, sec = "", var = ""; Blo b = null; Ent e = null, poli = null; boolean papel = false, enBloque = false; Cap ca = null; String nl = null; List<Double> dl = null;
         while ((c = in.readLine()) != null && (v = in.readLine()) != null) {
             int k; try { k = Integer.parseInt(c.trim()); } catch (NumberFormatException x) { throw new IOException("no es DXF"); }
             if (k == 999) { p.notas.add(v); continue; }
             if (k == 0) {
-                if (e != null && papel && !e.tipo.equals("VIEWPORT")) p.enPapel++;
-                if (e != null && !papel) meter(p, b, e, poli);
-                if (ca != null) p.capas.put(ca.nom.toUpperCase(java.util.Locale.ROOT), ca); if (tl != null && !nl.isEmpty()) { double[] q = new double[tl.size()]; for (int i = 0; i < q.length; i++) q[i] = tl.get(i); p.tipos.put(nl.toUpperCase(java.util.Locale.ROOT), q); } if (fl != null && !nl.isEmpty()) p.flechas.put(nl.toUpperCase(java.util.Locale.ROOT), fl[0] * (fl[1] <= 0 ? 1 : fl[1])); ca = null; tl = null; fl = null; nl = "";
+                if (e != null) meter(p, b, e, poli, papel);
+                if (ca != null) { p.capas.put(ca.nom, ca); ca = null; } if (nl != null) { double[] g = new double[dl.size()]; for (int i = 0; i < g.length; i++) g[i] = dl.get(i); p.lineas.put(nl.toUpperCase(java.util.Locale.ROOT), g); nl = null; }
                 if (e != null && e.tipo.equals("POLYLINE")) poli = e;
                 v = v.trim(); papel = false; e = null; enBloque = false;
                 if (v.equals("SEQEND")) poli = null;
@@ -46,41 +44,31 @@ final class Plano {
                 if (v.equals("ENDSEC") || v.equals("EOF")) { sec = ""; b = null; continue; }
                 if (v.equals("BLOCK")) { b = new Blo(); enBloque = true; continue; }
                 if (v.equals("ENDBLK")) { b = null; continue; }
-                if (sec.equals("TABLES")) { if (v.equals("LAYER")) ca = new Capa(); else if (v.equals("LTYPE")) tl = new ArrayList<>(); else if (v.equals("DIMSTYLE")) fl = new double[]{2.5, 1}; continue; }
-                if (sec.equals("BLOCKS") || sec.equals("ENTITIES")) { e = new Ent(); e.tipo = v; if (v.equals("HATCH")) e.crudo = new ArrayList<>(); if (v.equals("VERTEX")) e.sy = 0; }
+                if (sec.equals("TABLES")) { if (v.equals("LAYER")) ca = new Cap(); else if (v.equals("LTYPE")) { nl = ""; dl = new ArrayList<>(); } }
+                if (sec.equals("BLOCKS") || sec.equals("ENTITIES")) { e = new Ent(); e.tipo = v; if (v.equals("VERTEX")) e.sy = 0; if (v.equals("HATCH") || v.equals("MLINE") || v.equals("MULTILEADER") || v.equals("MLEADER") || v.equals("VIEWPORT") || v.equals("SOLID") || v.equals("TRACE") || v.equals("3DFACE")) e.crudo = new ArrayList<>(); }
                 continue;
             }
             if (sec.equals("?") && k == 2) { sec = v.trim(); continue; }
-            if (sec.equals("HEADER")) { if (k == 9) var = v.trim(); else if (k == 70 && var.equals("$INSUNITS")) p.unidades = (int) num(v); else if (k == 70 && var.equals("$MEASUREMENT")) p.metrico = (int) num(v); else if (k == 40 && var.equals("$LTSCALE")) p.escalaTipos = num(v) > 0 ? num(v) : 1; continue; }
-            if (sec.equals("TABLES")) {
-                if (ca != null) { if (k == 2) ca.nom = v.trim(); else if (k == 62) { int q = (int) num(v); ca.color = Math.abs(q); ca.apagada = q < 0; } else if (k == 70) ca.congelada = ((int) num(v) & 1) != 0; else if (k == 6) ca.lt = v.trim(); }
-                else if (tl != null) { if (k == 2) nl = v.trim(); else if (k == 49) tl.add(num(v)); }
-                else if (fl != null) { if (k == 2) nl = v.trim(); else if (k == 41) fl[0] = num(v); else if (k == 40) fl[1] = num(v); }
-                continue;
-            }
+            if (sec.equals("HEADER")) { if (k == 9) var = v.trim(); else if (k == 70 && var.equals("$INSUNITS")) p.unidades = (int) num(v); else if (k == 70 && var.equals("$MEASUREMENT")) p.metrico = (int) num(v); else if (k == 40) { if (var.equals("$LTSCALE")) p.lts = num(v); else if (var.equals("$DIMASZ")) p.flecha = num(v); else if (var.equals("$DIMSCALE")) p.escCota = num(v); } continue; }
+            if (ca != null) { switch (k) { case 2: ca.nom = v.trim(); break; case 70: ca.band = (int) num(v); break; case 62: ca.color = (int) num(v); break; case 420: ca.rgb = (int) num(v) & 0xFFFFFF; break; case 6: ca.tl = v.trim(); break; case 290: ca.imprime = num(v) != 0; break; case 370: ca.peso = (int) num(v); break; default: break; } continue; }
+            if (nl != null) { if (k == 2) nl = v.trim(); else if (k == 49) dl.add(num(v)); continue; }
             if (enBloque && b != null) { if (k == 2 && b.nom == null) { b.nom = v.trim(); p.bloques.put(b.nom, b); } else if (k == 10) b.bx = num(v); else if (k == 20) b.by = num(v); continue; }
             if (e == null) continue;
-            if (e.crudo != null && k < 1000 && k != 5 && k != 330 && k != 100 && k != 8 && k != 6 && k != 2) e.crudo.add(new double[]{k, num(v)});
+            if (e.crudo != null && k < 1000 && k != 5 && k != 330 && k != 100 && k != 102) { e.crudo.add(k); e.crudo.add(k == 1 || k == 2 || (k >= 300 && k < 310) ? (Object) v : (Object) num(v)); }
+            switch (k) {
+                case 62: e.color = (int) num(v); break; case 420: e.rgb = (int) num(v) & 0xFFFFFF; break; case 370: e.peso = (int) num(v); break; case 6: e.tl = v.trim(); break; case 48: e.tls = num(v); break; case 60: e.invisible = num(v) == 1; break;
+                case 72: e.h72 = (int) num(v); break; case 73: e.h73 = (int) num(v); break; case 74: if (e.tipo.equals("ATTRIB")) e.h73 = (int) num(v); break; case 43: e.ancho = num(v); break;
+                case 13: case 14: case 15: case 16: e.q[2 * (k - 13)] = num(v); e.hayq |= 1 << (k - 13); break; case 23: case 24: case 25: case 26: e.q[2 * (k - 23) + 1] = num(v); break; default: break;
+            }
             boolean poly = e.tipo.equals("LWPOLYLINE") || e.tipo.equals("LEADER"), spl = e.tipo.equals("SPLINE");
             switch (k) {
                 case 1: e.txt = e.txt + v; break;
-                case 3: if (e.tipo.equals("MTEXT")) e.txt += v; else if (e.estilo.isEmpty()) e.estilo = v.trim(); break;
+                case 3: if (e.tipo.equals("MTEXT")) e.txt += v; break;
                 case 2: if (e.nom.isEmpty()) e.nom = v.trim(); break;
                 case 8: e.capa = v.trim(); break;
                 case 10: if (poly || spl) e.ver(num(v)); else e.x = num(v); break;
                 case 20: if (poly || spl) { if (e.nv > 0) e.v[e.nv - 2] = num(v); } else e.y = num(v); break;
-                case 11: if (!spl) { e.x2 = num(v); e.con11 = true; } break;
-                case 12: e.x3 = num(v); break;
-                case 22: e.y3 = num(v); break;
-                case 13: e.x4 = num(v); break;
-                case 23: e.y4 = num(v); break;
-                case 14: if (e.tipo.endsWith("DIMENSION")) e.dcol = num(v); break;
-                case 24: if (e.tipo.endsWith("DIMENSION")) e.dfil = num(v); break;
-                case 6: e.lt = v.trim(); break;
-                case 60: e.invisible = num(v) == 1; break;
-                case 72: e.h72 = (int) num(v); break;
-                case 73: e.h73 = (int) num(v); break;
-                case 74: e.h74 = (int) num(v); break;
+                case 11: e.dirX = true; if (!spl) e.x2 = num(v); break;
                 case 21: if (!spl) e.y2 = num(v); break;
                 case 40: if (spl) e.nudos.add(num(v)); else e.r = num(v); break;
                 case 41: e.sx = num(v); e.pesos.add(e.sx); break;
@@ -100,9 +88,10 @@ final class Plano {
         return p;
     }
 
-    private static void meter(Plano p, Blo b, Ent e, Ent poli) {
+    private static void meter(Plano p, Blo b, Ent e, Ent poli, boolean papel) {
         if (e.tipo.equals("VERTEX")) { if (poli != null && (e.band & (16 | 128)) == 0) { poli.ver(e.x); poli.v[poli.nv - 2] = e.y; poli.v[poli.nv - 1] = e.sy; } return; }
-        if (e.tipo.equals("ATTRIB")) { if (b == null) p.atributos.add(e); return; }
+        if (e.tipo.equals("ATTRIB")) { (b != null ? b.atr : papel ? p.papel : p.atr).add(e); return; }
+        if (papel && b == null) { p.papel.add(e); return; }
         if (b != null) {
             if (e.tipo.equals("ATTDEF")) b.atributos++; else if (e.tipo.equals("TEXT") || e.tipo.equals("MTEXT")) { if (!e.txt.trim().isEmpty()) b.textos++; } else if (e.tipo.equals("HATCH")) b.achurado = true;
             b.e.add(e);
@@ -134,7 +123,7 @@ final class Plano {
         }
         int g = 0;
         if (o.size() > 1 && !e.tipo.equals("ARC")) { Curva a = o.get(0), z = o.get(o.size() - 1); if (Math.hypot(a.x1 - z.x2, a.y1 - z.y2) < 0.02) g = ++grupos; }
-        int pl = o.size() > 1 && !e.tipo.equals("CIRCLE") ? ++grupos : 0; for (Curva c : o) { c.capa = e.capa; c.grupo = g; c.poli = pl; c.lt = e.lt.isEmpty() ? null : e.lt; }
+        for (Curva c : o) { c.capa = e.capa; c.grupo = g; }
         return o;
     }
 
@@ -161,7 +150,7 @@ final class Plano {
 
     /** Texto limpio: sin códigos de formato; los renglones quedan separados por \n. */
     static String limpio(String t) {
-        t = t.replaceAll("\\\\P|\\\\X", "\n").replaceAll("\\\\[ACFHQTWfp][^;]*;", "").replaceAll("\\\\[LlOoKk]", "").replaceAll("[{}]", "").replaceAll("(?i)%%[uok]", "").replaceAll("(?i)%%d", "°").replaceAll("(?i)%%p", "±").replaceAll("(?i)%%c", "Ø").replaceAll("\\\\~", " ");
+        t = t.replaceAll("\\\\P|\\\\X", "\n").replaceAll("\\\\[ACFHQTWfp][^;]*;", "").replaceAll("\\\\[LlOoKk]", "").replaceAll("[{}]", "").replaceAll("(?i)%%[uod]", "").replaceAll("(?i)%%c", "Ø");
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\\\U\\+([0-9A-Fa-f]{4})").matcher(t); StringBuffer b = new StringBuffer();
         while (m.find()) m.appendReplacement(b, java.util.regex.Matcher.quoteReplacement(String.valueOf((char) Integer.parseInt(m.group(1), 16))));
         return m.appendTail(b).toString().trim();

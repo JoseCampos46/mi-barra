@@ -8,10 +8,6 @@ public final class Curva {
     public double x1, y1, x2, y2, cx, cy, r, a0 = Double.NaN, giro;
     public String capa = "0";
     int grupo;   // tramos de una misma polilínea cerrada
-    public String lt;   // v1.3: tipo de línea (null = continua)
-    public int poli;    // v1.3: tramos de una misma polilínea, en orden (0 = suelta)
-    Curva como(Curva o) { capa = o.capa; grupo = o.grupo; lt = o.lt; poli = o.poli; return this; }
-    public boolean vuelta() { return arco() && Math.abs(giro) > 2 * Math.PI - 1e-6; }
 
     public boolean arco() { return !Double.isNaN(a0); }
 
@@ -40,7 +36,7 @@ public final class Curva {
 
     public Curva alReves() {
         Curva c = arco() ? arco(cx, cy, r, a0 + giro, -giro) : new Curva();
-        c.x1 = x2; c.y1 = y2; c.x2 = x1; c.y2 = y1; c.como(this);
+        c.x1 = x2; c.y1 = y2; c.x2 = x1; c.y2 = y1; c.capa = capa; c.grupo = grupo;
         return c;
     }
 
@@ -51,14 +47,14 @@ public final class Curva {
         List<Curva> o = new ArrayList<>();
         double sx = Math.hypot(m[0], m[1]), sy = Math.hypot(m[2], m[3]), det = m[0] * m[3] - m[1] * m[2];
         if (!arco()) {
-            Curva c = recta(M.x(m, x1, y1), M.y(m, x1, y1), M.x(m, x2, y2), M.y(m, x2, y2)); c.como(this); o.add(c);
+            Curva c = recta(M.x(m, x1, y1), M.y(m, x1, y1), M.x(m, x2, y2), M.y(m, x2, y2)); c.capa = capa; c.grupo = grupo; o.add(c);
         } else if (Math.abs(sx - sy) < 1e-6 * Math.max(1, sx)) {
             double X = M.x(m, cx, cy), Y = M.y(m, cx, cy), px = M.x(m, x1, y1), py = M.y(m, x1, y1);
-            Curva c = arco(X, Y, r * sx, Math.atan2(py - Y, px - X), det < 0 ? -giro : giro); c.como(this);
+            Curva c = arco(X, Y, r * sx, Math.atan2(py - Y, px - X), det < 0 ? -giro : giro); c.capa = capa; c.grupo = grupo;
             c.x1 = px; c.y1 = py; c.x2 = M.x(m, x2, y2); c.y2 = M.y(m, x2, y2); o.add(c);
         } else {
             double[] q = puntos(0.1);
-            for (int i = 0; i + 3 < q.length; i += 2) { Curva c = recta(M.x(m, q[i], q[i + 1]), M.y(m, q[i], q[i + 1]), M.x(m, q[i + 2], q[i + 3]), M.y(m, q[i + 2], q[i + 3])); c.como(this); o.add(c); }
+            for (int i = 0; i + 3 < q.length; i += 2) { Curva c = recta(M.x(m, q[i], q[i + 1]), M.y(m, q[i], q[i + 1]), M.x(m, q[i + 2], q[i + 3]), M.y(m, q[i + 2], q[i + 3])); c.capa = capa; c.grupo = grupo; o.add(c); }
         }
         return o;
     }

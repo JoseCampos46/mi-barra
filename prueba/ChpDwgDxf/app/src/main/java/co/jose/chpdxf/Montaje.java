@@ -10,16 +10,14 @@ public final class Montaje {
     public final List<Pieza> piezas = new ArrayList<>();
     public final List<Curva> fondo = new ArrayList<>();
     public final List<String> avisos = new ArrayList<>();
-    public Taller taller;      // v1.3: no es null si es un plano de taller completo
     public boolean pulgadas;   // el archivo dice que está en pulgadas
 
     /** Un solo perfil: su archivo va sin relleno, listo para extruir. */
-    public boolean solo() { return piezas.size() == 1 && taller == null; }
+    public boolean solo() { return piezas.size() == 1; }
 
     public double[] caja() {
         double[] c = {1e30, 1e30, -1e30, -1e30};
         for (Pieza p : piezas) { double[] b = p.caja(); Anillo.meter(c, b[0], b[1]); Anillo.meter(c, b[2], b[3]); }
-        if (taller != null) { double[] t = taller.caja(); if (t[0] <= t[2]) { Anillo.meter(c, t[0], t[1]); Anillo.meter(c, t[2], t[3]); } }
         if (c[0] > c[2]) return new double[]{0, 0, 1, 1};
         return c;
     }
@@ -86,7 +84,7 @@ public final class Montaje {
                 l.set(i, n);
             }
             List<Curva> m = new ArrayList<>(); for (Curva c : b.marcas) m.addAll(c.mover(e)); b.marcas.clear(); b.marcas.addAll(m);
-            b.largo *= f; b.grueso *= f; b.cabX *= f; b.cabY *= f; b.cambio();
+            b.cotas.clear(); b.largo *= f; b.grueso *= f; b.cabX *= f; b.cabY *= f; b.cambio();
         }
         for (Pieza p : piezas) { p.m[4] *= f; p.m[5] *= f; }
         List<Curva> g = new ArrayList<>(); for (Curva c : fondo) g.addAll(c.mover(e)); fondo.clear(); fondo.addAll(g);

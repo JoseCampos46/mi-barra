@@ -42,9 +42,6 @@ final class Archivos {
         p = p.replaceAll("^/+", "").replaceAll("^Download(/|$)", ""); return p.isEmpty() ? salida() : new File(salida(), p);
     }
 
-    /** v1.3 · Los planos de taller en «Planos» y los perfiles en «Perfiles». */
-    static File destino(Context c, File carpeta, int modo) { String s = modo == Motor.PLANO ? "Planos" : "Perfiles", a = salida().getPath(), p = carpeta.getPath().startsWith(c.getCacheDir().getPath()) ? a : destino(c, carpeta).getPath(); return new File(salida(), s + p.substring(a.length())); }
-
     static String corto(Context c, File carpeta) {
         String p = carpeta.getPath(), r0 = Environment.getExternalStorageDirectory().getPath();
         if (p.startsWith(r0)) p = p.substring(r0.length()); else p = p.replaceFirst("^/storage/[^/]+", "Tarjeta");

@@ -25,25 +25,28 @@ public final class Lector {
     private final Map<String, String[]> notas = new HashMap<>();
     private final List<String[]> letreros = new ArrayList<>();  // {texto}
     private final List<double[]> puntas = new ArrayList<>();    // punta de la flecha de cada letrero (o null)
-    private boolean propio, todoSeVe;
+    private boolean propio;
 
     public static Montaje leer(String dxf, String nombre) throws IOException { return leer(new BufferedReader(new StringReader(dxf)), nombre); }
 
     public static Montaje leer(BufferedReader in, String nombre) throws IOException {
-        Lector l = new Lector(); l.p = Plano.leer(in); l.m.nombre = nombre; l.armar(); if (!l.m.piezas.isEmpty() || l.m.taller != null) return l.m;
-        Lector o = new Lector(); o.p = l.p; o.todoSeVe = true; o.m.nombre = nombre; o.armar(); return o.m.piezas.isEmpty() ? l.m : o.m;   // los layers apagados solo se miran si no quedó nada
+        return de(Plano.leer(in), nombre);
     }
+    static Montaje de(Plano p, String nombre) { Lector l = new Lector(); l.p = p; l.m.nombre = nombre; l.armar(); l.cotas(); return l.m; }
 
-    /** v1.3 · Plano de taller: todo lo que se ve, sin basura. */
-    public static Montaje taller(BufferedReader in, String nombre) throws IOException {
-        Lector l = new Lector(); l.p = Plano.leer(in); l.m.nombre = nombre; Taller.armar(l.p, l, l.m, false); l.cerrarTaller(); return l.m;
+    // ---------------- v1.3: las cotas del plano, cada una con su perfil ----------------
+
+    private final List<Object[]> dims = new ArrayList<>();   // {entidad, matriz}
+
+    private void cotas() {
+        if (dims.isEmpty() || m.piezas.isEmpty()) return; Completo c = new Completo(p);
+        for (Object[] q : dims) {
+            Plano.Ent e = (Plano.Ent) q[0]; double[] mat = (double[]) q[1], z = Cotas.puntos(e); if (z.length == 0) continue; Pieza en = null; double mejor = 1e30;
+            for (Pieza a : m.piezas) { double[] k = a.caja(); double w = k[2] - k[0], h = k[3] - k[1], tol = 0.3 + 0.01 * Math.max(w, h); boolean si = true; for (int i = 0; i < z.length; i += 2) { double x = M.x(mat, z[i], z[i + 1]), y = M.y(mat, z[i], z[i + 1]); if (x < k[0] - tol || x > k[2] + tol || y < k[1] - tol || y > k[3] + tol) si = false; } double t = w * h * (a.b.tipo == Bloque.PERFIL ? 1 : 3); if (si && t < mejor) { mejor = t; en = a; } }
+            if (en == null) continue; double[] f = M.por(M.alReves(en.m), mat); for (Trazo t : Cotas.de(p, e, c)) en.b.cotas.add(t.mover(f));
+        }
     }
-    private void cerrarTaller() {
-        Map<Bloque, Boolean> ya = new java.util.LinkedHashMap<>(); for (Pieza q : m.piezas) ya.put(q.b, true); m.bloques.addAll(ya.keySet()); Set<String> n = new HashSet<>(); int k = 0;
-        for (Bloque b : m.bloques) { if (b.nombre.startsWith("Pieza ")) { do b.nombre = "Pieza " + (++k); while (!n.add(b.nombre)); } else n.add(b.nombre); }
-    }
-    private boolean seVe(Plano.Ent e, String en) { return todoSeVe || (!e.invisible && p.seVe(en != null && e.capa.equals("0") ? en : e.capa));
-    }
+    private static void propias(List<Plano.Ent> l, Bloque b, Completo c) { for (Plano.Ent e : l) if (e.capa.equals("COTAS")) c.poner(e, M.nada(), b.cotas, 0, "0", 5, -1, 0); for (Trazo t : b.cotas) { t.guiones = null; t.grosor = 0; } }
 
     // ---------------- capas que no son piezas ----------------
 
@@ -54,27 +57,21 @@ public final class Lector {
     private static boolean oculta(String capa) { return capa.toUpperCase(Locale.ROOT).matches(".*(OCULT|HIDDEN|DASH|PUNTEAD).*"); }
 
     // ---------------- armado ----------------
-    private int colorPropio;
 
     private void armar() {
         m.pulgadas = p.unidades == 1 || (p.unidades == 0 && p.metrico == 0);
         for (String n : p.notas) if (n.startsWith("CHPDXF|")) { propio = true; String[] q = n.split("\\|", -1); if (q.length >= 12) notas.put(q[1], q); }
         for (String n : p.notas) if (n.startsWith("CHPPIEZA|")) { unaPieza(n.split("\\|", -1)); if (!m.piezas.isEmpty()) return; }
         if (propio) m.pulgadas = false;
-        int color = 0; boolean taller = false; Map<String, String> dudas = new HashMap<>(); for (String n : p.notas) { if (n.startsWith("CHPCOLOR|")) color = ent(n.substring(9)); if (n.startsWith("CHPTALLER|")) taller = true; if (n.startsWith("CHPDUDA|")) { String[] q = n.split("\\|", -1); if (q.length > 2) dudas.put(q[1], q[2]); } }
-        if (taller) { propio = true; Taller.armar(p, this, m, true); for (Pieza q : m.piezas) if (!m.bloques.contains(q.b)) m.bloques.add(q.b); }
-        for (Map.Entry<String, String> d : dudas.entrySet()) if (p.bloques.containsKey(d.getKey())) { Bloque b = bloque(p.bloques.get(d.getKey())); if (b != null) b.duda = d.getValue(); }
-        if (taller) return; colorPropio = color;
         letreros();
-        recorrer(p.ents, M.nada(), 0);
-        if (!propio) { tornillos(); sueltas(); vidriosDobles(); nombres(); }
+        recorrer(p.ents, M.nada(), 0); if (!propio && m.piezas.isEmpty() && sueltas.isEmpty() && cabezas.isEmpty()) { conApagadas = true; recorrer(p.ents, M.nada(), 0); }
+        if (!propio) { List<Curva> u = unicas(sueltas); sueltas.clear(); sueltas.addAll(u); tornillos(); sueltas(); vidriosDobles(); nombres(); }
         else for (Curva c : sueltas) m.fondo.add(c);
         if (m.piezas.size() == 1) {
             Bloque b = m.piezas.get(0).b;
             if (!propio && !m.nombre.isEmpty() && (b.nombre.startsWith("Pieza ") || p.ents.size() <= 3)) b.nombre = m.nombre;
             if (!propio && b.tipo == Bloque.OTRO) b.tipo = porNombre(b.nombre);
         }
-        if (colorPropio > 0) for (Pieza q : m.piezas) if (q.b.tipo == Bloque.PERFIL) q.color = colorPropio;
         Collections.sort(m.piezas, (a, b) -> Montaje.orden(a.b) - Montaje.orden(b.b));
         for (Pieza q : m.piezas) if (!m.bloques.contains(q.b)) m.bloques.add(q.b);
         for (Bloque b : m.bloques) {
@@ -87,11 +84,11 @@ public final class Lector {
     private void unaPieza(String[] n) {
         if (n.length < 4) return;
         Bloque b = new Bloque(); b.nombre = n[1]; b.funcion = n[2]; b.tipo = ent(n[3]); List<Curva> l = new ArrayList<>();
-        for (Plano.Ent e : p.ents) l.addAll(Plano.tramos(e));
+        for (Plano.Ent e : p.ents) if (!e.capa.equals("COTAS")) l.addAll(Plano.tramos(e)); propias(p.ents, b, new Completo(p));
         for (Anillo a : anillos(l)) if (a.cerrado) b.anillos.add(a);
         if (b.anillos.isEmpty()) return;
         Collections.sort(b.anillos, (x, y) -> Double.compare(y.area(), x.area()));
-        m.pulgadas = false; Pieza z = new Pieza(b, M.nada()); if (n.length > 4) { z.color = Math.max(0, Math.min(7, ent(n[4]))); z.solido = true; } m.piezas.add(z); m.bloques.add(b);
+        m.pulgadas = false; m.piezas.add(new Pieza(b, M.nada())); m.bloques.add(b);
     }
 
     private void letreros() {
@@ -105,10 +102,15 @@ public final class Lector {
         }
     }
 
+    private boolean conApagadas;
+    /** Lo que está en una capa apagada o congelada no se ve en el plano: no es pieza. */
+    private boolean apagada(String capa) { if (propio || conApagadas) return false; Plano.Cap c = p.capas.get(capa); return c != null && (c.color < 0 || (c.band & 1) != 0); }
+
     private void recorrer(List<Plano.Ent> l, double[] mat, int hondo) {
         if (hondo > 8) return;
         for (Plano.Ent e : l) {
-            if (!seVe(e, null)) continue;
+            if (hondo == 0 && apagada(e.capa) && !e.tipo.equals("DIMENSION")) continue;
+            if (e.tipo.equals("DIMENSION")) { dims.add(new Object[]{e, mat}); continue; }
             if (e.tipo.equals("INSERT")) {
                 Plano.Blo b = p.bloques.get(e.nom);
                 if (b == null || rotulo(b) || e.nom.toUpperCase(Locale.ROOT).startsWith("*D") || e.nom.toUpperCase(Locale.ROOT).startsWith("*X")) continue;
@@ -125,7 +127,7 @@ public final class Lector {
     }
 
     /** Marco con rótulo, burbujas de detalle y demás cosas con letreros por dentro. */
-    boolean rotulo(Plano.Blo b) {
+    private boolean rotulo(Plano.Blo b) {
         if (propio) return false;
         if (b.nom.toUpperCase(Locale.ROOT).matches("(FORM|FORMATO|MARCO|ROTULO|TITLE|MARGEN|CAJETIN).*")) return true;
         if (b.textos + b.atributos >= 6) { for (Plano.Ent e : b.e) if (e.tipo.endsWith("POLYLINE") && (e.band & 1) != 0 && e.nv > 24 && !basura(e.capa)) return false; return true; }
@@ -135,16 +137,16 @@ public final class Lector {
 
     // ---------------- un bloque del plano → una pieza ----------------
 
-    Bloque bloque(Plano.Blo b) {
+    private Bloque bloque(Plano.Blo b) {
         if (hechos.containsKey(b.nom)) return hechos.get(b.nom);
         Bloque o = new Bloque(); o.nombre = b.nom.startsWith("*") ? "Pieza " + b.nom.substring(1) : b.nom.replaceAll("^A\\$C", "Pieza ");
-        String[] n = notas.get(b.nom);
-        List<Curva> buenas = new ArrayList<>(); double[] eje = null;
+        String[] n = notas.get(b.nom); if (propio) propias(b.e, o, new Completo(p)); else { Completo k = null; for (Plano.Ent e : b.e) if (e.tipo.equals("DIMENSION")) { if (k == null) k = new Completo(p); o.cotas.addAll(Cotas.de(p, e, k)); } }
+        List<Curva> buenas = new ArrayList<>(); double[] eje = null; 
         for (Plano.Ent e : b.e) {
-            if (!propio && !seVe(e, null)) continue;
-            if (!propio && basura(e.capa)) { if (e.tipo.equals("LINE")) eje = new double[]{e.x, e.y, e.x2, e.y2}; continue; }
+            if (basura(e.capa)) { if (e.tipo.equals("LINE")) eje = new double[]{e.x, e.y, e.x2, e.y2}; continue; }
             for (Curva c : Plano.tramos(e)) if (propio && c.capa.equals("ROSCAS")) o.marcas.add(c); else if (!propio || !c.capa.equals("RAYITAS")) buenas.add(c);
         }
+        if (!propio) buenas = unicas(buenas);
         List<Anillo> abiertas = new ArrayList<>();
         for (Anillo a : anillos(buenas)) if (a.cerrado && a.area() > 0.05) o.anillos.add(a); else abiertas.add(a);
         if (o.anillos.isEmpty()) {   // no cerró: segundo intento con las puntas a medio milímetro
@@ -160,13 +162,20 @@ public final class Lector {
         hechos.put(b.nom, o); return o;
     }
 
-    static List<Anillo> anillos(List<Curva> l) {
-        Map<String, List<Curva>> g = new java.util.LinkedHashMap<>(); List<Anillo> o = new ArrayList<>(); for (Curva c : l) if (c.vuelta()) { Anillo a = new Anillo(); a.capa = c.capa; a.cerrado = true; a.tramos.add(c); o.add(a); } else g.computeIfAbsent(c.capa + "|" + c.grupo, k -> new ArrayList<>()).add(c);
-        for (List<Curva> c : g.values()) o.addAll(Anillo.unir(c, 0.02));
+    /** Quita las líneas repetidas: la misma línea dibujada dos veces no deja cerrar el contorno. */
+    private static List<Curva> unicas(List<Curva> l) {
+        Set<String> ya = new HashSet<>(); List<Curva> o = new ArrayList<>();
+        for (Curva c : l) { long a = Math.round(c.x1 * 1e3), b = Math.round(c.y1 * 1e3), d = Math.round(c.x2 * 1e3), e = Math.round(c.y2 * 1e3); String x = a + "," + b, y = d + "," + e, m = ""; if (c.arco()) { double t = c.a0 + c.giro / 2; m = Math.round((c.cx + c.r * Math.cos(t)) * 1e3) + "," + Math.round((c.cy + c.r * Math.sin(t)) * 1e3); } if (ya.add((x.compareTo(y) < 0 ? x + "|" + y : y + "|" + x) + "|" + m)) o.add(c); }
         return o;
     }
 
-    static int ent(String s) { return (int) Plano.num(s); }
+    private static List<Anillo> anillos(List<Curva> l) {
+        Map<String, List<Curva>> g = new java.util.LinkedHashMap<>(); for (Curva c : l) g.computeIfAbsent(c.capa + "|" + c.grupo, k -> new ArrayList<>()).add(c);
+        List<Anillo> o = new ArrayList<>(); for (List<Curva> c : g.values()) o.addAll(Anillo.unir(c, 0.02));
+        return o;
+    }
+
+    private static int ent(String s) { return (int) Plano.num(s); }
 
     static int porNombre(String n) {
         n = sinTildes(n).toUpperCase(Locale.ROOT);
@@ -200,7 +209,7 @@ public final class Lector {
         if (o.tipo == Bloque.TORNILLO || o.tipo == Bloque.REMACHE || o.tipo == Bloque.TUERCA) o.marcas.addAll(dentro);
     }
 
-    static boolean redondo(Anillo a) {
+    private static boolean redondo(Anillo a) {
         double cx = 0, cy = 0, R = 0; for (Curva k : a.tramos) { if (!k.arco()) return false; if (R > 0 && (Math.abs(k.r - R) > 0.01 || Math.hypot(k.cx - cx, k.cy - cy) > 0.01)) return false; cx = k.cx; cy = k.cy; R = k.r; } return R > 0;
     }
 
@@ -324,7 +333,7 @@ public final class Lector {
 
     private static boolean cercaOAdentro(Anillo a, double x, double y) { if (a.adentro(x, y)) return true; Bloque b = new Bloque(); b.anillos.add(a); return b.distancia(x, y) < 0.05; }
 
-    static boolean igual(Bloque a, Bloque b) {
+    private static boolean igual(Bloque a, Bloque b) {
         if (a.anillos.size() != b.anillos.size()) return false;
         for (int i = 0; i < a.anillos.size(); i++) { double[] p = a.anillos.get(i).puntos(), q = b.anillos.get(i).puntos(); if (p.length != q.length || Math.abs(a.anillos.get(i).area() - b.anillos.get(i).area()) > 0.01) return false;
             for (int j = 0; j < p.length; j += 2) if (b.anillos.get(i).tramos.size() > 0 && Math.abs(b.distancia(p[j], p[j + 1])) > 0.02) return false; }
