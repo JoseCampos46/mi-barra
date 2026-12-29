@@ -3,6 +3,7 @@ on:
   push:
     branches: [prueba-claude]
     paths: ['prueba/**', '.github/workflows/prueba.yml']
+permissions: {contents: write}
 jobs:
   dwg:
     runs-on: ubuntu-latest
@@ -41,3 +42,8 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: fotos-dwg, path: fotos}
+      - if: always()
+        run: |
+          sudo apt-get install -y -q imagemagick >/dev/null 2>&1 || true
+          cd fotos && for f in *.png; do convert "$f" -resize 45% -quality 80 "${f%.png}.jpg" && rm "$f"; done; cd ..
+          git config user.name prueba; git config user.email prueba@local; git add -f fotos; git commit -qm "Fotos de la prueba"; git push -q origin HEAD:prueba-claude
