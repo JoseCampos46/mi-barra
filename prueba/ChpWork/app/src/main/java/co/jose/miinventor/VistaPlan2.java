@@ -90,12 +90,12 @@ final class VistaPlan2 extends View {
 
     double mx(float x) { return (x - ox) / esc; } double my(float y) { return (oyy - y) / esc; }
     float px(double x) { return (float) (x * esc + ox); } float py(double y) { return (float) (oyy - y * esc); }
-    void acercar(double f, float x, float y) { double e = Math.max(1e-5, Math.min(5000, esc * f)); f = e / esc; ox = x - (x - ox) * f; oyy = y - (y - oyy) * f; esc = e; invalidate(); }
-    boolean todoTodo, lejos;   // lejos: hay algo suelto lejísimos, que dejaría el dibujo como un punto
-    void todo() { if (getWidth() == 0) return; double[] c = p.caja(); if (p.ents.size() > 7) { List<double[]> l = new ArrayList<>(); for (Plan2.Ent e : p.ents.values()) if (!e.oculta) l.add(p.caja(e)); double[] k = Completo.principal(l); if (k != null && !todoTodo) c = k; lejos = k != null; } if (c == null) c = new double[]{-20, -20, 180, 180}; double w = Math.max(5, c[2] - c[0]), h = Math.max(5, c[3] - c[1]); esc = Math.min((getWidth() - 56 * d) / w, (getHeight() - 56 * d) / h); ox = getWidth() / 2.0 - (c[0] + c[2]) / 2 * esc; oyy = getHeight() / 2.0 + (c[1] + c[3]) / 2 * esc; invalidate(); }
+    void acercar(double f, float x, float y) { double e = Math.max(1e-5, Math.min(5000, esc * f)); f = e / esc; ox = x - (x - ox) * f; oyy = y - (y - oyy) * f; esc = e; quieta = false; invalidate(); }
+    boolean todoTodo, lejos, quieta;   // lejos: hay algo suelto lejísimos, que dejaría el dibujo como un punto
+    void todo() { if (getWidth() == 0) return; double[] c = p.caja(); if (p.ents.size() > 7) { List<double[]> l = new ArrayList<>(); for (Plan2.Ent e : p.ents.values()) if (!e.oculta) l.add(p.caja(e)); double[] k = Completo.principal(l); if (k != null && !todoTodo) c = k; lejos = k != null; } if (c == null) c = new double[]{-20, -20, 180, 180}; double w = Math.max(5, c[2] - c[0]), h = Math.max(5, c[3] - c[1]); esc = Math.min((getWidth() - 56 * d) / w, (getHeight() - 56 * d) / h); ox = getWidth() / 2.0 - (c[0] + c[2]) / 2 * esc; oyy = getHeight() / 2.0 + (c[1] + c[3]) / 2 * esc; quieta = true; invalidate(); }
     /** Todo, pero dejando campo alrededor para seguir poniendo piezas. */
     void todoConSitio() { todo(); acercar(0.5, getWidth() / 2f, getHeight() / 2f); }
-    @Override protected void onSizeChanged(int w, int h, int a, int b) { if (!puesto && w > 0) { puesto = true; todo(); } else if (b > 0) { oyy += (h - b) / 2.0; ox += (w - a) / 2.0; } }
+    @Override protected void onSizeChanged(int w, int h, int a, int b) { if ((!puesto || quieta) && w > 0) { puesto = true; todo(); } else if (b > 0) { oyy += (h - b) / 2.0; ox += (w - a) / 2.0; } }
 
     // ---------------- buscar con el cuadrito ----------------
 
@@ -145,7 +145,7 @@ final class VistaPlan2 extends View {
     public boolean onTouchEvent(MotionEvent e) {
         z.onTouchEvent(e); int n = e.getPointerCount(), a = e.getActionMasked();
         if (n >= 2) {
-            float x = (e.getX(0) + e.getX(1)) / 2, y = (e.getY(0) + e.getY(1)) / 2; if (!dos) { dos = true; cursor = false; ventana = false; agarrado = null; desde = null; punta = -1; cotaMano = null; } else if (a == MotionEvent.ACTION_MOVE) { ox += x - ux; oyy += y - uy; } ux = x; uy = y; invalidate(); return true;
+            float x = (e.getX(0) + e.getX(1)) / 2, y = (e.getY(0) + e.getY(1)) / 2; if (!dos) { dos = true; cursor = false; ventana = false; agarrado = null; desde = null; punta = -1; cotaMano = null; } else if (a == MotionEvent.ACTION_MOVE) { ox += x - ux; oyy += y - uy; quieta = false; } ux = x; uy = y; invalidate(); return true;
         }
         if (dos) { if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) dos = false; return true; }
         float x = e.getX(), y = e.getY();
@@ -166,7 +166,7 @@ final class VistaPlan2 extends View {
                 else if (agarrado != null) { base = new double[]{agX, agY}; int g = goma; goma = -1; mira(mx(x), my(y)); goma = g; cursor = true; }
                 else if (punta >= 0) { base = null; mira(mx(x), my(y)); cursor = true; }
                 else if (cotaMano != null) moverCota(cotaMano, mx(x), my(y));
-                else { ox += x - ux; oyy += y - uy; }
+                else { ox += x - ux; oyy += y - uy; quieta = false; }
                 ux = x; uy = y; invalidate(); return true; }
             case MotionEvent.ACTION_UP: {
                 boolean arr = movio; Set<Integer> g = agarrado; int pu = punta; Plan2.Amarre cm = cotaMano; agarrado = null; punta = -1; cotaMano = null; double wx = mx(x), wy = my(y);

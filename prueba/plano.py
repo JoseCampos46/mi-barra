@@ -46,28 +46,28 @@ def p3():
     boton('ERASE'); foto('borrar_pregunta'); toque('No borrar nada')
 # --- fillet
 def p4():
-    boton('FILLET'); tecla('300') if hallar('3', True) else None; foto('fillet_radio'); toque('ENTER', obligatorio=False); dedo(4000, 600); dedo(3600, 1000); foto('fillet'); dice(); toque('FINALIZAR', True)
+    boton('FILLET'); tecla('300') if hallar('3', True) else None; foto('fillet_radio'); toque('ENTER', True, obligatorio=False); dedo(4000, 600); dedo(3600, 1000); foto('fillet'); dice(); toque('FINALIZAR', True)
 # --- achurado
 def p5():
-    tab('Dibujar'); boton('HATCH'); toque('Rayas'); foto('hatch_paso'); tecla('150'); toque('ENTER', obligatorio=False); dedo(4500, 900); foto('achurado'); dice(); toque('FINALIZAR', True)
+    tab('Dibujar'); boton('HATCH'); toque('Rayas'); foto('hatch_paso'); tecla('150'); toque('ENTER', True, obligatorio=False); dedo(4500, 900); foto('achurado'); dice(); toque('FINALIZAR', True)
 # --- medir
 def p6():
     tab('Cotas'); boton('AREA'); dedo(1500, 1000); foto('area'); dice(); boton('DIST'); dedo(150, 150); dedo(3000, 150); foto('dist'); dice(); toque('FINALIZAR', True)
-    boton('Acotar'); dedo(3000, 1200); toque('Solo el largo', obligatorio=False); time.sleep(1); toque('ENTER', obligatorio=False); foto('acotar'); toque('FINALIZAR', True)
+    boton('Acotar'); dedo(3000, 1200); toque('Solo el largo', True); time.sleep(1); toque('ENTER', True); foto('acotar'); toque('FINALIZAR', True)
 # --- capas
 def p7():
     tab('Capas'); boton('LAYER'); foto('capas'); toque('Apagar COTAS'); toque('Prender GUIAS'); foto('capas2'); toque('Listo', True); foto('sin_cotas'); boton('LAYER'); toque('Todas', True); toque('Listo', True)
 # --- línea seguida, repetir, flecha
 def p8():
     tab('Dibujar'); boton('PLINE'); dedo(500, 500); dedo(1500, 500); dedo(1500, 1200); toque('FINALIZAR', True); foto('pline'); boton('LEADER'); dedo(3300, 3300); dedo(4500, 3500); time.sleep(1); adb('shell input text PUERTA'); toque('Poner'); foto('flecha'); toque('FINALIZAR', True)
-    tab('Modificar'); boton('ARRAY'); dedo(1000, 500); toque('En filas'); tecla('2'); toque('ENTER', obligatorio=False); tecla('2'); toque('ENTER', obligatorio=False); tecla('700'); toque('ENTER', obligatorio=False); tecla('800'); toque('ENTER', obligatorio=False); time.sleep(1); foto('array'); dice()
+    tab('Modificar'); boton('ARRAY'); dedo(1000, 500); toque('En filas'); tecla('2'); toque('ENTER', True, obligatorio=False); tecla('2'); toque('ENTER', True, obligatorio=False); tecla('700'); toque('ENTER', True, obligatorio=False); tecla('800'); toque('ENTER', True, obligatorio=False); time.sleep(1); foto('array'); dice()
     boton('EXPLODE'); dedo(700, 3200); foto('explode'); dice(); toque('FINALIZAR', True)
 # --- imprimir
 def p9():
     toque('Menú'); foto('menu'); toque('Imprimir o enviar'); time.sleep(3); foto('imprimir'); toque('Carta ·'); foto('papeles'); toque('Medio pliego', True); time.sleep(1); foto('medio_pliego'); toque('la propone la app ', obligatorio=False) if False else None
     b = [x for x in nodos() if x[0].startswith('📏')]
-    if b: tap((b[0][2][0] + b[0][2][2]) // 2, (b[0][2][1] + b[0][2][3]) // 2); foto('escalas'); toque('1:50', True); time.sleep(1); foto('escala_50')
-    adb('shell input swipe 500 1600 500 700 400'); time.sleep(1); foto('maneras'); toque('Hoja de plumas'); foto('plumas'); toque('Pluma Magenta'); foto('grosores'); toque('1,00 mm', obligatorio=False); time.sleep(1); foto('plumas2'); toque('Listo', True); toque('A colores'); time.sleep(1); foto('colores'); adb('shell input swipe 500 700 500 1700 400'); foto('colores_hoja')
+    if b: tap((b[0][2][0] + b[0][2][2]) // 2, (b[0][2][1] + b[0][2][3]) // 2); foto('escalas'); adb('shell input swipe 500 1800 500 700 400'); time.sleep(1); toque('1:50', True); time.sleep(1); foto('escala_50')
+    adb('shell input swipe 500 1700 500 500 400'); time.sleep(1); foto('maneras'); toque('Hoja de plumas'); foto('plumas'); toque('Pluma Magenta'); foto('grosores'); toque('1,00 mm', obligatorio=False); time.sleep(1); foto('plumas2'); toque('Listo', True); toque('A colores'); time.sleep(1); foto('colores'); adb('shell input swipe 500 700 500 1700 400'); foto('colores_hoja')
     toque('PDF', True); time.sleep(6); foto('enviar_pdf'); adb('shell input keyevent 4'); time.sleep(1)
     toque('Menú'); toque('Imprimir o enviar'); time.sleep(2); toque('Imagen', True); time.sleep(5); foto('enviar_imagen'); adb('shell input keyevent 4'); time.sleep(1)
 # --- guardar, tal cual, fondo
@@ -78,7 +78,7 @@ def p10():
     adb('pull /sdcard/Download/MiBarra/ChpWork fotos/salida'); print(adb('shell find /sdcard/Download/MiBarra -type f'))
 # --- perfil al boceto 3D
 def p11():
-    adb('push prueba/perfil.dxf /sdcard/Download/perfil.dxf'); adb('shell am start -a android.intent.action.VIEW -t application/dxf -d file:///sdcard/Download/perfil.dxf -n %s/.MainActivity' % D); time.sleep(5); foto('perfil_dxf'); toque('ChpWork', True); time.sleep(5); foto('perfil_chpwork'); toque('Extruir', True); time.sleep(3); foto('boceto'); tecla('5') ; toque('ENTER', obligatorio=False); time.sleep(3); foto('pieza3d')
+    adb('push prueba/perfil.dxf /sdcard/Download/perfil.dxf'); adb('shell am start -a android.intent.action.VIEW -t application/dxf -d file:///sdcard/Download/perfil.dxf -n %s/.MainActivity' % D); time.sleep(5); foto('perfil_dxf'); toque('ChpWork', True); time.sleep(5); foto('perfil_chpwork'); toque('Extruir', True); time.sleep(3); foto('boceto'); tecla('5') ; toque('ENTER', True, obligatorio=False); time.sleep(3); foto('pieza3d')
 # --- un DWG de verdad
 def p12():
     adb('shell am start -a android.intent.action.VIEW -t application/octet-stream -d file:///sdcard/Download/example_2000.dwg -n %s/.MainActivity' % D); time.sleep(6); foto('dwg_como'); toque('Plano', obligatorio=False); time.sleep(8); foto('dwg_plano'); toque('ChpWork', True, obligatorio=False); time.sleep(6); foto('dwg_chpwork')

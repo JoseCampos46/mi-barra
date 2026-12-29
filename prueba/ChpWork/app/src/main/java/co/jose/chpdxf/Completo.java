@@ -82,7 +82,7 @@ public final class Completo {
     public boolean hayLejos() { return principal != null; }
     public static double[] principal(List<double[]> l) {
         int n = l.size(); if (n < 8) return null; double[] x = new double[n], y = new double[n], r = new double[n], t = {1e30, 1e30, -1e30, -1e30}, k = t.clone(); for (int i = 0; i < n; i++) { double[] b = l.get(i); x[i] = (b[0] + b[2]) / 2; y[i] = (b[1] + b[3]) / 2; Anillo.meter(t, b[0], b[1]); Anillo.meter(t, b[2], b[3]); }
-        java.util.Arrays.sort(x); java.util.Arrays.sort(y); double mx = x[n / 2], my = y[n / 2]; for (int i = 0; i < n; i++) { double[] b = l.get(i); r[i] = Math.hypot(Math.max(Math.abs(b[0] - mx), Math.abs(b[2] - mx)), Math.max(Math.abs(b[1] - my), Math.abs(b[3] - my))); } double[] q = r.clone(); java.util.Arrays.sort(q); double lim = 4 * q[(int) (n * 0.9)];
+        java.util.Arrays.sort(x); java.util.Arrays.sort(y); double mx = x[n / 2], my = y[n / 2]; for (int i = 0; i < n; i++) { double[] b = l.get(i); r[i] = Math.hypot(Math.max(Math.abs(b[0] - mx), Math.abs(b[2] - mx)), Math.max(Math.abs(b[1] - my), Math.abs(b[3] - my))); } double[] q = r.clone(); java.util.Arrays.sort(q); int d = n; for (int i = n - 1; i > 0 && n - i <= Math.max(3, n / 100); i--) if (q[i] > 4 * q[i - 1]) d = i; if (d == n) return null; double lim = q[d - 1];   // solo unas pocas, y lejísimos de todas las demás
         for (int i = 0; i < n; i++) if (r[i] <= lim) { double[] b = l.get(i); Anillo.meter(k, b[0], b[1]); Anillo.meter(k, b[2], b[3]); } return Math.max(k[2] - k[0], k[3] - k[1]) * 6 < Math.max(t[2] - t[0], t[3] - t[1]) ? k : null;
     }
 
