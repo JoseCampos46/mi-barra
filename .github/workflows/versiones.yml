@@ -42,6 +42,7 @@ on:
       - "Construir ChpSelfie"
       - "Construir ChpScan"
       - "Construir ChpSplit"
+      - "Construir ChpTrafico"
       - "Construir ChpTronic"
       - "Construir ChpUnion"
       - "Construir ChpWeb"

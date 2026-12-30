@@ -1,0 +1,82 @@
+name: Construir ChpTrafico
+on:
+  push:
+    branches: [main, prueba-chptrafico]
+    paths:
+      - 'ChpTrafico_v*.zip'
+      - '.github/workflows/construir_chptrafico.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpTrafico_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -qo "$Z" -d .
+          V=$(grep versionName ChpTrafico/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpTrafico
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee ../registro.txt
+          unzip -l app/build/outputs/apk/release/app-release.apk | grep -E 'lib/|assets/' | tee -a ../registro.txt
+          cp app/build/outputs/apk/release/app-release.apk /tmp/ChpTrafico_v${{ env.V }}.apk
+      - name: Armar la copia de prueba
+        working-directory: ChpTrafico
+        run: |
+          set -o pipefail
+          gradle assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee -a ../registro.txt
+      - name: Prender el acelerador del celular de prueba
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Probarla en un celular de mentiras
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 25
+            adb shell getprop ro.product.cpu.abilist > prueba.txt; adb install -r -g ChpTrafico/app/build/outputs/apk/debug/app-debug.apk >> prueba.txt 2>&1 || true
+            adb install -r ChpTrafico/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb shell am instrument -w co.jose.chptrafico.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
+            adb logcat -d | grep -E " F |chromium|TRAFICO|chptrafico" | tail -200 > caida.txt
+            adb logcat -d | grep -E "TRAFICO|AndroidRuntime|TestRunner|DEBUG|libc|INSTALL|PackageManager" > logcat.txt; cat logcat.txt
+            mkdir -p pantallas && adb exec-out run-as co.jose.chptrafico tar c -C files prueba | tar x -C pantallas || true
+            grep -q "^OK (" prueba.txt
+      - name: Dejar el registro y los pantallazos de la prueba para Claude
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r registro.txt caida.txt prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          git config user.name "ChpTrafico"
+          git config user.email "chptrafico@users.noreply.github.com"
+          git checkout -qf --orphan registros-chptrafico && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && [ -f registro.txt ] && tail -300 registro.txt > r && mv r registro.txt
+          git add -f . && git commit -qm "Registro de ChpTrafico v${{ env.V }}" && git push -qf origin registros-chptrafico
+      - name: Publicar para descargar
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chptrafico-v${{ env.V }}
+          name: ChpTráfico v${{ env.V }}
+          body: "ChpTráfico: marque un punto y vea cómo circula con flechas de colores, y cómo llegar a un lote, finca o casa en hoja carta"
+          target_commitish: ${{ github.sha }}
+          files: /tmp/ChpTrafico_v${{ env.V }}.apk
+          make_latest: false
