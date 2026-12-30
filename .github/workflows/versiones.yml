@@ -42,6 +42,7 @@ on:
       - "Construir ChpScan"
       - "Construir ChpSplit"
       - "Construir ChpTronic"
+      - "Construir ChpUnion"
       - "Construir ChpWeb"
       - "Construir ChpWindows"
       - "Construir Foto Shop"
