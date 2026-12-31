@@ -1,0 +1,696 @@
+12-31 14:40:43.494   832   832 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: co.jose.chpsurvey.test, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-31 14:40:43.889  4466  4466 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 14:40:43.894   522   550 W PackageManager: Failed registering loading progress callback. Package is fully loaded.
+12-31 14:40:43.907  4466  4466 I AndroidRuntime: Using default boot image
+12-31 14:40:43.907  4466  4466 I AndroidRuntime: Leaving lock profiling enabled
+12-31 14:40:44.088  4466  4466 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 14:40:44.214  4466  4466 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 14:40:44.214  4466  4466 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 14:40:44.214  4466  4466 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 14:40:44.222  4466  4466 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-31 14:40:44.310   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:44.310   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:44.537   522   598 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:44.538   522   598 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:44.599   522   890 W PackageManager: Cannot suspend the platform package: android
+12-31 14:40:44.599   522   890 W PackageManager: Cannot suspend package "com.google.android.permissioncontroller": required for permissions management
+12-31 14:40:44.600   522   890 W PackageManager: Cannot suspend package "com.google.android.devicelockcontroller": protected package
+12-31 14:40:44.600   522   890 W PackageManager: Cannot suspend package "com.google.android.dialer": is the default dialer
+12-31 14:40:44.600   522   890 W PackageManager: Cannot suspend package "com.google.android.packageinstaller": required for package installation
+12-31 14:40:44.600   522   890 W PackageManager: Cannot suspend package "com.google.android.apps.nexuslauncher": contains the active launcher
+12-31 14:40:44.635  1441  4454 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 14:40:44.918   522   888 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:40:44.918   522   888 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-31 14:40:44.918   522   888 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:40:44.918   522   888 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:40:44.918   522   888 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:40:44.920   522  1729 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:40:44.920   522  1729 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-31 14:40:44.920   522  1729 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:40:44.920   522  1729 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:40:44.920   522  1729 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:40:44.955   522   598 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:44.955   522   598 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:44.966   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:44.966   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.151   522  3101 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.151   522  3101 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.167   522  3101 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.167   522  3101 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.186   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.186   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.190   522   595 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.190   522   595 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.259   522  1246 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.259   522  1246 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.324   522  2868 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:40:45.324   522  2868 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-31 14:40:45.324   522  2868 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:40:45.324   522  2868 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:40:45.324   522  2868 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:40:45.326   522  2868 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:40:45.326   522  2868 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-31 14:40:45.326   522  2868 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:40:45.326   522  2868 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:40:45.326   522  2868 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:40:45.331   522   888 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.331   522   888 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.369  1441  3334 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 14:40:45.787  4507  4539 I TestRunner: run started: 7 tests
+12-31 14:40:45.802   522   888 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.802   522   888 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.803   522   888 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.803   522   888 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.804   522   888 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.804   522   888 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.807   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.807   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.807   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.807   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.808   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.808   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.808   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.808   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.809   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.809   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.812   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.812   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.814   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.814   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.819   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:45.820   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:45.842  4507  4539 I TestRunner: started: a_inicio(co.jose.chpsurvey.Prueba)
+12-31 14:40:46.194   522  1246 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.194   522  1246 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.255   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.255   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.269   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.269   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.279   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.279   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.292   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.292   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.293   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.293   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.708   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.708   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.710   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.710   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.711   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.711   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.712   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.713   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.726   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.726   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:46.755   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:46.755   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.209   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.209   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.212   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.213   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.213   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.213   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.214   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.216   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.217   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.217   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.217   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.217   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.218   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.218   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.218   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.218   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.219   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.219   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.232   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.235   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.236   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.237   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.244   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.245   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.245   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.245   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.263   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.263   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.264   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.264   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.266   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.267   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.269   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.270   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.486   522  2910 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.486   522  2910 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.524   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.527   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.537   522  2324 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.538   522  2324 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.543   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.543   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.592  1441  3334 W libc    : Access denied finding property "ro.hardware.chipname"
+12-31 14:40:47.687   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.687   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.688   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.688   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.692   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.692   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.692   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.692   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.693   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.693   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.693   522  1729 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.693   522  1729 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.700   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.700   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.701   522  2910 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.701   522  2910 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.710   522   888 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.710   522   888 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.710   522   888 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.710   522   888 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.711   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:47.711   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:47.885  3127  3487 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:40:47.885  3127  3487 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:40:48.201  1441  3334 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 14:40:48.201  1441  3334 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 14:40:48.201  1441  3334 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-31 14:40:48.201  1441  3334 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-31 14:40:48.201  1441  3334 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-31 14:40:48.245  1441  4449 W PeoplePU: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+12-31 14:40:48.245  1441  4449 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:616)
+12-31 14:40:48.245  1441  4449 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:599)
+12-31 14:40:48.254  1048  4155 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:40:48.274   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:48.274   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:48.279  1048  4155 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:40:48.521  1048  4155 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:40:48.547   522  1391 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:48.549   522  1391 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:48.554   522  1391 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:48.557   522  1391 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:48.918  3127  3487 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:40:48.918  3127  3487 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:40:49.182   522  2910 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.182   522  2910 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.184   522  2910 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.186   522  2910 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.202   522  2910 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.202   522  2910 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.535   522   891 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.535   522   891 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.536   522   891 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.536   522   891 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.537   522   891 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.537   522   891 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.537   522   891 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.537   522   891 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.545   522   891 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.545   522   891 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.545   522   891 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.545   522   891 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.546   522   891 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.546   522   891 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.546   522   891 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.546   522   891 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.598   522  2535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.599   522  2535 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.662   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.664   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.665   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.669   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.670   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.670   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.672   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.673   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.674   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.674   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.682   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.684   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.685   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.689   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.691   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.691   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.691   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.691   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.692   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.692   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.731   522   891 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.731   522   891 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:49.781   522  2535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:49.787   522  2535 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:50.422   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:50.422   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:50.431   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:50.431   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:50.751   522  2910 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:50.752   522  2910 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:50.804  1395  3350 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:40:50.804  1395  3350 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 14:40:50.804  1395  3350 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:40:50.804  1395  3350 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:40:50.804  1395  3350 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:40:50.804  1395  3350 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:40:50.856  1395  3350 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:40:50.856  1395  3350 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 14:40:50.856  1395  3350 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:40:50.856  1395  3350 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:40:50.856  1395  3350 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:40:50.856  1395  3350 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:40:51.336   522  2910 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:40:51.336   522  2910 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-31 14:40:51.336   522  2910 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:40:51.336   522  2910 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:40:51.336   522  2910 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:40:51.386  1441  4449 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 14:40:51.849  3127  3487 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:40:51.850  3127  3487 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:40:52.047   522  2517 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:52.047   522  2517 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:52.052   522  2517 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:52.052   522  2517 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:52.056   522  2517 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:52.056   522  2517 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:52.100   522  2517 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:52.100   522  2517 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:52.115   522  2517 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:52.116   522  2517 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:52.163  3127  3487 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:40:52.172  3127  3487 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:40:53.060  1441  3455 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 14:40:54.749  4507  4539 I SURVEY  : 01_inicio espera de la pantalla 0 ms
+12-31 14:40:54.901   522  2309 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:54.901   522  2309 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:54.902   522  2309 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:54.902   522  2309 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:54.903   522  2309 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:54.903   522  2309 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:54.904   522  2309 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:54.904   522  2309 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:54.907   522  2309 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:54.907   522  2309 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:54.908   522  2309 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:54.908   522  2309 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:55.123  4733  4733 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 14:40:55.124  4733  4733 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 14:40:55.133  4507  4539 I TestRunner: finished: a_inicio(co.jose.chpsurvey.Prueba)
+12-31 14:40:55.473   522   888 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:40:55.473   522   888 D PackageManager: Clear ephemeral installer activity
+12-31 14:40:56.387  4507  4539 I TestRunner: started: b_trabajos(co.jose.chpsurvey.Prueba)
+12-31 14:40:58.862  3127  3288 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:40:58.862  3127  3288 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:41:00.358   522  3101 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:00.358   522  3101 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:00.360   522  3101 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:00.360   522  3101 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:01.070   522  1246 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:01.070   522  1246 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:01.082   522  2512 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:01.082   522  2512 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:01.674  4507  4539 I SURVEY  : plano en 0 ms
+12-31 14:41:02.604  4507  4539 I SURVEY  : 03_plano0 espera de la pantalla 0 ms
+12-31 14:41:03.006   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:03.006   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:04.811   522  2517 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:04.811   522  2517 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:05.007   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:05.008   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:05.013   522  2517 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:05.014   522  2517 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:05.027   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:05.027   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:05.065   522   538 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:05.065   522   538 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:05.087  1048  1099 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:05.111  1048  1099 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:05.119   522   888 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:05.119   522   888 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:05.121   522  2324 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:05.121   522  2324 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:05.140   522  2324 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:05.142   522  2324 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:05.165  1048  1101 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:05.194  1048  1099 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:05.395  4983  4983 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 14:41:05.397  4983  4983 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 14:41:05.533  1048  1099 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:05.537  1048  1099 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:05.537  1048  1099 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:05.854  4507  4539 I SURVEY  : 04_Cliente0 espera de la pantalla 0 ms
+12-31 14:41:05.990  1048  1101 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:06.205  1048  1101 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:06.313  1048  1101 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:06.326  5025  5025 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 14:41:06.329  5025  5025 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 14:41:06.440  1048  1101 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:06.443   522  1246 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:06.443   522  1246 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:06.444   522  1246 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:06.444   522  1246 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:06.451  1048  1101 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:06.451  1048  1101 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 14:41:06.486   522   888 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:06.487   522   888 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:06.521   522  1246 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:06.521   522  1246 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:07.098  4507  4539 I SURVEY  : 02_contar espera de la pantalla 0 ms
+12-31 14:41:07.298  4507  4539 I SURVEY  : plano en 0 ms
+12-31 14:41:08.078   522   891 W ActivityManager: Unable to start service Intent { act=com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE pkg=com.android.vending } U=0: not found
+12-31 14:41:08.211  4507  4539 I SURVEY  : 03_plano1 espera de la pantalla 0 ms
+12-31 14:41:09.139  1086  1086 I ContentCaptureHelper: Setting logging level to DEBUG
+12-31 14:41:11.797  4507  4539 I SURVEY  : 04_Cliente1 espera de la pantalla 0 ms
+12-31 14:41:12.390  4507  4539 I SURVEY  : plano en 0 ms
+12-31 14:41:13.316  4507  4539 I SURVEY  : 03_plano2 espera de la pantalla 0 ms
+12-31 14:41:15.023  4507  4539 I SURVEY  : 04_Medidas2 espera de la pantalla 0 ms
+12-31 14:41:16.672  3127  3487 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:41:16.672  3127  3487 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:41:16.740  4507  4539 I SURVEY  : 04_Corte2 espera de la pantalla 0 ms
+12-31 14:41:17.221  1441  5189 W PeoplePU: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+12-31 14:41:17.221  1441  5189 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:616)
+12-31 14:41:17.221  1441  5189 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:599)
+12-31 14:41:17.225  1441  5189 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 14:41:17.225  1441  5189 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 14:41:17.225  1441  5189 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-31 14:41:17.225  1441  5189 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-31 14:41:17.225  1441  5189 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-31 14:41:17.227   522   886 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:17.227   522   886 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:17.230  1441  5189 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 14:41:17.230  1441  5189 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 14:41:17.242  1441  5189 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 14:41:17.242  1441  5189 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 14:41:17.579   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:17.579   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:18.372  4507  4539 I SURVEY  : 04_Pasos2 espera de la pantalla 0 ms
+12-31 14:41:18.935   522   522 D PackageManager: Disconnected from instant app resolver
+12-31 14:41:18.935   522  2969 D PackageManager: Binder to instant app resolver died
+12-31 14:41:18.935   522   550 V PackageManager: [Optimistic Bind] Binding to instant app resolver
+12-31 14:41:19.023  5324  5324 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 14:41:19.025  5324  5324 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 14:41:19.093   522   522 D PackageManager: Connected to instant app resolver
+12-31 14:41:19.094   522   550 I PackageManager: Optimistic bind succeeded.
+12-31 14:41:19.252  5383  5383 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 14:41:19.254  5383  5383 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 14:41:19.295   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:19.295   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:19.317   522  2943 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:19.317   522  2943 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:20.003  4507  4539 I SURVEY  : 04_Cliente2 espera de la pantalla 0 ms
+12-31 14:41:20.272  5324  5361 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:41:20.272  5324  5361 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 14:41:20.272  5324  5361 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:41:20.272  5324  5361 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:41:20.272  5324  5361 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:41:20.272  5324  5361 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:41:20.401  4507  4539 I SURVEY  : plano en 0 ms
+12-31 14:41:20.448  5383  5481 W libc    : Access denied finding property "ro.hardware.chipname"
+12-31 14:41:20.675  5566  5566 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 14:41:20.675  5566  5566 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 14:41:20.831  5324  5568 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:41:20.831  5324  5568 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 14:41:20.831  5324  5568 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:41:20.831  5324  5568 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:41:20.831  5324  5568 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:41:20.831  5324  5568 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:41:21.071  3127  5317 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:41:21.071  3127  5317 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:41:21.326  4507  4539 I SURVEY  : 03_plano3 espera de la pantalla 0 ms
+12-31 14:41:24.687  4507  4539 I SURVEY  : 04_Cliente3 espera de la pantalla 0 ms
+12-31 14:41:26.321  5383  5657 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 14:41:26.354   522  1390 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:26.354   522  1390 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:26.355   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:26.355   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:26.437   522  1390 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:41:26.437   522  1390 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-31 14:41:26.437   522  1390 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:41:26.437   522  1390 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:41:26.437   522  1390 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:41:26.539   522  3106 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:26.539   522  3106 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:26.924  4507  4539 I SURVEY  : 05_abierto espera de la pantalla 0 ms
+12-31 14:41:27.113  5383  5485 W libc    : Access denied finding property "ro.hardware.chipname"
+12-31 14:41:27.192   522  3106 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:27.192   522  3106 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:27.193   522  3106 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:27.193   522  3106 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:27.364  3127  3616 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:41:27.364  3127  3616 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:41:27.535  5383  5466 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 14:41:27.535  5383  5466 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 14:41:27.535  5383  5466 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-31 14:41:27.535  5383  5466 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-31 14:41:27.535  5383  5466 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-31 14:41:28.034  5324  5556 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:41:28.034  5324  5556 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 14:41:28.034  5324  5556 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:41:28.034  5324  5556 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:41:28.034  5324  5556 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:41:28.034  5324  5556 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:41:28.056   522  2106 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:28.056   522  2106 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:28.058   522  2106 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:28.058   522  2106 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:28.065  5324  5556 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:41:28.065  5324  5556 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 14:41:28.065  5324  5556 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:41:28.065  5324  5556 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:41:28.065  5324  5556 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:41:28.065  5324  5556 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:41:28.077  4507  4539 I SURVEY  : 06_lista espera de la pantalla 0 ms
+12-31 14:41:28.306  4507  4539 I TestRunner: finished: b_trabajos(co.jose.chpsurvey.Prueba)
+12-31 14:41:29.811   522   598 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:29.811   522   598 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:29.901   522  2517 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:29.901   522  2517 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:30.830  4507  4539 I TestRunner: started: c_dictado(co.jose.chpsurvey.Prueba)
+12-31 14:41:32.676  3127  5317 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:41:32.684  3127  5317 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:41:33.496  5383  5435 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 14:41:36.044  1820  2256 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-31 14:41:36.044  1820  2256 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-31 14:41:36.044  1820  2256 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-31 14:41:36.044  1820  2256 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-31 14:41:36.114   522  2512 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:36.114   522  2512 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:36.509  4507  4539 I TestRunner: finished: c_dictado(co.jose.chpsurvey.Prueba)
+12-31 14:41:37.823  4507  4539 I TestRunner: started: d_salidas(co.jose.chpsurvey.Prueba)
+12-31 14:41:37.936   522   886 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:37.936   522   886 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:37.937   522   886 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:37.937   522   886 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:37.938   522   886 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:37.938   522   886 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:37.939   522   819 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:37.939   522   819 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:38.552   522   886 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:38.552   522   886 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:38.698   522  2333 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:38.698   522  2333 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:38.759   522   538 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:38.759   522   538 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:40.793   522  2106 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:40.793   522  2106 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:40.829   522  2324 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:40.829   522  2324 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:40.987   522   886 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:40.989   522   886 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:41.010   522  2943 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:41.011   522  2943 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:41.397  5383  5861 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 14:41:42.635   522   538 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:42.635   522   538 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:43.120   522   538 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:43.120   522   538 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:43.605  5383  5495 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 14:41:43.712  4507  4539 I SURVEY  : pdf 196816
+12-31 14:41:44.623  4507  4539 I SURVEY  : terminó en 300 ms
+12-31 14:41:45.685   522   538 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:45.685   522   538 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:45.766   522  1391 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:45.767   522  1391 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:46.137  4507  4539 I SURVEY  : 07_guardado espera de la pantalla 0 ms
+12-31 14:41:46.953   522   537 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:46.953   522   537 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:46.956   522  3106 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:41:46.956   522  3106 D PackageManager: Clear ephemeral installer activity
+12-31 14:41:47.291  4507  4539 I SURVEY  : Download/MiBarra/ChpSurvey/Gabinete inferior 31-12-26 1441/Plano.jpg
+12-31 14:41:47.292  4507  4539 I SURVEY  : Download/MiBarra/ChpSurvey/Gabinete inferior 31-12-26 1441/Trabajo.txt
+12-31 14:41:53.407  5383  5495 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 14:41:57.648  4507  4539 I SURVEY  : video 4119584 en 10092
+12-31 14:41:57.675  5383  5434 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 14:41:58.128  4507  4539 I TestRunner: finished: d_salidas(co.jose.chpsurvey.Prueba)
+12-31 14:41:59.092  4507  4539 I TestRunner: started: e_reja(co.jose.chpsurvey.Prueba)
+12-31 14:42:04.129  4507  4539 I SURVEY  : terminó en 242 ms
+12-31 14:42:04.730  4507  4539 I SURVEY  : calcar en 0 ms
+12-31 14:42:04.847  3127  3143 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:42:04.848  3127  3143 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:42:06.330  4507  4539 I SURVEY  : 09_calcar espera de la pantalla 0 ms
+12-31 14:42:09.691  4507  4539 I SURVEY  : 10_medida espera de la pantalla 0 ms
+12-31 14:42:19.078  4507  4539 I SURVEY  : 11_calcado espera de la pantalla 0 ms
+12-31 14:42:20.155  4507  4539 I SURVEY  : 12_contar_reja espera de la pantalla 0 ms
+12-31 14:42:20.464   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.464   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.465   522  2868 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.466   522  2868 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.466   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.466   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.467   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.467   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.468   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.468   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.468   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.468   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.484   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.484   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.486   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.486   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.493   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.494   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.494   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.494   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.496   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.496   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.497   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.497   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.498   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.498   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.498   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.498   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.498   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.498   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.498   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.498   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.498   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.498   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.499   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.499   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.499   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.499   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.526   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.526   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.531   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.531   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.531   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.531   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.562   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.562   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.580   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.580   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.581   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.581   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.581   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.581   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.612  5383  6340 W libc    : Access denied finding property "ro.hardware.chipname"
+12-31 14:42:20.699   522  2512 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.700   522  2512 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.704   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.704   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.704   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.704   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.816   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.816   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.823  5383  6356 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 14:42:20.823  5383  6356 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 14:42:20.823  5383  6356 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-31 14:42:20.823  5383  6356 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-31 14:42:20.823  5383  6356 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-31 14:42:20.824  5383  6356 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 14:42:20.824  5383  6356 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 14:42:20.824  5383  6356 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 14:42:20.824  5383  6356 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 14:42:20.868   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.868   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.922   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.922   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.925   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.925   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.926   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.926   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.926   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.926   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.946   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.946   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.951   522  2324 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.951   522  2324 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.952   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.952   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.952   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.952   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.952   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.952   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:20.953   522   887 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:20.953   522   887 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.028  3127  6349 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 14:42:21.029  3127  6349 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 14:42:21.170   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.170   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.174   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.174   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.178   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.178   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.179   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.179   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.179   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.179   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.185  5324  5557 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:42:21.185  5324  5557 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 14:42:21.185  5324  5557 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:42:21.185  5324  5557 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:42:21.185  5324  5557 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:42:21.185  5324  5557 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:42:21.190   522  2512 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.190   522  2512 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.191   522  2512 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.191   522  2512 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.191   522  2512 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.191   522  2512 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.196   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.196   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.199   522  2324 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.199   522  2324 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.247  5324  5557 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 14:42:21.247  5324  5557 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 14:42:21.247  5324  5557 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:42:21.247  5324  5557 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 14:42:21.247  5324  5557 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 14:42:21.247  5324  5557 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 14:42:21.263  5383  5471 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 14:42:21.370   522  1346 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.370   522  1346 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.371   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.371   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.371   522  2641 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.371   522  2641 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.375   522  2324 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.375   522  2324 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.375   522  2324 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:21.375   522  2324 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:21.666  5383  5434 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 14:42:21.689  4507  4539 I SURVEY  : 13_reja_Plano espera de la pantalla 0 ms
+12-31 14:42:22.859   522  1389 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:22.859   522  1389 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:22.865   522  2512 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:22.865   522  2512 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:23.255  4507  4539 I SURVEY  : 13_reja_Medidas espera de la pantalla 0 ms
+12-31 14:42:24.793  4507  4539 I SURVEY  : 13_reja_Corte espera de la pantalla 0 ms
+12-31 14:42:26.331  4507  4539 I SURVEY  : 13_reja_Cliente espera de la pantalla 0 ms
+12-31 14:42:26.448  4507  4539 I TestRunner: finished: e_reja(co.jose.chpsurvey.Prueba)
+12-31 14:42:27.541  4507  4539 I TestRunner: started: f_foto(co.jose.chpsurvey.Prueba)
+12-31 14:42:27.740  4507  4539 I SURVEY  : nítida 6631.843125539616 movida 21.733657141759892
+12-31 14:42:32.887   522  2325 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:32.887   522  2325 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:32.982  4507  4539 I SURVEY  : terminó en 158 ms
+12-31 14:42:33.000   522  2324 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 14:42:33.000   522  2324 D PackageManager: Clear ephemeral installer activity
+12-31 14:42:34.545  4507  4539 I SURVEY  : 14_accesorio espera de la pantalla 4 ms
+12-31 14:42:36.576  4507  4539 I SURVEY  : 15_medir espera de la pantalla 0 ms
+12-31 14:42:38.840  4507  4539 I SURVEY  : 16_menu espera de la pantalla 0 ms
+12-31 14:42:40.476  4507  4539 I SURVEY  : 17_ayuda espera de la pantalla 0 ms
+12-31 14:42:42.379  4507  4539 I SURVEY  : 18_laminas espera de la pantalla 0 ms
+12-31 14:42:43.013  4507  4539 I TestRunner: finished: f_foto(co.jose.chpsurvey.Prueba)
+12-31 14:42:43.990  4507  4539 I TestRunner: started: g_letra_grande(co.jose.chpsurvey.Prueba)
+12-31 14:42:49.931  4507  4539 I SURVEY  : 19_letra_inicio espera de la pantalla 0 ms
+12-31 14:42:51.082  4507  4539 I SURVEY  : 20_letra_medidas espera de la pantalla 0 ms
+12-31 14:42:51.199  4507  4539 I TestRunner: finished: g_letra_grande(co.jose.chpsurvey.Prueba)
+12-31 14:42:52.319  4507  4539 I TestRunner: run finished: 7 tests, 0 failed, 0 ignored
+12-31 14:42:52.450  4466  4466 I AndroidRuntime: VM exiting with result code 0.
