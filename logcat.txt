@@ -1,0 +1,233 @@
+12-31 12:27:00.372  4554  4554 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 12:27:00.373  4554  4554 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 12:27:00.438   842   853 W ssioncontroller: Core platform API violation: Llibcore/io/Memory;->pokeByte(JB)V from Lcom/google/protobuf/UnsafeUtil; using reflection
+12-31 12:27:00.438   842   853 W ssioncontroller: Core platform API violation: Llibcore/io/Memory;->peekByte(J)B from Lcom/google/protobuf/UnsafeUtil; using reflection
+12-31 12:27:00.471  4548  4548 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 12:27:00.471  4548  4548 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 12:27:00.505   520  2318 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:00.505   520  2318 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:00.518  4527  4527 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 12:27:00.519  4527  4527 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 12:27:00.929  4621  4621 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:27:00.944   520   547 W PackageManager: Failed registering loading progress callback. Package is fully loaded.
+12-31 12:27:00.945  4621  4621 I AndroidRuntime: Using default boot image
+12-31 12:27:00.945  4621  4621 I AndroidRuntime: Leaving lock profiling enabled
+12-31 12:27:01.097  4586  4586 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libcronet.114.0.5735.84.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libservice-connectivity.so
+12-31 12:27:01.261  4621  4621 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:27:01.401  4621  4621 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 12:27:01.401  4621  4621 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 12:27:01.401  4621  4621 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 12:27:01.402  4621  4621 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-31 12:27:01.438  1440  3383 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 12:27:01.792   520  2350 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:01.792   520  2350 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:01.850  4527  4629 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+12-31 12:27:01.861   520  2291 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:01.861   520  2291 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:01.863   520  2291 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:01.863   520  2291 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:01.866   520   593 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:01.866   520   593 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:01.901   520   592 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:01.901   520   592 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:02.022  4527  4720 W BugleRcs: android.content.pm.PackageManager$NameNotFoundException: com.google.android.ims
+12-31 12:27:02.022  4527  4720 W BugleRcs: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:256)
+12-31 12:27:02.022  4527  4720 W BugleRcs: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:216)
+12-31 12:27:02.022  4527  4720 W BugleRcs: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:210)
+12-31 12:27:02.581  1440  4293 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 12:27:02.766   520  2318 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 12:27:02.766   520  2318 E RecoverySnapshotStorage: 	at libcore.io.Linux.open(Native Method)
+12-31 12:27:02.766   520  2318 E RecoverySnapshotStorage: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 12:27:02.766   520  2318 E RecoverySnapshotStorage: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 12:27:02.766   520  2318 E RecoverySnapshotStorage: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 12:27:03.044  4690  4749 I TestRunner: run started: 4 tests
+12-31 12:27:03.045  4690  4749 I TestRunner: started: a_cuentas(co.jose.chpojos.Prueba)
+12-31 12:27:03.059  4690  4749 I OJOS    : de cerca, último renglón: 409 ppp 20/20, 260 ppp 20/32
+12-31 12:27:03.061  4690  4749 I OJOS    : examen en 14 letras
+12-31 12:27:03.105  4690  4749 I OJOS    : adivinando llegan a 20/40: 0 de 2000
+12-31 12:27:03.112  4690  4749 I TestRunner: finished: a_cuentas(co.jose.chpojos.Prueba)
+12-31 12:27:03.124  4690  4749 I TestRunner: started: b_encuentraLosOjos(co.jose.chpojos.Prueba)
+12-31 12:27:03.882  4690  4749 I OJOS    : buscó los ojos en 708 ms
+12-31 12:27:03.883  4690  4749 I OJOS    : sep 130.93703 (134.0) centro 240.45389,424.26904 torcida 0.7583137 (0.0) cabeceo 3.0606594 abiertos 0.9929311/0.9965924 claridad 164.91765
+12-31 12:27:03.985  4690  4749 I OJOS    : buscó los ojos en 100 ms
+12-31 12:27:03.985  4690  4749 I OJOS    : sep 108.46959 (110.0) centro 221.73119,398.44574 torcida 12.503168 (12.0) cabeceo 2.8345747 abiertos 0.99772763/0.99381644 claridad 164.79411
+12-31 12:27:04.091  4690  4749 I OJOS    : buscó los ojos en 100 ms
+12-31 12:27:04.091  4690  4749 I OJOS    : sep 131.37085 (134.0) centro 240.03137,425.04974 torcida -10.843857 (-12.0) cabeceo 2.4124715 abiertos 0.9949412/0.9965924 claridad 166.71176
+12-31 12:27:04.164   520  1823 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:04.164   520  1823 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:04.440  4690  4749 I OJOS    : nitidez borrosa/10 23.117981
+12-31 12:27:04.466  4690  4749 I OJOS    : nitidez borrosa/20 9.528593
+12-31 12:27:04.515  4690  4749 I OJOS    : nitidez borrosa/40 4.75304
+12-31 12:27:04.515  4690  4749 I OJOS    : nitidez buena 362.72238
+12-31 12:27:04.515  4690  4749 I TestRunner: finished: b_encuentraLosOjos(co.jose.chpojos.Prueba)
+12-31 12:27:04.534  4690  4749 I TestRunner: started: c_pantallas(co.jose.chpojos.Prueba)
+12-31 12:27:04.587  4785  4785 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 12:27:04.588  4785  4785 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 12:27:05.379   520  2497 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:05.379   520  2497 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:05.411   520  2256 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:05.411   520  2256 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:07.695   520   592 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:07.696   520   592 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:07.699   520   592 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:07.699   520   592 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:07.756   520   592 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:07.756   520   592 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:07.761   520  2562 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:07.761   520  2562 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:09.145  1082  1082 I ContentCaptureHelper: Setting logging level to DEBUG
+12-31 12:27:09.742  1041  1072 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 12:27:09.752  1041  1072 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 12:27:09.757  1041  1072 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 12:27:10.031   842   842 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: co.jose.chpojos, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-31 12:27:10.047   842   842 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: co.jose.chpojos.test, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-31 12:27:11.431  1440  4979 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 12:27:11.431  1440  4979 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 12:27:11.431  1440  4979 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-31 12:27:11.431  1440  4979 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-31 12:27:11.431  1440  4979 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-31 12:27:11.434  1440  4979 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 12:27:11.434  1440  4979 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 12:27:11.480  1440  4979 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 12:27:11.480  1440  4979 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 12:27:11.612  2986  3534 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 12:27:11.612  2986  3534 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 12:27:11.896   520  2350 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:11.896   520  2350 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:12.646   520  1766 D PackageManager: Binder to instant app resolver died
+12-31 12:27:12.646   520   520 D PackageManager: Disconnected from instant app resolver
+12-31 12:27:12.648   520   547 V PackageManager: [Optimistic Bind] Binding to instant app resolver
+12-31 12:27:12.740  5045  5045 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 12:27:12.741  5045  5045 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 12:27:12.805   520   520 D PackageManager: Connected to instant app resolver
+12-31 12:27:12.805   520   547 I PackageManager: Optimistic bind succeeded.
+12-31 12:27:13.159  5128  5128 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 12:27:13.159  5128  5128 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 12:27:13.534   520   534 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:13.534   520   534 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:13.546   520   534 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:13.546   520   534 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:13.898  5128  5240 W libc    : Access denied finding property "ro.hardware.chipname"
+12-31 12:27:13.923  5045  5197 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 12:27:13.923  5045  5197 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 12:27:13.923  5045  5197 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 12:27:13.923  5045  5197 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 12:27:13.923  5045  5197 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 12:27:13.923  5045  5197 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 12:27:14.061  5295  5295 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-31 12:27:14.066  5295  5295 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-31 12:27:14.139  5045  5197 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-31 12:27:14.139  5045  5197 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-31 12:27:14.139  5045  5197 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 12:27:14.139  5045  5197 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-31 12:27:14.139  5045  5197 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-31 12:27:14.139  5045  5197 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-31 12:27:14.206  2986  5041 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 12:27:14.206  2986  5041 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 12:27:14.420  2986  3124 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 12:27:14.420  2986  3124 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 12:27:16.355   520  1823 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:16.355   520  1823 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:16.355   520  2502 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:16.355   520  2502 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:16.370   520  2080 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:16.370   520  2080 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:16.374   520  2080 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:16.374   520  2080 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:16.375   520  2080 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:16.375   520  2080 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:16.375   520  2080 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:16.375   520  2080 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:16.472  4690  4749 I OJOS    : hijos 1
+12-31 12:27:16.563   520  2080 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:16.563   520  2080 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:18.033  2986  5041 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 12:27:18.033  2986  5041 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 12:27:23.641   520  2502 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:23.641   520  2502 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:23.656   520  2502 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:23.656   520  2502 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:30.215  4690  4749 I OJOS    : pide el otro ojo en 0 ms
+12-31 12:27:32.113  5128  5578 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 12:27:32.113  5128  5578 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 12:27:32.113  5128  5578 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-31 12:27:32.113  5128  5578 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-31 12:27:32.113  5128  5578 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-31 12:27:32.121  5128  5578 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 12:27:32.121  5128  5578 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 12:27:32.146   520  2256 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:32.146   520  2256 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:32.150   520  2080 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:32.150   520  2080 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:32.159  5128  5578 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 12:27:32.159  5128  5578 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 12:27:32.393   520  1813 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:32.393   520  1813 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:32.440   520  1766 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:32.440   520  1766 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:32.522  5128  5689 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-31 12:27:32.886   520  2291 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:32.886   520  2291 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:33.038   520  2318 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:33.046   520  2318 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:33.418  5128  5206 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 12:27:33.805   520   899 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:33.805   520   899 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:33.806   520   899 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:33.806   520   899 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:34.195   520   818 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:34.196   520   818 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:34.201   520  2563 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:34.201   520  2563 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:34.242   520   533 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:34.242   520   533 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:34.243   520   533 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:34.243   520   533 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:35.401  5128  5207 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 12:27:35.729  4690  4749 I OJOS    : resultado en 0 ms
+12-31 12:27:36.446  2986  5760 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 12:27:36.452  2986  5760 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 12:27:36.601  5128  5686 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 12:27:36.601  5128  5686 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 12:27:36.601  5128  5686 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-31 12:27:36.601  5128  5686 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-31 12:27:36.601  5128  5686 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-31 12:27:36.605  5128  5686 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 12:27:36.605  5128  5686 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 12:27:36.617  5128  5686 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-31 12:27:36.617  5128  5686 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-31 12:27:40.507  5128  5196 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 12:27:44.234  5128  5206 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-31 12:27:48.692   520   818 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:48.692   520   818 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:48.706   520   818 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:48.706   520   818 D PackageManager: Clear ephemeral installer activity
+12-31 12:27:56.928   520  2563 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-31 12:27:56.928   520  2563 D PackageManager: Clear ephemeral installer activity
+12-31 12:28:23.186  4690  4749 I TestRunner: finished: c_pantallas(co.jose.chpojos.Prueba)
+12-31 12:28:23.901  4690  4749 I TestRunner: started: d_fotoConAlex(co.jose.chpojos.Prueba)
+12-31 12:28:33.258  4690  4749 I OJOS    : abrió la cámara en 473 ms
+12-31 12:28:33.267  4690  4749 I OJOS    : foco 0.77593535
+12-31 12:28:37.274  4690  4749 I OJOS    : luz 1246.5156 orden CARA
+12-31 12:28:39.891  4690  4749 I OJOS    : 21_acerque en 1185 ms
+12-31 12:28:42.696  4690  4749 I OJOS    : 22_aleje en 616 ms
+12-31 12:28:45.482  4690  4749 I OJOS    : 23_enderece en 531 ms
+12-31 12:28:48.357  4690  4749 I OJOS    : 24_corra en 659 ms
+12-31 12:28:52.747  4690  4749 I OJOS    : cuenta sola en 2203 ms
+12-31 12:28:57.310  4690  4749 I OJOS    : practicó en 572 ms
+12-31 12:29:05.376  4690  4749 I OJOS    : dispara en 6880 ms
+12-31 12:29:06.545  4690  4749 I OJOS    : revisó y volvió a acomodar en 1169 ms
+12-31 12:29:07.759  4690  4749 I OJOS    : cuenta otra vez en 1214 ms
+12-31 12:29:08.487  4690  4749 I OJOS    : canceló por moverse en 724 ms
+12-31 12:29:08.873  4690  4749 I OJOS    : abrió la de atrás en 327 ms
+12-31 12:29:08.874  4690  4749 I OJOS    : foco de atrás 1.03125
+12-31 12:29:11.101  2986  6304 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-31 12:29:11.106  2986  6304 W libc    : Access denied finding property "service.adb.tls.port"
+12-31 12:29:12.386  4690  4749 I OJOS    : sentado: orden BIEN estado 1
+12-31 12:29:16.677  4690  4749 I OJOS    : dispara sentado en 4291 ms
+12-31 12:29:18.339  4690  4749 I OJOS    : salió la foto con destello en 1662 ms
+12-31 12:29:21.512  4690  4749 I OJOS    : muestra la foto en 1035 ms
+12-31 12:29:23.682  4690  4749 I OJOS    : foto guardada 1285x463
+12-31 12:29:25.186  4690  4749 I TestRunner: finished: d_fotoConAlex(co.jose.chpojos.Prueba)
+12-31 12:29:25.549  4690  4749 I TestRunner: run finished: 4 tests, 0 failed, 0 ignored
+12-31 12:29:25.828  4621  4621 I AndroidRuntime: VM exiting with result code 0.

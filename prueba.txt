@@ -1,0 +1,13 @@
+x86_64,arm64-v8a
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chpojos.Prueba:....
+
+Time: 142.505
+
+OK (4 tests)
+
+

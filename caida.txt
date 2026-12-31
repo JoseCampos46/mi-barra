@@ -1,0 +1,200 @@
+12-31 12:27:22.294  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:27:22.780  3415  3505 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@297b8c0
+12-31 12:27:23.803  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:27:24.641   520   572 I AppsFilter: interaction: PackageSetting{5ec32e7 co.jose.chpojos/10192} -> PackageSetting{7c34769 com.google.android.contacts/10155} BLOCKED
+12-31 12:27:24.641   520   572 I AppsFilter: interaction: PackageSetting{330a6b1 co.jose.chpojos.test/10193} -> PackageSetting{7c34769 com.google.android.contacts/10155} BLOCKED
+12-31 12:27:30.138  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@b65359b
+12-31 12:27:30.215  4690  4749 I OJOS    : pide el otro ojo en 0 ms
+12-31 12:27:30.241  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:27:30.312  3415  3505 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@316b544
+12-31 12:27:30.451  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:27:34.809   520   572 I AppsFilter: interaction: PackageSetting{5ec32e7 co.jose.chpojos/10192} -> PackageSetting{7574406 com.google.android.contacts/10155} BLOCKED
+12-31 12:27:34.809   520   572 I AppsFilter: interaction: PackageSetting{330a6b1 co.jose.chpojos.test/10193} -> PackageSetting{7574406 com.google.android.contacts/10155} BLOCKED
+12-31 12:27:35.645  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@70cb928
+12-31 12:27:35.671  1586  1633 I MediaProvider: Deleted 0 0 0 0 0 0 0 items on external due to co.jose.chpojos
+12-31 12:27:35.729  4690  4749 I OJOS    : resultado en 0 ms
+12-31 12:27:36.774  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:27:37.763  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@a6659cc
+12-31 12:27:37.832  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:27:37.890  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@78ed87e
+12-31 12:27:38.891  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:27:38.917  3415  3499 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@e41f28d
+12-31 12:27:38.953  1586  1633 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external due to co.jose.chpojos
+12-31 12:27:40.033  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:27:40.143  3415  3500 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@b20b7f0
+12-31 12:27:44.159   520  1266 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4690 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@6395d0bco.jose.chpojos.Voz$$ExternalSyntheticLambda1@24827e8 callingPack=co.jose.chpojos req=1 flags=0x0 sdk=34
+12-31 12:27:49.694   520   572 I AppsFilter: interaction: PackageSetting{5ec32e7 co.jose.chpojos/10192} -> PackageSetting{52fd3c com.google.android.contacts/10155} BLOCKED
+12-31 12:27:49.695   520   572 I AppsFilter: interaction: PackageSetting{330a6b1 co.jose.chpojos.test/10193} -> PackageSetting{52fd3c com.google.android.contacts/10155} BLOCKED
+12-31 12:27:57.932   520   572 I AppsFilter: interaction: PackageSetting{330a6b1 co.jose.chpojos.test/10193} -> PackageSetting{9ab3944 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-31 12:28:16.002  1586  1633 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external due to co.jose.chpojos
+12-31 12:28:18.097  4690  4690 I ActivityThread: Schedule relaunch activity: co.jose.chpojos.MainActivity
+12-31 12:28:18.097  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@639637f in: PAUSED
+12-31 12:28:18.098  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@639637f in: STOPPED
+12-31 12:28:18.104   520   899 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4690 clientId=android.media.AudioManager@6395d0bco.jose.chpojos.Voz$$ExternalSyntheticLambda1@24827e8
+12-31 12:28:18.105  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@639637f in: DESTROYED
+12-31 12:28:18.109   520  2564 D CoreBackPreview: Window{9a5c038 u0 co.jose.chpojos/co.jose.chpojos.MainActivity}: Setting back callback null
+12-31 12:28:18.110  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@8ccab5f in: PRE_ON_CREATE
+12-31 12:28:18.127  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@8ccab5f in: CREATED
+12-31 12:28:18.128  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@8ccab5f in: STARTED
+12-31 12:28:18.129  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@8ccab5f in: RESUMED
+12-31 12:28:18.149   520  2564 I WindowManager: finishDrawing of relaunch: Window{9a5c038 u0 co.jose.chpojos/co.jose.chpojos.MainActivity} 52ms
+12-31 12:28:22.173   520  2564 D CoreBackPreview: Window{a1bcb54 u0 co.jose.chpojos/co.jose.chpojos.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@888979f, mPriority=0, mIsAnimationCallback=false}
+12-31 12:28:23.183   829   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@eadbd35 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x14008000 cmp=co.jose.chpojos/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} numActivities=0 lastActiveTime=70285 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b9de5ca} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 12:28:23.186  4690  4749 I TestRunner: finished: c_pantallas(co.jose.chpojos.Prueba)
+12-31 12:28:23.186  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@8ccab5f in: PAUSED
+12-31 12:28:23.590   520   537 V WindowManager: Sent Transition #9 createdAt=12-31 12:28:23.183 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x14008000 cmp=co.jose.chpojos/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} numActivities=0 lastActiveTime=70285 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e4d27a5 Task{c8e6774 #8 type=standard A=10192:co.jose.chpojos}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 12:28:23.592   520   537 V WindowManager:     info={id=9 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{bc49b2b Task{49658c1 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xce956a6 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{e4d27a5 Task{c8e6774 #8 type=standard A=10192:co.jose.chpojos}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x9473d0f sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{dd94c60 token=android.os.Binder@daee863})/@0x79c036e sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
+12-31 12:28:23.848  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@8ccab5f in: STOPPED
+12-31 12:28:23.860  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@8ccab5f in: DESTROYED
+12-31 12:28:23.901  4690  4749 I TestRunner: started: d_fotoConAlex(co.jose.chpojos.Prueba)
+12-31 12:28:24.030   520   818 V SplashScreenExceptionList: SplashScreen checking exception for package co.jose.chpojos (target sdk:34) -> false
+12-31 12:28:24.031   520   818 I ActivityTaskManager: Add Task{c8e6774 #8 type=standard A=10192:co.jose.chpojos} to hidden list because adding Task{77d2168 #9 type=standard A=10192:co.jose.chpojos}
+12-31 12:28:24.038   520   818 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=co.jose.chpojos/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_PERMISSION) result code=0
+12-31 12:28:24.042   520   818 W InputManager-JNI: Input channel object '9a5c038 co.jose.chpojos/co.jose.chpojos.MainActivity (client)' was disposed without first being removed with the input manager!
+12-31 12:28:24.045  4690  4690 E WindowManager: android.view.WindowLeaked: Activity co.jose.chpojos.MainActivity has leaked window DecorView@c1d1ed7[MainActivity] that was originally added here
+12-31 12:28:24.045  4690  4690 E WindowManager: 	at co.jose.chpojos.MainActivity.menu(MainActivity.java:1071)
+12-31 12:28:24.045  4690  4690 E WindowManager: 	at co.jose.chpojos.Prueba.lambda$c_pantallas$27(Prueba.java:168)
+12-31 12:28:24.045  4690  4690 E WindowManager: 	at co.jose.chpojos.Prueba.$r8$lambda$YmWj5GtqLbj7bPTegP62TWWOJZE(Unknown Source:0)
+12-31 12:28:24.045  4690  4690 E WindowManager: 	at co.jose.chpojos.Prueba$$ExternalSyntheticLambda7.run(D8$$SyntheticClass:0)
+12-31 12:28:24.059   520   818 D CoreBackPreview: Window{a1bcb54 u0 co.jose.chpojos/co.jose.chpojos.MainActivity}: Setting back callback null
+12-31 12:28:24.059   520   818 W InputManager-JNI: Input channel object 'a1bcb54 co.jose.chpojos/co.jose.chpojos.MainActivity (client)' was disposed without first being removed with the input manager!
+12-31 12:28:24.060   829   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@539a06e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=co.jose.chpojos/.MainActivity } baseActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} topActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} origActivity=null realActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} numActivities=1 lastActiveTime=149504 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b7f030f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{49d0f9c co.jose.chpojos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 12:28:24.235   520   534 D CoreBackPreview: Window{248ccbd u0 Splash Screen co.jose.chpojos}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@69ba9ac, mPriority=0, mIsAnimationCallback=false}
+12-31 12:28:24.259  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@e036d5 in: PRE_ON_CREATE
+12-31 12:28:24.309   520   537 V WindowManager: Sent Transition #10 createdAt=12-31 12:28:23.989 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10008000 cmp=co.jose.chpojos/.MainActivity } baseActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} topActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} origActivity=null realActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} numActivities=1 lastActiveTime=149504 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1a664f1 Task{77d2168 #9 type=standard A=10192:co.jose.chpojos}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a0098d6 co.jose.chpojos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 12:28:24.309   520   537 V WindowManager:     info={id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1a664f1 Task{77d2168 #9 type=standard A=10192:co.jose.chpojos}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0xca96e7b sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{bc49b2b Task{49658c1 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xce956a6 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
+12-31 12:28:24.373  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@e036d5 in: CREATED
+12-31 12:28:24.374  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@e036d5 in: STARTED
+12-31 12:28:24.459  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@e036d5 in: RESUMED
+12-31 12:28:24.488   520  2564 D CoreBackPreview: Window{17646e5 u0 co.jose.chpojos/co.jose.chpojos.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@98573c8, mPriority=0, mIsAnimationCallback=false}
+12-31 12:28:24.730   520   537 W ziparchive: Unable to open '/data/app/~~glci_A4dSZFanqBO-k-t6w==/co.jose.chpojos--6VzHyiOJGEOhgAu-dgbYw==/base.dm': No such file or directory
+12-31 12:28:24.740   520   534 I ImeTracker: co.jose.chpojos:7b618965: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-31 12:28:24.741   520   534 I ImeTracker: co.jose.chpojos:7b618965: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 12:28:24.743  1496  1496 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=co.jose.chpojos fieldId=0 fieldName=null extras=null}, false)
+12-31 12:28:24.749   520  2538 D CoreBackPreview: Window{248ccbd u0 Splash Screen co.jose.chpojos EXITING}: Setting back callback null
+12-31 12:28:24.755   520  1813 W InputManager-JNI: Input channel object '248ccbd Splash Screen co.jose.chpojos (client)' was disposed without first being removed with the input manager!
+12-31 12:28:24.758   520   537 I ActivityTaskManager: Displayed co.jose.chpojos/.MainActivity for user 0: +742ms
+12-31 12:28:32.847  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:32.854  3415  3499 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@522f4f8
+12-31 12:28:32.968   462   518 I CameraService: CameraService::connect call (PID 4690 "co.jose.chpojos", camera ID 1) and Camera API version 2
+12-31 12:28:32.970   462   518 I Camera2ClientBase: Camera 1: Opened. Client: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:33.258  4690  4749 I OJOS    : abrió la cámara en 473 ms
+12-31 12:28:33.267  4690  4749 I OJOS    : foco 0.77593535
+12-31 12:28:37.274  4690  4749 I OJOS    : luz 1246.5156 orden CARA
+12-31 12:28:38.659  4690  5962 E BufferQueueProducer: [SurfaceView[co.jose.chpojos/co.jose.chpojos.MainActivity]#3(BLAST Consumer)3](id:125200000003,api:0,p:-1,c:4690) dequeueBuffer: BufferQueue has been abandoned
+12-31 12:28:38.745  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:38.777  3415  3511 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@4d259b8
+12-31 12:28:38.893   462   462 I CameraService: CameraService::connect call (PID 4690 "co.jose.chpojos", camera ID 1) and Camera API version 2
+12-31 12:28:39.039   462   462 I Camera2ClientBase: Camera 1: Opened. Client: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:39.043  4690  5999 W co.jose.chpojos: Long monitor contention with owner camara (5962) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 241ms
+12-31 12:28:39.458  4690  4706 I co.jose.chpojos: Background young concurrent copying GC freed 4429(504KB) AllocSpace objects, 6(6600KB) LOS objects, 35% free, 10MB/16MB, paused 1.214ms,9us total 259.988ms
+12-31 12:28:39.891  4690  4749 I OJOS    : 21_acerque en 1185 ms
+12-31 12:28:40.591  4690  4706 W co.jose.chpojos: Cleared Reference was only reachable from finalizer (only reported once)
+12-31 12:28:40.595  4690  4706 I co.jose.chpojos: Background concurrent copying GC freed 4288(361KB) AllocSpace objects, 8(8824KB) LOS objects, 49% free, 8169KB/15MB, paused 53us,11us total 113.837ms
+12-31 12:28:40.605   462   462 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:42.021  4690  5997 E BufferQueueProducer: [SurfaceView[co.jose.chpojos/co.jose.chpojos.MainActivity]#4(BLAST Consumer)4](id:125200000006,api:0,p:-1,c:4690) dequeueBuffer: BufferQueue has been abandoned
+12-31 12:28:42.076   462  3590 I CameraService: CameraService::connect call (PID 4690 "co.jose.chpojos", camera ID 1) and Camera API version 2
+12-31 12:28:42.090  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:42.120  3415  3499 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@4acfcd7
+12-31 12:28:42.338   462  3590 I Camera2ClientBase: Camera 1: Opened. Client: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:42.696  4690  4749 I OJOS    : 22_aleje en 616 ms
+12-31 12:28:44.122  4690  4706 I co.jose.chpojos: Background concurrent copying GC freed 2216(233KB) AllocSpace objects, 9(10MB) LOS objects, 49% free, 6703KB/13MB, paused 102us,14us total 142.881ms
+12-31 12:28:44.123   462  3590 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:44.624  4690  4706 I co.jose.chpojos: Background young concurrent copying GC freed 1097(181KB) AllocSpace objects, 4(4416KB) LOS objects, 33% free, 8938KB/13MB, paused 28us,12us total 143.136ms
+12-31 12:28:44.921  4690  6024 E BufferQueueProducer: [SurfaceView[co.jose.chpojos/co.jose.chpojos.MainActivity]#5(BLAST Consumer)5](id:12520000000b,api:0,p:-1,c:4690) dequeueBuffer: BufferQueue has been abandoned
+12-31 12:28:45.009  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:45.052  3415  3505 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@47184d5
+12-31 12:28:45.066   462  6022 I CameraService: CameraService::connect call (PID 4690 "co.jose.chpojos", camera ID 1) and Camera API version 2
+12-31 12:28:45.234   462  6022 I Camera2ClientBase: Camera 1: Opened. Client: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:45.416   462   518 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:45.482  4690  4749 I OJOS    : 23_enderece en 531 ms
+12-31 12:28:47.689  4690  4706 I co.jose.chpojos: Background concurrent copying GC freed 2398(276KB) AllocSpace objects, 6(6624KB) LOS objects, 49% free, 6764KB/13MB, paused 26us,11us total 117.883ms
+12-31 12:28:47.734  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:47.758  3415  3499 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@ed31431
+12-31 12:28:47.922   462  3590 I CameraService: CameraService::connect call (PID 4690 "co.jose.chpojos", camera ID 1) and Camera API version 2
+12-31 12:28:47.937   462  3590 I Camera2ClientBase: Camera 1: Opened. Client: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:48.357  4690  4749 I OJOS    : 24_corra en 659 ms
+12-31 12:28:48.804  4690  4706 I co.jose.chpojos: Background young concurrent copying GC freed 4637(444KB) AllocSpace objects, 4(4416KB) LOS objects, 34% free, 8832KB/13MB, paused 48.202ms,10us total 65.610ms
+12-31 12:28:49.302   462  3590 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:50.221  4690  4706 I co.jose.chpojos: Background concurrent copying GC freed 2226(269KB) AllocSpace objects, 6(6624KB) LOS objects, 49% free, 6636KB/12MB, paused 25us,13us total 265.888ms
+12-31 12:28:50.502  4690  6080 E BufferQueueProducer: [SurfaceView[co.jose.chpojos/co.jose.chpojos.MainActivity]#7(BLAST Consumer)7](id:12520000000f,api:0,p:-1,c:4690) dequeueBuffer: BufferQueue has been abandoned
+12-31 12:28:50.581  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:50.611   462  5998 I CameraService: CameraService::connect call (PID 4690 "co.jose.chpojos", camera ID 1) and Camera API version 2
+12-31 12:28:50.618  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@cf96150
+12-31 12:28:50.804   462  5998 I Camera2ClientBase: Camera 1: Opened. Client: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:50.806  4690  4710 W co.jose.chpojos: Long monitor contention with owner camara (6080) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 228ms
+12-31 12:28:51.853  4690  4706 I co.jose.chpojos: Background concurrent copying GC freed 1839(230KB) AllocSpace objects, 6(6624KB) LOS objects, 49% free, 6682KB/13MB, paused 42us,16us total 208.533ms
+12-31 12:28:51.855   462   518 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:52.747  4690  4749 I OJOS    : cuenta sola en 2203 ms
+12-31 12:28:54.187  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:54.374  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@ec8dcc8
+12-31 12:28:55.293  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:55.379  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@378e94b
+12-31 12:28:56.735  4690  4706 I co.jose.chpojos: Background concurrent copying GC freed 826(141KB) AllocSpace objects, 6(6624KB) LOS objects, 49% free, 8838KB/17MB, paused 60us,34us total 139.475ms
+12-31 12:28:56.829  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:57.073  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@b631ad0
+12-31 12:28:57.310  4690  4749 I OJOS    : practicó en 572 ms
+12-31 12:28:58.557  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:28:58.587   462   519 I CameraService: CameraService::connect call (PID 4690 "co.jose.chpojos", camera ID 1) and Camera API version 2
+12-31 12:28:58.593  3415  3511 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@ed63ef4
+12-31 12:28:58.747   462   519 I Camera2ClientBase: Camera 1: Opened. Client: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:28:58.760  4690  6028 W co.jose.chpojos: Long monitor contention with owner camara (6104) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 223ms
+12-31 12:29:00.116  4690  4706 I co.jose.chpojos: Background concurrent copying GC freed 6199(644KB) AllocSpace objects, 12(10MB) LOS objects, 49% free, 6679KB/13MB, paused 31us,24us total 110.872ms
+12-31 12:29:00.118   462   518 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:29:02.163  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:02.378  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@ea6e7dd
+12-31 12:29:03.255  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:03.405  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@1c34862
+12-31 12:29:04.796  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:05.073  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@e2c55c3
+12-31 12:29:05.376  4690  4749 I OJOS    : dispara en 6880 ms
+12-31 12:29:05.929  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:06.519  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@e37bc3d
+12-31 12:29:06.545  4690  4749 I OJOS    : revisó y volvió a acomodar en 1169 ms
+12-31 12:29:07.759  4690  4749 I OJOS    : cuenta otra vez en 1214 ms
+12-31 12:29:08.487  4690  4749 I OJOS    : canceló por moverse en 724 ms
+12-31 12:29:08.554   462   519 I CameraService: CameraService::connect call (PID 4690 "co.jose.chpojos", camera ID 0) and Camera API version 2
+12-31 12:29:08.555   462   519 I Camera2ClientBase: Camera 0: Opened. Client: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:29:08.643  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:08.676  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@b1ac751
+12-31 12:29:08.873  4690  4749 I OJOS    : abrió la de atrás en 327 ms
+12-31 12:29:08.874  4690  4749 I OJOS    : foco de atrás 1.03125
+12-31 12:29:09.593  4690  4706 I co.jose.chpojos: Background concurrent copying GC freed 3880(459KB) AllocSpace objects, 6(6624KB) LOS objects, 49% free, 6675KB/13MB, paused 4.663ms,13us total 155.741ms
+12-31 12:29:09.598   462  6022 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:29:12.386  4690  4749 I OJOS    : sentado: orden BIEN estado 1
+12-31 12:29:14.581  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:14.760  3415  6112 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@bbd4975
+12-31 12:29:16.154  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:16.412  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@53b8b09
+12-31 12:29:16.677  4690  4749 I OJOS    : dispara sentado en 4291 ms
+12-31 12:29:17.287  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:18.320  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@f35e5cc
+12-31 12:29:18.339  4690  4749 I OJOS    : salió la foto con destello en 1662 ms
+12-31 12:29:18.649  4690  4850 W co.jose.chpojos: Long monitor contention with owner camara (6272) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onResultReceived(android.hardware.camera2.impl.CameraMetadataNative, android.hardware.camera2.impl.CaptureResultExtras, android.hardware.camera2.impl.PhysicalCaptureResultInfo[]) for 308ms
+12-31 12:29:20.495  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:20.517   462   519 I CameraService: CameraService::connect call (PID 4690 "co.jose.chpojos", camera ID 1) and Camera API version 2
+12-31 12:29:20.522   462   519 I Camera2ClientBase: Camera 1: Opened. Client: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:29:20.551   462  3590 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 0 completed. Client was: co.jose.chpojos (PID 4690, UID 10192)
+12-31 12:29:20.593  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@33a6a8a
+12-31 12:29:20.952  4690  4706 I co.jose.chpojos: Background concurrent copying GC freed 1560(105KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 9421KB/18MB, paused 37us,12us total 212.021ms
+12-31 12:29:21.504  4690  6346 E BufferQueueProducer: [SurfaceView[co.jose.chpojos/co.jose.chpojos.MainActivity]#11(BLAST Consumer)11](id:12520000001d,api:0,p:-1,c:4690) dequeueBuffer: BufferQueue has been abandoned
+12-31 12:29:21.512  4690  4749 I OJOS    : muestra la foto en 1035 ms
+12-31 12:29:21.623  3415  3415 I RecognitionServiceInten: Trigger application overridden to co.jose.chpojos
+12-31 12:29:21.690  3415  3415 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@88f0966
+12-31 12:29:21.798  4690  5753 W co.jose.chpojos: Long monitor contention with owner camara (6346) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 247ms
+12-31 12:29:22.617  1586  3048 W MediaProvider: Ignoring mutation of date_expires from co.jose.chpojos
+12-31 12:29:22.648  1586  3048 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external due to co.jose.chpojos
+12-31 12:29:23.682  4690  4749 I OJOS    : foto guardada 1285x463
+12-31 12:29:25.184   829   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@34a4ca4 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10008000 cmp=co.jose.chpojos/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} numActivities=0 lastActiveTime=149592 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4d4ca0d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 12:29:25.186  4690  4749 I TestRunner: finished: d_fotoConAlex(co.jose.chpojos.Prueba)
+12-31 12:29:25.187  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@e036d5 in: PAUSED
+12-31 12:29:25.281   520   537 V WindowManager: Sent Transition #11 createdAt=12-31 12:29:25.184 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10008000 cmp=co.jose.chpojos/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{co.jose.chpojos/co.jose.chpojos.MainActivity} numActivities=0 lastActiveTime=149592 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1a664f1 Task{77d2168 #9 type=standard A=10192:co.jose.chpojos}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 12:29:25.281   520   537 V WindowManager:     info={id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{bc49b2b Task{49658c1 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xce956a6 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{1a664f1 Task{77d2168 #9 type=standard A=10192:co.jose.chpojos}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0xca96e7b sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{dd94c60 token=android.os.Binder@daee863})/@0x79c036e sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
+12-31 12:29:25.524  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@e036d5 in: STOPPED
+12-31 12:29:25.708  4690  4690 D LifecycleMonitor: Lifecycle status change: co.jose.chpojos.MainActivity@e036d5 in: DESTROYED
+12-31 12:29:25.778   520  2564 D CoreBackPreview: Window{17646e5 u0 co.jose.chpojos/co.jose.chpojos.MainActivity}: Setting back callback null
+12-31 12:29:25.796   520   818 W InputManager-JNI: Input channel object '17646e5 co.jose.chpojos/co.jose.chpojos.MainActivity (client)' was disposed without first being removed with the input manager!
+12-31 12:29:25.810   520   533 I ActivityManager: Force stopping co.jose.chpojos appid=10192 user=0: finished inst
+12-31 12:29:25.816   520   533 I ActivityManager: Killing 4690:co.jose.chpojos/u0a192 (adj 0): stop co.jose.chpojos due to finished inst
+12-31 12:29:25.881   520  2562 V ActivityManager: Got obituary of 4690:co.jose.chpojos
+12-31 12:29:25.894   462   462 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: co.jose.chpojos (PID 4690, UID 10192)
