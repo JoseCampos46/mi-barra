@@ -8,8 +8,8 @@ boton(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdc
 echo "#### A: sin accesibilidad, con el aviso de Android"
 adb shell am start -n $P/co.jose.mibarra.GrabarAlias; sleep 5; ver a1; t $(boton '1 Sin sonido'); t 327 1157; sleep 4; ver a2; adb shell cat /sdcard/u.xml | wc -c
 B=$(boton 'text="(Start|Start now|Start recording|Next|Share screen)"'); echo "aceptar $B"; t $B; sleep 4; ver a3; est a_grabando; mueve
-adb shell am start -n $P/co.jose.mibarra.GrabarAlias; sleep 4; ver a4; adb shell cmd statusbar expand-notifications; sleep 2; ver a5
-B=$(boton 'text="[^"]*(Parar|PARAR|Detener)[^"]*"'); echo "parar $B"; t $B; sleep 3; adb shell cmd statusbar collapse; ver a6; est a_parado
+adb shell am start -n $P/co.jose.mibarra.GrabarAlias; sleep 4; ver a4; t 540 1157; sleep 4; ver a5; est a_parado_con_boton2; adb shell input keyevent 4; sleep 2
+adb shell am start -n $P/co.jose.mibarra.GrabarAlias; sleep 4; t 752 1157; sleep 3; B=$(boton 'text="(Start|Start now)"'); t $B; sleep 5; adb shell cmd statusbar expand-notifications; sleep 2; ver a6; t 300 500; t 300 960; sleep 3; adb shell cmd statusbar collapse; est a_parado_barra
 echo "#### B: con ChpBoton prendido y el permiso puesto desde el computador"
 adb shell am force-stop $P; adb shell appops set $P PROJECT_MEDIA allow; adb shell appops set $P ACCESS_RESTRICTED_SETTINGS allow
 for i in 1 2 3 4; do adb shell settings put secure enabled_accessibility_services $P/co.jose.mibarra.BarraService; adb shell settings put secure accessibility_enabled 1; sleep 6; adb shell dumpsys activity services $P | grep -q "BarraService" && break; done; echo "intentos $i"; adb shell settings get secure enabled_accessibility_services
