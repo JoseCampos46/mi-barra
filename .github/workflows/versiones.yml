@@ -38,6 +38,7 @@ on:
       - "Construir ChpPasajes"
       - "Construir ChpRemoto"
       - "Construir ChpSaludos"
+      - "Construir ChpCad"
       - "Construir ChpCalcar"
       - "Construir ChpSelfie"
       - "Construir ChpScan"
