@@ -1,0 +1,19 @@
+name: Prueba enlace
+on:
+  push:
+    branches: [prueba-enlace]
+permissions:
+  contents: write
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirar a dónde lleva
+        run: |
+          for UA in "ChpTrafico/1.2 (Android; app personal)" "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36"; do
+          echo "######## $UA"
+          curl -s -o /tmp/b.html -D - -A "$UA" -H "Accept-Language: es-CO,es" -L --max-redirs 8 "https://maps.app.goo.gl/mn1Zr75J8Fmq1u6e9" | grep -iE "^(HTTP|location)" | cut -c1-900
+          ls -l /tmp/b.html
+          grep -oE '(!3d-?[0-9.]+!4d-?[0-9.]+|staticmap[^"]{0,200}|\[\[\[[0-9.]+,-?[0-9.]+,-?[0-9.]+\]|@-?[0-9]+\.[0-9]+,-?[0-9]+\.[0-9]+|\[null,null,-?[0-9]+\.[0-9]+,-?[0-9]+\.[0-9]+\])' /tmp/b.html | sort | uniq -c | head -20
+          grep -oE '<title>[^<]*|og:(title|description)" content="[^"]*|content="[^"]*" (property|itemprop)="(og:title|og:description|name|description)"' /tmp/b.html | head
+          done
