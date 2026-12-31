@@ -1,0 +1,200 @@
+12-31 16:30:14.685  4763  4784 I System.out: TRACK despues "100 881.2357550455404"
+12-31 16:30:17.396  1601  1753 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/MiBarra/ChpTrack/.pending-1799339417-Prueba_de_Jose_mybs5dbh.chptrack. Uid: 10192
+12-31 16:30:17.397  1601  1753 W MediaProvider: Ignoring mutation of date_expires from co.jose.chptrack
+12-31 16:30:17.398  1601  1753 D MediaProvider: Moving /storage/emulated/0/Download/MiBarra/ChpTrack/.pending-1799339417-Prueba_de_Jose_mybs5dbh.chptrack to /storage/emulated/0/Download/MiBarra/ChpTrack/Prueba_de_Jose_mybs5dbh.chptrack
+12-31 16:30:18.654  1601  1753 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external due to co.jose.chptrack
+12-31 16:30:18.668  1601  1753 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/MiBarra/ChpTrack/.pending-1799339418-Prueba_de_Jose_mybs5dbh.chptrack. Uid: 10192
+12-31 16:30:18.669  1601  1753 W MediaProvider: Ignoring mutation of date_expires from co.jose.chptrack
+12-31 16:30:18.670  1601  1753 D MediaProvider: Moving /storage/emulated/0/Download/MiBarra/ChpTrack/.pending-1799339418-Prueba_de_Jose_mybs5dbh.chptrack to /storage/emulated/0/Download/MiBarra/ChpTrack/Prueba_de_Jose_mybs5dbh.chptrack
+12-31 16:30:21.595  4763  4784 I System.out: TRACK senales de internet "[0,[],\"\"]"
+12-31 16:30:21.637   519  2408 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://media/... typ=application/octet-stream flg=0x1 cmp=co.jose.chptrack/.MainActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-31 16:30:21.638   824   859 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{co.jose.chptrack/co.jose.chptrack.MainActivity}
+12-31 16:30:21.643  4763  4763 D LifecycleMonitor: Lifecycle status change: co.jose.chptrack.MainActivity@f23e196 in: PAUSED
+12-31 16:30:21.643  4763  4763 D LifecycleMonitor: Lifecycle status change: co.jose.chptrack.MainActivity@f23e196 in: RESUMED
+12-31 16:30:21.644  1601  1753 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/MiBarra/ChpTrack/Prueba_de_Jose_mybs5dbh.chptrack. Uid: 10192
+12-31 16:30:21.765  1601  1753 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/MiBarra/ChpTrack/.pending-1799339421-Prueba_de_Jose_mybs5gr9.chptrack. Uid: 10192
+12-31 16:30:21.765  1601  1753 W MediaProvider: Ignoring mutation of date_expires from co.jose.chptrack
+12-31 16:30:21.766  1601  1753 D MediaProvider: Moving /storage/emulated/0/Download/MiBarra/ChpTrack/.pending-1799339421-Prueba_de_Jose_mybs5gr9.chptrack to /storage/emulated/0/Download/MiBarra/ChpTrack/Prueba_de_Jose_mybs5gr9.chptrack
+12-31 16:30:23.406   519  1770 I ActivityManager: Background started FGS: Allowed [callingPackage: co.jose.chptrack; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=co.jose.chptrack/.Rastro (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-31 16:30:25.107   519  1770 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:30:25.738   519  1770 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:30:26.341  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:30:26.341  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:30:31.417  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:30:31.417  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:30:31.417  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:30:31.417  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:30:31.417  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:31.417  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:30:31.417  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:30:31.420  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:31.420  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:31.420  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:30:31.420  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:30:38.398   519  2408 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:30:38.934  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:30:38.934  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:30:42.147  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:30:42.147  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:30:42.147  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:30:42.147  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:30:42.147  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:42.147  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:30:42.147  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:30:42.151  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:42.151  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:42.151  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:30:42.151  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:30:42.607   519  1763 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:30:42.697  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:30:42.697  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:30:46.035  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:30:46.035  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:30:46.035  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:30:46.035  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:30:46.035  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:46.035  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:30:46.035  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:30:46.040  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:46.040  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:46.040  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:30:46.040  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:30:53.156   519  1771 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:30:53.310  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:30:53.310  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:30:57.141  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:30:57.141  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:30:57.141  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:30:57.141  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:30:57.141  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:57.141  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:30:57.141  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:30:57.143  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:57.143  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:30:57.143  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:30:57.143  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:31:02.661   519  2408 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:31:02.761  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:02.761  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:07.753  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:31:07.753  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:31:07.753  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:31:07.753  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:31:07.753  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:07.753  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:07.753  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:07.755  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:07.755  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:07.755  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:31:07.755  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:31:07.981   519  1816 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:31:08.051  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:08.051  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:09.055   519  1771 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:31:09.058  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:31:09.058  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:31:09.058  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:31:09.058  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:31:09.058  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:09.058  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:09.058  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:09.059  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:09.060  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:09.060  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:31:09.060  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:31:09.210  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:09.210  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:12.219   519  1764 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:31:12.228  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:31:12.228  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:31:12.228  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:31:12.228  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:31:12.228  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:12.228  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:12.228  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:12.232  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:12.232  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:12.232  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:31:12.232  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:31:12.279  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:12.279  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:15.001  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:31:15.001  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:31:15.001  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:31:15.001  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:31:15.001  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:15.001  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:15.001  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:15.004  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:15.004  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:15.004  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:31:15.005  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:31:20.868   519  1771 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:31:20.932  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:20.932  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:25.634  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:31:25.634  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:31:25.634  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:31:25.634  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:31:25.634  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:25.634  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:25.634  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:25.636  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:25.636  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:25.636  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:31:25.637  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:31:27.417  4763  4784 I System.out: TRACK avisos "[\"Empezamos. Siga la línea azul\",\"En 160 metros, voltee a la derecha por Carrera 36 Oeste\",\"En 190 metros, voltee a la izquierda por Carrera 36 Oeste\",\"Voltee a la derecha por Carrera 36 Oeste\",\"Voltee a la izquierda por Carrera 36 Oeste\",\"En 200 metros, voltee a la derecha por Calle 26\",\"En 200 metros, tome suave a la izquierda por Autopista Cali - Candelaria\",\"En 80 metros, policía acostado\",\"En 70 metros, Panadería\",\"En 180 metros, voltee a la derecha por Autopista Cali - Candelaria\",\"Voltee a la derecha por Calle 26\",\"Se salió de la ruta. Pare en un sitio seguro y toque volver con Google Maps\"]"
+12-31 16:31:27.491  4763  4784 I System.out: TRACK red true satelites "null"
+12-31 16:31:29.407   519  1771 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:31:29.454  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:29.454  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:32.115  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:31:32.115  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:31:32.115  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:31:32.115  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:31:32.115  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:32.115  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:32.115  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:32.117  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:32.117  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:32.117  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:31:32.117  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:31:32.587   519  1764 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4763 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@35b0ef4 callingPack=co.jose.chptrack req=3 flags=0x0 sdk=34
+12-31 16:31:32.658  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:32.658  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:35.998  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-31 16:31:35.998  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-31 16:31:35.999  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-31 16:31:35.999  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-31 16:31:35.999  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:35.999  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-31 16:31:35.999  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-31 16:31:36.001  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:36.001  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-31 16:31:36.001  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-31 16:31:36.001  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-31 16:31:36.960  4763  4784 I System.out: TRACK gpx 1437
+12-31 16:31:38.829  1601  1754 W MediaProvider: Ignoring mutation of date_expires from co.jose.chptrack
+12-31 16:31:39.282  4763  4771 I o.jose.chptrack: Background young concurrent copying GC freed 716(152KB) AllocSpace objects, 4(2032KB) LOS objects, 21% free, 5610KB/7174KB, paused 18us,28us total 371.872ms
+12-31 16:31:39.861  1601  1754 W MediaProvider: Ignoring mutation of date_expires from co.jose.chptrack
+12-31 16:31:44.617  4763  4784 I System.out: TRACK rutas "[[32,6,\"La más rápida y la más corta, tiene 17 semáforos menos. Por Via Florida\"],[36,23,\"Demora 3 min más, tiene 17 semáforos más. Por Via Florida\"],[41,9,\"Demora 8 min más, tiene 3 semáforos más. Por Via Florida\"]]"
+12-31 16:31:44.715  4763  4784 I System.out: TRACK pedido de otra app "{\"n\":\"Clinica Los Remedios\",\"la\":3.462671,\"lo\":-76.522509}"
+12-31 16:31:47.227  4763  4784 I System.out: TRACK enlace real "[{\"n\":\"Cra. 8 #25\",\"la\":3.449971,\"lo\":-76.52879},1,[3.449971,-76.52879],\"no\",\"no\"]"
+12-31 16:31:49.981  4763  4784 I System.out: TRACK internet "[1,[[\"Lili\",\"Calle 42 con Carrera 94A\"]]]"
+12-31 16:31:51.861  4763  4784 I System.out: TRACK nota "ok"
+12-31 16:31:55.896  4763  4784 I System.out: TRACK nota bytes 17618
+12-31 16:31:55.897  4763  4784 I TestRunner: finished: todo(co.jose.chptrack.Prueba)
+12-31 16:31:55.899  4763  4763 I MonitoringInstr: Finishing activity: co.jose.chptrack.MainActivity@f23e196
+12-31 16:31:55.901   824   859 V WindowManagerShell: Transition requested: android.os.BinderProxy@3c50e91 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x14000000 cmp=co.jose.chptrack/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{co.jose.chptrack/co.jose.chptrack.MainActivity} numActivities=0 lastActiveTime=180224 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a7d91f6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:31:55.904  4763  4763 D LifecycleMonitor: Lifecycle status change: co.jose.chptrack.MainActivity@f23e196 in: PAUSED
+12-31 16:31:56.220   519   536 V WindowManager: Sent Transition #11 createdAt=12-31 16:31:55.901 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x14000000 cmp=co.jose.chptrack/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{co.jose.chptrack/co.jose.chptrack.MainActivity} numActivities=0 lastActiveTime=180224 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{7252dee Task{bcc59d6 #8 type=standard A=10192:co.jose.chptrack}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 16:31:56.220   519   536 V WindowManager:     info={id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c59191c Task{3e897b6 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xc297df7 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{7252dee Task{bcc59d6 #8 type=standard A=10192:co.jose.chptrack}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xcdb08d sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{d6a64e1 token=android.os.Binder@6a4fe48})/@0xf2f7be2 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
+12-31 16:31:56.425  4763  4763 D LifecycleMonitor: Lifecycle status change: co.jose.chptrack.MainActivity@f23e196 in: STOPPED
+12-31 16:31:56.471  4763  4763 D LifecycleMonitor: Lifecycle status change: co.jose.chptrack.MainActivity@f23e196 in: DESTROYED
+12-31 16:31:56.479   519   993 D CoreBackPreview: Window{138918 u0 co.jose.chptrack/co.jose.chptrack.MainActivity}: Setting back callback null
+12-31 16:31:56.486   519   993 I ActivityManager: Force stopping co.jose.chptrack appid=10192 user=0: finished inst
+12-31 16:31:56.504   519  1762 W InputManager-JNI: Input channel object '138918 co.jose.chptrack/co.jose.chptrack.MainActivity (client)' was disposed without first being removed with the input manager!
+12-31 16:31:56.536   519   993 I ActivityManager: Killing 4763:co.jose.chptrack/u0a192 (adj 0): stop co.jose.chptrack due to finished inst
+12-31 16:31:56.537   519   993 I ActivityManager: Killing 4831:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-31 16:31:56.652   519   755 D ConnectivityService: releasing NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: co.jose.chptrack UnderlyingNetworks: Null] ] (release request)
+12-31 16:31:56.717   519  1762 V ActivityManager: Got obituary of 4763:co.jose.chptrack

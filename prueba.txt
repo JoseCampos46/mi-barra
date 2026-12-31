@@ -1,0 +1,13 @@
+x86_64,arm64-v8a
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chptrack.Prueba:.
+
+Time: 224.786
+
+OK (1 test)
+
+
