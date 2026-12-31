@@ -1,0 +1,130 @@
+Performing Streamed Install
+Success
+#### A: sin accesibilidad, con el aviso de Android
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.GrabarAlias }
+6079
+aceptar 884 1595
+== a_grabando
+Media Projection: 
+(co.jose.chpboton, uid=10209): TYPE_SCREEN_CAPTURE
+total 176
+-rwxrwx--- 1 u0_a189 media_rw 170123 2026-12-31 16:13 .pending-1799338410-Grabacion_2026-12-31_16-13-29.mp4
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.GrabarAlias }
+== a_parado_con_boton2
+Media Projection: 
+null
+total 1248
+-rwxrwx--- 1 u0_a189 media_rw 1268432 2026-12-31 16:13 Grabacion_2026-12-31_16-13-29.mp4
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.GrabarAlias }
+== a_parado_barra
+Media Projection: 
+null
+total 1628
+-rwxrwx--- 1 u0_a189 media_rw 1268432 2026-12-31 16:13 Grabacion_2026-12-31_16-13-29.mp4
+-rwxrwx--- 1 u0_a189 media_rw  377537 2026-12-31 16:14 Grabacion_2026-12-31_16-14-00.mp4
+#### B: con ChpBoton prendido y el permiso puesto desde el computador
+intentos 1
+co.jose.chpboton/co.jose.mibarra.BarraService
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.GrabarAlias }
+== b1_grabando
+Media Projection: 
+(co.jose.chpboton, uid=10209): TYPE_SCREEN_CAPTURE
+total 1692
+-rwxrwx--- 1 u0_a189 media_rw   57815 2026-12-31 16:14 .pending-1799338465-Grabacion_2026-12-31_16-14-25.mp4
+-rwxrwx--- 1 u0_a189 media_rw 1268432 2026-12-31 16:13 Grabacion_2026-12-31_16-13-29.mp4
+-rwxrwx--- 1 u0_a189 media_rw  377537 2026-12-31 16:14 Grabacion_2026-12-31_16-14-00.mp4
+== b1_parado
+Media Projection: 
+(co.jose.chpboton, uid=10209): TYPE_SCREEN_CAPTURE
+total 2296
+-rwxrwx--- 1 u0_a189 media_rw 1268432 2026-12-31 16:13 Grabacion_2026-12-31_16-13-29.mp4
+-rwxrwx--- 1 u0_a189 media_rw  377537 2026-12-31 16:14 Grabacion_2026-12-31_16-14-00.mp4
+-rwxrwx--- 1 u0_a189 media_rw  675516 2026-12-31 16:14 Grabacion_2026-12-31_16-14-25.mp4
+== b2_parado
+Media Projection: 
+(co.jose.chpboton, uid=10209): TYPE_SCREEN_CAPTURE
+total 2760
+-rwxrwx--- 1 u0_a189 media_rw 1268432 2026-12-31 16:13 Grabacion_2026-12-31_16-13-29.mp4
+-rwxrwx--- 1 u0_a189 media_rw  377537 2026-12-31 16:14 Grabacion_2026-12-31_16-14-00.mp4
+-rwxrwx--- 1 u0_a189 media_rw  675516 2026-12-31 16:14 Grabacion_2026-12-31_16-14-25.mp4
+-rwxrwx--- 1 u0_a189 media_rw  464456 2026-12-31 16:14 Grabacion_2026-12-31_16-14-37.mp4
+== b3_parado
+Media Projection: 
+(co.jose.chpboton, uid=10209): TYPE_SCREEN_CAPTURE
+total 3528
+-rwxrwx--- 1 u0_a189 media_rw 1268432 2026-12-31 16:13 Grabacion_2026-12-31_16-13-29.mp4
+-rwxrwx--- 1 u0_a189 media_rw  377537 2026-12-31 16:14 Grabacion_2026-12-31_16-14-00.mp4
+-rwxrwx--- 1 u0_a189 media_rw  675516 2026-12-31 16:14 Grabacion_2026-12-31_16-14-25.mp4
+-rwxrwx--- 1 u0_a189 media_rw  464456 2026-12-31 16:14 Grabacion_2026-12-31_16-14-37.mp4
+-rwxrwx--- 1 u0_a189 media_rw  777588 2026-12-31 16:14 Grabacion_2026-12-31_16-14-49.mp4
+== bloqueo
+Media Projection: 
+(co.jose.chpboton, uid=10209): TYPE_SCREEN_CAPTURE
+total 4116
+-rwxrwx--- 1 u0_a189 media_rw  588327 2026-12-31 16:15 .pending-1799338501-Grabacion_2026-12-31_16-15-01.mp4
+-rwxrwx--- 1 u0_a189 media_rw 1268432 2026-12-31 16:13 Grabacion_2026-12-31_16-13-29.mp4
+-rwxrwx--- 1 u0_a189 media_rw  377537 2026-12-31 16:14 Grabacion_2026-12-31_16-14-00.mp4
+-rwxrwx--- 1 u0_a189 media_rw  675516 2026-12-31 16:14 Grabacion_2026-12-31_16-14-25.mp4
+-rwxrwx--- 1 u0_a189 media_rw  464456 2026-12-31 16:14 Grabacion_2026-12-31_16-14-37.mp4
+-rwxrwx--- 1 u0_a189 media_rw  777588 2026-12-31 16:14 Grabacion_2026-12-31_16-14-49.mp4
+== cerrado
+Media Projection: 
+null
+total 4600
+-rwxrwx--- 1 u0_a189 media_rw 1268432 2026-12-31 16:13 Grabacion_2026-12-31_16-13-29.mp4
+-rwxrwx--- 1 u0_a189 media_rw  377537 2026-12-31 16:14 Grabacion_2026-12-31_16-14-00.mp4
+-rwxrwx--- 1 u0_a189 media_rw  675516 2026-12-31 16:14 Grabacion_2026-12-31_16-14-25.mp4
+-rwxrwx--- 1 u0_a189 media_rw  464456 2026-12-31 16:14 Grabacion_2026-12-31_16-14-37.mp4
+-rwxrwx--- 1 u0_a189 media_rw  777588 2026-12-31 16:14 Grabacion_2026-12-31_16-14-49.mp4
+-rwxrwx--- 1 u0_a189 media_rw 1088681 2026-12-31 16:15 Grabacion_2026-12-31_16-15-01.mp4
+/sdcard/Movies/MiBarra/: 6 files pulled, 0 skipped. 58.1 MB/s (4652210 bytes in 0.076s)
+videos/Videos/Grabacion_2026-12-31_16-13-29.mp4
+stream,video,606,1280,113
+format,13.140800,1268432
+videos/Videos/Grabacion_2026-12-31_16-14-00.mp4
+stream,video,606,1280,59
+stream,audio,286
+format,6.640907,377537
+videos/Videos/Grabacion_2026-12-31_16-14-25.mp4
+stream,video,606,1280,57
+format,8.662267,675516
+videos/Videos/Grabacion_2026-12-31_16-14-37.mp4
+stream,video,606,1280,52
+format,8.202089,464456
+videos/Videos/Grabacion_2026-12-31_16-14-49.mp4
+stream,video,606,1280,85
+stream,audio,369
+format,8.568163,777588
+videos/Videos/Grabacion_2026-12-31_16-15-01.mp4
+stream,video,606,1280,98
+format,16.102078,1088681
+12-31 16:12:46.978   559   559 E DisplayPowerController2[0]: failed to set up display white-balance: java.lang.IllegalStateException: cannot find sensor com.google.sensor.color
+12-31 16:12:46.988   559   597 E AppWidgetManager: java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
+12-31 16:12:47.187   559   559 E HealthConnectResContext: java.lang.IllegalStateException
+12-31 16:12:47.425   559   559 W OnDeviceIntelligenceManagerService: java.lang.IllegalStateException: Remote service is not configured to complete the request.
+12-31 16:12:47.889   918   918 W BatteryControllerGoogle: java.lang.SecurityException: Failed to find provider com.google.android.flipendo.api for user 0; expected to find a valid ContentProvider for this authority
+12-31 16:12:48.081   918  1037 E AppWidgetManager: java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
+12-31 16:12:50.550  1098  1325 W MessageQueue: java.lang.IllegalStateException: Handler (android.view.Choreographer$FrameHandler) {5d91337} sending message to a Handler on a dead thread
+12-31 16:12:51.065   918   918 E BatteryInfoBroadcast: java.lang.SecurityException: Failed to find provider com.google.android.apps.turbo.estimated_time_remaining for user 0; expected to find a valid ContentProvider for this authority
+12-31 16:12:51.733  1338  1338 W UncaughtExceptionHandler: UncaughtExceptionHandler.clearSignatureCheckSecurityExceptionState():253 clear signature check security exception state
+12-31 16:13:02.501   559   581 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10140, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10140 has no location permission
+12-31 16:13:12.756  1098  1109 W BaseSearchIndex: Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@f1bab2e, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+12-31 16:13:12.766  1098  1356 W BaseSearchIndex: Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@f1bab2e, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+12-31 16:13:12.820  1098  3109 W BaseSearchIndex: Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@f1bab2e, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+12-31 16:13:26.320  1503  1724 E A       : java.lang.IllegalStateException: No account found.
+12-31 16:13:26.662   559  1982 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10208 but it is not
+12-31 16:13:26.664   559  1982 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10208 but it is not
+12-31 16:13:26.664   559  1982 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10208 but it is not
+12-31 16:13:26.664   559  1982 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10208 but it is not
+12-31 16:13:28.132   559  2027 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10208 but it is not
+12-31 16:13:28.132   559  2027 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10208 but it is not
+12-31 16:13:28.133   559  2027 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10208 but it is not
+12-31 16:13:28.133   559  2027 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10208 but it is not
+12-31 16:13:39.250  1446  1808 E AmbientMusicServiceMana: Caused by: java.lang.IllegalStateException: No underlying SoundTriggerModule available
+12-31 16:14:19.866  4427  4437 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-31 16:14:19.896  4427  4437 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.accessibility.VibrationMainSwitchPreferenceController
+12-31 16:14:20.064  4427  4437 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+12-31 16:14:20.071  4427  4437 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController
+12-31 16:14:20.089  4427  4437 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.credentials.CredentialManagerPreferenceController
+12-31 16:14:20.116  4427  4437 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.accessibility.VibrationMainSwitchPreferenceController
+12-31 16:14:20.139  4427  4437 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.google.android.settings.accessibility.AdaptiveVibrationTogglePreferenceController
