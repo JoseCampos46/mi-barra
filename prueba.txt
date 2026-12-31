@@ -1,0 +1,15 @@
+x86_64,arm64-v8a
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chpcad.Prueba:.....
+
+Time: 192.797
+
+OK (5 tests)
+
+
