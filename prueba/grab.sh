@@ -1,16 +1,23 @@
 P=co.jose.chpboton; A=$1; mkdir -p g$A; cd g$A
 adb install -r -g ../app.apk; adb shell appops set $P SYSTEM_ALERT_WINDOW allow
-adb shell settings put secure enabled_accessibility_services $P/co.jose.mibarra.BarraService; adb shell settings put secure accessibility_enabled 1; sleep 6
 ver(){ adb exec-out screencap -p > $1.png; }
 t(){ adb shell input tap $1 $2; }
-est(){ echo "== $1"; adb shell dumpsys media_projection | head -12; adb shell dumpsys activity services $P | grep -iE "GrabarService|isForeground|types=" | head -6; adb shell ls -la /sdcard/Movies/MiBarra/*/ 2>&1; }
-adb shell am start -n $P/co.jose.mibarra.GrabarAlias; sleep 5; ver 1_panel
-t 328 418; sleep 1; ver 2_permiso; sleep 2; ver 2b
-if [ $A -ge 34 ]; then sh ../acepta.sh; fi
-sleep 3; ver 3_grabando; for i in 1 2 3; do adb shell input swipe 540 1700 540 900 300; sleep 1; done; est grabando; t 540 418; sleep 3; ver 4_parado; est parado1
-t 328 418; sleep 2; ver 5_otra; adb shell dumpsys activity top | grep -i "ACTIVITY.*Projection"; for i in 1 2 3; do adb shell input swipe 540 1700 540 900 300; sleep 1; done; t 540 418; sleep 3; est parado2
-t 752 418; sleep 3; ver 6_sonido; for i in 1 2 3; do adb shell input swipe 540 1700 540 900 300; sleep 1; done; est sonido; t 540 418; sleep 3; est parado3
-t 270 297; sleep 1; ver 7_menu; t 804 297; sleep 3; ver 8_cerrado; est cerrado
-adb shell am start -n $P/co.jose.mibarra.GrabarAlias; sleep 3; t 328 418; sleep 3; if [ $A -ge 34 ]; then sh ../acepta.sh; fi; sleep 4; adb shell input keyevent 223; sleep 3; adb shell input keyevent 224; adb shell wm dismiss-keyguard; sleep 3; ver 9_bloqueo; est bloqueo
-adb pull /sdcard/Movies/MiBarra videos; find videos -name '*.mp4' | while read f; do echo "$f"; ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames:format=duration,size -of csv "$f"; done
-adb logcat -d | grep -E "AndroidRuntime|FATAL|co.jose.mibarra|MediaProjection|GrabarS" | tail -60
+mueve(){ for i in 1 2 3; do adb shell input swipe 540 1900 540 1100 300; sleep 1; done; }
+est(){ echo "== $1"; adb shell dumpsys media_projection | sed -n 2,5p; adb shell ls -la /sdcard/Movies/MiBarra/*/ 2>&1; }
+boton(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml | tr '>' '\n' | grep -E "$1" | grep -oE 'bounds="[^"]*"' | tail -1 | grep -oE '[0-9]+' | tr '\n' ' ' | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'; }
+echo "#### A: sin accesibilidad, con el aviso de Android"
+adb shell am start -n $P/co.jose.mibarra.GrabarAlias; sleep 5; ver a1; t $(boton '1 Sin sonido'); t 327 1157; sleep 4; ver a2; adb shell cat /sdcard/u.xml | wc -c
+B=$(boton 'text="(Start|Start now|Start recording|Next|Share screen)"'); echo "aceptar $B"; t $B; sleep 4; ver a3; est a_grabando; mueve
+adb shell am start -n $P/co.jose.mibarra.GrabarAlias; sleep 4; ver a4; adb shell cmd statusbar expand-notifications; sleep 2; ver a5
+B=$(boton 'text="[^"]*(Parar|PARAR|Detener)[^"]*"'); echo "parar $B"; t $B; sleep 3; adb shell cmd statusbar collapse; ver a6; est a_parado
+echo "#### B: con ChpBoton prendido y el permiso puesto desde el computador"
+adb shell am force-stop $P; adb shell appops set $P PROJECT_MEDIA allow; adb shell appops set $P ACCESS_RESTRICTED_SETTINGS allow
+for i in 1 2 3 4; do adb shell settings put secure enabled_accessibility_services $P/co.jose.mibarra.BarraService; adb shell settings put secure accessibility_enabled 1; sleep 6; adb shell dumpsys activity services $P | grep -q "BarraService" && break; done; echo "intentos $i"; adb shell settings get secure enabled_accessibility_services
+adb shell input keyevent 3; sleep 2; adb shell am start -n $P/co.jose.mibarra.GrabarAlias; sleep 5; ver 1
+t 328 418; sleep 5; ver 2; est b1_grabando; mueve; t 540 418; sleep 3; est b1_parado
+t 328 418; sleep 4; ver 3; mueve; t 540 418; sleep 3; est b2_parado
+t 752 418; sleep 4; ver 4; mueve; t 540 418; sleep 3; est b3_parado
+t 328 418; sleep 4; mueve; adb shell input keyevent 223; sleep 4; est bloqueo; adb shell input keyevent 224; adb shell wm dismiss-keyguard; sleep 3; ver 5
+t 804 297; sleep 3; ver 6; est cerrado
+adb pull /sdcard/Movies/MiBarra videos; find videos -name '*.mp4' | sort | while read f; do echo "$f"; ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames:format=duration,size -of csv "$f"; done
+adb logcat -d | grep -E "FATAL|AndroidRuntime: (	|java|Process|Caused)|SecurityException|IllegalState" | head -40
