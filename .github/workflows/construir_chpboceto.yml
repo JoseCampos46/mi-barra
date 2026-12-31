@@ -1,0 +1,93 @@
+name: Construir ChpBoceto
+on:
+  push:
+    branches: [main, prueba-chpboceto]
+    paths:
+      - 'ChpBoceto_v*.zip'
+      - '.github/workflows/construir_chpboceto.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escoger el zip con el número más alto
+        run: |
+          Z=$(ls ChpBoceto_v*.zip | sort -V | tail -1)
+          echo "Usando $Z"
+          unzip -qo "$Z" -d .
+          D=$(ls ChpDwgDxf_v*.zip | sort -V | tail -1); [ -f dwg_prueba.zip ] && D=dwg_prueba.zip
+          unzip -qo "$D" -d /tmp/dwg
+          if [ -f work_prueba.zip ]; then mkdir -p /tmp/work && unzip -qo work_prueba.zip -d /tmp/work; else mkdir -p /tmp/work && curl -sfL -o /tmp/w.zip https://raw.githubusercontent.com/JoseCampos46/mi-inventor/main/MiInventor_v10.3.zip && unzip -qo /tmp/w.zip -d /tmp/work; fi
+          V=$(grep versionName ChpBoceto/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Armar la app
+        working-directory: ChpBoceto
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee ../registro.txt
+          unzip -l app/build/outputs/apk/release/app-release.apk | grep -E 'dex|arsc' | tee -a ../registro.txt
+          cp app/build/outputs/apk/release/app-release.apk /tmp/ChpBoceto_v${{ env.V }}.apk
+      - name: Armar la copia de prueba
+        working-directory: ChpBoceto
+        run: |
+          set -o pipefail
+          gradle assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee -a ../registro.txt
+          (cd /tmp/dwg/ChpDwgDxf && gradle assembleDebug --no-daemon 2>&1 | tee -a $GITHUB_WORKSPACE/registro.txt)
+          cd /tmp/work && gradle assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee -a $GITHUB_WORKSPACE/registro.txt
+      - name: Prender el acelerador del celular de prueba
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Probarla en un celular de mentiras
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 25
+            adb shell getprop ro.product.cpu.abilist > prueba.txt; adb install -r -g ChpBoceto/app/build/outputs/apk/debug/app-debug.apk >> prueba.txt 2>&1 || true
+            adb install -r ChpBoceto/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb install -r /tmp/dwg/ChpDwgDxf/app/build/outputs/apk/debug/app-debug.apk >> prueba.txt 2>&1 || true
+            adb shell appops set co.jose.chpdwgdxf MANAGE_EXTERNAL_STORAGE allow
+            adb install -r -g /tmp/work/app/build/outputs/apk/debug/app-debug.apk >> prueba.txt 2>&1 || true
+            adb install -r /tmp/work/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb shell am instrument -w co.jose.miinventor.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt
+            adb shell am instrument -w co.jose.chpboceto.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
+            adb logcat -d | grep -E " F |chromium|CHPPRUEBA|chpboceto" | tail -200 > caida.txt
+            adb logcat -d | grep -E "CHPPRUEBA|AndroidRuntime|TestRunner|DEBUG|libc|INSTALL|PackageManager" > logcat.txt; cat logcat.txt
+            mkdir -p pantallas && adb exec-out run-as co.jose.chpboceto tar c -C files prueba | tar x -C pantallas || true
+            mkdir -p pantallas/work && adb exec-out run-as co.jose.miinventor tar c -C files prueba | tar x -C pantallas/work || true
+            test "$(grep -c "^OK (" prueba.txt)" = 2
+      - name: Dejar el registro y los pantallazos de la prueba para Claude
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r registro.txt caida.txt prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          git config user.name "ChpBoceto"
+          git config user.email "chpboceto@users.noreply.github.com"
+          git checkout -qf --orphan registros-chpboceto && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && [ -f registro.txt ] && tail -300 registro.txt > r && mv r registro.txt
+          git add -f . && git commit -qm "Registro de ChpBoceto v${{ env.V }}" && git push -qf origin registros-chpboceto
+      - name: Publicar para descargar
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chpboceto-v${{ env.V }}
+          name: ChpBoceto v${{ env.V }}
+          body: "ChpBoceto: dibuja la figura de una pieza, con medidas que mandan, amarres como Inventor, INSERT de perfiles por su nombre y el doctor; con un botón la pasa a ChpWork"
+          target_commitish: ${{ github.sha }}
+          files: /tmp/ChpBoceto_v${{ env.V }}.apk
+          make_latest: false

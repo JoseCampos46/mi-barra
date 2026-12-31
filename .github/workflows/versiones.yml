@@ -39,6 +39,7 @@ on:
       - "Construir ChpRemoto"
       - "Construir ChpSaludos"
       - "Construir ChpCad"
+      - "Construir ChpBoceto"
       - "Construir ChpCalcar"
       - "Construir ChpSelfie"
       - "Construir ChpScan"
