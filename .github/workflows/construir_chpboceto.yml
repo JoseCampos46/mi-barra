@@ -21,7 +21,7 @@ jobs:
           unzip -qo "$Z" -d .
           D=$(ls ChpDwgDxf_v*.zip | sort -V | tail -1); [ -f dwg_prueba.zip ] && D=dwg_prueba.zip
           unzip -qo "$D" -d /tmp/dwg
-          if [ -f work_prueba.zip ]; then mkdir -p /tmp/work && unzip -qo work_prueba.zip -d /tmp/work; else mkdir -p /tmp/work && curl -sfL -o /tmp/w.zip https://raw.githubusercontent.com/JoseCampos46/mi-inventor/main/MiInventor_v10.3.zip && unzip -qo /tmp/w.zip -d /tmp/work; fi
+          if [ -f work_prueba.zip ]; then mkdir -p /tmp/work && unzip -qo work_prueba.zip -d /tmp/work; else mkdir -p /tmp/work && curl -sfL -o /tmp/w.zip https://raw.githubusercontent.com/JoseCampos46/mi-inventor/main/MiInventor_v10.3.1.zip && unzip -qo /tmp/w.zip -d /tmp/work; fi
           V=$(grep versionName ChpBoceto/app/build.gradle | grep -o "[0-9.]\+")
           echo "V=$V" >> $GITHUB_ENV
       - uses: actions/setup-java@v4
