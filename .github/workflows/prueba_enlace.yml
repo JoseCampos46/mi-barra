@@ -2,18 +2,15 @@ name: Prueba enlace
 on:
   push:
     branches: [prueba-enlace]
-permissions:
-  contents: write
 jobs:
   ver:
     runs-on: ubuntu-latest
     steps:
-      - name: Mirar a dónde lleva
+      - name: Mirar
         run: |
-          for UA in "ChpTrafico/1.2 (Android; app personal)" "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36"; do
-          echo "######## $UA"
-          curl -s -o /tmp/b.html -D - -A "$UA" -H "Accept-Language: es-CO,es" -L --max-redirs 8 "https://maps.app.goo.gl/mn1Zr75J8Fmq1u6e9" | grep -iE "^(HTTP|location)" | cut -c1-900
-          ls -l /tmp/b.html
-          grep -oE '(!3d-?[0-9.]+!4d-?[0-9.]+|staticmap[^"]{0,200}|\[\[\[[0-9.]+,-?[0-9.]+,-?[0-9.]+\]|@-?[0-9]+\.[0-9]+,-?[0-9]+\.[0-9]+|\[null,null,-?[0-9]+\.[0-9]+,-?[0-9]+\.[0-9]+\])' /tmp/b.html | sort | uniq -c | head -20
-          grep -oE '<title>[^<]*|og:(title|description)" content="[^"]*|content="[^"]*" (property|itemprop)="(og:title|og:description|name|description)"' /tmp/b.html | head
-          done
+          UA="Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36"
+          v(){ echo "######## $1"; curl -s -L --max-redirs 8 -o /tmp/b.html -w "%{http_code} %{size_download} %{url_effective}\n" -A "$UA" -H "Accept-Language: es-CO,es" "$2" | cut -c1-500; grep -oE '.{60}-?(76|2|74)\.[0-9]{3,}.{40}' /tmp/b.html | head -${3:-8}; }
+          v corto "https://maps.app.goo.gl/mn1Zr75J8Fmq1u6e9"
+          v ftid "https://www.google.com/maps?ftid=0x8e30a666e1088087:0xcd6515c085e32ed2&q=Cra.+8+%2325,+Cali&output=embed"
+          v ftid2 "https://maps.google.com/maps?ftid=0x8e30a666e1088087:0xcd6515c085e32ed2&hl=es&output=embed"
+          v eiffel "https://www.google.com/maps?ftid=0x47e66e2964e34e2d:0x8ddca9ee380ef7e0&output=embed"
