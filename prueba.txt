@@ -1,0 +1,27 @@
+x86_64,arm64-v8a
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.miinventor.Prueba:.....
+
+Time: 267.147
+
+OK (5 tests)
+
+
+
+co.jose.chpboceto.Prueba:....
+
+Time: 140.978
+
+OK (4 tests)
+
+
