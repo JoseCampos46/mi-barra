@@ -35,6 +35,7 @@ on:
       - "Construir ChpMusic"
       - "Construir ChpMente"
       - "Construir ChpFBook"
+      - "Construir ChpOjos"
       - "Construir ChpPasajes"
       - "Construir ChpRemoto"
       - "Construir ChpSaludos"
