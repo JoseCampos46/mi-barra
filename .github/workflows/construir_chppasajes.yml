@@ -65,13 +65,17 @@ jobs:
           cp -r /tmp/r/. . && git add -f . && git commit -qm "Registro de ChpPasajes v${{ env.V }}" && git push -qf origin registros-chppasajes
       - name: Copiar el instalador con su número
         if: github.ref == 'refs/heads/main'
-        run: cp /tmp/pasajes.apk ChpPasajes_v${{ env.V }}.apk
+        run: |
+          cp /tmp/pasajes.apk ChpPasajes_v${{ env.V }}.apk
+          git show ${{ github.sha }}:ChpPasajes_que_trae.txt > que_trae.txt || echo "ChpPasajes v${{ env.V }}" > que_trae.txt
       - name: Publicar para descargar
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: chppasajes-v${{ env.V }}
           name: ChpPasajes v${{ env.V }}
+          target_commitish: ${{ github.sha }}
+          body_path: que_trae.txt
           files: |
             ChpPasajes_v${{ env.V }}.apk
           make_latest: false
