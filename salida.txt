@@ -1,0 +1,136 @@
+Performing Streamed Install
+Success
+#### A: sin accesibilidad, con el aviso de Android
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.GrabarAlias }
+6079
+aceptar 842 1499
+== a_grabando
+Media Projection: 
+(co.jose.chpboton, uid=10174): TYPE_SCREEN_CAPTURE
+total 180
+-rwxrwx--- 1 u0_a171 media_rw 177511 2026-12-31 16:08 .pending-1799338100-Grabacion_2026-12-31_16-08-20.mp4
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.GrabarAlias }
+== a_parado_con_boton2
+Media Projection: 
+null
+total 1064
+-rwxrwx--- 1 u0_a171 media_rw 1077893 2026-12-31 16:08 Grabacion_2026-12-31_16-08-20.mp4
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.GrabarAlias }
+== a_parado_barra
+Media Projection: 
+(co.jose.chpboton, uid=10174): TYPE_SCREEN_CAPTURE
+total 1516
+-rwxrwx--- 1 u0_a171 media_rw  447169 2026-12-31 16:09 .pending-1799338134-Grabacion_2026-12-31_16-08-54.mp4
+-rwxrwx--- 1 u0_a171 media_rw 1077893 2026-12-31 16:08 Grabacion_2026-12-31_16-08-20.mp4
+#### B: con ChpBoton prendido y el permiso puesto desde el computador
+intentos 2
+co.jose.chpboton/co.jose.mibarra.BarraService
+Starting: Intent { cmp=co.jose.chpboton/co.jose.mibarra.GrabarAlias }
+== b1_grabando
+Media Projection: 
+(co.jose.chpboton, uid=10174): TYPE_SCREEN_CAPTURE
+total 2152
+-rwxrwx--- 1 u0_a171 media_rw  874896 2026-12-31 16:09 .pending-1799338134-Grabacion_2026-12-31_16-08-54.mp4
+-rwxrwx--- 1 u0_a171 media_rw  217005 2026-12-31 16:09 .pending-1799338168-Grabacion_2026-12-31_16-09-28.mp4
+-rwxrwx--- 1 u0_a171 media_rw 1077893 2026-12-31 16:08 Grabacion_2026-12-31_16-08-20.mp4
+== b1_parado
+Media Projection: 
+(co.jose.chpboton, uid=10174): TYPE_SCREEN_CAPTURE
+total 2752
+-rwxrwx--- 1 u0_a171 media_rw  874896 2026-12-31 16:09 .pending-1799338134-Grabacion_2026-12-31_16-08-54.mp4
+-rwxrwx--- 1 u0_a171 media_rw 1077893 2026-12-31 16:08 Grabacion_2026-12-31_16-08-20.mp4
+-rwxrwx--- 1 u0_a171 media_rw  834316 2026-12-31 16:09 Grabacion_2026-12-31_16-09-28.mp4
+== b2_parado
+Media Projection: 
+(co.jose.chpboton, uid=10174): TYPE_SCREEN_CAPTURE
+total 3364
+-rwxrwx--- 1 u0_a171 media_rw  874896 2026-12-31 16:09 .pending-1799338134-Grabacion_2026-12-31_16-08-54.mp4
+-rwxrwx--- 1 u0_a171 media_rw 1077893 2026-12-31 16:08 Grabacion_2026-12-31_16-08-20.mp4
+-rwxrwx--- 1 u0_a171 media_rw  834316 2026-12-31 16:09 Grabacion_2026-12-31_16-09-28.mp4
+-rwxrwx--- 1 u0_a171 media_rw  617014 2026-12-31 16:09 Grabacion_2026-12-31_16-09-40.mp4
+== b3_parado
+Media Projection: 
+(co.jose.chpboton, uid=10174): TYPE_SCREEN_CAPTURE
+total 4244
+-rwxrwx--- 1 u0_a171 media_rw  874896 2026-12-31 16:09 .pending-1799338134-Grabacion_2026-12-31_16-08-54.mp4
+-rwxrwx--- 1 u0_a171 media_rw 1077893 2026-12-31 16:08 Grabacion_2026-12-31_16-08-20.mp4
+-rwxrwx--- 1 u0_a171 media_rw  834316 2026-12-31 16:09 Grabacion_2026-12-31_16-09-28.mp4
+-rwxrwx--- 1 u0_a171 media_rw  617014 2026-12-31 16:09 Grabacion_2026-12-31_16-09-40.mp4
+-rwxrwx--- 1 u0_a171 media_rw  889929 2026-12-31 16:10 Grabacion_2026-12-31_16-09-54.mp4
+== bloqueo
+Media Projection: 
+(co.jose.chpboton, uid=10174): TYPE_SCREEN_CAPTURE
+total 4960
+-rwxrwx--- 1 u0_a171 media_rw  874896 2026-12-31 16:09 .pending-1799338134-Grabacion_2026-12-31_16-08-54.mp4
+-rwxrwx--- 1 u0_a171 media_rw  720128 2026-12-31 16:10 .pending-1799338206-Grabacion_2026-12-31_16-10-06.mp4
+-rwxrwx--- 1 u0_a171 media_rw 1077893 2026-12-31 16:08 Grabacion_2026-12-31_16-08-20.mp4
+-rwxrwx--- 1 u0_a171 media_rw  834316 2026-12-31 16:09 Grabacion_2026-12-31_16-09-28.mp4
+-rwxrwx--- 1 u0_a171 media_rw  617014 2026-12-31 16:09 Grabacion_2026-12-31_16-09-40.mp4
+-rwxrwx--- 1 u0_a171 media_rw  889929 2026-12-31 16:10 Grabacion_2026-12-31_16-09-54.mp4
+== cerrado
+Media Projection: 
+null
+total 5508
+-rwxrwx--- 1 u0_a171 media_rw  874896 2026-12-31 16:09 .pending-1799338134-Grabacion_2026-12-31_16-08-54.mp4
+-rwxrwx--- 1 u0_a171 media_rw 1077893 2026-12-31 16:08 Grabacion_2026-12-31_16-08-20.mp4
+-rwxrwx--- 1 u0_a171 media_rw  834316 2026-12-31 16:09 Grabacion_2026-12-31_16-09-28.mp4
+-rwxrwx--- 1 u0_a171 media_rw  617014 2026-12-31 16:09 Grabacion_2026-12-31_16-09-40.mp4
+-rwxrwx--- 1 u0_a171 media_rw  889929 2026-12-31 16:10 Grabacion_2026-12-31_16-09-54.mp4
+-rwxrwx--- 1 u0_a171 media_rw 1284651 2026-12-31 16:10 Grabacion_2026-12-31_16-10-06.mp4
+/sdcard/Movies/MiBarra/: 6 files pulled, 0 skipped. 41.1 MB/s (5578699 bytes in 0.130s)
+videos/Videos/.pending-1799338134-Grabacion_2026-12-31_16-08-54.mp4
+stream,video,606,1280,68
+stream,audio,403
+format,9.497033,874896
+videos/Videos/Grabacion_2026-12-31_16-08-20.mp4
+stream,video,606,1280,72
+format,13.925000,1077893
+videos/Videos/Grabacion_2026-12-31_16-09-28.mp4
+stream,video,606,1280,54
+format,8.190878,834316
+videos/Videos/Grabacion_2026-12-31_16-09-40.mp4
+stream,video,606,1280,50
+format,9.282122,617014
+videos/Videos/Grabacion_2026-12-31_16-09-54.mp4
+stream,video,606,1280,69
+stream,audio,349
+format,8.586444,889929
+videos/Videos/Grabacion_2026-12-31_16-10-06.mp4
+stream,video,606,1280,98
+format,17.720267,1284651
+12-31 16:07:26.869   485   485 E DisplayPowerController[0]: failed to set up display white-balance: java.lang.IllegalStateException: cannot find sensor com.google.sensor.color
+12-31 16:07:26.903   485   515 E AppWidgetManager: java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
+12-31 16:07:27.730   762   762 W BatteryControllerGoogle: java.lang.SecurityException: Failed to find provider com.google.android.flipendo.api for user 0; expected to find a valid ContentProvider for this authority
+12-31 16:07:28.117   762   819 E AppWidgetManager: java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
+12-31 16:07:28.213   485   512 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 1037 but it is not
+12-31 16:07:33.330  1417  1441 E DialerDialerBaseApplication: Caused by: java.lang.IllegalStateException: Resources are not initialized yet. Do not call getResource() in constructors of injected classes
+12-31 16:07:36.456  1473  1473 W UncaughtExceptionHandler: UncaughtExceptionHandler.clearSignatureCheckSecurityExceptionState():262 clear signature check security exception state
+12-31 16:07:43.486  1020  1020 W BcSmartspaceView: java.lang.SecurityException: No access to content://settings/secure/doze_always_on: Neither user 10153 nor current process has android.permission.INTERACT_ACROSS_USERS_FULL.
+12-31 16:07:43.995  1020  1020 W BcSmartspaceView: java.lang.SecurityException: No access to content://settings/secure/doze_always_on: Neither user 10153 nor current process has android.permission.INTERACT_ACROSS_USERS_FULL.
+12-31 16:07:44.090  1020  1020 W BcSmartspaceView: java.lang.SecurityException: No access to content://settings/secure/doze_always_on: Neither user 10153 nor current process has android.permission.INTERACT_ACROSS_USERS_FULL.
+12-31 16:07:46.020  1598  2272 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-31 16:07:46.614  1598  2264 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-31 16:07:48.203  1732  2355 E AwarenessRouterSyncMgr: java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Account associated with identity was null
+12-31 16:07:48.203  1732  2355 E AwarenessRouterSyncMgr: Caused by: java.lang.IllegalStateException: Account associated with identity was null
+12-31 16:07:57.294  1598  2272 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-31 16:08:00.346  3140  3319 E BugleRcsEngine: Caused by: java.lang.IllegalStateException: JibeService Not Initialized
+12-31 16:08:00.360  3140  3482 E BugleRcs: bwbu: java.lang.IllegalStateException: JibeService Not Initialized
+12-31 16:08:00.360  3140  3482 E BugleRcs: Caused by: java.lang.IllegalStateException: JibeService Not Initialized
+12-31 16:08:00.397  3140  3354 E BugleRcs: bwbu: java.lang.IllegalStateException: JibeService Not Initialized
+12-31 16:08:00.397  3140  3354 E BugleRcs: Caused by: java.lang.IllegalStateException: JibeService Not Initialized
+12-31 16:08:00.498  3140  3501 E BugleRcs: bwbu: java.lang.IllegalStateException: JibeService Not Initialized
+12-31 16:08:00.498  3140  3501 E BugleRcs: Caused by: java.lang.IllegalStateException: JibeService Not Initialized
+12-31 16:08:03.840  1598  2000 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-31 16:08:04.009  1598  2264 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-31 16:08:12.274  1598  2264 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-31 16:08:12.369  3140  3886 E AssistantConnector: java.lang.IllegalStateException: Failed to query AGSA value. This is most likely caused by a Google signature check failure. Please make sure both of the AGSA app and the client app are either release or dev builds.
+12-31 16:08:16.650  3423  3962 E AssistantConnector: java.lang.IllegalStateException: Failed to query AGSA value. This is most likely caused by a Google signature check failure. Please make sure both of the AGSA app and the client app are either release or dev builds.
+12-31 16:08:17.091  3140  3301 W Bugle   : java.lang.IllegalStateException: Failed to query AGSA value. This is most likely caused by a Google signature check failure. Please make sure both of the AGSA app and the client app are either release or dev builds.
+12-31 16:08:20.216  1598  2264 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-31 16:08:20.223  1598  2264 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-31 16:08:51.574  5420  5436 E IndexablesProvider: java.lang.IllegalStateException: We should initialize FormFactorUtils before getting instance.
+12-31 16:09:01.682  1075  1348 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+12-31 16:09:01.761  1075  1348 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.accessibility.VibrationMainSwitchPreferenceController
+12-31 16:09:01.765  1075  1348 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.NetworkProviderSimsCategoryController
+12-31 16:09:34.859   485  1328 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10107, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10107 has no location permission
+12-31 16:10:17.001  1020  1020 W BcSmartspaceView: java.lang.SecurityException: No access to content://settings/secure/doze_always_on: Neither user 10153 nor current process has android.permission.INTERACT_ACROSS_USERS_FULL.
