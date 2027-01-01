@@ -50,7 +50,7 @@ jobs:
             adb install -r -g ChpPubPosFraude/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
             adb install -r ChpPubPosFraude/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
             adb logcat -c
-            adb shell am instrument -w co.jose.chppubposfraude.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt; cat prueba.txt
+            timeout 480 adb shell am instrument -w co.jose.chppubposfraude.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt || true; cat prueba.txt; adb shell dumpsys activity activities | grep -i resumed | head -5 || true
             adb logcat -d | grep -E "CHPPUB|AndroidRuntime|TestRunner|chppubposfraude|chromium" | cut -c1-3500 | tail -400 > logcat.txt
             mkdir -p pantallas && adb exec-out run-as co.jose.chppubposfraude tar c -C files prueba | tar x -C pantallas || true
             grep -q "^OK (" prueba.txt
