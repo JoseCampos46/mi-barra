@@ -1,0 +1,300 @@
+01-01 18:21:11.105   424   565 V installd: DexInv: --- BEGIN '/data/app/~~PB9sZPtbENBGWheH3NRO4g==/co.jose.chpalex.test-hijnWZMRM5J5QlmvVubxfQ==/base.apk' ---
+01-01 18:21:11.284  5831  5831 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~PB9sZPtbENBGWheH3NRO4g==/co.jose.chpalex.test-hijnWZMRM5J5QlmvVubxfQ== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+01-01 18:21:11.492   424   565 V installd: DexInv: --- END '/data/app/~~PB9sZPtbENBGWheH3NRO4g==/co.jose.chpalex.test-hijnWZMRM5J5QlmvVubxfQ==/base.apk' (success) ---
+01-01 18:21:11.741   496  5829 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~_m7RAHZQ8sulUD-g_cm4Vg==/co.jose.chpalex-0nlsQrZ6Rarj4uq0walNkg==/base.apk pkg=co.jose.chpalex isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~_m7RAHZQ8sulUD-g_cm4Vg==/co.jose.chpalex-0nlsQrZ6Rarj4uq0walNkg==/oat classLoaderContext=PCL[]{}
+01-01 18:21:11.741   424   565 V installd: DexInv: --- BEGIN '/data/app/~~_m7RAHZQ8sulUD-g_cm4Vg==/co.jose.chpalex-0nlsQrZ6Rarj4uq0walNkg==/base.apk' ---
+01-01 18:21:11.750  5847  5847 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~_m7RAHZQ8sulUD-g_cm4Vg==/co.jose.chpalex-0nlsQrZ6Rarj4uq0walNkg== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+01-01 18:21:11.827   424   565 V installd: DexInv: --- END '/data/app/~~_m7RAHZQ8sulUD-g_cm4Vg==/co.jose.chpalex-0nlsQrZ6Rarj4uq0walNkg==/base.apk' (success) ---
+01-01 18:21:11.850   496  5829 I BackgroundDexOptService: Pinning optimized code {co.jose.chpalex.test, com.whatsapp, android, co.jose.chpalex}
+01-01 18:21:11.850   496  5829 D IorapForwardingService: onPackagesUpdated: co.jose.chpalex.test
+01-01 18:21:11.851   496  5829 D IorapForwardingService: onPackagesUpdated: co.jose.chpalex
+01-01 18:21:19.049   496   552 I AppsFilter: interaction: PackageSetting{98cf6b9 co.jose.chpalex.test/10168} -> PackageSetting{5421d57 com.google.android.gm/10132} BLOCKED
+01-01 18:21:23.955   496  1646 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:21:26.295  5710  5710 I FALSO   : ENVIADO: Compre arepas.
+01-01 18:21:34.462   496  1073 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:21:39.207   496  1647 I ActivityTaskManager: START u0 {act=co.jose.chptronic.ALEX flg=0x10000000 pkg=co.jose.chptronic cmp=co.jose.chptronic/.MainActivity (has extras)} from uid 10167
+01-01 18:21:41.639   496   552 I AppsFilter: interaction: PackageSetting{98cf6b9 co.jose.chpalex.test/10168} -> PackageSetting{d56d6b6 com.google.android.googlequicksearchbox/10123} BLOCKED
+01-01 18:21:43.479   496  1569 I ActivityTaskManager: START u0 {act=co.jose.chptronic.ALEX flg=0x10000000 pkg=co.jose.chptronic cmp=co.jose.chptronic/.MainActivity (has extras)} from uid 10167
+01-01 18:21:46.242   496  1646 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:21:48.952   496   792 I MediaFocusControl: requestAudioFocus() from uid/pid 10167/5358 clientId=android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1 callingPack=co.jose.chpalex req=1 flags=0x0 sdk=34
+01-01 18:21:49.004   496  1073 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:21:49.211   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:21:49.212   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:21:49.590   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:21:49.590   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:21:54.188  5358  5446 I ALEX    : OIDO activo=true sirve=true
+01-01 18:21:54.196   496  2179 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:21:54.249   496   793 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 27 startTime of in progress event=1798827709528
+01-01 18:21:54.321  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:21:54.399   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:21:54.399   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:21:54.527   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:21:54.527   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:21:59.407  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:21:59.682  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:21:59.890   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:21:59.890   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:02.227  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:02.368   496   523 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:22:02.418   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:02.419   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:02.439   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:02.440   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:02.585  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:02.593   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:02.593   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:02.799   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:02.799   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:03.101  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:03.183   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:03.184   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:03.193   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:03.193   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:03.297   496  2179 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:22:03.419  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:03.494   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:03.495   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:03.635   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:03.636   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:03.987  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:04.088   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.088   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.125   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.126   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.193   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.193   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.283  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:04.404   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.404   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.502   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.502   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:04.207   496  2179 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:22:04.846  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:04.846  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:04.951  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:05.079   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:05.080   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:05.924  5358  5446 I ALEX    : EFECTO Tambores fuertes y envolvente
+01-01 18:22:06.134  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:06.343   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:06.344   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:07.521  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:07.585   496  1176 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:22:07.719   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:07.720   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:07.754   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:07.754   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:07.797   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:07.798   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:07.877  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:08.088   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:08.088   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:08.396  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:08.396  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:08.470  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:08.605   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:08.605   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:09.478   496   523 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:22:09.554   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:09.554   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:09.670   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:09.670   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:09.739  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:09.948   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:09.948   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:10.254  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:11.052  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:11.262   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:11.263   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:11.451  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:11.504   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:11.505   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:11.657   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:11.657   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:17.265   496  2179 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:22:17.318   496   523 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 27 startTime of in progress event=1798827731917
+01-01 18:22:17.384  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:17.463   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:17.464   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:17.617   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:17.618   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:17.911  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:19.537   496  1176 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:22:19.645   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:19.645   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:19.715  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:19.746   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:19.746   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:19.940   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:19.940   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:20.297  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:21.078  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:21.169   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:21.169   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:22.150  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:22.376   496   523 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827659720
+01-01 18:22:22.493   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:22.493   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:22.537  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:22.573   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:22.573   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:22.605   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:22.605   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:22.745   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:22.745   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:23.020   496  1176 I ActivityTaskManager: START u0 {flg=0x30000000 cmp=co.jose.chpalex/.PrepararActivity (has extras)} from uid 10167
+01-01 18:22:23.098  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@5efa22f in: PRE_ON_CREATE
+01-01 18:22:23.114  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@5efa22f in: CREATED
+01-01 18:22:23.114  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@5efa22f in: STARTED
+01-01 18:22:23.116  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@5efa22f in: RESUMED
+01-01 18:22:23.328  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:23.332   496   534 D ArtManagerInternalImpl: /data/misc/iorapd/co.jose.chpalex/22/co.jose.chpalex.PrepararActivity/compiled_traces/compiled_trace.pb doesn't exist
+01-01 18:22:23.337   496   534 I ActivityTaskManager: Displayed co.jose.chpalex/.PrepararActivity: +301ms
+01-01 18:22:23.739  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:23.947   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:23.947   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:24.266  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:24.540  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:24.750   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:24.750   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:25.332  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:25.389  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@5efa22f in: PAUSED
+01-01 18:22:25.490   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:25.490   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:25.710   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:25.710   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:26.358  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@5efa22f in: STOPPED
+01-01 18:22:26.359  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@5efa22f in: DESTROYED
+01-01 18:22:26.672   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:26.672   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:26.684  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:26.890   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:26.890   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:27.095   496  1176 I ActivityTaskManager: START u0 {flg=0x30000000 cmp=co.jose.chpalex/.PrepararActivity (has extras)} from uid 10167
+01-01 18:22:27.154  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@4d34db6 in: PRE_ON_CREATE
+01-01 18:22:27.159  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@4d34db6 in: CREATED
+01-01 18:22:27.160  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@4d34db6 in: STARTED
+01-01 18:22:27.160  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@4d34db6 in: RESUMED
+01-01 18:22:27.343  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:27.419   496   534 D ArtManagerInternalImpl: /data/misc/iorapd/co.jose.chpalex/22/co.jose.chpalex.PrepararActivity/compiled_traces/compiled_trace.pb doesn't exist
+01-01 18:22:27.420   496   534 I ActivityTaskManager: Displayed co.jose.chpalex/.PrepararActivity: +247ms
+01-01 18:22:27.717  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@4d34db6 in: PAUSED
+01-01 18:22:27.835   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:27.835   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:28.182   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:28.183   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:28.501  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@4d34db6 in: STOPPED
+01-01 18:22:28.518  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.PrepararActivity@4d34db6 in: DESTROYED
+01-01 18:22:28.653  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:28.861   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:28.861   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.260  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:29.278   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.279   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.367   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.367   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.470   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.470   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.648   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.648   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.685  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:29.891   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:29.891   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:30.144   496  2179 I ActivityTaskManager: START u0 {flg=0x30000000 cmp=co.jose.chpalex/.MedioActivity (has extras)} from uid 10167
+01-01 18:22:30.198  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.MedioActivity@947e16b in: PRE_ON_CREATE
+01-01 18:22:30.212  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.MedioActivity@947e16b in: CREATED
+01-01 18:22:30.213  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.MedioActivity@947e16b in: STARTED
+01-01 18:22:30.213  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.MedioActivity@947e16b in: RESUMED
+01-01 18:22:30.368  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:30.500   496   534 D ArtManagerInternalImpl: /data/misc/iorapd/co.jose.chpalex/22/co.jose.chpalex.MedioActivity/compiled_traces/compiled_trace.pb doesn't exist
+01-01 18:22:30.510   496   534 I ActivityTaskManager: Displayed co.jose.chpalex/.MedioActivity: +354ms
+01-01 18:22:30.858  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:31.067   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:31.067   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:31.469  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:31.719  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:31.930   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:31.930   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.172  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:33.325   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.325   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.352  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:33.385   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.386   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.436   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.436   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.466   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.466   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.556   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.557   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:33.930  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:34.071   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:34.071   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:34.133   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:34.133   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:34.155   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:34.155   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:39.178   496   998 E AppOps  : Operation not started: uid=10167 pkg=co.jose.chpalex(null) op=WAKE_LOCK
+01-01 18:22:39.389   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:39.392   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:39.396   496   792 I MediaFocusControl: abandonAudioFocus() from uid/pid 10167/5358 clientId=android.media.AudioManager@f9fdc2cco.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:39.479   496  2173 E AppOps  : Operation not started: uid=10167 pkg=co.jose.chpalex(null) op=SYSTEM_ALERT_WINDOW
+01-01 18:22:39.480  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:39.519  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:39.598   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:39.599   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:40.244   496  2173 I MediaFocusControl: requestAudioFocus() from uid/pid 10167/5358 clientId=android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@f576fad callingPack=co.jose.chpalex req=1 flags=0x0 sdk=34
+01-01 18:22:40.252   496  2175 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827760240
+01-01 18:22:40.336  5358  5358 D AudioManager: dispatching onAudioFocusChange(-1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@d685a1
+01-01 18:22:40.451   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:40.452   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:40.557   496  2173 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827760240
+01-01 18:22:40.565   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:40.565   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:40.613   496  2173 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 27 startTime of in progress event=1798827760516
+01-01 18:22:40.637  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@f576fad
+01-01 18:22:40.756   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:40.756   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:40.851   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:40.851   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:41.184  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@f576fad
+01-01 18:22:41.328   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:41.328   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:41.399   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:41.399   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:43.730   496  2175 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827760240
+01-01 18:22:43.802  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@f576fad
+01-01 18:22:43.921   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:43.921   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:44.022   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:22:44.022   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:23:03.799  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@f576fad
+01-01 18:23:03.877   496  2105 W AppOps  : Noting op not finished: uid 10167 pkg co.jose.chpalex code 24 startTime of in progress event=1798827760240
+01-01 18:23:03.956   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:23:03.956   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:23:04.016   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:23:04.016   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:23:04.080   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:23:04.080   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:23:04.081  5358  5358 D AudioManager: dispatching onAudioFocusChange(-2) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@f576fad
+01-01 18:23:04.266   496  2171 I MediaFocusControl: abandonAudioFocus() from uid/pid 10167/5358 clientId=android.media.AudioManager@f9fdc2cco.jose.chpalex.Musica$$ExternalSyntheticLambda2@f576fad
+01-01 18:23:04.306  5358  5446 I System.out: ALEX TODO BIEN
+01-01 18:23:04.307  5358  5446 I TestRunner: finished: todo(co.jose.chpalex.Prueba)
+01-01 18:23:04.310  5358  5358 I MonitoringInstr: Finishing activity: co.jose.chpalex.MedioActivity@947e16b
+01-01 18:23:04.320  5358  5358 I MonitoringInstr: Finishing activity: co.jose.chpalex.MainActivity@b541734
+01-01 18:23:04.329  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.MedioActivity@947e16b in: PAUSED
+01-01 18:23:04.335  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.MainActivity@b541734 in: DESTROYED
+01-01 18:23:04.483   696   696 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|co.jose.chpalex|1|null|10167
+01-01 18:23:04.483   696   696 D InterruptionStateProvider: No heads up: unimportant notification: 0|co.jose.chpalex|1|null|10167
+01-01 18:23:04.513  5358  5358 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@d1e2a08co.jose.chpalex.Musica$$ExternalSyntheticLambda2@f576fad
+01-01 18:23:04.701  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.MedioActivity@947e16b in: STOPPED
+01-01 18:23:04.704  5358  5358 D LifecycleMonitor: Lifecycle status change: co.jose.chpalex.MedioActivity@947e16b in: DESTROYED
+01-01 18:23:04.735  5358  5446 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+01-01 18:23:04.841   496  2179 I ActivityManager: Force stopping co.jose.chpalex appid=10167 user=0: finished inst
+01-01 18:23:04.841   496  2179 I ActivityManager: Killing 5358:co.jose.chpalex/u0a167 (adj 0): stop co.jose.chpalex due to finished inst
+01-01 18:23:05.035  5256  5256 I AndroidRuntime: VM exiting with result code 0.
+01-01 18:23:05.052   496   588 W InputDispatcher: channel 'a921e2c co.jose.chpalex (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+01-01 18:23:05.052   496   588 E InputDispatcher: channel 'a921e2c co.jose.chpalex (server)' ~ Channel is unrecoverably broken and will be disposed!
+01-01 18:23:05.131   496  2168 I WindowManager: WIN DEATH: Window{a921e2c u0 co.jose.chpalex}
+01-01 18:23:05.131   496  2168 W InputDispatcher: Attempted to unregister already unregistered input channel 'a921e2c co.jose.chpalex (server)'
+01-01 18:23:05.133   496  2168 E AppOps  : Operation not started: uid=10167 pkg=co.jose.chpalex(null) op=SYSTEM_ALERT_WINDOW
