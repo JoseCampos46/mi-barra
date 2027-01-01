@@ -1,0 +1,314 @@
+srv java.io.FileNotFoundException: favicon.ico
+srv java.io.FileNotFoundException: favicon.ico
+leída en 35370 ms
+{
+ "id": "mydbbesc150",
+ "link": "http:\/\/127.0.0.1:43521\/share\/abc\/",
+ "titulo": "Suzuki gs150r \/2012",
+ "precio": "$1.000.000",
+ "antes": "",
+ "lugar": "Cali, Valle del Cauca",
+ "descripcion": "Activa en runt, solo tarjeta original, modelo 2012,\nimpuestos pagos, debe multa, no traspaso... Se hace compraventa. Barrio alcazarez pa ya 0 patos",
+ "vendedor": "Vendedor De Prueba",
+ "clase": "Motos",
+ "resumen": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "revisado": false,
+ "palabras": "",
+ "video": false,
+ "venta": true,
+ "fecha": 1798827277981,
+ "analizado": 0,
+ "leido": 1798827277983,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbbeqc461.jpg",
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbbeqm400.jpg",
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbbeqq314.jpg",
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbbeqw460.jpg",
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbberi226.jpg",
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbberr826.jpg",
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbbes3536.jpg",
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbbesb468.jpg"
+ ],
+ "bueno": [],
+ "malo": []
+}
+{"perfil":false,"post":false,"url":"http:\/\/127.0.0.1:43521\/share\/abc\/","login":false,"fuera":false,"listo":true,"largo":400,"imgs":7}
+hay 5 mas 3
+facebook Iniciar sesión
+Marketplace › Vehículos
++3
+Suzuki gs150r /2012
+$ 1.000.000
+Publicado hace 4 horas en Cali, Valle del Cauca
+Alerta
+Mensaje
+Guardar
+Compartir
+Más
+Descripción
+Activa en runt, solo tarjeta original, modelo 2012,
+impuestos pagos, debe multa, no traspaso... Se hace compraventa. Barrio alcazarez pa ya 0 patosVer menos
+Información del vendedor
+Detalles del vendedor
+Vendedor De Prueba
+Se unió a Facebook en 2015
+Publicaciones relacionadas
+$ 5.500.000
+Otra moto
+me devuelvo por las que faltan
+visor: 8 de 8 en 6
+guardadas 8
+
+Gemini en 1339 ms
+*Link de la publicación*
+http://127.0.0.1:43521/share/abc/
+
+*Suzuki gs150r /2012 · $1.000.000*
+
+*Lo bueno*
+• Motor suave.
+• Caja de 6 velocidades.
+• Impuestos pagos, según el vendedor.
+
+*Lo malo*
+• No hay traspaso.
+• Debe multa.
+
+*En resumen:* No conviene sin traspaso.
+hoja 1 717 KB
+hoja 2 335 KB
+pdf 1068 KB
+srv java.io.FileNotFoundException: favicon.ico
+aviso de sesión en 3873 ms
+srv java.io.FileNotFoundException: favicon.ico
+video leído en 6007 ms
+{
+ "id": "mydbbxsx735",
+ "link": "http:\/\/127.0.0.1:43521\/share\/r\/abc\/",
+ "titulo": "Natilla de la abuela",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "Receta de natilla: ingredientes leche, panela y canela. Muy facil.",
+ "vendedor": "Cocina Facil",
+ "clase": "Recetas",
+ "resumen": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "revisado": false,
+ "palabras": "",
+ "video": true,
+ "venta": false,
+ "fecha": 1798827302625,
+ "analizado": 0,
+ "leido": 1798827302626,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbbxsv546.jpg"
+ ],
+ "bueno": [],
+ "malo": []
+}
+Gemini del video en 332 ms
+srv java.io.FileNotFoundException: favicon.ico
+video descargado en 5595 ms
+srv java.io.FileNotFoundException: favicon.ico
+reel en inglés en 5592 ms
+traducido en 741 ms
+{
+ "id": "mydbc93w310",
+ "link": "http:\/\/127.0.0.1:43521\/share\/r\/ingles\/",
+ "titulo": "Grey, Lime & Gold — The Boldest CC100 Yet    FINAL",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "Grey, Lime & Gold — The Boldest CC100 Yet #reels #foryou #honda FINAL",
+ "vendedor": "Mobizo accessories",
+ "clase": "Motos",
+ "resumen": "No conviene sin traspaso.",
+ "aviso": "",
+ "tituloEs": "Honda CC100, la más atrevida",
+ "descripcionEs": "Gris, lima y dorado: la CC100 más atrevida hasta ahora.",
+ "revisado": true,
+ "palabras": "moto honda cc100 gris",
+ "video": true,
+ "venta": false,
+ "fecha": 1798827317276,
+ "analizado": 1798827318005,
+ "leido": 1798827317287,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbc93t895.jpg"
+ ],
+ "bueno": [
+  "Motor suave.",
+  "Caja de 6 velocidades.",
+  "Impuestos pagos, según el vendedor."
+ ],
+ "malo": [
+  "No hay traspaso.",
+  "Debe multa."
+ ]
+}
+srv java.io.FileNotFoundException: favicon.ico
+de un grupo en 6687 ms
+{
+ "id": "mydbcg6a479",
+ "link": "http:\/\/127.0.0.1:43521\/groups\/1\/posts\/2\/",
+ "titulo": "Vendo Suzuki fa50",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "Vendo Suzuki fa50 súper completa original y funcionando todo perfectamente. Tengo el carburador nuevo y papeles al día.",
+ "vendedor": "SUZUKI FA-50 CLUB",
+ "clase": "Otros",
+ "resumen": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "revisado": false,
+ "palabras": "",
+ "video": false,
+ "venta": false,
+ "fecha": 1798827326434,
+ "analizado": 0,
+ "leido": 1798827326436,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbcg62616.jpg",
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbcg67774.jpg"
+ ],
+ "bueno": [],
+ "malo": []
+}
+srv java.io.FileNotFoundException: favicon.ico
+VIDEO DE VERDAD
+{"perfil":false,"post":true,"url":"https:\/\/www.facebook.com\/reel\/1629995335246493\/#","login":false,"fuera":false,"listo":false,"largo":864,"imgs":8}
+{"video":true,"titulo":"El mejor purgante natural","texto":"El mejor purgante natural","autor":"Manu Tips","imagen":"https:\/\/scontent-iad6-1.xx.fbcdn.net\/v\/t15.5256-10\/857155217_1667270361846995_1712650266661456240_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=596eb7&_nc_ohc=4OsPdFfzcxQQ7kNvwFaKS5v&_nc_oc=AdokI_CTDnhbJKJGfmPUpNo3f03VDPx8HvrUndFAz_5JYikP6yZQpy_MmMdCbkrhpHY&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&_nc_gid=qnAlXI77y9BcgMglCQH-KQ&_nc_ss=79389&oh=00_AQZh1gG_36mutaCSxjNgPJtTUAK4AHxwb1vOhhEVOLlCrA&oe=6B3DD250","mp4":["https:\/\/video-iad6-1.xx.fbcdn.net\/o1\/v\/t2\/f2\/m412\/AQO8CujGqCwT9qQ4dSnKWJWwQPo-JneXSQGZBEU8Z1_Sex9HIJcfPnK2_tl91XoteUh7vMVX506up12hk5CqUq_dP4bsOWU6LiZ5x6ofecATmQ.mp4?_nc_cat=109&_nc_sid=5e9851&_nc_ht=video-iad6-1.xx.fbcdn.net&_nc_ohc=7G0e4iedPScQ7kNvwEKVavn&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5GQUNFQk9PSy4uQzMuMTA4MC5kYXNoX2gyNjQtYmFzaWMtZ2VuMl8xMDgwcCIsInhwdl9hc3NldF9pZCI6MTc5Mzg0MjI1NTA2OTE3MCwiYXNzZXRfYWdlX2RheXMiOjY1LCJ2aV91c2VjYXNlX2lkIjoxMDgyNSwiZHVyYXRpb25fcyI6MTksInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=33a4f5c62403b2d&_nc_vs=HBksFQIYRWZiX3Blcm1hbmVudC9DM0IyQTE0QUFCRjY0QkFFQjNENjE5MzVGOTRGQzc2RV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzE0NDhFOTQ5MDUzRDQ5MTM5QjNCNjcxNkQ4NkU3NzQwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbk_6umrt-vBhUCKAJDMywXQDMQ5WBBiTcYGmRhc2hfaDI2NC1iYXNpYy1nZW4yXzEwODBwEQB1AmWSqQEA&_nc_gid=qnAlXI77y9BcgMglCQH-KQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_rml=0&_nc_enc=VJ-h8ZubjqP9ZvnB33ymTUEQz0p6EkNngchRqOFgl2cKa45rByBsD6x8FeNQ4Wm3B83Uxf8HlzbH9tdaMi3wgLRCl9QuzqfoGWDiWGQIxKLW_L2OOaOVGV__SEQ&oh=00_AQYYbhAcPzpCQ8RP4jxy-I4YpZfsd5qrDhUdrVBXoE70_g&oe=6B3DD22F&bitrate=2093692&tag=dash_h264-basic-gen2_1080p","https:\/\/video-iad6-1.xx.fbcdn.net\/o1\/v\/t2\/f2\/m366\/AQMrD8EuD-ziFEFhc45QdcWHPnIzKUPKgCjdGL_Li0KlcSDFYUmJ9b1xRM348l-llGrdSTO-000aMrBXTCKaoliIekN1HQbBUAlcheHhBXMBZw.mp4?_nc_cat=105&_nc_sid=5e9851&_nc_ht=video-iad6-1.xx.fbcdn.net&_nc_ohc=mjCVbIj-QL4Q7kNvwE6ExC9&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5GQUNFQk9PSy4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEwOTk0MjgzOTkxNTc3NjEsImFzc2V0X2FnZV9kYXlzIjo4MCwidmlfdXNlY2FzZV9pZCI6MTAxMjIsImR1cmF0aW9uX3MiOjIzLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=8dec984d601970ab&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC82NDk4Nzg5RDU5MEM0QkU2QTAzMUJDMTFBMjk1NDc3Rl9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0VBMjA2QzZCMzEzMDQwQ0I5NERFRDUxNTcyN0M4ODU4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaCyIDzk_vzAxUCKAJDMywXQDeZmZmZmZoYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUCZZSeAQA&_nc_gid=guvtK0GzYdeBgmJ7D4Hc_Q&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VN4xmMXGFrDjZ4kjkcgYSbU6M0O3QBmx9s0QMm7hYcAkJBs4v9Riv5FhjKhd9t-r69c6TOdrxt96tjnA9NbCuewQ-5c_DkEBCkt_LMYaTxaE6SE24Gs7PvuVUBc&oh=00_AQZnKUPcnftqGYepNgZQKibtGb0B17pieMyZ2eDH3i2YwQ&oe=6B3DB5BF&bitrate=1156315&tag=dash_h264-basic-gen2_720p"],"crudo":"Facebook\nLog in\nOpen app\n…\nLa miel no se maneja con cuchara de metal porque le mata los enzimas\nManu Tips\nManu Tips\nManu Tips\nManu Tips\nFollow\nEl mejor purgante natural\n292K\n1K\n41K\nManu Tips\nManu Tips\nManu Tips\nManu Tips\nFollow\nColoca las manos en agua\n1M\n3K\n90K\nWatch more reels like this\nExplore these popular topics.\n398K\n398K\n398K\n398K\n747K\n747K\n747K\n747K\n375K\n375K\n375K\n375K\n653K\n653K\n653K","path":"\/reel\/1629995335246493\/"}
+
+{
+ "id": "mydbcz18421",
+ "link": "https:\/\/www.facebook.com\/share\/r\/1KZ1FCUo4a\/",
+ "titulo": "El mejor purgante natural",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "El mejor purgante natural",
+ "vendedor": "Manu Tips",
+ "clase": "Otros",
+ "resumen": "No conviene sin traspaso.",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "revisado": true,
+ "palabras": "prueba",
+ "video": true,
+ "venta": false,
+ "fecha": 1798827350876,
+ "analizado": 1798827351322,
+ "leido": 1798827350877,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chpfbook\/files\/fotos\/mydbcz0y781.jpg"
+ ],
+ "bueno": [
+  "Motor suave.",
+  "Caja de 6 velocidades.",
+  "Impuestos pagos, según el vendedor."
+ ],
+ "malo": [
+  "No hay traspaso.",
+  "Debe multa."
+ ]
+}
+VIDEO REAL bajado 4996864 en Download/MiBarra/ChpFBook/ | video/avc 19 s | audio/mp4a-latm 19 s
+GRUPO DE VERDAD
+{"perfil":false,"post":true,"url":"https:\/\/www.facebook.com\/groups\/mototrattinoguzzipuntoit\/#","login":false,"fuera":false,"listo":false,"largo":1926,"imgs":33}
+{"video":false,"titulo":"","texto":"gruppo iscritti e simpatizzanti dell'associazione culturale Moto-Guzzi.it e delle relative mailing list.","autor":"MOTO-GUZZI.IT","imagen":"https:\/\/scontent-iad3-1.xx.fbcdn.net\/v\/t39.30808-6\/856934922_10244590213158403_2649859061172295143_n.avif?stp=cp0_dst-jpg_e15_fr_q65_tt6&cstp=mx1468x250&ctp=s1468x250&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=0b1479&_nc_ohc=76zQGjbYS8cQ7kNvwFLm5Lt&_nc_oc=AdrmRLRsEfp6nVvfMaAKnHe2Mm595RU7toPUARpb4XrhmAszuwuInIsv7BZepBF4ae8&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&_nc_gid=QPX_QuaBXN-vQLofbvGOWQ&_nc_ss=79389&oh=00_AQZ1UdIW4TYcLF97iAE-bdu7uE5fWR8FnQYyH-NrtuN3gQ&oe=6B3DB8B7","mp4":[],"crudo":"Facebook\nLog in\nOpen app\nMOTO-GUZZI.IT\nPublic group · 6.3K members\nJoin group\nAbout this group\ngruppo iscritti e simpatizzanti dell'associazione culturale Moto-Guzzi.it e delle relative mailing list\nRiccardo Giunta\nDec 22, 2026 ·\nCausa saltuario utilizzo vendo nevada 750 del 2003, solo 10950 km. Perfette condizioni, completamente originale (ancora copertoni originali, magari da cambiare) dal primo all'ultimo bullone, con... See more\n+10\n26\n11\n1\nRiccardo Giunta\nDec 22, 2026 ·\nCausa saltuario utilizzo vendo nevada 750 del 2003, solo 10950 km. Perfette condizioni, completamente originale (ancora copertoni originali, magari da cambiare) dal primo all'ultimo bullone, con... See more\n+10\n5\nJacopo Crott\nDec 21, 2026 ·\nMotore moto Guzzi Nevada 750 (€600) in vendita posso spedire o ritiro a mano\n1\nLuca Parisi\nDec 8, 2026 ·\nCOPRISTELI FORCELLA PER MOTO GUZZI V85 TT REALIZZATI IN NEOPRENE RICAMATI CON CHIUSURA IN VELCROCOPPIA 43€\nPossibilità di personalizzazione nei colori.\nSPEDIZIONE IN ITALIA INCLUSA\n+5\n1\nCesare Palmiero\nDec 5, 2026 ·\nBuona serata a tutti, come da foto vendo, comandi completi di devioluci € 170 funzionanti, staffe per faro rettangolare, piastra porta strumenti, tappi olio, per altre foto e info contattatemi, grazie\n+6\n1\nFrancesco Gocasco\nDec 5, 2026 ·\nDai spazio alla tua creatività che aspetti a realizzare il tuo casco in pelle personalizzato,puoi ricamare loghi,scritte,nomi,iniziali oppure stampare foto,immagini\nLo puoi realizzare come vuoi... See more","path":"\/groups\/mototrattinoguzzipuntoit\/"}
+
+fotos 8 precio $1.000.000 vendedor Andres aviso 
+Activa en runt, solo tarjeta original, modelo 2012, impuestos pagos, debe multa, no traspaso... Se hace compraventa, la moto ya se hizo radiar por la policía sin novedad, limitación ninguna libre se movilidad.... Barrio alcazarez pa ya 0 patos
+hoja de verdad 1691 KB
+hoja de verdad 349 KB
+DE VERDAD
+{"perfil":false,"post":false,"url":"https:\/\/m.facebook.com\/marketplace\/item\/1727544638964979\/","login":false,"fuera":false,"listo":true,"largo":1438,"imgs":21}
+hay 5 mas 3
+Log in
+Marketplace
+›
+Vehicles
++3
+Suzuki gs150r /2012
+COP1,000,000
+Sold
+Listed on Tuesday in Cali, Valle del Cauca
+Alert
+Message
+Save
+Share
+More
+Description
+Activa en runt, solo tarjeta original, modelo
+2012, impuestos pagos, debe multa, no
+traspaso... Se hace compraventa, la moto ya
+se hizo radiar por la policía sin novedad,
+limitación ninguna libre se movilidad.... Barrio
+alcazarez pa ya 0 patos
+Seller information
+Seller details
+Andres
+3.6
+(5)
+Joined Facebook in 2021
+Similar vehicles near you
+COP3,800
+Vendo Suzuki GS 2009
+Cali, Valle del Cauca
+COP17
+Suzuki Gsx 150 2013 ta...
+Vijes, Valle del Cauca
+COP4,000,000
+Vendo o permuto una ...
+Bugalagrande, Valle del Ca...
+COP3,350,000
+Yamaha SZ150 papeles...
+Cali, Valle del Cauca
+COP1,650,000
+Vendo. AKT. Evo R. 201...
+Cali, Valle del Cauca
+COP3,500,000
+Suzuki gs 125
+Cali, Valle del Cauca
+COP3,800,000
+Yamaha sz16
+Cali, Valle del Cauca
+COP1,650,000
+Gs 125 2008
+Guadalajara de Buga, Valle ...
+COP1,650,000
+$1.650.000 SUZUKI GS...
+Cali, Valle del Cauca
+COP1,700,000
+🔥⚡Vendo linda Suzu...
+Cali, Valle del Cauca
+COP9,800,000
+Suzuki Gsx S150 Model...
+Cali, Valle del Cauca
+COP1,700,000
+2026 gsx 150 2011
+Florida, Valle del Cauca
+COP1,780,000
+GS125 2014 OJO LEER ...
+Cali, Valle del Cauca
+COP2,300,000
+Gs 125 2016 PARA PUE...
+Cali, Valle del Cauca
+COP5,700,000
+Se vende moto Gsx R 1...
+Tuluá, Valle del Cauca
+COP3,500,000
+Venpermuto por moto s...
+Trujillo, Valle del Cauca
+visor: 8 de 8 en 5
+guardadas 8
+
