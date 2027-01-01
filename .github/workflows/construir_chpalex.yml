@@ -41,6 +41,8 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Traer ChpTronic para probar el pase de Alex
+        run: curl -fsSL -o chptronic.apk https://github.com/JoseCampos46/mi-barra/releases/download/chptronic-v2/ChpTronic_v2.apk
       - name: Probarla en un celular de mentiras
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -54,6 +56,7 @@ jobs:
             adb install -r -g ChpAlex/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
             adb install -r ChpAlex/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
             adb install -r ChpAlex/falso/build/outputs/apk/debug/falso-debug.apk >> prueba.txt 2>&1 || true
+            adb install -r chptronic.apk >> prueba.txt 2>&1 || true
             adb shell appops set co.jose.chpalex SYSTEM_ALERT_WINDOW allow
             adb shell appops set co.jose.chpalex MANAGE_EXTERNAL_STORAGE allow
             adb shell settings put secure enabled_accessibility_services co.jose.chpalex/co.jose.chpalex.AccesoService
