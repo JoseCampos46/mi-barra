@@ -1,0 +1,15 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+private mounted null
+public:7,305 mounted FDC5-19F9
+emulated;0 mounted null
+
+co.jose.chpvigia.Prueba:........
+
+Time: 136.37
+
+OK (8 tests)
+
+
