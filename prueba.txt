@@ -1,0 +1,13 @@
+x86_64,arm64-v8a
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chptrafico.Prueba:..
+
+Time: 289.064
+
+OK (2 tests)
+
+
