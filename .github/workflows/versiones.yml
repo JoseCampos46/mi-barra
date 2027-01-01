@@ -37,6 +37,7 @@ on:
       - "Construir ChpFBook"
       - "Construir ChpOjos"
       - "Construir ChpPasajes"
+      - "Construir ChpPubPosFraude"
       - "Construir ChpRemoto"
       - "Construir ChpSaludos"
       - "Construir ChpCad"
