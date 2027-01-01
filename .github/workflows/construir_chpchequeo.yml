@@ -49,6 +49,7 @@ jobs:
             sleep 20
             adb install -r -g ChpChequeo/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
             adb install -r ChpChequeo/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            curl -sL -o inst.apk https://github.com/JoseCampos46/mi-barra/releases/download/chepeinstalador-v61/ChepeInstalador_v61.apk && adb install -r inst.apk >> prueba.txt 2>&1 || true
             adb shell appops set co.jose.chpchequeo MANAGE_EXTERNAL_STORAGE allow
             adb shell appops set co.jose.chpchequeo GET_USAGE_STATS allow
             adb logcat -c
@@ -76,5 +77,5 @@ jobs:
           name: ChpChequeo v${{ env.V }}
           files: |
             ChpChequeo_v${{ env.V }}.apk
-          body: "Muestra lo más pesado del celular y si se puede borrar, los videos de WhatsApp para verlos y decidir, y la carpeta Recuperar para devolver o pasar a la nube. Con Alex."
+          body: "Dice qué tan protegido está el celular y qué falta, revisa un instalador antes de instalarlo con 70 antivirus y reconoce las apps suyas de verdad."
           make_latest: false
