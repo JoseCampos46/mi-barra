@@ -1,0 +1,221 @@
+con lo que hay: Arroz atollado valluno
+foto 01_inicio
+foto 02_arroces
+foto 03_ficha
+foto 04_ficha_abajo
+foto 05_ficha_fin
+hoja hoja_chino 467 KB
+hoja hoja_manzanilla 408 KB
+hoja hoja_suero 448 KB
+hoja hoja_champus 430 KB
+🥡🍤 *Arroz chino al wok* (12 personas, 45 minutos)
+Su arroz chino, para la familia o para vender.
+
+⚠️ _¡No se deje engañar! Hoy en día hay mucha trampa (TikTok, Facebook, inteligencia artificial). No todo lo que brilla es oro: si tiene dudas, consulte a su médico antes de dañar más su salud._
+
+*Ingredientes*
+• 12 pocillos grandes a ras de arroz cocido y frío
+• 1 libra de pollo en tiras
+• 1 libra de cerdo en tiras
+• ½ libra de camarón limpio
+• 6 huevos
+• 4 pocillos grandes de raíces chinas
+• 2 pimentones
+• 8 tallos de cebolla larga
+• 4 dientes de ajo
+• 2 cucharitas a ras de jengibre rallado
+• 10 cucharas grandes de salsa de soya
+• 8 cucharas grandes de aceite
+
+*Pasos*
+1. Use arroz hecho el día anterior, guardado en la nevera.
+2. Caliente el wok hasta que eche humo.
+3. Fría los huevos batidos, píquelos y sáquelos.
+4. Fría cerdo y pollo por tandas 6 minutos, hasta que no queden rosados, y sáquelos.
+5. Saltee el camarón 2 minutos, hasta que esté rosado.
+6. Agregue ajo, jengibre y pimentón por 1 minuto.
+7. Eche el arroz y la soya, y revuelva 4 minutos a fuego alto.
+8. Devuelva las carnes y el huevo; agregue raíces y cebolla, y revuelva 1 minuto.
+(Si un paso nombra una cantidad, es para 6 personas.)
+
+👍 *Lo bueno*
+• Un plato completo.
+
+👎 *Lo malo*
+• La soya es muy salada: no agregue más sal.
+
+🚫 *A quién no se le da sin consultar*
+• Alérgicos al camarón, al huevo o a la soya.
+foto 06_dieta
+foto 07_red
+foto 08_pronto
+foto 10_cocinar
+foto 11_reloj
+foto 12_paso2
+foto 13_tiempo
+foto 14_alex
+foto 15_alex_ficha
+foto 20_peso
+foto 21_peso_abajo
+srv java.io.FileNotFoundException: favicon.ico
+Facebook en 26328 ms
+Gemini en 1466 ms
+{
+ "id": "mydl7b0h120",
+ "sitio": "Freidora de aire",
+ "link": "http:\/\/127.0.0.1:35711\/share\/abc\/",
+ "titulo": "Suzuki gs150r \/2012",
+ "precio": "$1.000.000",
+ "antes": "",
+ "lugar": "Cali, Valle del Cauca",
+ "descripcion": "Activa en runt, solo tarjeta original, modelo 2012,\nimpuestos pagos, debe multa, no traspaso... Se hace compraventa. Barrio alcazarez pa ya 0 patos",
+ "contenido": "",
+ "vendedor": "Vendedor De Prueba",
+ "estrellas": "",
+ "comentarios": "",
+ "aviso": "",
+ "tituloEs": "Alitas crocantes",
+ "descripcionEs": "",
+ "palabras": "alitas pollo freidora",
+ "resumen": "Alitas en freidora de aire.",
+ "observacion": "",
+ "hacer": "",
+ "hablado": "",
+ "origen": "Facebook",
+ "dibujo": "🍗",
+ "sirve": "Almuerzo rápido.",
+ "tomas": "",
+ "personas": 4,
+ "minutos": 35,
+ "nuestra": false,
+ "editada": false,
+ "movida": false,
+ "sinReceta": false,
+ "temporal": "",
+ "original": "",
+ "guardado": "",
+ "video": false,
+ "videoListo": false,
+ "venta": true,
+ "favorita": false,
+ "revisado": false,
+ "fecha": 1798843882625,
+ "analizado": 1798843883786,
+ "leido": 1798843882626,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chpcocina\/files\/fotos\/mydl7afu281.webp",
+  "\/data\/user\/0\/co.jose.chpcocina\/files\/fotos\/mydl7aip189.webp",
+  "\/data\/user\/0\/co.jose.chpcocina\/files\/fotos\/mydl7al4671.webp",
+  "\/data\/user\/0\/co.jose.chpcocina\/files\/fotos\/mydl7anw801.webp",
+  "\/data\/user\/0\/co.jose.chpcocina\/files\/fotos\/mydl7aq6943.webp",
+  "\/data\/user\/0\/co.jose.chpcocina\/files\/fotos\/mydl7asi274.webp",
+  "\/data\/user\/0\/co.jose.chpcocina\/files\/fotos\/mydl7auv304.webp",
+  "\/data\/user\/0\/co.jose.chpcocina\/files\/fotos\/mydl7ax8964.webp"
+ ],
+ "bueno": [
+  "Usa poca grasa."
+ ],
+ "malo": [
+  "No dice la sal."
+ ],
+ "ingredientes": [
+  "1 libra de alitas",
+  "1 cuchara grande de aceite",
+  "~1 cucharita de sal",
+  "4 dientes de ajo"
+ ],
+ "pasos": [
+  "Seque y adobe las alitas.",
+  "Hornee a 200 °C por 25 minutos y voltéelas a los 12.",
+  "Parta una: no debe quedar rosada."
+ ],
+ "noDar": [
+  "Con presión alta, menos sal."
+ ],
+ "aprendida": false,
+ "probada": false,
+ "faltan": [],
+ "contiene": []
+}
+foto 30_facebook
+foto 31_facebook_abajo
+hoja hoja_fb 376 KB
+hoja hoja_fb 378 KB
+*Link de la publicación*
+http://127.0.0.1:35711/share/abc/
+
+🍗 *Alitas crocantes* (4 personas, 35 minutos)
+Almuerzo rápido.
+
+⚠️ _¡No se deje engañar! Hoy en día hay mucha trampa (TikTok, Facebook, inteligencia artificial). No todo lo que brilla es oro: si tiene dudas, consulte a su médico antes de dañar más su salud._
+
+*Ingredientes*
+• 1 libra de alitas
+• 1 cuchara grande de aceite
+• 1 cucharita a ras de sal (cantidad sugerida)
+• 4 dientes de ajo
+
+*Pasos*
+1. Seque y adobe las alitas.
+2. Hornee a 200 °C por 25 minutos y voltéelas a los 12.
+3. Parta una: no debe quedar rosada.
+
+👍 *Lo bueno*
+• Usa poca grasa.
+
+👎 *Lo malo*
+• No dice la sal.
+
+🚫 *A quién no se le da sin consultar*
+• Con presión alta, menos sal.
+srv java.io.FileNotFoundException: favicon.ico
+TikTok en 1068 ms
+Gemini portada en 720 ms
+foto 32_video
+video en 5235 ms
+foto 33_video_listo
+foto 40_inicio_lleno
+foto 41_buscar
+foto 42_tengo
+foto 43_favoritas
+foto 44_ayuda
+ARCHIVO Download/MiBarra/ChpCocina/Peso/Peso_respaldo.json 333
+ARCHIVO Download/MiBarra/ChpCocina/ChpCocina_respaldo.json 5782
+ARCHIVO Download/MiBarra/ChpCocina/Freidora de aire/Alitas_crocantes_mydl7b0h120_hoja1.jpg 385771
+ARCHIVO Download/MiBarra/ChpCocina/Freidora de aire/Alitas_crocantes_mydl7b0h120_hoja2.jpg 387328
+ARCHIVO Download/MiBarra/ChpCocina/Freidora de aire/Alitas_crocantes_mydl7rqf333_hoja1.jpg 212527
+ARCHIVO Download/MiBarra/ChpCocina/Freidora de aire/Alitas_crocantes_mydl7rqf333_hoja2.jpg 389580
+foto 50_gramos
+foto 51_natilla
+foto 52_natilla_10
+hoja hoja_natilla 474 KB
+foto 53_aprendiendo
+aprendida en 553 ms
+foto 54_aprendida
+foto 55_ficha_aprendida
+foto 56_ficha_aprendida_fin
+otra en 2411 ms
+remedio en 2304 ms
+foto 57_remedio
+no es receta en 1802 ms
+foto 58_no_entendio
+foto 59_lo_aprendido
+foto 60_tengo_vacio
+productos en 102 ms
+foto 61_tengo
+Productos con empaque:
+• Leche entera, marca Marca B, 1 litro. Componentes: leche entera, vitaminas A y D. Contiene: leche. Vence: 2027-01-06
+• Natilla en caja, marca Marca A, 300 g. Componentes: maicena, azúcar, canela
+• Leche condensada
+Suelto, sin empaque:
+• Media panela
+• 6 huevos
+• Un coco
+• Canela en astilla
+foto 62_se_acabo
+respuesta en 0 ms
+foto 63_respuesta
+foto 64_respuesta_abajo
+foto 65_escogida
+foto 70_mi_pocillo
+foto 71_postres
