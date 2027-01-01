@@ -1,0 +1,31 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+BIEN  carpeta nueva /storage/emulated/0/Download/MiBarra/ChpOreja
+BIEN  se pasó el historial viejo
+BIEN  se pasaron las listas
+BIEN  no quedó la carpeta vieja
+BIEN  comprimido 20514 contra 160044
+BIEN  se vuelve a oír igual: 79872 muestras, 440 Hz
+BIEN  oyendo
+MAL   sale el nombre a los 8829 ms
+BIEN  nombre bien leído: Canción "de" ensayo
+BIEN  ya quedó quieta y con el micrófono apagado
+BIEN  llega la historia
+BIEN  historial: una sola línea, con historia
+BIEN  un solo pedido
+BIEN  si duda, intenta otra vez con todo: 14642 ms, pedidos 2
+BIEN  para mientras oye
+BIEN  y no aparece nada después
+BIEN  buscando
+BIEN  para mientras busca
+BIEN  y vuelve a servir enseguida: 7130 ms
+BIEN  se rinde a los 20145 ms
+BIEN  si no lo conoce, avisa: 13887 ms
+BIEN  modelo que no entiende los ajustes: pedidos 2
+BIEN  cupo gastado en uno, pasa a otro: pedidos 2
+BIEN  reconoce desde un archivo
+FALLAS 1
+

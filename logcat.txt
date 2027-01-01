@@ -1,0 +1,42 @@
+01-01 18:14:03.347  3932  3932 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 18:14:03.360  3932  3932 I AndroidRuntime: Using default boot image
+01-01 18:14:03.361  3932  3932 I AndroidRuntime: Leaving lock profiling enabled
+01-01 18:14:03.807  3932  3932 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+01-01 18:14:05.266  4008  4068 I OREJA   : BIEN  carpeta nueva /storage/emulated/0/Download/MiBarra/ChpOreja
+01-01 18:14:05.323  4008  4068 I OREJA   : BIEN  se pasó el historial viejo
+01-01 18:14:05.337  4008  4068 I OREJA   : BIEN  se pasaron las listas
+01-01 18:14:05.341  4008  4068 I OREJA   : BIEN  no quedó la carpeta vieja
+01-01 18:14:06.518  4008  4068 I OREJA   : BIEN  comprimido 20514 contra 160044
+01-01 18:14:07.859  4008  4068 I OREJA   : BIEN  se vuelve a oír igual: 79872 muestras, 440 Hz
+01-01 18:14:17.326  4008  4068 I OREJA   : BIEN  oyendo
+01-01 18:14:21.997  4008  4575 I OREJA   : pedido 1 modo bien bytes 29129 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:14:22.356  4008  4068 I OREJA   : MAL   sale el nombre a los 8829 ms
+01-01 18:14:22.356  4008  4068 I OREJA   : BIEN  nombre bien leído: Canción "de" ensayo
+01-01 18:14:22.356  4008  4068 I OREJA   : BIEN  ya quedó quieta y con el micrófono apagado
+01-01 18:14:24.704  4008  4068 I OREJA   : BIEN  llega la historia
+01-01 18:14:25.633  4008  4068 I OREJA   : BIEN  historial: una sola línea, con historia
+01-01 18:14:25.633  4008  4068 I OREJA   : BIEN  un solo pedido
+01-01 18:14:33.557  4008  4784 I OREJA   : pedido 1 modo duda bytes 29139 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:14:40.093  4008  4844 I OREJA   : pedido 2 modo duda bytes 56991 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:14:40.367  4008  4068 I OREJA   : BIEN  si duda, intenta otra vez con todo: 14642 ms, pedidos 2
+01-01 18:14:42.716  4008  4068 I OREJA   : BIEN  para mientras oye
+01-01 18:14:49.227  4008  4068 I OREJA   : BIEN  y no aparece nada después
+01-01 18:14:55.755  4008  4969 I OREJA   : pedido 1 modo cuelga bytes 29167 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:15:02.323  4008  4068 I OREJA   : BIEN  buscando
+01-01 18:15:02.367  4008  4068 I OREJA   : BIEN  para mientras busca
+01-01 18:15:09.271  4008  5049 I OREJA   : pedido 1 modo bien bytes 29257 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:15:09.615  4008  4068 I OREJA   : BIEN  y vuelve a servir enseguida: 7130 ms
+01-01 18:15:20.335  4008  5195 I OREJA   : pedido 1 modo cuelga bytes 29227 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:15:33.324  4008  4068 I OREJA   : BIEN  se rinde a los 20145 ms
+01-01 18:15:41.746  4008  5383 I OREJA   : pedido 1 modo nada bytes 29186 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:15:48.195  4008  5439 I OREJA   : pedido 2 modo nada bytes 57164 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:15:48.460  4008  4068 I OREJA   : BIEN  si no lo conoce, avisa: 13887 ms
+01-01 18:15:56.076  4008  5495 I OREJA   : pedido 1 modo 400 bytes 29127 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:15:58.783  4008  5506 I OREJA   : pedido 2 modo 400 bytes 266051 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:15:59.372  4008  4068 I OREJA   : BIEN  modelo que no entiende los ajustes: pedidos 2
+01-01 18:16:10.239  4008  5622 I OREJA   : pedido 1 modo 429 bytes 29111 POST /gemini-flash-latest:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:16:10.497  4008  5627 I OREJA   : pedido 2 modo 429 bytes 29111 POST /gemini-3.5-flash:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:16:10.863  4008  4068 I OREJA   : BIEN  cupo gastado en uno, pasa a otro: pedidos 2
+01-01 18:16:19.358  4008  5950 I OREJA   : pedido 1 modo bien bytes 28915 POST /gemini-3.5-flash:streamGenerateContent?alt=sse&key=clave HTTP/1.1
+01-01 18:16:19.748  4008  4068 I OREJA   : BIEN  reconoce desde un archivo
+01-01 18:16:21.372  3932  3932 I AndroidRuntime: VM exiting with result code 0.
