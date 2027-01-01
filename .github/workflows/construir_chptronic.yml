@@ -1,6 +1,7 @@
 name: Construir ChpTronic
 on:
   push:
+    branches: [main, prueba-chptronic]
     paths:
       - 'ChpTronic_v*.zip'
       - '.github/workflows/construir_chptronic.yml'
@@ -10,15 +11,17 @@ permissions:
 jobs:
   construir:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Escoger el zip con el número más alto
         run: |
           Z=$(ls ChpTronic_v*.zip | sort -V | tail -1)
-          N=$(echo "$Z" | sed 's/[^0-9]//g')
-          echo "Usando $Z (versión $N)"
-          echo "N=$N" >> $GITHUB_ENV
+          echo "Usando $Z"
           unzip -o "$Z" -d proyecto
+          V=$(grep versionName proyecto/app/build.gradle | grep -o "[0-9.]\+")
+          echo "V=$V" >> $GITHUB_ENV
+          echo "N=$(echo "$Z" | sed 's/[^0-9]//g')" >> $GITHUB_ENV
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,13 +31,52 @@ jobs:
           gradle-version: 8.11.1
       - name: Armar la app
         working-directory: proyecto
-        run: gradle assembleRelease --no-daemon
+        run: |
+          set -o pipefail
+          gradle assembleRelease assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee ../armado.log
+      - name: Prender el acelerador del celular de prueba
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Probarla en un celular de mentiras
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 20
+            adb install -r -g proyecto/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
+            adb install -r proyecto/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb logcat -c
+            timeout 480 adb shell am instrument -w co.jose.chptronic.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt || true; cat prueba.txt; adb shell dumpsys activity activities | grep -i resumed | head -5 || true
+            adb logcat -d | grep -E "TRONIC|AndroidRuntime|TestRunner|chptronic|chromium" | cut -c1-3500 | tail -400 > logcat.txt
+            mkdir -p pantallas && adb exec-out run-as co.jose.chptronic tar c -C files prueba | tar x -C pantallas || true
+            adb uninstall co.jose.chptronic || true
+            adb install -r proyecto/app/build/outputs/apk/release/app-release.apk && adb shell am start -W -a co.jose.chptronic.ALEX -p co.jose.chptronic --es falla licuadora_no_prende
+            sleep 5; adb exec-out screencap -p > pantallas/20_instalador_final.png || true
+            grep -q "^OK (" prueba.txt
+      - name: Dejar el registro y los pantallazos para Claude
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          [ -f armado.log ] && tail -200 armado.log > /tmp/r/registro.txt || true
+          cp proyecto/app/build/outputs/apk/release/app-release.apk /tmp/tronic.apk || true
+          git config user.name "ChpTronic"; git config user.email "chptronic@users.noreply.github.com"
+          git checkout -qf --orphan registros-chptronic && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && git add -f . && git commit -qm "Registro de ChpTronic v${{ env.V }}" && git push -qf origin registros-chptronic
       - name: Copiar el instalador con su número
-        run: cp proyecto/app/build/outputs/apk/release/app-release.apk ChpTronic_v${{ env.N }}.apk
+        if: github.ref == 'refs/heads/main'
+        run: cp /tmp/tronic.apk ChpTronic_v${{ env.N }}.apk
       - name: Publicar para descargar
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: chptronic-v${{ env.N }}
-          name: ChpTronic ${{ env.N }}
-          files: ChpTronic_v${{ env.N }}.apk
+          name: ChpTronic v${{ env.N }}
+          files: |
+            ChpTronic_v${{ env.N }}.apk
           make_latest: false
