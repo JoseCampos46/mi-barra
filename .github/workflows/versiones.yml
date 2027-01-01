@@ -115,7 +115,7 @@ jobs:
               lista = []
               for r in rels:
                   if r.get("draft"): continue
-                  apks = [{"name": a["name"], "browser_download_url": a["browser_download_url"], "size": a["size"]}
+                  apks = [{"name": a["name"], "browser_download_url": a["browser_download_url"], "size": a["size"], "digest": a.get("digest") or ""}
                           for a in r.get("assets", []) if a["name"].lower().endswith(".apk")]
                   if not apks: continue
                   q = (r.get("body") or "").strip().split("\n")[0].strip()
