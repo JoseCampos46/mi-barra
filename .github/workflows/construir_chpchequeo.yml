@@ -1,7 +1,6 @@
 name: Construir ChpChequeo
 on:
   push:
-    branches: [main]
     paths:
       - 'ChpChequeo_v*.zip'
       - '.github/workflows/construir_chpchequeo.yml'
@@ -11,6 +10,7 @@ permissions:
 jobs:
   construir:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Escoger el zip con el número más alto
@@ -29,14 +29,52 @@ jobs:
           gradle-version: 8.11.1
       - name: Armar la app
         working-directory: ChpChequeo
-        run: gradle assembleRelease --no-daemon
+        run: |
+          set -o pipefail
+          gradle assembleRelease assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee ../armado.log
+      - name: Prender el acelerador del celular de prueba
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Probarla en un celular de mentiras
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            sleep 20
+            adb install -r -g ChpChequeo/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
+            adb install -r ChpChequeo/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb shell appops set co.jose.chpchequeo MANAGE_EXTERNAL_STORAGE allow
+            adb shell appops set co.jose.chpchequeo GET_USAGE_STATS allow
+            adb logcat -c
+            timeout 700 adb shell am instrument -w co.jose.chpchequeo.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt || true; cat prueba.txt; adb shell dumpsys activity activities | grep -i resumed | head -5 || true
+            adb logcat -d | grep -E "CHPCHEQ|AndroidRuntime|TestRunner|chpchequeo|chromium" | cut -c1-3500 | tail -400 > logcat.txt
+            mkdir -p pantallas && adb exec-out run-as co.jose.chpchequeo tar c -C files prueba | tar x -C pantallas || true
+            grep -q "^OK (" prueba.txt
+      - name: Dejar el registro y los pantallazos para Claude
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
+          [ -f armado.log ] && tail -200 armado.log > /tmp/r/registro.txt || true
+          cp ChpChequeo/app/build/outputs/apk/release/app-release.apk /tmp/chpcheq.apk || true
+          git config user.name "ChpChequeo"; git config user.email "chpchequeo@users.noreply.github.com"
+          git checkout -qf --orphan registros-chpchequeo && git rm -rfq --cached . && git clean -fdxq
+          cp -r /tmp/r/. . && git add -f . && git commit -qm "Registro de ChpChequeo v${{ env.V }}" && git push -qf origin registros-chpchequeo
       - name: Copiar el instalador con su número
-        run: cp ChpChequeo/app/build/outputs/apk/release/app-release.apk ChpChequeo_v${{ env.V }}.apk
+        if: github.ref == 'refs/heads/main'
+        run: cp /tmp/chpcheq.apk ChpChequeo_v${{ env.V }}.apk
       - name: Publicar para descargar
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: chpchequeo-v${{ env.V }}
           name: ChpChequeo v${{ env.V }}
-          body: "Revisa el celular a fondo, limpia repetidos con papelera, congela lo que sobra, protege, y todo se puede devolver."
-          files: ChpChequeo_v${{ env.V }}.apk
+          files: |
+            ChpChequeo_v${{ env.V }}.apk
+          body: "Muestra lo más pesado del celular y si se puede borrar, los videos de WhatsApp para verlos y decidir, y la carpeta Recuperar para devolver o pasar a la nube. Con Alex."
           make_latest: false
