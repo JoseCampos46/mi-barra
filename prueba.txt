@@ -1,0 +1,12 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chppasajes.Prueba:.....................
+
+Time: 383.798
+
+OK (21 tests)
+
+
