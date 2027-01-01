@@ -1,0 +1,12 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chpaprreptaller.Prueba:.........
+
+Time: 165.342
+
+OK (9 tests)
+
+

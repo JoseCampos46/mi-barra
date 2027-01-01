@@ -1,0 +1,82 @@
+foto 01_inicio
+foto 02_moto
+foto 03_ficha
+foto 04_ficha_2
+foto 05_ficha_fin
+foto 06_construccion
+foto 07_videos
+foto 08_manuales
+foto 09_foros
+foto 10_links
+foto 11_arreglos
+hoja hoja_aro 527 KB
+hoja hoja_aro 452 KB
+hoja hoja_moto 534 KB
+hoja hoja_moto 464 KB
+hoja hoja_humedad 331 KB
+hoja hoja_humedad 407 KB
+hoja hoja_freno 339 KB
+hoja hoja_freno 328 KB
+🛑 *Cuadrar los frenos*
+Frenos de zapata, los de dos brazos.
+
+⚠️ *Cuidado*
+• Si el cable está deshilachado, cámbielo ya.
+• Si las zapatas perdieron las ranuras, no las use.
+• No salga a la calle sin probar los dos frenos.
+
+🧰 *Qué necesita*
+• Llave Allen de 5 milímetros
+• Destornillador de estrella pequeño
+• Zapatas nuevas, si están gastadas
+
+👣 *Pasos*
+1. Mire que la rueda esté centrada y con las tuercas bien apretadas.
+2. Afloje las zapatas y póngalas planas contra el aro. No deben tocar la llanta ni salirse por debajo.
+3. Suelte el tornillo del cable, jale hasta que queden 2 milímetros a cada lado del aro y apriete.
+4. Si un lado roza, apriete un poquito el tornillo pequeño de ese mismo brazo. Eso lo aleja del aro.
+5. Para lo último use el tensor de la palanca. Al aflojarlo, el cable queda más tenso.
+6. Apriete la palanca con fuerza 10 veces. No debe tocar el manubrio. Pruebe primero caminando y después despacio.
+
+📏 *Medidas y datos*
+Separación de la zapata al aro: 2 milímetros a cada lado.
+
+👍 *Consejos*
+• Limpie el aro con un trapo seco antes de probar.
+
+👎 *Errores comunes*
+• Echarle aceite al aro o a las zapatas: no vuelve a frenar.
+foto 20_pasos_aviso
+foto 21_paso2
+foto 22_paso3
+foto 23_tiempo
+foto 24_no_sirvio
+foto 30_buscar
+foto 31_alex
+foto 32_alex2
+foto 33_consejo
+foto 34_a_claude
+ARCHIVO Download/MiBarra/ChpAprRepTaller/ChpAprRepTaller_respaldo.json 1107
+ARCHIVO Download/MiBarra/Claude/ChpAprRepTaller_Claude_01_01_27_22.41.zip 9918
+foto 40_consulta
+foto 41_respuesta
+foto 42_respuesta_2
+hoja hoja_claude 114 KB
+hoja hoja_claude 214 KB
+foto 12_mi_pdf
+srv java.io.FileNotFoundException: favicon.ico
+Facebook en 13598 ms
+Gemini en 928 ms
+foto 50_facebook
+foto 51_facebook_2
+hoja hoja_fb 359 KB
+hoja hoja_fb 240 KB
+TikTok en 481 ms
+foto 52_tiktok_sin_clave
+video en 3815 ms
+foto 53_video_listo
+foto 60_inicio_lleno
+foto 61_arreglos
+foto 62_links
+foto 63_no_prende
+foto 64_ayuda
