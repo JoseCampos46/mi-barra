@@ -1,0 +1,25 @@
+avisos en 3 minutos: [uno2, dos22]
+hoja impresa 0: estado 2 marcas 4
+paquete 98 bytes
+hoja impresa 1: estado 2 marcas 4
+paquete 106 bytes
+pared: estado 2 marcas 4
+hoja 13.97x21.59: estado 2 marcas 4
+hoja 21.59x13.97: estado 2 marcas 4
+hoja 10.8x13.97: estado 2 marcas 4
+hoja 12.0x9.0: estado 2 marcas 4
+cámara propia en 590 ms
+dos dedos: ancho 777.6001 -> 1555.2008
+video Dibujando_01-01-27_181506.mp4 19464 bytes, 167 ms
+video guardado en 1457 ms
+imagen lista en 2511 ms
+cámara en 410 ms
+recorte en 660 ms
+volvió en 513 ms
+ABIERTO de 150 cm: 12 hojas, 6 x 2, alto 27.17871824002054 acostadas
+cámara en 406 ms
+la encontró sola en 0 ms
+dirección https://www.google.com/search?tbm=isch&q=moto%20dibujo%20para%20colorear
+abrió la cámara en 293 ms
+cámara: Wi-Fi de la casa
+imagen corrida en 721 ms
