@@ -27,6 +27,7 @@ on:
       - "Construir ChpChat"
       - "Construir ChpChequeo"
       - "Construir ChpCine"
+      - "Construir ChpCocina"
       - "Construir ChpDj"
       - "Construir ChpEstudio"
       - "Construir ChpInicio"
