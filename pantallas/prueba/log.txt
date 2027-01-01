@@ -1,0 +1,487 @@
+foto 01_inicio
+foto 02_paginas
+foto 03_ficha
+foto 04_ficha_abajo
+foto 05_ficha_mas_abajo
+foto 06_compartir
+hoja 450 KB
+*Link de la publicación*
+https://mechismarket.myshopify.com/products/consola-game-stick-4k
+
+*Consola Retro Game Stick 4K · $159.900*
+Son juegos clásicos, no en 4K. Compare precios antes de comprar y prefiera pagar al recibir.
+srv java.io.FileNotFoundException: favicon.ico
+srv java.io.FileNotFoundException: favicon.ico
+página leída en 5732 ms
+{
+ "id": "mydbbl14560",
+ "sitio": "Páginas",
+ "link": "http:\/\/127.0.0.1:46491\/producto",
+ "titulo": "Taladro percutor 20V",
+ "precio": "$159.900",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "Taladro con dos baterías.\nPerfora concreto y madera.",
+ "contenido": "Taladro percutor 20V\n$159.900,00 $319.800,00\nEntrega en toda Colombia, pago contra entrega y garantía de tres meses.",
+ "vendedor": "",
+ "estrellas": "4.6 de 5 (120 opiniones)",
+ "comentarios": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "palabras": "",
+ "resumen": "",
+ "observacion": "",
+ "hacer": "",
+ "hablado": "",
+ "nivel": "",
+ "temporal": "",
+ "original": "",
+ "guardado": "",
+ "video": false,
+ "videoListo": false,
+ "venta": true,
+ "favorita": false,
+ "revisado": false,
+ "fecha": 1798827286072,
+ "analizado": 0,
+ "leido": 1798827286076,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbbkk1348.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbbksd722.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbbkwz386.webp"
+ ],
+ "bueno": [],
+ "malo": [],
+ "alertas": []
+}
+Gemini en 1559 ms
+ficha guardada en 301 ms
+foto 10_ficha_producto
+ARCHIVO Download/MiBarra/ChpPubPosFraude/ChpPubPosFraude_respaldo.json 4250
+ARCHIVO Download/MiBarra/ChpPubPosFraude/Alkosto/Sobre esta carpeta.txt 69
+ARCHIVO Download/MiBarra/ChpPubPosFraude/Páginas/Taladro_percutor_20V_mydbbl14560.jpg 301403
+srv java.io.FileNotFoundException: favicon.ico
+srv java.io.FileNotFoundException: favicon.ico
+srv java.io.FileNotFoundException: favicon.ico
+robot guardado en 21408 ms
+foto 11_robot
+srv java.io.FileNotFoundException: favicon.ico
+Facebook en 13957 ms
+Gemini en 1007 ms
+foto 12_facebook
+TikTok en 987 ms
+{
+ "id": "mydbct4w767",
+ "sitio": "TikTok",
+ "link": "http:\/\/127.0.0.1:46491\/@tienda\/video\/123",
+ "titulo": "Taladro percutor inalámbrico",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "Taladro percutor inalámbrico #taladro #oferta",
+ "contenido": "",
+ "vendedor": "Herramientas de prueba",
+ "estrellas": "",
+ "comentarios": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "palabras": "",
+ "resumen": "",
+ "observacion": "",
+ "hacer": "",
+ "hablado": "",
+ "nivel": "",
+ "temporal": "",
+ "original": "",
+ "guardado": "",
+ "video": true,
+ "videoListo": false,
+ "venta": false,
+ "favorita": false,
+ "revisado": false,
+ "fecha": 1798827343232,
+ "analizado": 0,
+ "leido": 0,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbct59218.webp"
+ ],
+ "bueno": [],
+ "malo": [],
+ "alertas": []
+}
+Gemini portada en 419 ms
+foto 13_falta_video
+fotos del video 7
+video en 4640 ms
+falla null
+{
+ "id": "mydbct4w767",
+ "sitio": "TikTok",
+ "link": "http:\/\/127.0.0.1:46491\/@tienda\/video\/123",
+ "titulo": "Taladro percutor inalámbrico",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "Taladro percutor inalámbrico #taladro #oferta",
+ "contenido": "",
+ "vendedor": "Herramientas de prueba",
+ "estrellas": "",
+ "comentarios": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "palabras": "taladro herramienta percutor",
+ "resumen": "Un taladro para la casa.",
+ "observacion": "Revise qué baterías trae.",
+ "hacer": "Compare antes de comprar.",
+ "hablado": "Este taladro perfora concreto y trae dos baterías.",
+ "nivel": "",
+ "temporal": "\/data\/user\/0\/co.jose.chppubposfraude\/files\/video_mydbct4w767.mp4",
+ "original": "file:\/\/\/data\/user\/0\/co.jose.chppubposfraude\/cache\/v.mp4",
+ "guardado": "",
+ "video": true,
+ "videoListo": true,
+ "venta": true,
+ "favorita": false,
+ "revisado": true,
+ "fecha": 1798827343232,
+ "analizado": 1798827351794,
+ "leido": 0,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbd0h5855.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbd0iw692.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbd0lf397.webp"
+ ],
+ "bueno": [
+  "Sirve para la casa.",
+  "Se paga al recibir."
+ ],
+ "malo": [
+  "Garantía corta."
+ ],
+ "alertas": []
+}
+foto 14_video_listo
+foto 15_que_hago
+quedó
+guardado en 202 ms
+foto 16_compartir_video
+foto 20_inicio_lleno
+foto 21_pagina1
+foto 22_pagina2
+foto 23_buscar
+foto 24_resultados
+foto 25_parada
+foto 26_favoritas
+foto 27_parada_lejos
+foto 28_llega_video
+foto 30_ayuda
+foto 31_ayuda2
+foto 32_ayuda3
+INFORME https://mechismarket.myshopify.com/products/consola-game-stick-4k?variant=1
+{"listo":true,"largo":9066,"imgs":27,"url":"https:\/\/mechismarket.myshopify.com\/products\/consola-game-stick-4k?variant=1","humano":false}
+FOTOS ["https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-0-hero-ad_e18a5723-5036-4a9d-b318-324e2b41e2dd.webp?v=1796230051&width=1920","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-g1-kit_163ecc2e-deb4-4b91-829d-18e0178b8af0.webp?v=1796230051&width=1646","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-g2-tv_11e9c611-278a-41d8-b800-96b74619908a.webp?v=1796230051&width=1646","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-g3-controles_a5103bf4-7852-4c3f-b009-4bdd13d55f1e.webp?v=1796230051&width=1646","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-g4-contenido_5bdc8b5c-8fea-43c2-aea5-0bd1e0725781.webp?v=1796230051&width=1646","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-g5-real_afaa00b1-3beb-40aa-90e0-3e2e7863584e.webp?v=1796230051&width=1646","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-ad-antes.webp?v=1796229723&width=900","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-ad-despues.webp?v=1796229729&width=900","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-tc1-dos-controles.webp?v=1796229847&width=1200","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-uc-escena.webp?v=1796229869&width=1400","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-cliente2.webp?v=1796229739&width=700","https:\/\/mechismarket.myshopify.com\/cdn\/shop\/files\/consola-game-stick-4k-cliente4.webp?v=1796229755&width=700"]
+{"titulo":"Consola de Videojuegos Retro Game Stick 4K · 2 Controles Inalámbricos · 64 GB","precio":"159900.00","texto":"Tienda MM 🇨🇴","autor":"Tienda MM","estrellas":"","comentarios":"","contenido":"Ir directamente a la información del producto\n★★★★★\n+1.800 Reseñas\nConsola retro para conectar a la TV · 2 controles inalámbricos · 64 GB con miles de juegos\nConsola de Videojuegos Retro Game Stick 4K · 2 Controles Inalámbricos · 64 GB\n$159.900,00\n$319.800,00\nAHORRAS $159.900\nAgregar al carrito\nMás opciones de pago\nImportante: tu pedido no llega para Navidad\nLos envíos tardan de 2 a 7 días hábiles, así que si lo pides hoy lo recibirás después del 24 de diciembre.\nLa compré para Navidad y mis hijos y yo no hemo
+VERDAD https://mechismarket.myshopify.com/products/consola-game-stick-4k?variant=1 en 13708 ms
+{
+ "id": "mydbegwt658",
+ "sitio": "Páginas",
+ "link": "https:\/\/mechismarket.myshopify.com\/products\/consola-game-stick-4k?variant=1",
+ "titulo": "Consola de Videojuegos Retro Game Stick 4K · 2 Controles Inalámbricos · 64 GB",
+ "precio": "$159.900",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "",
+ "contenido": 6000,
+ "vendedor": "Tienda MM",
+ "estrellas": "",
+ "comentarios": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "palabras": "",
+ "resumen": "",
+ "observacion": "",
+ "hacer": "",
+ "hablado": "",
+ "nivel": "",
+ "temporal": "",
+ "original": "",
+ "guardado": "",
+ "video": false,
+ "videoListo": false,
+ "venta": true,
+ "favorita": false,
+ "revisado": false,
+ "fecha": 1798827420701,
+ "analizado": 0,
+ "leido": 1798827420703,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbegap953.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbegcl847.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbegeq651.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeggh381.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbegid864.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbegl7138.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeguz245.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbegw8994.webp"
+ ],
+ "bueno": [],
+ "malo": [],
+ "alertas": []
+}
+foto 40_verdad
+INFORME https://play.google.com/store/apps/details?id=com.acapelagroup.android.tts&hl=es
+{"listo":true,"largo":4778,"imgs":35,"url":"https:\/\/play.google.com\/store\/apps\/details?id=com.acapelagroup.android.tts&hl=es","humano":false}
+FOTOS ["https:\/\/play-lh.googleusercontent.com\/Sj5a2ZFNlBbyva93lOa_nUTr6GAQzynFmNMX4Y6QDEpV_pNreZhkvdV2BOw1qafc3Ug3NYh7OXA4BMxl56GNmg=w1200-h1200","https:\/\/play-lh.googleusercontent.com\/dVY8kFCKPTg4ZVqxqqP1JAnbq9e1R40FfiPKm_mVj-1U1Wul-BI5E1UYCFhCHs5KpAqX0EN_NU3dibAwxQLsehs=w1200-h1200","https:\/\/play-lh.googleusercontent.com\/pnMxWJITdudjOKpp7JqNPufGJ4mF_84QC6sBGUuPgqdarvqNOeJSLpxYifggW5SrCOAqYzkvy7FrpdsCcGHjEsI=w1200-h1200","https:\/\/play-lh.googleusercontent.com\/_GRCEJgHIc-KUDxFydaMaV9IfkEVk_caSxqDw_hMips4ogRDU_Z6PtQv8t0jXIce_EJsVZ8XkXJNiOfH_4eblg=w1200-h1200","https:\/\/play-lh.googleusercontent.com\/49TzGNVy8OFpw2bNpPHHDopIlucXXjumxA-PLBKKE_tZvwhz2pJPyP18s40UWhpVKRhVI8nITVoL_1kmbDCXYw=w1200-h1200","https:\/\/play-lh.googleusercontent.com\/VK1QkXyuEZBKevXpWaMu-3clkyG8184YQ1PArSGYREw-hlsDp1MkXs_pYAqAqLdtQeVU7s5LpNClgD8lUKf1BA=w1200-h1200","https:\/\/play-lh.googleusercontent.com\/86cRqj2aC9EbhewRDHx6M_Zezrz5bDEIwfQ8sjriNm1jyOSPBdOX92Z0C5iGiv6mLTjl5ZLGVNzz2CGlAi9_PA=w1200-h1200","https:\/\/play-lh.googleusercontent.com\/nQ4QyEknWU6xfKXReUGnPVi_vEgPuwrRLqsk7lLQbpAIRogWW6ygCKPTgljdQREFiNnI290ur1GkgGTbOQG5ww=w1200-h1200","https:\/\/play-lh.googleusercontent.com\/zx5qEiRyysbM8VByYstxy0-FEZ1zGIkC6tFgppvWvFSnzGEfnJ6hIZZYj3vThtaYu_lYejouMrYU4duQ0OzviME=w1200-h1200"]
+{"titulo":"Acapela TTS Voices","precio":"","texto":"Acapela TTS Voices Texto a voz multilingüe expresa para su dispositivo Android!","autor":"Acapela Group S.A.","estrellas":"2.4 de 5 (6231 opiniones)","comentarios":"• las voces son muy claras y funcionan muy bien. nunca tuve problemas al comprarlas o instalarlas. de hecho, es el grupo de voces que mas se actualiza siguiendo a el sistema Android\n• Me agrada que hayan actualizado las voces Se escuchan mucho mejor, sería bueno que también así como a las otras voces adultas le colocarán las expresiones\n• \"Hola. No he comprado voces porque, para la calidad que ofrecen, los precios son muy altos. En todos estos años no han mejorado nada; aunque agregaron un poco más de variedad, básicamente son las mismas. Vocalizer sigue siendo mucho mejor. Tal vez si mejoraran la calidad me animaría a comprar una vo","contenido":"google_logo Play\nsearch\nhelp_outline\nJuegos\nAplicaciones\nPelículas\nLibros\nNiños\nAcapela TTS Voices\nAcapela Group S.A.\nCompras en la aplicación\n2,4\nstar\n6,23 mil reseñas\nPara todos\ninfo\n500 mi
+VERDAD https://play.google.com/store/apps/details?id=com.acapelagroup.android.tts&hl=es en 8095 ms
+{
+ "id": "mydbeon2778",
+ "sitio": "Play Store",
+ "link": "https:\/\/play.google.com\/store\/apps\/details?id=com.acapelagroup.android.tts&hl=es",
+ "titulo": "Acapela TTS Voices",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "Acapela TTS Voices Texto a voz multilingüe expresa para su dispositivo Android!",
+ "contenido": 4573,
+ "vendedor": "Acapela Group S.A.",
+ "estrellas": "2.4 de 5 (6231 opiniones)",
+ "comentarios": "• las voces son muy claras y funcionan muy bien. nunca tuve problemas al comprarlas o instalarlas. de hecho, es el grupo de voces que mas se actualiza siguiendo a el sistema Android\n• Me agrada que hayan actualizado las voces Se escuchan mucho mejor, sería bueno que también así como a las otras voces adultas le colocarán las expresiones\n• \"Hola. No he comprado voces porque, para la calidad que ofrecen, los precios son muy altos. En todos estos años no han mejorado nada; aunque agregaron un poco más de variedad, básicamente son las mismas. Vocalizer sigue siendo mucho mejor. Tal vez si mejoraran la calidad me animaría a comprar una vo",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "palabras": "",
+ "resumen": "",
+ "observacion": "",
+ "hacer": "",
+ "hablado": "",
+ "nivel": "",
+ "temporal": "",
+ "original": "",
+ "guardado": "",
+ "video": false,
+ "videoListo": false,
+ "venta": false,
+ "favorita": false,
+ "revisado": false,
+ "fecha": 1798827430718,
+ "analizado": 0,
+ "leido": 1798827430720,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeo2u957.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeo6t113.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeo91191.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeob6942.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeodc974.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeofo604.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeohq478.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbeolx551.webp"
+ ],
+ "bueno": [],
+ "malo": [],
+ "alertas": []
+}
+foto 41_verdad
+INFORME https://www.alkosto.com/
+{"listo":false,"largo":1341,"imgs":198,"url":"https:\/\/www.alkosto.com\/","humano":false}
+FOTOS ["https:\/\/www.alkosto.com\/"]
+{"titulo":"Orgullosamente Colombiano","precio":"","texto":"Ofertas en celulares, TV, neveras, lavadoras, portátiles, llantas y colchones. Participa por el 50% de tu compra. ¡Compra ya!","autor":"","estrellas":"","comentarios":"","contenido":"Skip to content\nSkip to navigation menu\n¿Qué buscas hoy?\nMi cuenta\nBuscar\nCategorías\nMi carrito\nMás\n¡Es momento de comprar y ahorrar!\nVer todo\n¡Llegó la hora de estrenar celular! 📱\n📺 ¡Imposible resistirse a estos TV! ✨\n💻 ¡Un nuevo equipo te espera!\nElectrodomésticos de última tecnología\n¡Tu próxima aventura comienza aquí!🚗\n🎧 ¡Encuentra el complemento perfecto!✨\n🏠 ¡Haz realidad el hogar que sueñas!\nLleva a casa las mejores marcas\n🔧 Descubre nuestros servicios de instalación\n💳 Ofertas y beneficios con medios de pago\nInspírate y encuentra lo que buscas en Alkosto ✨\n💻 Celulares\niPhone 18\niPhone 17\niPhone 16\nXiaomi Redmi Note\nCelulares gama alta\nCelulares gama media\nCelulares 5G\nCelulares plegables\nCelulares con NFC\nCelulares gamer\nCelulares reacondicionados\nSamsung Galaxy S\nSamsung Galaxy A\nMotorola Edge\n🎧 Tecnología y audio\nComputadores HP\nMacBook Neo\nComputadores baratos\nTablets baratas\nPortátil Core i7\nProyector portátil\nAudífonos diadema\nAudífonos tipo C\nParlante Bluetooth\nParlante portátil\nSmartwatch Huawei\nSmartwatch económicos\nReloj inteligente Kalley\nCámara instantánea\nVer más\nContacto\nNosotros\nCompras y servicios\nLegal\n© 2026 Alkosto S.A - Todos los derechos reservados - Colombiana de Comercio S.A. NIT: 890.900.943-1","fotos":["https:\/\/www.alkosto.com\/"],"video":false}
+
+VERDAD https://www.alkosto.com/ en 15237 ms
+{
+ "id": "mydbf1us847",
+ "sitio": "Alkosto",
+ "link": "https:\/\/www.alkosto.com\/",
+ "titulo": "Orgullosamente Colombiano",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "Ofertas en celulares, TV, neveras, lavadoras, portátiles, llantas y colchones. Participa por el 50% de tu compra. ¡Compra ya!",
+ "contenido": 1251,
+ "vendedor": "",
+ "estrellas": "",
+ "comentarios": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "palabras": "taladro herramienta percutor",
+ "resumen": "Un taladro para la casa.",
+ "observacion": "Compare precios antes de comprar y prefiera pagar al recibir.",
+ "hacer": "Compare antes de comprar.",
+ "hablado": "",
+ "nivel": "fraude",
+ "temporal": "",
+ "original": "",
+ "guardado": "",
+ "video": false,
+ "videoListo": false,
+ "venta": true,
+ "favorita": false,
+ "revisado": true,
+ "fecha": 1798827447844,
+ "analizado": 1798827448154,
+ "leido": 1798827447846,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbf1s9953.webp"
+ ],
+ "bueno": [
+  "Sirve para la casa.",
+  "Se paga al recibir."
+ ],
+ "malo": [
+  "Garantía corta."
+ ],
+ "alertas": [
+  "Pide plata por adelantado."
+ ]
+}
+foto 42_verdad
+INFORME https://www.tiktok.com/@tiktok/video/7106594312292453675
+{"version":"1.0","type":"video","width":"325","height":"578","html":"<iframe height=\"578\" width=\"325\" src=\"https:\/\/www.tiktok.com\/player\/v1\/7106594312292453675?embed_from=oembed&music_info=1&description=1&autoplay=1&muted=1\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share\" allowfullscreen loading=\"lazy\"><\/iframe>","provider_url":"https:\/\/www.tiktok.com","provider_name":"TikTok","embed_product_id":"7106594312292453675","embed_type":"video"}
+{"listo":true,"largo":523,"imgs":5,"url":"https:\/\/www.tiktok.com\/@tiktok\/video\/7106594312292453675","humano":false}
+FOTOS ["https:\/\/p19-common-sign.tiktokcdn-us.com\/tos-useast5-p-0068-tx\/beee36ba02ef449397b2d128bc32dd9d_1654632931~tplv-photomode-video-share-card:630:630:20.jpeg?dr=9616&refresh_token=1a053252&x-expires=1830362400&x-signature=v30YLUpF74bMd6P7KCMbfBpgIF4%3D&t=4d5b0474&ps=13740610&shp=55bbe6a9&shcp=f07906a3&idc=useast5&ftpl=1"]
+{"titulo":"how many frogs did you find? 🐸 check out tiktok’s  community today! @Gorillo","precio":"","texto":"how many frogs did you find? 🐸 check out tiktok’s #Minecraft community today! @Gorillo","autor":"TikTok","estrellas":"","comentarios":"","contenido":"Global video community\nOpen app\n@TikTok\nhow many frogs did you find? 🐸 check out tiktok’s #Minecraft community today! @Gorillo\noriginal sound\n99.7K\n1274\n1137\nSearch\nfrog blink\nfrog\nFrogs Videos\nFrogs Of TikTok\nwater frog\nAmazing Frog\nFrog Guy\nreal frog video\nminecraft frame tiktok\nThe Biggest Frog\nContinue on web\nYou may like\n𝑳𝑨𝑵𝑨 🤍\n956.5K\n𓂀 البَاشَا احمد 𓂀\n2207\nyourstrulykayli\n43.8K\nGoldrobin\n156.5K\nnoorstars\n298.9K\nAllen\n11K\nنـضـال الجدع ⚜️ Nidal Algadaa\n498\nDaisy🖤\n15.4K\nFactoryPenguin\n32.9K\nAhmed Ramzy\n215.5K\nBT21\n672K\nFatema فاتيما\n70.9K\nKenny 💓\n1013\n199.3K\nAlsaed Decoration\n1612\nأليونا\n581.3K\nCheesecake\n8242\nامباسي💼\n475\nVexelVille\n2212\n🔪 𝐂 𝐀 𝐍 🔪\n99.3K\nMohammad Altakhime🐎\n846.5K\nشهاب الهاشمي\n17K\n115.8K\n🧞‍♂️ €LDjenn | الجن 🧞‍♂️\n241K\nAmany Turk\n196.9K\nDriftwood Haven\n4945\nDuke Tax\n3454\nDearjuc 👽\n7550\nFennon\n7955\nRabah Khalwi\n15.7K\nEnjoy more content in the app\nWatch on TikTok Lite\nLight, fast, data-saving\nOpen\nWatch this video on TikTok Lite\nSee more from United States of America right now.\nWatch now","fotos":["https:\/\/p19-common-sign.tiktokcdn-us.com\/tos-useast5-p-0068-tx\/beee36ba02ef449397b2d128bc32dd9d_1654632931~tplv-photomode-video-share-card:630:630:20.jpeg?dr=96
+VERDAD https://www.tiktok.com/@tiktok/video/7106594312292453675 en 10642 ms
+{
+ "id": "mydbfbqh702",
+ "sitio": "TikTok",
+ "link": "https:\/\/www.tiktok.com\/@tiktok\/video\/7106594312292453675",
+ "titulo": "how many frogs did you find? 🐸 check out tiktok’s  community today! @Gorillo",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "how many frogs did you find? 🐸 check out tiktok’s #Minecraft community today! @Gorillo",
+ "contenido": 1037,
+ "vendedor": "TikTok",
+ "estrellas": "",
+ "comentarios": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "palabras": "",
+ "resumen": "",
+ "observacion": "",
+ "hacer": "",
+ "hablado": "",
+ "nivel": "",
+ "temporal": "",
+ "original": "",
+ "guardado": "",
+ "video": true,
+ "videoListo": false,
+ "venta": false,
+ "favorita": false,
+ "revisado": false,
+ "fecha": 1798827460649,
+ "analizado": 0,
+ "leido": 1798827460651,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfbpd888.webp"
+ ],
+ "bueno": [],
+ "malo": [],
+ "alertas": []
+}
+foto 43_verdad
+INFORME https://m.youtube.com/watch?v=jNQXAC9IVRw
+{"title":"Me at the zoo","author_name":"jawed","author_url":"https:\/\/www.youtube.com\/@jawed","type":"video","height":150,"width":200,"version":"1.0","provider_name":"YouTube","provider_url":"https:\/\/www.youtube.com\/","thumbnail_height":360,"thumbnail_width":480,"thumbnail_url":"https:\/\/i.ytimg.com\/vi\/jNQXAC9IVRw\/hqdefault.jpg","html":"<iframe width=\"200\" height=\"150\" src=\"https:\/\/www.youtube.com\/embed\/jNQXAC9IVRw?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Me at the zoo\"><\/iframe>"}
+
+VERDAD https://www.youtube.com/watch?v=jNQXAC9IVRw en 2019 ms
+{
+ "id": "mydbfepl357",
+ "sitio": "Páginas",
+ "link": "https:\/\/m.youtube.com\/watch?v=jNQXAC9IVRw",
+ "titulo": "Me at the zoo",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "Me at the zoo",
+ "contenido": 0,
+ "vendedor": "jawed",
+ "estrellas": "",
+ "comentarios": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "palabras": "",
+ "resumen": "",
+ "observacion": "",
+ "hacer": "",
+ "hablado": "",
+ "nivel": "",
+ "temporal": "",
+ "original": "",
+ "guardado": "",
+ "video": true,
+ "videoListo": false,
+ "venta": false,
+ "favorita": false,
+ "revisado": false,
+ "fecha": 1798827464505,
+ "analizado": 0,
+ "leido": 0,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfepo245.webp"
+ ],
+ "bueno": [],
+ "malo": [],
+ "alertas": []
+}
+foto 44_verdad
+INFORME https://es.wikipedia.org/wiki/Cali
+{"listo":true,"largo":4237,"imgs":126,"url":"https:\/\/es.wikipedia.org\/wiki\/Cali","humano":false}
+FOTOS ["https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/9\/99\/Panor%C3%A1mica_nocturna_de_Cali_2023.jpg\/1280px-Panor%C3%A1mica_nocturna_de_Cali_2023.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/9\/99\/Panor%C3%A1mica_nocturna_de_Cali_2023.jpg\/960px-Panor%C3%A1mica_nocturna_de_Cali_2023.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/8\/8f\/Iglesia_de_San_Antonio_Cali_01.JPG\/330px-Iglesia_de_San_Antonio_Cali_01.JPG?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/c\/c3\/Museo_de_Arte_Moderno_La_Tertulia%2C_Cali_%2810814055065%29.jpg\/330px-Museo_de_Arte_Moderno_La_Tertulia%2C_Cali_%2810814055065%29.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/2\/22\/El_Gato_del_R%C3%ADo_%284171198688%29.jpg\/330px-El_Gato_del_R%C3%ADo_%284171198688%29.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/e\/e4\/Estatua_de_Cristo_Rey_-_Cali%2C_Colombia.jpg\/330px-Estatua_de_Cristo_Rey_-_Cali%2C_Colombia.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/8\/8f\/Colombia_location_map.svg\/500px-Colombia_location_map.svg.png?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/2\/24\/Colombia_-_Valle_del_Cauca_-_Santiago_de_Cali.svg\/500px-Colombia_-_Valle_del_Cauca_-_Santiago_de_Cali.svg.png?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail","https:\/\/maps.wikimedia.org\/img\/osm-intl,12,3.43722,-76.5225,266x266@2x.png?lang=es","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/c\/c9\/Tardio_2.jpg\/250px-Tardio_2.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/f\/f8\/CAM_Cali.JPG\/250px-CAM_Cali.JPG?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail","https:\/\/thumb.wikimedia.org\/wikipedia\/commons\/thumb\/c\/c1\/TrabajPr.jpg\/1280px-TrabajPr.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"]
+{"ti
+VERDAD https://es.wikipedia.org/wiki/Cali en 10082 ms
+{
+ "id": "mydbfnz0534",
+ "sitio": "Páginas",
+ "link": "https:\/\/es.wikipedia.org\/wiki\/Cali",
+ "titulo": "Cali",
+ "precio": "",
+ "antes": "",
+ "lugar": "",
+ "descripcion": "",
+ "contenido": 3758,
+ "vendedor": "Colaboradores de los proyectos Wikimedia",
+ "estrellas": "",
+ "comentarios": "",
+ "aviso": "",
+ "tituloEs": "",
+ "descripcionEs": "",
+ "palabras": "",
+ "resumen": "",
+ "observacion": "",
+ "hacer": "",
+ "hablado": "",
+ "nivel": "",
+ "temporal": "",
+ "original": "",
+ "guardado": "",
+ "video": false,
+ "videoListo": false,
+ "venta": false,
+ "favorita": false,
+ "revisado": false,
+ "fecha": 1798827476508,
+ "analizado": 0,
+ "leido": 1798827476510,
+ "fotos": [
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfnh0968.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfnjc434.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfnkh157.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfnlm340.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfnmq983.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfnnx545.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfnpt464.webp",
+  "\/data\/user\/0\/co.jose.chppubposfraude\/files\/fotos\/mydbfny1899.webp"
+ ],
+ "bueno": [],
+ "malo": [],
+ "alertas": []
+}
+foto 45_verdad

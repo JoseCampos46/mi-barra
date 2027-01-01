@@ -1,0 +1,12 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+co.jose.chppubposfraude.Prueba:.......
+
+Time: 225.597
+
+OK (7 tests)
+
+
