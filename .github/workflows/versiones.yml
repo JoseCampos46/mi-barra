@@ -9,6 +9,7 @@ on:
       - "Construir Chepe Instalador"
       - "Construir Chepe Video"
       - "Construir ChpAlex"
+      - "Construir ChpAprRepTaller"
       - "Construir ChpAyuda"
       - "Construir ChpBelleza"
       - "Construir ChpBiblia"
