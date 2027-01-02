@@ -60,7 +60,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/r && cp -r prueba.txt logcat.txt pantallas /tmp/r/ 2>/dev/null || true
-          [ -f armado.log ] && tail -200 armado.log > /tmp/r/registro.txt || true
+          ls -l ChpSonVidFotos/app/build/outputs/apk/release/ > /tmp/r/pesa.txt || true; [ -f armado.log ] && tail -200 armado.log > /tmp/r/registro.txt || true
           cp ChpSonVidFotos/app/build/outputs/apk/release/app-release.apk /tmp/chpson.apk || true
           git config user.name "ChpSonVidFotos"; git config user.email "chpsonvidfotos@users.noreply.github.com"
           git checkout -qf --orphan registros-chpsonvidfotos && git rm -rfq --cached . && git clean -fdxq
