@@ -31,7 +31,7 @@ jobs:
         working-directory: ChpSonVidFotos
         run: |
           set -o pipefail
-          gradle assembleRelease assembleDebug assembleDebugAndroidTest --no-daemon 2>&1 | tee ../armado.log
+          gradle assembleRelease assembleReleaseAndroidTest --no-daemon 2>&1 | tee ../armado.log
       - name: Prender el acelerador del celular de prueba
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -49,8 +49,8 @@ jobs:
           script: |
             adb shell settings put global hide_error_dialogs 1
             sleep 20
-            adb install -r -g ChpSonVidFotos/app/build/outputs/apk/debug/app-debug.apk > prueba.txt 2>&1 || true
-            adb install -r ChpSonVidFotos/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk >> prueba.txt 2>&1 || true
+            adb install -r -g ChpSonVidFotos/app/build/outputs/apk/release/app-release.apk > prueba.txt 2>&1 || true
+            adb install -r ChpSonVidFotos/app/build/outputs/apk/androidTest/release/app-release-androidTest.apk >> prueba.txt 2>&1 || true
             adb logcat -c
             timeout 1800 adb shell am instrument -w co.jose.chpsonvidfotos.test/androidx.test.runner.AndroidJUnitRunner >> prueba.txt || true; cat prueba.txt; adb shell dumpsys activity activities | grep -i resumed | head -5 || true
             adb logcat -d | grep -E "CHPSON|AndroidRuntime|TestRunner|chpsonvidfotos|chromium" | cut -c1-3500 | tail -700 > logcat.txt
