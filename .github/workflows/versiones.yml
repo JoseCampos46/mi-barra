@@ -47,6 +47,7 @@ on:
       - "Construir ChpCalcar"
       - "Construir ChpSelfie"
       - "Construir ChpScan"
+      - "Construir ChpSonVidFotos"
       - "Construir ChpSplit"
       - "Construir ChpSurvey"
       - "Construir ChpTrack"
